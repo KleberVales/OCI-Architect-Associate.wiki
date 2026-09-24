@@ -111,4 +111,25 @@
 
 <img width="1582" height="762" alt="Screenshot from 2026-09-24 12-20-24" src="https://github.com/user-attachments/assets/a3650dae-8381-407f-bfe8-4929fcc46bb3" />
 
+# IAM Policy Optimization - Part 2
+
+<img width="1477" height="785" alt="Screenshot from 2026-09-24 12-21-31" src="https://github.com/user-attachments/assets/637df4d9-df70-4ffa-b853-0b53b96cc02d" />
+
+<img width="1566" height="723" alt="Screenshot from 2026-09-24 12-22-33" src="https://github.com/user-attachments/assets/591a97ed-9f65-42f7-8eb5-196da259c21d" />
+
+<img width="1566" height="723" alt="Screenshot from 2026-09-24 12-22-53" src="https://github.com/user-attachments/assets/6498642c-bba1-41f4-a30d-c67ee39501b0" />
+
+<img width="1566" height="723" alt="Screenshot from 2026-09-24 12-23-28" src="https://github.com/user-attachments/assets/1552ebf3-7651-4380-9e79-ac3515562fbf" />
+
+<img width="1566" height="774" alt="Screenshot from 2026-09-24 12-24-09" src="https://github.com/user-attachments/assets/34223b55-3ef2-4864-90f4-bc1f631e0418" />
+
+<img width="1626" height="778" alt="Screenshot from 2026-09-24 12-24-43" src="https://github.com/user-attachments/assets/6a01b016-cc76-449d-a413-2a4bd683d3db" />
+
+<img width="1626" height="778" alt="Screenshot from 2026-09-24 12-25-08" src="https://github.com/user-attachments/assets/13d2cf4f-3a15-444e-aed7-c94da83c0b64" />
+
+<img width="1626" height="789" alt="Screenshot from 2026-09-24 12-25-28" src="https://github.com/user-attachments/assets/1ded0e3d-5073-485f-8f46-9d0de9c32f01" />
+
+<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-25-50" src="https://github.com/user-attachments/assets/5caadff4-4086-4c95-b701-172169b096a3" />
+
+
 # 8. Use-Case: Object Level IAM
