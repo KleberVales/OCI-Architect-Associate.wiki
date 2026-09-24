@@ -33,6 +33,12 @@
 
 
 # 3. Creating Identity Domains
+
+<img width="1615" height="680" alt="Screenshot from 2026-09-24 10-04-06" src="https://github.com/user-attachments/assets/88004bc8-36b5-405c-91af-fe5ba23def88" />
+
+<img width="1530" height="711" alt="Screenshot from 2026-09-24 10-05-04" src="https://github.com/user-attachments/assets/b7867daa-c133-476b-a7c2-11a5c1d4bef4" />
+
+
 # 4. Managing Groups
 # 5. Managing User
 # 6. Understanding Administrator Role
