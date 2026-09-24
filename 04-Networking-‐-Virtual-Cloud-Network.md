@@ -153,4 +153,26 @@
 
 # 13. Network Security Groups
 
+<img width="1169" height="623" alt="Screenshot from 2026-09-24 16-05-51" src="https://github.com/user-attachments/assets/883eb82e-0f5e-4913-a207-17711fc117f5" />
+
+<img width="1195" height="700" alt="Screenshot from 2026-09-24 16-06-31" src="https://github.com/user-attachments/assets/e5ddb133-219e-41be-95fa-09f1836ded73" />
+
+# VCN Security Part 2
+
+<img width="1588" height="789" alt="Screenshot from 2026-09-24 16-07-58" src="https://github.com/user-attachments/assets/8db67542-f82c-4a7d-a582-2c9d461baae3" />
+
+<img width="1511" height="687" alt="Screenshot from 2026-09-24 16-08-51" src="https://github.com/user-attachments/assets/4ab6bc0b-fef7-4fbe-b9c1-ee293cb63f9f" />
+
+<img width="1595" height="817" alt="Screenshot from 2026-09-24 16-09-20" src="https://github.com/user-attachments/assets/7eee76ae-92f1-4e99-bafa-1b8dde07b48e" />
+
+<img width="1595" height="817" alt="Screenshot from 2026-09-24 16-09-40" src="https://github.com/user-attachments/assets/f6152384-376c-465c-9e68-1e6fae1d9ae5" />
+
+
 # 14. Security Lists
+
+<img width="1624" height="851" alt="Screenshot from 2026-09-24 16-10-30" src="https://github.com/user-attachments/assets/12210c4a-b123-4691-9489-d924718153be" />
+
+<img width="1611" height="790" alt="Screenshot from 2026-09-24 16-11-10" src="https://github.com/user-attachments/assets/b4e10030-7d38-45fd-842c-74ab3f7e02b7" />
+
+<img width="1611" height="790" alt="Screenshot from 2026-09-24 16-11-30" src="https://github.com/user-attachments/assets/4bcbf173-187e-49ef-9f09-02cbc08b92ea" />
+
