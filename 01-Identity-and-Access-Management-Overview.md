@@ -1,4 +1,10 @@
 # 1. Introduction to OCI IAM 
+
+## 1.1 What is  OCI IAM?
+## 1.2 OCI IAM: Authentication(AuthN)
+## 1.3 OCI IAM: Authorization(AuthZ)
+## 1.4 OCI IAM Components
+
 # 2. Overview of Identity Domains 
 # 3. OCI IAM Identity Domain Types 
 
