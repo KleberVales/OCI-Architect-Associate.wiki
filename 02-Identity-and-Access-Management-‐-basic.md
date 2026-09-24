@@ -109,3 +109,15 @@
 
 # 9. Compartment Quotas
 
+<img width="1586" height="740" alt="Screenshot from 2026-09-24 10-45-59" src="https://github.com/user-attachments/assets/646d46d0-99d1-4f38-8e40-66d0bc5eec68" />
+
+<img width="1552" height="735" alt="Screenshot from 2026-09-24 10-46-55" src="https://github.com/user-attachments/assets/b632576c-61af-4fb0-b378-97a0c7f1bea4" />
+
+<img width="1552" height="735" alt="Screenshot from 2026-09-24 10-47-46" src="https://github.com/user-attachments/assets/896014e7-5bfd-43cf-aa2e-ab1fd3ab8975" />
+
+<img width="1552" height="735" alt="Screenshot from 2026-09-24 10-48-11" src="https://github.com/user-attachments/assets/1ee4593a-5687-4b1a-92cd-b9979fc4a6c5" />
+
+<img width="1455" height="807" alt="Screenshot from 2026-09-24 10-48-48" src="https://github.com/user-attachments/assets/de728c96-6faa-4c0b-973b-0f5261e6e8f5" />
+
+<img width="1509" height="774" alt="Screenshot from 2026-09-24 10-49-42" src="https://github.com/user-attachments/assets/5d2b0122-796c-4c8e-bab5-a318482c360c" />
+
