@@ -1,10 +1,35 @@
 # 1. Module Overview
+
 # 2. Default Domain
+
 # 3. Creating Identity Domains
+
+## 3.1 Why do we need multiple identity domains?
+## 3.2 Creating identity domains
+
 # 4. Managing Groups
+
+## 4.1 Groups
+## 4.2 Default groups in identity domains
+
 # 5. Managing User
+
+## 5.1 Stages of the IAM User Life Cycle
+## 5.2 Who can create User?
+## 5.3 Onboarding Users
+## 5.4 Bringing Users from External Sources
+
 # 6. Understanding Administrator Role
+
+## 6.1 Types of Administrator Roles
+
 # 7. Policies
+
+## 7.1 Policies
+## 7.2 Subjects Clause
+## 7.3 Actions Clause
+## 7.4 Placement
+
 # 8. Compartments
 # 9. Compartment Quotas
 
