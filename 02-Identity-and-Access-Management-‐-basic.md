@@ -74,6 +74,19 @@
 <img width="1559" height="806" alt="Screenshot from 2026-09-24 10-18-15" src="https://github.com/user-attachments/assets/9c10f46c-f767-4619-8550-93606cbdffe3" />
 
 # 7. Policies
+
+<img width="1630" height="782" alt="Screenshot from 2026-09-24 10-31-52" src="https://github.com/user-attachments/assets/3cc49745-9c73-4360-8434-20dc9538a1c4" />
+
+<img width="1613" height="707" alt="Screenshot from 2026-09-24 10-32-28" src="https://github.com/user-attachments/assets/020c80fb-862e-49a5-9d1c-e8f075008aca" />
+
+<img width="1613" height="707" alt="Screenshot from 2026-09-24 10-32-58" src="https://github.com/user-attachments/assets/eeed8ce4-9467-4284-8120-84062d362050" />
+
+<img width="1613" height="842" alt="Screenshot from 2026-09-24 10-33-38" src="https://github.com/user-attachments/assets/d94bc4c9-6ade-4bfe-a9be-fe1ca3e0a300" />
+
+<img width="1616" height="826" alt="Screenshot from 2026-09-24 10-34-07" src="https://github.com/user-attachments/assets/cca981ba-b76f-436c-8587-e12010793bcb" />
+
+<img width="1616" height="826" alt="Screenshot from 2026-09-24 10-34-43" src="https://github.com/user-attachments/assets/098d9fc0-3283-4933-9dca-7502031994c2" />
+
 # 8. Compartments
 # 9. Compartment Quotas
 
