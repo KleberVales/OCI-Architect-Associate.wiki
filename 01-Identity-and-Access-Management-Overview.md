@@ -26,25 +26,25 @@
 
 # 1. Introduction to OCI IAM 
 
-<img width="932" height="513" alt="Captura de tela 2026-09-23 210200" src="https://github.com/user-attachments/assets/8b578378-ffc6-40de-82bc-cb0452e794a3" />
-
-<img width="720" height="505" alt="Captura de tela 2026-09-23 210346" src="https://github.com/user-attachments/assets/5173cc2d-5c12-40b0-8073-b28d318cd317" />
-
-<img width="1076" height="536" alt="Captura de tela 2026-09-23 210437" src="https://github.com/user-attachments/assets/16949a44-b9ce-4dda-8594-b2d48712695d" />
-
-<img width="1047" height="541" alt="Captura de tela 2026-09-23 210515" src="https://github.com/user-attachments/assets/35793f72-a8c8-4ee3-ab5e-4b4c4bab9b76" />
-
 ## 1.1 What is  OCI IAM?
 
 Oracle Cloud Infrastructure Identity and Access Management (OCI IAM) is Oracle Cloud Infrastructure's cloud-native service that provides identity and access management capabilities. It controls who can access which OCI resources and what actions can be performed on them.
+
+<img width="932" height="513" alt="Captura de tela 2026-09-23 210200" src="https://github.com/user-attachments/assets/8b578378-ffc6-40de-82bc-cb0452e794a3" />
 
 ## 1.2 OCI IAM: Authentication(AuthN)
 
 Ensures authentication for users, applications, and services. Includes identity lifecycle management, SSO, integration with existing directories and external identity providers. Common methods: username/password, passwordless authentication, API keys, OAuth 2.0 tokens, instance principals, federation via SAML 2.0, and MFA.
 
+<img width="720" height="505" alt="Captura de tela 2026-09-23 210346" src="https://github.com/user-attachments/assets/5173cc2d-5c12-40b0-8073-b28d318cd317" />
+
+<img width="1076" height="536" alt="Captura de tela 2026-09-23 210437" src="https://github.com/user-attachments/assets/16949a44-b9ce-4dda-8594-b2d48712695d" />
+
 ## 1.3 OCI IAM: Authorization(AuthZ)
 
 It provides authorization through IAM policies, with granular or role-based access control (RBAC). The policies define which actions users, groups, or services can perform on OCI resources.
+
+<img width="1047" height="541" alt="Captura de tela 2026-09-23 210515" src="https://github.com/user-attachments/assets/35793f72-a8c8-4ee3-ab5e-4b4c4bab9b76" />
 
 ## 1.4 OCI IAM Components
 
