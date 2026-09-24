@@ -88,5 +88,24 @@
 <img width="1616" height="826" alt="Screenshot from 2026-09-24 10-34-43" src="https://github.com/user-attachments/assets/098d9fc0-3283-4933-9dca-7502031994c2" />
 
 # 8. Compartments
+
+<img width="1254" height="787" alt="Screenshot from 2026-09-24 10-36-15" src="https://github.com/user-attachments/assets/e5397e81-5b74-4795-9c3d-aae898785cad" />
+
+<img width="1250" height="843" alt="Screenshot from 2026-09-24 10-36-43" src="https://github.com/user-attachments/assets/3677234f-c7ac-4b86-bfe8-0f1522e942b4" />
+
+<img width="1490" height="857" alt="Screenshot from 2026-09-24 10-37-16" src="https://github.com/user-attachments/assets/6ce0b700-f52e-4e41-b5bd-f97e8c14fe37" />
+
+<img width="1493" height="779" alt="Screenshot from 2026-09-24 10-37-49" src="https://github.com/user-attachments/assets/ad0d5086-5c25-4eb4-87d3-ab8bf53cd66c" />
+
+<img width="1209" height="782" alt="Screenshot from 2026-09-24 10-38-25" src="https://github.com/user-attachments/assets/67db1f3a-99f8-4780-b2cd-0c19615a6527" />
+
+<img width="1481" height="592" alt="Screenshot from 2026-09-24 10-38-58" src="https://github.com/user-attachments/assets/37c9bcef-4c3d-4d3a-ba1b-7e5304cb2367" />
+
+<img width="1481" height="592" alt="Screenshot from 2026-09-24 10-39-27" src="https://github.com/user-attachments/assets/91e8c9de-a09d-4957-9305-5c68e7069681" />
+
+<img width="1415" height="750" alt="Screenshot from 2026-09-24 10-40-14" src="https://github.com/user-attachments/assets/f3ceeeae-5e7a-4919-85ed-83737aeb35c0" />
+
+<img width="1300" height="759" alt="Screenshot from 2026-09-24 10-41-03" src="https://github.com/user-attachments/assets/d95a4fdc-5f54-4287-b22a-d8ed4f2b8b8e" />
+
 # 9. Compartment Quotas
 
