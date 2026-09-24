@@ -83,7 +83,20 @@
 
 <img width="1561" height="781" alt="Screenshot from 2026-09-24 15-29-47" src="https://github.com/user-attachments/assets/25373019-2688-4c62-9f7e-ff897215f969" />
 
-# 6. Route Tables -
+# 6. Route Tables 
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-32-44" src="https://github.com/user-attachments/assets/16050a46-c901-42b8-804e-cde0234f1270" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-33-18" src="https://github.com/user-attachments/assets/e74e46ea-2535-4a42-89df-0377bc20fdd7" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-33-57" src="https://github.com/user-attachments/assets/9b707859-70f7-4d27-9371-85592394d89e" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-34-30" src="https://github.com/user-attachments/assets/5b5216d2-1d9b-4069-ab81-0617d391cb15" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-34-54" src="https://github.com/user-attachments/assets/b9c169cd-5ae6-4581-b489-28935a2e3423" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-35-16" src="https://github.com/user-attachments/assets/bc3f96bd-eb19-4009-b9a2-7d6a2219391a" />
+
 # 7. Internet Gateway
 # 8. NAT Gateway
 # 9. Service Gateway
