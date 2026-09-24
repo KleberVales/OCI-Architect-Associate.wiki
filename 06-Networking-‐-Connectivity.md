@@ -90,7 +90,15 @@
 
 
 # 4. Remote VCN Peering
+
+<img width="1135" height="567" alt="Screenshot from 2026-09-24 17-07-40" src="https://github.com/user-attachments/assets/0a34b9cf-938f-42a6-9c0b-7b9bf1ebfacd" />
+
 # 5. BGP Basics
+
+<img width="1044" height="469" alt="Screenshot from 2026-09-24 17-08-53" src="https://github.com/user-attachments/assets/b504b431-cc94-4021-b97c-f925968b099e" />
+
+<img width="1052" height="526" alt="Screenshot from 2026-09-24 17-09-19" src="https://github.com/user-attachments/assets/32a235f7-ca85-47fe-80bf-87072240dfc0" />
+
 # 6. Dynamic Routing Gateway 
 # 7. Site-to-Site VPN 
 # 8. Fast Connect Overview - Part 1
