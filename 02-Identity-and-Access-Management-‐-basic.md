@@ -18,7 +18,20 @@
 ---
 
 # 1. Module Overview
+
+<img width="1081" height="432" alt="Captura de tela 2026-09-24 095459" src="https://github.com/user-attachments/assets/d86fe644-80d6-41dd-8324-b7f637480155" />
+
 # 2. Default Domain
+
+<img width="978" height="531" alt="Captura de tela 2026-09-24 095623" src="https://github.com/user-attachments/assets/19c6b8c7-90a4-48e9-b4e9-8faa826ef797" />
+
+<img width="1037" height="582" alt="Captura de tela 2026-09-24 095657" src="https://github.com/user-attachments/assets/2213515e-fab8-4a4f-9f72-8bb7e5955b91" />
+
+<img width="1097" height="487" alt="Captura de tela 2026-09-24 095734" src="https://github.com/user-attachments/assets/8c142eba-37a9-46bf-88e0-5cc848ddfb4e" />
+
+<img width="1068" height="585" alt="Captura de tela 2026-09-24 095819" src="https://github.com/user-attachments/assets/e5b26c77-f7eb-45f7-8a0f-78c4d62279ea" />
+
+
 # 3. Creating Identity Domains
 # 4. Managing Groups
 # 5. Managing User
