@@ -128,7 +128,29 @@
 <img width="1184" height="703" alt="Screenshot from 2026-09-24 15-42-29" src="https://github.com/user-attachments/assets/2d584765-17e9-4d79-a048-2bbd87e48c2b" />
 
 # 10. Public Subnet
+
+<img width="1565" height="817" alt="Screenshot from 2026-09-24 15-55-54" src="https://github.com/user-attachments/assets/958c2c1a-0c24-4f56-bd9a-fb874a5c4151" />
+
+<img width="1579" height="718" alt="Screenshot from 2026-09-24 15-56-45" src="https://github.com/user-attachments/assets/32997e06-c64d-48fa-bd3d-644a4d53a2dd" />
+
 # 11. Private Subnet
+
+<img width="1588" height="812" alt="Screenshot from 2026-09-24 15-57-49" src="https://github.com/user-attachments/assets/b701ab5b-195d-4e3a-8c86-515047e59ed1" />
+
+<img width="1523" height="586" alt="Screenshot from 2026-09-24 15-58-22" src="https://github.com/user-attachments/assets/8ff63412-5755-43db-8505-0bf3716f0b94" />
+
+<img width="1590" height="795" alt="Screenshot from 2026-09-24 15-58-55" src="https://github.com/user-attachments/assets/dbab6840-67b1-40c6-b799-1676000fe21a" />
+
 # 12. VCN Security
+
+<img width="1172" height="693" alt="Screenshot from 2026-09-24 16-03-09" src="https://github.com/user-attachments/assets/e0c11fe3-1aba-4946-87e1-b01ddd2585e4" />
+
+<img width="1172" height="693" alt="Screenshot from 2026-09-24 16-03-58" src="https://github.com/user-attachments/assets/37aa5b63-afe1-41b6-8463-5063fe032566" />
+
+<img width="1172" height="693" alt="Screenshot from 2026-09-24 16-04-28" src="https://github.com/user-attachments/assets/479d564a-2086-41f8-9526-f3db85589860" />
+
+<img width="1169" height="623" alt="Screenshot from 2026-09-24 16-05-02" src="https://github.com/user-attachments/assets/6b792ffe-2f4e-4467-80bd-dbaa08d61d0d" />
+
 # 13. Network Security Groups
+
 # 14. Security Lists
