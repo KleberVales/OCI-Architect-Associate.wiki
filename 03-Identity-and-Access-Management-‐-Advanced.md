@@ -72,5 +72,22 @@
 <img width="1598" height="849" alt="Screenshot from 2026-09-24 11-53-16" src="https://github.com/user-attachments/assets/30cc64e7-5407-41ee-84b4-c18567270d41" />
 
 # 6. Dynamic Groups
+
+<img width="1560" height="570" alt="Screenshot from 2026-09-24 12-10-36" src="https://github.com/user-attachments/assets/0607c1dc-8123-41bc-ad5d-0eff08c2c9e7" />
+
+<img width="1544" height="684" alt="Screenshot from 2026-09-24 12-11-15" src="https://github.com/user-attachments/assets/da47acbf-ea49-4288-aac9-59bc55b68be5" />
+
+<img width="1530" height="766" alt="Screenshot from 2026-09-24 12-12-29" src="https://github.com/user-attachments/assets/abfc98e1-9607-4e26-b50c-538c3d0aa121" />
+
+<img width="1530" height="766" alt="Screenshot from 2026-09-24 12-12-58" src="https://github.com/user-attachments/assets/e9c2af7f-79fa-4d56-9697-e2f73d38dc18" />
+
+<img width="1530" height="766" alt="Screenshot from 2026-09-24 12-13-19" src="https://github.com/user-attachments/assets/a8def5e5-38f7-40c7-acfa-72ac3a6115a7" />
+
+<img width="1596" height="783" alt="Screenshot from 2026-09-24 12-14-04" src="https://github.com/user-attachments/assets/1b4ef611-da88-4d57-85f1-813909096ff6" />
+
+<img width="1535" height="773" alt="Screenshot from 2026-09-24 12-14-31" src="https://github.com/user-attachments/assets/01a8c88b-6b78-4f7c-9b0b-8c00f839c787" />
+
+<img width="1535" height="773" alt="Screenshot from 2026-09-24 12-14-56" src="https://github.com/user-attachments/assets/7639869d-da10-4949-956c-73bd247f31bf" />
+
 # 7. IAM Policy Optimization 
 # 8. Use-Case: Object Level IAM
