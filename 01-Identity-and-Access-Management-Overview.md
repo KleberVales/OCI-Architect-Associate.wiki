@@ -62,6 +62,9 @@
 
 # 3. OCI IAM Identity Domain Types 
 
+<img width="1067" height="570" alt="Captura de tela 2026-09-24 094848" src="https://github.com/user-attachments/assets/bb09848d-3dca-446a-b1cd-0d4262117c7a" />
+
+
 
 
 
