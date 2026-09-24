@@ -133,3 +133,17 @@
 
 
 # 8. Use-Case: Object Level IAM
+
+<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-31-05" src="https://github.com/user-attachments/assets/d84b1319-6eb0-431a-92c0-3eb4139c14d6" />
+
+<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-31-59" src="https://github.com/user-attachments/assets/ce2117ea-33e0-4e55-8a77-17d5c9cf7da2" />
+
+<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-32-20" src="https://github.com/user-attachments/assets/fc10f39a-7c3a-429d-a276-3b399e61e9cb" />
+
+<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-32-52" src="https://github.com/user-attachments/assets/8accffd7-00b6-4263-bb76-c1b5ea4ec8e2" />
+
+<img width="1626" height="757" alt="Screenshot from 2026-09-24 12-33-18" src="https://github.com/user-attachments/assets/f2fbf0b2-bd95-4951-95b5-c48f33104fb1" />
+
+<img width="1626" height="757" alt="Screenshot from 2026-09-24 12-33-43" src="https://github.com/user-attachments/assets/11d17a02-4270-4f3c-bc1d-f8fbfbcc5642" />
+
+<img width="1626" height="757" alt="Screenshot from 2026-09-24 12-34-03" src="https://github.com/user-attachments/assets/907239e3-4bfc-4b5a-8330-a7af488c24fb" />
