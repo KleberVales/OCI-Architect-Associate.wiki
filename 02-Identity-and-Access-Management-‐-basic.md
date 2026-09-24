@@ -56,6 +56,23 @@
 <img width="1498" height="825" alt="Screenshot from 2026-09-24 10-10-21" src="https://github.com/user-attachments/assets/97c168fe-7bb0-4963-ab1a-757f2b768c5b" />
 
 # 6. Understanding Administrator Role
+
+<img width="1593" height="792" alt="Screenshot from 2026-09-24 10-15-17" src="https://github.com/user-attachments/assets/c809334d-50f6-451c-9b9b-8105ea3b6386" />
+
+<img width="1593" height="792" alt="Screenshot from 2026-09-24 10-15-45" src="https://github.com/user-attachments/assets/dcc5753f-b357-498e-b3fe-61e4dce149bd" />
+
+<img width="1593" height="792" alt="Screenshot from 2026-09-24 10-16-05" src="https://github.com/user-attachments/assets/6b67e544-3646-48b9-817a-ceb710de6454" />
+
+<img width="1593" height="792" alt="Screenshot from 2026-09-24 10-16-30" src="https://github.com/user-attachments/assets/9cb27b2c-f169-463a-81f5-847df66bc419" />
+
+<img width="1607" height="796" alt="Screenshot from 2026-09-24 10-16-55" src="https://github.com/user-attachments/assets/f224bf6d-1c8f-4fff-aaf0-74df0aa5034c" />
+
+<img width="1607" height="796" alt="Screenshot from 2026-09-24 10-17-19" src="https://github.com/user-attachments/assets/28544c85-636b-4f46-9133-47ed0252a66a" />
+
+<img width="1607" height="796" alt="Screenshot from 2026-09-24 10-17-40" src="https://github.com/user-attachments/assets/8b9e07d8-d191-49a0-aeef-fc918349d8dc" />
+
+<img width="1559" height="806" alt="Screenshot from 2026-09-24 10-18-15" src="https://github.com/user-attachments/assets/9c10f46c-f767-4619-8550-93606cbdffe3" />
+
 # 7. Policies
 # 8. Compartments
 # 9. Compartment Quotas
