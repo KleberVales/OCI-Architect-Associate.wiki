@@ -23,8 +23,72 @@
 ---
 
 # 1. Module Overview
+
+<img width="929" height="799" alt="Screenshot from 2026-09-24 16-47-35" src="https://github.com/user-attachments/assets/361af344-84fd-4724-954d-1b2a52bd16d7" />
+
 # 2. VCN Connectivity Options
+
+<img width="1183" height="690" alt="Screenshot from 2026-09-24 16-48-26" src="https://github.com/user-attachments/assets/4cff390c-82f0-4534-a8d6-5c144a868766" />
+
+<img width="1183" height="690" alt="Screenshot from 2026-09-24 16-48-49" src="https://github.com/user-attachments/assets/77d7c5b8-c853-4c7d-a458-a1e8dadc8fff" />
+
+<img width="1381" height="784" alt="Screenshot from 2026-09-24 16-49-11" src="https://github.com/user-attachments/assets/372b1032-d8e2-4395-8a39-4bc1e739e446" />
+
+<img width="1381" height="784" alt="Screenshot from 2026-09-24 16-49-30" src="https://github.com/user-attachments/assets/ddc724cf-5cab-4c8e-8347-492e3541e5e5" />
+
+<img width="1568" height="771" alt="Screenshot from 2026-09-24 16-50-02" src="https://github.com/user-attachments/assets/9e77cec6-cb9d-4d66-a42c-356aacb50616" />
+
+<img width="1565" height="682" alt="Screenshot from 2026-09-24 16-50-22" src="https://github.com/user-attachments/assets/96195b7f-cdda-45ad-90cb-5b1959781efc" />
+
 # 3. Local VCN Peering 
+
+<img width="1167" height="679" alt="Screenshot from 2026-09-24 16-51-11" src="https://github.com/user-attachments/assets/f0638463-4224-4f54-ad60-7e9772b43695" />
+
+<img width="1114" height="637" alt="Screenshot from 2026-09-24 16-51-51" src="https://github.com/user-attachments/assets/556edaa4-cfd9-4d1b-a2ac-58b0351212dc" />
+
+<img width="1158" height="679" alt="Screenshot from 2026-09-24 16-52-32" src="https://github.com/user-attachments/assets/66d791bb-ff10-4010-b966-b1ee84405563" />
+
+# Local VCN Peering - PART 2
+
+<img width="1573" height="738" alt="Screenshot from 2026-09-24 17-03-11" src="https://github.com/user-attachments/assets/18216e32-452f-4840-a3f6-313040e79bfb" />
+
+## Prerequisites for Local VCN Peering
+- Both VCNs must be in the **same region**.
+- CIDR blocks must be **non-overlapping**.
+  - Example: `10.0.0.0/16` and `192.168.0.0/16`.
+
+## Approach 1: Local VCN Peering Using Local Peering Gateways
+### Components Required
+- Two VCNs in the same region.
+- One **local peering gateway (LPG)** on each VCN (total of two LPGs).
+- A **connection** between the two LPGs.
+
+### Post-Configuration Requirements
+- **Route tables**: Add route rules to allow traffic flow between VCNs.
+- **Security rules**: Control allowed traffic between instances in the two VCNs.
+
+### Route Table Example
+- For VCN 1:
+  - Destination: VCN 2 CIDR
+  - Target: Local Peering Gateway 1
+- For VCN 2:
+  - Destination: VCN 1 CIDR
+  - Target: Local Peering Gateway 2
+
+## Approach 2: Local VCN Peering Using Upgraded Dynamic Routing Gateway
+
+### Components Required
+- Two VCNs with non-overlapping CIDRs in the same region.
+- A **single dynamic routing gateway (DRG)**.
+- The DRG is attached to **both VCNs**.
+
+### Post-Configuration Requirements
+- Configure **route tables** and **security lists**.
+- Route table example:
+  - Destination: Other VCN’s CIDR
+  - Target: Dynamic Routing Gateway
+
+
 # 4. Remote VCN Peering
 # 5. BGP Basics
 # 6. Dynamic Routing Gateway 
