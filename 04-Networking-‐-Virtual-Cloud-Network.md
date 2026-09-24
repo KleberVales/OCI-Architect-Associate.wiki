@@ -75,6 +75,14 @@
 
 <img width="1190" height="719" alt="Screenshot from 2026-09-24 14-01-59" src="https://github.com/user-attachments/assets/ee5d95ee-95f5-418f-9f79-0f74c68a0249" />
 
+# Subnet part 2
+
+<img width="1561" height="781" alt="Screenshot from 2026-09-24 15-28-31" src="https://github.com/user-attachments/assets/79f23076-c7d3-44aa-a2aa-9f953f402e6f" />
+
+<img width="1561" height="781" alt="Screenshot from 2026-09-24 15-29-23" src="https://github.com/user-attachments/assets/4bff94d2-8f5a-44fe-b5d6-8d85349aa253" />
+
+<img width="1561" height="781" alt="Screenshot from 2026-09-24 15-29-47" src="https://github.com/user-attachments/assets/25373019-2688-4c62-9f7e-ff897215f969" />
+
 # 6. Route Tables -
 # 7. Internet Gateway
 # 8. NAT Gateway
