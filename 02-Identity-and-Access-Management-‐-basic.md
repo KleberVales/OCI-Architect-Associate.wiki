@@ -40,6 +40,11 @@
 
 
 # 4. Managing Groups
+
+<img width="1550" height="801" alt="Screenshot from 2026-09-24 10-06-15" src="https://github.com/user-attachments/assets/210bece6-f84d-42a0-b207-c16d61aad1f8" />
+
+<img width="1588" height="784" alt="Screenshot from 2026-09-24 10-06-53" src="https://github.com/user-attachments/assets/f9ab96a4-57eb-4d9a-b315-cbc7826f9585" />
+
 # 5. Managing User
 # 6. Understanding Administrator Role
 # 7. Policies
