@@ -40,6 +40,21 @@
 <img width="1132" height="550" alt="Captura de tela 2026-09-23 210755" src="https://github.com/user-attachments/assets/198dc01c-df0c-4df0-9984-6a22a5d59dbe" />
 
 # 2. Overview of Identity Domains 
+
+<img width="1097" height="452" alt="Captura de tela 2026-09-24 093313" src="https://github.com/user-attachments/assets/eb703d41-d4cd-46c1-a3c3-1673abeca3e0" />
+
+<img width="967" height="532" alt="Captura de tela 2026-09-24 093413" src="https://github.com/user-attachments/assets/4e188da5-9e8a-48de-9463-e7381733f163" />
+
+<img width="1072" height="565" alt="Captura de tela 2026-09-24 093453" src="https://github.com/user-attachments/assets/a0f5d5a8-257c-41d2-8eb4-77fbbd7678a8" />
+
+<img width="1052" height="567" alt="Captura de tela 2026-09-24 093716" src="https://github.com/user-attachments/assets/89122a8c-8f83-491e-b70f-3b403429013c" />
+
+<img width="920" height="590" alt="Captura de tela 2026-09-24 093816" src="https://github.com/user-attachments/assets/81a3c37b-deb0-4429-ab19-ea39e105a3ea" />
+
+<img width="1097" height="491" alt="Captura de tela 2026-09-24 093851" src="https://github.com/user-attachments/assets/38035510-fc89-40b6-8ddc-b33a11ee4502" />
+
+<img width="1015" height="533" alt="Captura de tela 2026-09-24 093931" src="https://github.com/user-attachments/assets/a07bfead-8884-44c8-a981-cfb6b5e18462" />
+
 # 3. OCI IAM Identity Domain Types 
 
 
