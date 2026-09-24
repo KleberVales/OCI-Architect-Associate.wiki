@@ -36,7 +36,27 @@
 
 <img width="1210" height="718" alt="Screenshot from 2026-09-24 13-51-07" src="https://github.com/user-attachments/assets/c42a891e-c0ce-4652-b408-3aac4900f636" />
 
+# CIDR Blocks/Prefixes - part 2
+
+<img width="1309" height="827" alt="Screenshot from 2026-09-24 13-52-33" src="https://github.com/user-attachments/assets/e634dc8e-58a8-474b-8102-f569b509b43c" />
+
+<img width="1381" height="890" alt="Screenshot from 2026-09-24 13-53-07" src="https://github.com/user-attachments/assets/ad84733a-9a6c-42b7-913e-1768cd84ce90" />
+
+<img width="1373" height="767" alt="Screenshot from 2026-09-24 13-53-46" src="https://github.com/user-attachments/assets/a075214b-c242-47a2-9a95-1cf878b737f9" />
+
+
 # 3. Virtual Cloud Network
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-55-08" src="https://github.com/user-attachments/assets/93cf73aa-93f9-4d35-a01c-a0fe5247e4b8" />
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-55-50" src="https://github.com/user-attachments/assets/9dc3bfbf-df07-4c7a-9e64-06c55cf938b6" />
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-56-21" src="https://github.com/user-attachments/assets/46409226-0f96-4151-99d4-2e2cb2abec07" />
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-56-45" src="https://github.com/user-attachments/assets/392a0492-4950-47df-b0df-dcbfae6b2202" />
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-57-10" src="https://github.com/user-attachments/assets/1199311d-05df-412a-b2ee-db2cd23f20b3" />
+
 # 4. VCN Components - Quick Overview
 # 5. Subnets
 # 6. Route Tables -
