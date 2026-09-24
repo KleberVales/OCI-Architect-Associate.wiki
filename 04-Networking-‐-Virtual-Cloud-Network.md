@@ -98,8 +98,35 @@
 <img width="1184" height="703" alt="Screenshot from 2026-09-24 15-35-16" src="https://github.com/user-attachments/assets/bc3f96bd-eb19-4009-b9a2-7d6a2219391a" />
 
 # 7. Internet Gateway
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-36-44" src="https://github.com/user-attachments/assets/2ae99cd6-731a-46a0-903c-6eacb4a648d1" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-37-22" src="https://github.com/user-attachments/assets/ff564296-4eb8-4cb2-a2ac-742b7e40ac19" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-37-45" src="https://github.com/user-attachments/assets/435b1908-e369-4373-9ac9-0838cd22ef2c" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-38-10" src="https://github.com/user-attachments/assets/5ab2be94-7b04-4821-bf9c-709bc0327f75" />
+
 # 8. NAT Gateway
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-39-13" src="https://github.com/user-attachments/assets/2e9356cf-a8eb-4acc-97ea-1417ed60c5ca" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-39-38" src="https://github.com/user-attachments/assets/412bdba3-4e2a-4261-bfab-928ee53ba696" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-40-00" src="https://github.com/user-attachments/assets/a0f0d953-d75d-45a2-b953-2cb6f13ad4c9" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-40-33" src="https://github.com/user-attachments/assets/6e35601d-0440-4b80-9bde-3d6e0d6530ad" />
+
 # 9. Service Gateway
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-41-14" src="https://github.com/user-attachments/assets/17b8ce12-15fc-4ca0-9f98-22bd69d95a27" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-41-38" src="https://github.com/user-attachments/assets/4a2a1cba-c4d2-4944-a15a-eab9ddf62b0f" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-41-59" src="https://github.com/user-attachments/assets/95d4a42b-aa85-4865-a7de-cf4ddc241626" />
+
+<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-42-29" src="https://github.com/user-attachments/assets/2d584765-17e9-4d79-a048-2bbd87e48c2b" />
+
 # 10. Public Subnet
 # 11. Private Subnet
 # 12. VCN Security
