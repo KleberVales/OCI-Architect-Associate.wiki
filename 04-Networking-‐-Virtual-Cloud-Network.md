@@ -58,7 +58,23 @@
 <img width="1190" height="719" alt="Screenshot from 2026-09-24 13-57-10" src="https://github.com/user-attachments/assets/1199311d-05df-412a-b2ee-db2cd23f20b3" />
 
 # 4. VCN Components - Quick Overview
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-58-21" src="https://github.com/user-attachments/assets/1b70a158-6c5f-4b64-95cf-2a497bf39f9d" />
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-59-04" src="https://github.com/user-attachments/assets/e67ffd1a-6233-4719-8858-84568546358e" />
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-59-40" src="https://github.com/user-attachments/assets/a0341924-f257-4d42-a43e-3f13188d1b4e" />
+
 # 5. Subnets
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 14-00-12" src="https://github.com/user-attachments/assets/eb120724-4168-4653-bada-20d2018dd7c4" />
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 14-00-43" src="https://github.com/user-attachments/assets/bea5d573-2b1f-4d79-b611-2fef0ee47eaa" />
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 14-01-10" src="https://github.com/user-attachments/assets/c24d4f55-f28f-4981-a6cb-2797ea01edfe" />
+
+<img width="1190" height="719" alt="Screenshot from 2026-09-24 14-01-59" src="https://github.com/user-attachments/assets/ee5d95ee-95f5-418f-9f79-0f74c68a0249" />
+
 # 6. Route Tables -
 # 7. Internet Gateway
 # 8. NAT Gateway
