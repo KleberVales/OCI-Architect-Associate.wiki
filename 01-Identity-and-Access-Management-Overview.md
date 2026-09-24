@@ -74,6 +74,22 @@ It provides authorization through IAM policies, with granular or role-based acce
 
 # 2. Overview of Identity Domains 
 
+Identity Domain in OCI IAM is a logical container that represents a population of users in OCI, along with their associated configurations and security definitions. It can be understood as a self-contained identity and access management service used to address various IAM use cases.
+
+Each identity domain functions as a container to manage:
+
+- Users
+- Groups
+- Dynamic groups
+- Roles
+- Identity federation
+- User provisioning from external directories
+- Secure application integration via SSO
+- Secure authentication with SAML and OAuth
+- MFA and adaptive security
+
+Furthermore, an identity domain is an OCI resource. Therefore, like other resources, it can be associated with a compartment and can have IAM policies written for it.
+
 <img width="1097" height="452" alt="Captura de tela 2026-09-24 093313" src="https://github.com/user-attachments/assets/eb703d41-d4cd-46c1-a3c3-1673abeca3e0" />
 
 <img width="967" height="532" alt="Captura de tela 2026-09-24 093413" src="https://github.com/user-attachments/assets/4e188da5-9e8a-48de-9463-e7381733f163" />
@@ -89,6 +105,21 @@ It provides authorization through IAM policies, with granular or role-based acce
 <img width="1015" height="533" alt="Captura de tela 2026-09-24 093931" src="https://github.com/user-attachments/assets/a07bfead-8884-44c8-a981-cfb6b5e18462" />
 
 # 3. OCI IAM Identity Domain Types 
+
+Identity Domain Types 
+
+| Type | Definition and Characteristics |
+
+|---|---|
+
+| **Free / Default** | Automatically created when you open an OCI account. Allows you to manage access to all OCI resources. Supports various authentication methods, but has a limit of **2,000 users**. Not ideal for enterprise-level workforce management. |
+
+| **Oracle Apps** | Linked to some Oracle services, such as SaaS, PaaS, GBU, or VBCS. Cannot be selected or created directly by the customer in the console, as it is associated with Oracle service teams. |
+
+| **Oracle Apps Premium** | Can be selected in the console. Supports hybrid IAM scenarios, including proxies, gateways, and bridges. Extends IAM to on-premises or OCI-hosted Oracle applications, such as E-Business Suite, PeopleSoft, and databases. Allows adding non-Oracle applications, but with a limit of **six applications**. |
+
+| **Premium** | Fully comprehensive type, with all features and no relevant restrictions. It has high limits on users, groups, and applications to meet business requirements. Compatible with hybrid scenarios. Suitable for those who want to use Oracle as an identity and access provider. |
+| **External User** | Aimed at **non-employees** and consumer use cases. Suitable for contractors, partners, or public applications with a large volume of users. Supports social login, self-service, password management, and hybrid features. |
 
 <img width="736" height="552" alt="Captura de tela 2026-09-24 095005" src="https://github.com/user-attachments/assets/9a897cdc-9b39-47a2-aad6-c2f2ecb58399" />
 
