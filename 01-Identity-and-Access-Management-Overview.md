@@ -6,6 +6,11 @@
 ## 1.4 OCI IAM Components
 
 # 2. Overview of Identity Domains 
+
+## 2.1 What are OCI IAM identity domains?
+## 2.2 Identity Domains
+## 2.3 OCI IAM with identity Domains
+
 # 3. OCI IAM Identity Domain Types 
 
 ---
