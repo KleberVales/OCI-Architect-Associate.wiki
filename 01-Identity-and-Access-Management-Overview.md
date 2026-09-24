@@ -109,15 +109,10 @@ Furthermore, an identity domain is an OCI resource. Therefore, like other resour
 Identity Domain Types 
 
 | Type | Definition and Characteristics |
-
 |---|---|
-
 | **Free / Default** | Automatically created when you open an OCI account. Allows you to manage access to all OCI resources. Supports various authentication methods, but has a limit of **2,000 users**. Not ideal for enterprise-level workforce management. |
-
 | **Oracle Apps** | Linked to some Oracle services, such as SaaS, PaaS, GBU, or VBCS. Cannot be selected or created directly by the customer in the console, as it is associated with Oracle service teams. |
-
 | **Oracle Apps Premium** | Can be selected in the console. Supports hybrid IAM scenarios, including proxies, gateways, and bridges. Extends IAM to on-premises or OCI-hosted Oracle applications, such as E-Business Suite, PeopleSoft, and databases. Allows adding non-Oracle applications, but with a limit of **six applications**. |
-
 | **Premium** | Fully comprehensive type, with all features and no relevant restrictions. It has high limits on users, groups, and applications to meet business requirements. Compatible with hybrid scenarios. Suitable for those who want to use Oracle as an identity and access provider. |
 | **External User** | Aimed at **non-employees** and consumer use cases. Suitable for contractors, partners, or public applications with a large volume of users. Supports social login, self-service, password management, and hybrid features. |
 
