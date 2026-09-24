@@ -64,6 +64,13 @@
 <img width="1601" height="754" alt="Screenshot from 2026-09-24 11-50-31" src="https://github.com/user-attachments/assets/9d5c0f41-e3ae-4b7d-92db-9cf444f2fcb9" />
 
 # 5. Network Sources
+
+<img width="1601" height="754" alt="Screenshot from 2026-09-24 11-51-50" src="https://github.com/user-attachments/assets/b055e532-ba0a-41d4-bd61-f8d563f76947" />
+
+<img width="1598" height="849" alt="Screenshot from 2026-09-24 11-52-36" src="https://github.com/user-attachments/assets/00597f69-3324-474e-9326-97f63acda8b3" />
+
+<img width="1598" height="849" alt="Screenshot from 2026-09-24 11-53-16" src="https://github.com/user-attachments/assets/30cc64e7-5407-41ee-84b4-c18567270d41" />
+
 # 6. Dynamic Groups
 # 7. IAM Policy Optimization 
 # 8. Use-Case: Object Level IAM
