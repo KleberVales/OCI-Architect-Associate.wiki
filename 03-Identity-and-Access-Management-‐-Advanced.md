@@ -40,7 +40,29 @@
 <img width="1613" height="785" alt="Screenshot from 2026-09-24 11-41-42" src="https://github.com/user-attachments/assets/a6d85670-566d-4742-a740-3f9d94030313" />
 
 # 3. Advanced Polices
+
+<img width="1610" height="826" alt="Screenshot from 2026-09-24 11-46-10" src="https://github.com/user-attachments/assets/c61c9598-93d3-4211-b788-33be187a1b92" />
+
+<img width="1598" height="768" alt="Screenshot from 2026-09-24 11-46-42" src="https://github.com/user-attachments/assets/0d5f5e11-b193-4dbf-8a99-73fc78df8ac6" />
+
+<img width="1606" height="848" alt="Screenshot from 2026-09-24 11-47-11" src="https://github.com/user-attachments/assets/68deee0e-1586-4779-b4af-fdfbef635287" />
+
+<img width="1606" height="848" alt="Screenshot from 2026-09-24 11-47-35" src="https://github.com/user-attachments/assets/afc56d40-dc4a-4479-b745-606a55ed17fd" />
+
 # 4. Tag Based Access Control
+
+<img width="1606" height="848" alt="Screenshot from 2026-09-24 11-48-14" src="https://github.com/user-attachments/assets/25baa0de-c0e5-480a-a132-c75ec0212ec7" />
+
+<img width="1606" height="848" alt="Screenshot from 2026-09-24 11-48-37" src="https://github.com/user-attachments/assets/565e4b6a-9c98-4415-bddb-84d57bf82d54" />
+
+<img width="1598" height="843" alt="Screenshot from 2026-09-24 11-49-15" src="https://github.com/user-attachments/assets/de326e3b-7d7f-46e5-a24e-50bac496a648" />
+
+<img width="1598" height="843" alt="Screenshot from 2026-09-24 11-49-39" src="https://github.com/user-attachments/assets/09363e88-6a19-4c67-aa64-976f2f3dced6" />
+
+<img width="1598" height="843" alt="Screenshot from 2026-09-24 11-50-05" src="https://github.com/user-attachments/assets/5fa4b30e-fbdd-4323-b96c-22d9a5dc90c4" />
+
+<img width="1601" height="754" alt="Screenshot from 2026-09-24 11-50-31" src="https://github.com/user-attachments/assets/9d5c0f41-e3ae-4b7d-92db-9cf444f2fcb9" />
+
 # 5. Network Sources
 # 6. Dynamic Groups
 # 7. IAM Policy Optimization 
