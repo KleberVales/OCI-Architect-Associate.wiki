@@ -48,6 +48,16 @@
 
 # 2. Default Domain
 
+The Default Domain is the first identity domain automatically created when you create a tenancy in Oracle Cloud Infrastructure (OCI). It acts as a container to store and manage users, groups, and their roles, and allows for federation, user provisioning, and secure application integration via SSO or protocols such as SAML and OAuth.
+
+Key features:
+
+- It is created in the tenancy's root compartment.
+- It can be used for users, groups, and applications in the root compartment.
+- It cannot be disabled or deleted.
+- It cannot be hidden from the Sign In page.
+- It is automatically replicated to all regions where the tenancy is enrolled.
+
 <img width="978" height="531" alt="Captura de tela 2026-09-24 095623" src="https://github.com/user-attachments/assets/19c6b8c7-90a4-48e9-b4e9-8faa826ef797" />
 
 <img width="1037" height="582" alt="Captura de tela 2026-09-24 095657" src="https://github.com/user-attachments/assets/2213515e-fab8-4a4f-9f72-8bb7e5955b91" />
