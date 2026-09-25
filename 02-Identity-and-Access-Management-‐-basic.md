@@ -158,6 +158,26 @@ User management in OCI IAM involves controlling the entire lifecycle of an ident
 
 # 6. Understanding Administrator Role
 
+The use of Administrator Roles in OCI IAM, what permissions each role grants, and how they allow domain admins to delegate responsibilities within an identity domain.
+
+Administrator Roles are predefined roles in OCI IAM that allow you to delegate administrative tasks to other users in an identity domain without having to create complex policies. They are domain-specific and grant granular permissions to manage users, groups, applications, security, auditing, and domain settings.
+
+Key points taught:
+
+- The domain admin is the superuser of the domain and can manage users, groups, applications, system settings, security, auditing, and notifications.
+- To share these responsibilities, the domain admin can assign predefined administrative roles to other users.
+- These roles already come with broad and specific permissions, without requiring the writing of complex policies.
+
+Administrative roles presented:
+
+- Identity Domain Administrator — superuser of the domain; can delegate roles to others.
+- Security Administrator — manages security settings, password policies, login, MFA, and identity providers.
+- Application Administrator — creates, updates, and manages applications; grants or revokes access for users and groups.
+- User Administrator — manages users, groups, and memberships in the domain.
+- User Manager — limited permissions; can manage all users or only specific groups, including activation, deactivation, password reset, etc.
+- User Support / Help Desk Administrator — manages user accounts, unlocking, password reset, authentication factors, and code bypass.
+- Audit Administrator — generates and runs audit reports and monitors identity domain activities.
+
 <img width="1593" height="792" alt="Screenshot from 2026-09-24 10-15-17" src="https://github.com/user-attachments/assets/c809334d-50f6-451c-9b9b-8105ea3b6386" />
 
 <img width="1593" height="792" alt="Screenshot from 2026-09-24 10-15-45" src="https://github.com/user-attachments/assets/dcc5753f-b357-498e-b3fe-61e4dce149bd" />
@@ -175,6 +195,41 @@ User management in OCI IAM involves controlling the entire lifecycle of an ident
 <img width="1559" height="806" alt="Screenshot from 2026-09-24 10-18-15" src="https://github.com/user-attachments/assets/9c10f46c-f767-4619-8550-93606cbdffe3" />
 
 # 7. Policies
+
+In OCI, authorization is the mechanism that grants granular permissions for users to access resources and services. This is done through policies, which implement Role-Based Access Control (RBAC). Policies define who can do what, within what scope, and optionally, under what conditions.
+
+- Policy Syntax
+   - Subject: who receives the permission (group, dynamic group, OCID, any-user, etc.).
+   - Action: what action the subject can perform (verb + resource type).
+   - Placement/Location: where the permission applies (tenancy or compartment).
+   - Condition: optional, for additional granularity.
+- Important Principles
+   - By default, everything is denied.
+   - There is no "deny" policy; policies always start by allowing something.
+   - The principle of least privilege applies: grant only the minimum necessary.
+- Subject Clause
+   - You can use groups: group <domain>/<group-name>.
+   - You can use dynamic groups: dynamic-group <domain>/<dynamic-group-name>.
+   - You can use OCIDs.
+   - You can use any-user.
+   - Multiple groups can be chained in a single policy.
+   - If the domain is not prefixed, the default domain is assumed; prefixing is always recommended.
+- Action Clause
+   - Available verbs, in ascending order of access:
+      - inspect: observe/monitor.
+      - read: basic read access.
+      - use: use/modify existing resources.
+      - manage: full control over the resource.
+   - Resource Types:
+      - all-resources: all OCI resources.
+      - Aggregate resource type: family of resources (e.g., virtual network family, database family).
+      - Individual resource type: specific resource (e.g., VCN, subnet, DB nodes).
+   - Identity does not have an aggregate resource type; individual resources must be used.
+- Placement/Location
+   - Could it be:
+      - in tenancy
+      - in compartment <name>
+      - in compartment id <OCID>
 
 <img width="1630" height="782" alt="Screenshot from 2026-09-24 10-31-52" src="https://github.com/user-attachments/assets/3cc49745-9c73-4360-8434-20dc9538a1c4" />
 
