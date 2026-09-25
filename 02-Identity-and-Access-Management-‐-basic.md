@@ -245,6 +245,25 @@ In OCI, authorization is the mechanism that grants granular permissions for user
 
 # 8. Compartments
 
+The video teaches the concept of compartments in OCI, which are logical containers used to organize, isolate, and manage cloud resources within a tenancy. They function like folders: they help separate resources by project, environment, team, region, or any other criteria, and are also fundamental for implementing access control through policies.
+
+- A tenancy is also called a root compartment, where all resources can reside.
+- From it, you can create subcompartments, such as:
+   - Network compartment for VCNs and Load Balancers;
+   - Storage compartment for Block Storage and File Storage;
+   - Compartments by project, such as production and development.
+- Creating dedicated compartments is a good practice for isolating and organizing resources.
+
+Compartment Characteristics:
+
+- Each resource belongs to a single compartment—it cannot be in two at the same time.
+- Access is controlled by policies—for example, allowing a group to manage block storage only in Compartment A.
+- Resources in different compartments can interact—for example, a VM in one compartment and a VCN in another.
+- Resources can be moved between compartments.
+- Compartments are global—the same compartment exists in all subscribed regions of the tenancy.
+- Compartments can be nested—up to 6 levels deep, allowing for complex hierarchical structures.
+- Policies can be attached to compartments, defining who can access, modify, or delete resources.
+
 <img width="1254" height="787" alt="Screenshot from 2026-09-24 10-36-15" src="https://github.com/user-attachments/assets/e5397e81-5b74-4795-9c3d-aae898785cad" />
 
 <img width="1250" height="843" alt="Screenshot from 2026-09-24 10-36-43" src="https://github.com/user-attachments/assets/3677234f-c7ac-4b86-bfe8-0f1522e942b4" />
@@ -264,6 +283,26 @@ In OCI, authorization is the mechanism that grants granular permissions for user
 <img width="1300" height="759" alt="Screenshot from 2026-09-24 10-41-03" src="https://github.com/user-attachments/assets/d95a4fdc-5f54-4287-b22a-d8ed4f2b8b8e" />
 
 # 9. Compartment Quotas
+
+Compartment Quotas in OCI are limits used to control resource consumption within compartments. Additionally, it shows how to use quota policies to define, reset, or block resource usage, and how to complement this control with budgets to limit spending.
+
+Key points taught:
+
+- Purpose of quotas: to control the amount of resources each compartment can consume, preventing excessive use of expensive or critical resources.
+- Quota policies: policies written to define consumption limits per service, resource family, or compartment.
+- Basic syntax of a quota policy:
+   - Use the `set` keyword to define a limit.
+   - Then define the service family / resource family (e.g., vcn, compute-core, object-storage).
+   - Next, the quota name (e.g., vcn-count, reserved-public-ip-count).
+   - Then the numerical value of the limit.
+   - And finally, the application location: in tenancy or in compartment <name>.
+
+Example taught:
+
+```text
+set vcn quota vcn-count to 4 in compartment production
+```
+This limits the creation of 4 VCNs in the production compartment.
 
 <img width="1586" height="740" alt="Screenshot from 2026-09-24 10-45-59" src="https://github.com/user-attachments/assets/646d46d0-99d1-4f38-8e40-66d0bc5eec68" />
 
