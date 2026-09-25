@@ -19,6 +19,30 @@
 
 # 1. Policy Inheritance and Attachment for Compartments
 
+### Policy Inheritance
+
+Definition: It is the principle by which a compartment automatically inherits any policy from its parent compartment. That is, access permissions flow downstream in the compartment hierarchy.
+
+Example taught:
+
+- There is a default administrator policy in the root compartment that cannot be edited or deleted. The "admin" group (without a domain prefix, indicating it belongs to the default domain) has permission to manage all resources in any compartment of the tenancy.
+- If we have a hierarchy: Root → A → B → C, and we write a policy in compartment A giving the Domain1/NetworkAdmin group permission to manage VCNs (Virtual Cloud Networks) in compartment A, this group will also be able to manage VCNs in compartments B and C, as the permission flows down.
+
+Conclusion: Inheritance explains why a policy written at the root (tenancy) can manage resources in any descendant compartment.
+
+### Policy Attachment
+
+Definition: When creating a policy, it must be attached to a specific compartment (or to the tenancy/root). The location where the policy is attached determines who can modify or delete it.
+
+Example taught:
+
+- Policy 1 attached to the root compartment → any user with permission to manage policies in the tenancy can update or delete it.
+- Policy 2 attached to the parent compartment → only those who manage policies in that compartment can change it.
+- Policy 3 attached to the child compartment → only those who manage policies in that child compartment can change it.
+- A user with access only to the child compartment cannot modify or delete policies attached to the root compartment.
+
+Important point: The policy can be attached at any level of the hierarchy, but the full path must be provided when the policy is written at a higher level that does not directly "see" the target compartment.
+
 <img width="1518" height="766" alt="Screenshot from 2026-09-24 11-32-53" src="https://github.com/user-attachments/assets/f4dbb8b2-2e5f-46a7-a9b8-5c741b03cd63" />
 
 <img width="1518" height="766" alt="Screenshot from 2026-09-24 11-33-23" src="https://github.com/user-attachments/assets/c8e21fda-6df1-4077-ab08-9a7fd2efebcd" />
