@@ -69,6 +69,28 @@ Key features:
 
 # 3. Creating Identity Domains
 
+Additional Identity Domains in OCI, going beyond the Default Domain.
+
+Although every tenancy already has a Default Domain, it may be necessary to create multiple Identity Domains to achieve:
+
+- Administrative and identity isolation — separating teams, departments, or environments, such as production and development.
+- Differentiated security and compliance — each domain can have its own access, security, and compliance policies.
+- More organized management — domains function as "folders" to organize users, groups, and applications.
+- Granular administration — each domain can have its own administrators, responsible for users, applications, and policies.
+
+When creating a new Identity Domain, OCI automatically creates:
+
+- An administrator group;
+- A domain administrator user.
+
+This administrator can manage domain users, groups, and applications, assign administrative roles, configure MFA, password policies, and auto-enrollment profiles.
+
+Key points taught:
+
+- The region selected in the console at the time of creation becomes the home region of the domain.
+- Unlike the Default Domain, additional domains are not automatically replicated to all regions of the tenancy.
+- If domain users need to access OCI resources in other regions, replication must be enabled manually.
+
 <img width="1615" height="680" alt="Screenshot from 2026-09-24 10-04-06" src="https://github.com/user-attachments/assets/88004bc8-36b5-405c-91af-fe5ba23def88" />
 
 <img width="1530" height="711" alt="Screenshot from 2026-09-24 10-05-04" src="https://github.com/user-attachments/assets/b7867daa-c133-476b-a7c2-11a5c1d4bef4" />
