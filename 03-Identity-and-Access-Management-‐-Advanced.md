@@ -301,6 +301,61 @@ where request.principal.group.tag.EmployeeGroup.Role = 'Admin'
 
 # 5. Network Sources
 
+How to use Network Sources in Oracle Cloud Infrastructure (OCI) to control access to resources based on the source IP addresses of requests. It's a mechanism that adds an extra layer of security, allowing only requests from trusted IPs to access specific resources.
+
+### 1. What is Network Sources?
+
+Definition: Network Sources is a mechanism that controls access based on the source IP addresses of requests. It works like a gatekeeper that only allows access to your resources if the request comes from the IP addresses you have specified.
+
+Analog used: It's like a gatekeeper that only allows access if the request comes from authorized IPs.
+
+### 2. How Does it Work? (2-Step Process)
+
+**Step 1: Define the IP Addresses (Create the Network Source)**
+
+- Create a list of IP addresses you wish to allow.
+- These IPs can come from:
+   - Virtual Cloud Network (VCN) — Private IPs from your cloud network.
+   - Public IPs — Trusted external addresses.
+- Create a Network Source object and add the IPs to it.
+- The Network Source can contain:
+   - A long list of IPs.
+   - Or just a single IP.
+   - The choice depends on your needs.
+
+Summary of Step 1: Create a Network Source object containing the list of allowed IPs (VCN and/or public).
+
+**Step 2: Write the policy with the Network Source condition**
+
+- Write a policy that allows a group of users to perform actions on resources in a compartment or tenancy.
+- Add a condition to restrict access to the Network Source created in Step 1.
+- Use the keyword request.networkSource.name in the policy, passing the Network Source name as a parameter.
+
+Syntax of politics:
+```text
+Allow group <nome-do-grupo> to <ação> <recurso> in <compartimento/tenancy>
+where request.networkSource.name = '<nome-do-network-source>'
+```
+
+What this policy does:
+
+It allows the user group to manage resources in the tenancy only if the request originates from the IP addresses specified in the Network Source.
+
+### 3. Practical Example
+
+Scenario: You want a group of users to only be able to manage resources if they are accessing them from the company network.
+
+**Step 1 — Create Network Source:**
+
+- Name: OfficeNetwork
+- Included IPs: Public IPs of the office and/or CIDR of the company's VCN.
+
+**Step 2 — Write the policy:**
+```text
+Allow group Developers to manage all-resources in tenancy
+where request.networkSource.name = 'OfficeNetwork'
+```
+
 <img width="1601" height="754" alt="Screenshot from 2026-09-24 11-51-50" src="https://github.com/user-attachments/assets/b055e532-ba0a-41d4-bd61-f8d563f76947" />
 
 <img width="1598" height="849" alt="Screenshot from 2026-09-24 11-52-36" src="https://github.com/user-attachments/assets/00597f69-3324-474e-9326-97f63acda8b3" />
