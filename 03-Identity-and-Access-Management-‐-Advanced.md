@@ -210,6 +210,83 @@ It uses time-based variables to restrict access to specific time intervals.
 
 # 4. Tag Based Access Control
 
+How to use tags in Oracle Cloud Infrastructure (OCI) to simplify and make access control more flexible, allowing you to write policies that cover multiple compartments, groups, and resources without having to create repeated policies for each one.
+
+### 1. What is Tag-Based Access Control?
+
+Definition: It's an OCI feature that allows you to add metadata (key-value pairs) to resources and use them in policies to control access. Instead of writing policies for each compartment, group, or resource individually, you write a single tag-based policy.
+
+How it works:
+
+- You add tags to resources (e.g., Project, CostCenter, ProjectPhase as Production or Development).
+- You use tag variables in the policy conditions (where clauses).
+- Access is granted or revoked by applying or removing tags, without altering the original policy.
+
+Advantages:
+
+- Avoids creating the same policy repeatedly for each compartment/resource.
+- A single policy can cover multiple groups, resources, and compartments.
+- Easy to manage: to revoke access, simply change or remove the tag.
+- New groups/resources with the correct tag automatically gain access.
+
+### 2. Tag Variables in Policies
+
+Tags are used in conditions with variables prefixed by request or target. Tags always have a namespace + key + value.
+
+**Tags in the Requester (request.principal)**
+
+Used when the tag is applied to the one making the request (group, dynamic group, or compartment).
+
+| Variável |	Aplicação |
+|----------|--------------|
+| request.principal.group.tag |	Tag aplicada a um grupo (ou usuários do grupo).|
+| request.principal.dynamicgroup.tag |	Tag aplicada a um dynamic group. |
+| request.principal.compartment.tag |	Tag aplicada a um compartimento do solicitante.|
+
+Example — Tag in the group:
+
+```text
+Allow any-user to manage instances in compartment HR
+where request.principal.group.tag.Operations.Project = 'Prod'
+```
+
+Any user belonging to a group with the tag Operations.Project = 'Prod' can manage instances in the HR compartment.
+
+**Tags on the Target**
+
+Used when the tag is applied to the target resource or the compartment where the target resource resides.
+
+| Variable | Application |
+|----------|--------------|
+| target.resource.tag | Tag applied to the target resource. |
+| target.resource.compartment.tag | Tag applied to the target resource's compartment.|
+
+Example — Tag on the target resource:
+
+```text
+Allow group GroupA to manage all-resources in compartment HR
+where target.resource.tag.Operations.Project = 'Prod'
+```
+
+### 3. Practical Examples in Real-World Scenarios
+
+Example: Test Compartment with Multiple Admin Groups
+
+Scenario:
+
+- Three compartments: Project A, Project B, Project C.
+- Each has its own admin group: A-Admin, B-Admin, C-Admin.
+- All three admin groups have the tag EmployeeGroup.Role = 'Admin'.
+- Each admin has full access to their own compartment via traditional policies.
+
+Problem: Create a new "Test" compartment and grant access to all three admin groups without creating a new group and without manually managing user login/logout.
+
+Solution with Tag-Based Access Control:
+```text
+Allow any-user to manage all-resources in compartment Test
+where request.principal.group.tag.EmployeeGroup.Role = 'Admin'
+```
+
 <img width="1606" height="848" alt="Screenshot from 2026-09-24 11-48-14" src="https://github.com/user-attachments/assets/25baa0de-c0e5-480a-a132-c75ec0212ec7" />
 
 <img width="1606" height="848" alt="Screenshot from 2026-09-24 11-48-37" src="https://github.com/user-attachments/assets/565e4b6a-9c98-4415-bddb-84d57bf82d54" />
