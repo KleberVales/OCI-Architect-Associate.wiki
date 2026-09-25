@@ -364,6 +364,86 @@ where request.networkSource.name = 'OfficeNetwork'
 
 # 6. Dynamic Groups
 
+The concept of Dynamic Groups in Oracle Cloud Infrastructure (OCI) allows you to group resource principals (such as instances, functions, databases) and write policies so that these resources can make API calls to other OCI services. Before getting to Dynamic Groups, the lesson recaps important terms and introduces the three resource principal patterns.
+
+### 1. Recap of Important Terms
+
+| Term | Definition |
+|------|------------|
+| Principal | Identity of the person attempting to access or operate on a resource.|
+| User | Any human being with access to OCI resources.|
+| Instance | A virtual machine/single computer host in the OCI tenancy.|
+| Service | Application developed and operated by OCI (e.g., Compute, Networking, IAM).|
+| Resource | Unit or instance of an entity exposed by a service (e.g., database, load balancer).|
+
+### 2. Resource Principal Patterns (Principal Types)
+
+Before understanding Dynamic Groups, it is necessary to know the three resource principal patterns:
+
+**Infrastructure Principal (Instance Principal)**
+
+Analogy: Birth certificate — proves the existence of a resource in OCI.
+
+Definition: OCI IAM has the ability to make instances authorized actors (principals). That is, instances and applications running on them can call and manage other services (e.g., Object Storage).
+
+Example: Instance Principal — the instance acts as the principal and performs actions on service resources.
+
+**Stacked Principal**
+
+Analogy: Someone with a birth certificate obtains a passport—the passport represents the ability to interact with other resources.
+
+Definition: You project one principal on top of another. A service controls a resource that specifies the intent of the resource.
+
+Example: A database that calls Object Storage to store backups.
+
+**Ephemeral Principal**
+
+Analogy: Temporary badge valid for one day — temporary credentials for short-term actions.
+
+Definition: Uses injected identifiers to grant temporary access.
+
+Example: Functions — a function is created and temporary access to other services (e.g., Object Storage) is granted for a limited time.
+
+### 3. Dynamic Groups
+
+**What are they?**
+
+Definition: Dynamic Groups allow you to group resource principals (instances, functions, databases, etc.) as "principal actors," similar to user groups. Then, policies are written for these dynamic groups, allowing the principal actors to make API calls against OCI services.
+
+Examples of use:
+
+- Instance calling Object Storage.
+- Database calling Vault Service.
+- Functions calling any other OCI service.
+
+**Why "Dynamic"?**
+
+Because Dynamic Groups are created using matching rules. Members can change dynamically—if you create or delete instances in a compartment, the group membership changes automatically, without manual maintenance.
+
+Example rule: "Instances from a given compartment will be members of this dynamic group."
+
+### 4. Matching Rules
+
+When creating a Dynamic Group, a matching rule is defined to specify the members. Examples shown:
+
+| Rule Type | Description |
+|-----------|-------------|
+| All instances in a compartment | Specifies the compartment ID.|
+| Any instance in a compartment | Specifies the compartment ID.|
+| Specific instance | Specifies the instance ID.|
+|Resource type + compartment |Ex.: dbaas (Database as a Service) in a specific compartment.|
+|Functions or certificates | Resources of type functions or certificates in a compartment. |
+
+### 5. Writing Policies for Dynamic Groups
+
+After creating the Dynamic Group with the matching rule, it is necessary to write a policy to grant access to the main actors. Without a policy, the members of the dynamic group cannot do anything.
+
+Syntax:
+```text
+Allow dynamic-group <domain>/<group-name> to <ação> <recurso> in <compartimento/tenancy>
+where <condições adicionais>
+```
+
 <img width="1560" height="570" alt="Screenshot from 2026-09-24 12-10-36" src="https://github.com/user-attachments/assets/0607c1dc-8123-41bc-ad5d-0eff08c2c9e7" />
 
 <img width="1544" height="684" alt="Screenshot from 2026-09-24 12-11-15" src="https://github.com/user-attachments/assets/da47acbf-ea49-4288-aac9-59bc55b68be5" />
