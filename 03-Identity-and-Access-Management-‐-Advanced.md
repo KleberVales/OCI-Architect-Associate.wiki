@@ -528,6 +528,135 @@ Solution: Remove the redundant policy from B.
 
 # IAM Policy Optimization - Part 2
 
+Part 2 of the video lesson delves into techniques for **refining IAM policies** in Oracle Cloud Infrastructure (OCI), making them more efficient and secure. The focus is on **merging policy statements**, **applying the principle of least privilege with explicit permissions**, **combining permissions for multiple groups**, and **using patterns in conditions**.
+
+---
+
+### 1. Base Scenario: Launching a Compute Instance in Compartment A
+
+To launch a compute instance, several permissions are required. In the example, the VCN has already been created by an admin, and the operator has been added to **group X**.
+
+#### Required Policies (before optimization):
+
+**1. Attach the instance to a subnet:**
+``` Allow group X to use subnets in compartment A
+```
+**Included Permissions:**
+- `SUBNET_READ` — view subnet details.
+
+- `SUBNET_ATTACH` — attach the instance to the subnet.
+
+- `SUBNET_DETACH` — detach resources from the subnet.
+
+**2. Manage instances:**
+``` Allow group X to manage instances in compartment A
+```
+**Included permissions:**
+- `INSTANCE_CREATE` — create instances.
+
+- `INSTANCE_DELETE` — delete instances.
+
+- Other instance management permissions.
+
+**3. Access the application catalog:**
+``` Allow group X to read catalog listings in compartment A
+```
+**Included permissions:**
+- View available listings for resources in the compartment.
+
+---
+
+### 2. Optimization 1: Merge Multiple Declarations into a Single One
+
+**Problem:** The same group receives multiple permissions for different types of resources through separate declarations. **Solution:** Merge the permissions into **a single policy statement**, listing the explicit permissions instead of using verbs.
+
+**Consolidated Policy (example):**
+
+``` Allow group X to use subnets in compartment A
+where request.permission = 'SUBNET_READ'
+or request.permission = 'SUBNET_ATTACH'
+
+or request.permission = 'SUBNET_DETACH'
+
+Allow group X to manage instances in compartment A
+where request.permission = 'INSTANCE_CREATE'
+
+or request.permission = 'INSTANCE_DELETE'
+
+or request.permission = 'INSTANCE_INSPECT'
+
+Allow group X to read catalog listings in compartment A
+
+```
+
+**Benefits:**
+
+- Minimizes the number of policy statements.
+
+- Simplifies auditing and governance.
+
+- Assigns **only the necessary permissions** (principle of least privilege).
+
+### 3. Optimization 2: Applying the Principle of Least Privilege with Explicit Permissions
+
+**Problem:** Using verbs (such as `manage`) grants **additional predefined permissions** that may not be necessary.
+
+**Example:** If the goal is only to launch an instance, attach it to a subnet, and assign it to a network security group, using verbs may grant more permissions than necessary.
+
+**Solution:** Refine the policy by **removing unwanted permissions** and including **only the necessary permissions** for the specific use case.
+
+**Result:**
+
+- More focused and secure policy.
+
+- Minimizes unnecessary access.
+
+- Alignment with the principle of least privilege.
+
+4. Optimization 3: Combining Permissions for Multiple Groups
+
+**Problem:** Creating separate policies for each group that needs the same permissions.
+
+**Solution:** Use **a single policy statement** to cover all groups.
+
+**Example:** If groups X and Y need access to instances:
+
+``` Allow group X, Y to manage instances in compartment A
+
+```
+
+**Refinement with explicit permissions:**
+``` Allow group X, Y to manage instances in compartment A
+where request.permission = 'INSTANCE_CREATE'
+or request.permission = 'INSTANCE_UPDATE'
+
+or request.permission = 'INSTANCE_DELETE'
+
+or request.permission = 'INSTANCE_INSPECT'
+
+```
+- Adds only the necessary permissions in a single statement.
+
+- Follows the principle of least privilege.
+
+- Ensures that only the necessary access is granted.
+
+### 5. Optimization 4: Using Patterns in Conditions
+
+**Definition:** Patterns allow you to apply permissions **dynamically** based on naming conventions.
+
+**Example:** A pattern like `ProjectX*` matches all compartments whose names **begin with** `ProjectX`.
+
+**Application:** Combine separate policies for production and development into **a single policy** using patterns.
+
+**Example:**
+``` Allow group Developers to manage instances in compartment ProjectX*
+
+```
+- Reduces redundancy.
+
+- Simplifies policy updates in multi-compartment environments.
+
 <img width="1477" height="785" alt="Screenshot from 2026-09-24 12-21-31" src="https://github.com/user-attachments/assets/637df4d9-df70-4ffa-b853-0b53b96cc02d" />
 
 <img width="1566" height="723" alt="Screenshot from 2026-09-24 12-22-33" src="https://github.com/user-attachments/assets/591a97ed-9f65-42f7-8eb5-196da259c21d" />
@@ -548,6 +677,122 @@ Solution: Remove the redundant policy from B.
 
 
 # 8. Use-Case: Object Level IAM
+
+This video lesson teaches how to use OCI's IAM (Identity and Access Management) to define **granular access control policies at the object level** within OCI Object Storage. This level of control is essential for workloads such as **data lakes, big data, and IoT applications**, where it is necessary to manage secure and flexible access to **millions of objects**.
+
+### 1. Basic Review of OCI Object Storage
+
+**Definition:** A scalable, high-performance service designed to handle large volumes of data, ensuring fast and reliable access, durability (multiple data copies), and continuous integrity monitoring.
+
+**Main Components:**
+
+- **Bucket:** A container that organizes and stores unstructured data (files, images, videos).
+
+- **Object:** Each item stored within a bucket (image, video, document).
+
+**Lesson Focus:** Applying access control at the **object** level within buckets.
+
+### 2. Object Storage Policies (before the object level)
+
+Traditionally, policies are defined for:
+- **Buckets** (e.g., `manage buckets`).
+- **Objects** (e.g., `manage objects`).
+- **Single-object family policy**.
+
+These policies can be applied at the **tenancy level** or the **compartment level**, granting access to all buckets and objects within the defined scope.
+
+**Intermediate granularity:** Add conditions for a **specific bucket** (e.g., `target.bucket.name = 'BucketA'`), allowing only certain actions (e.g., `OBJECT_CREATE`, `OBJECT_INSPECT`).
+
+**Limitation:** When multiple applications or users need different permissions for **different objects within the same bucket**, it is necessary to go beyond the bucket level.
+
+3. Object-Level Permissions
+
+**Definition:** Allows you to assign permissions to **individual objects or groups of objects** within a bucket, using the **`target.object.name`** variable.
+
+**How ​​it works:**
+- The `target.object.name` variable allows you to refine access control down to the **object level**.
+
+- Allows you to define permissions for **specific files or folders**.
+
+- Assigns different access levels to users or applications.
+
+- Restricts actions such as **reading, writing, deleting, or copying** specific objects.
+
+- Supports large workloads (buckets with millions of objects).
+
+**IAM Scope Hierarchy:**
+
+Tenancy → Compartment → Bucket (via conditions) → Object (via target.object.name)
+
+### 4. Examples of IAM Policies at the Object Level
+
+#### Example 1: Full access to objects in a specific folder
+
+**Objective:** To grant full access (read, write, delete) to all objects within the `prod` folder in the `test` bucket.
+
+```Allow group GroupName to manage objects in compartment Acme
+where target.bucket.name = 'test'
+
+and target.object.name = 'prod*'
+
+```
+- `target.object.name = 'prod*'` restricts access **only** to objects in the `prod` folder.
+
+#### Example 2: Read-only access to objects in a folder
+
+**Objective:** To provide read-only access to objects in the same folder `prod`.
+
+```Allow group GroupName to read objects in compartment Acme
+where target.bucket.name = 'test'
+
+and target.object.name = 'prod*'
+
+and request.permission = 'OBJECT_INSPECT'
+
+or request.permission = 'OBJECT_READ'
+
+```
+- Allows only **viewing and reading** of objects.
+
+#### Example 3: One-time write access or read/create access in a folder
+
+**Objective:** To allow users to **add new data** or **read existing data**, but **not modify** or **see the complete list** of objects in the folder.
+
+```
+Allow group GroupName to manage objects in compartment Acme
+where target.bucket.name = 'test'
+and target.object.name = 'dev*'
+and request.permission = 'OBJECT_CREATE'
+or request.permission = 'OBJECT_READ'
+
+```
+- Ideal for scenarios where the user can add or read data, but not modify or list all objects.
+
+#### Example 4: Permission targeted to a specific user for PDF files
+
+**Objective:** Grant a **specific user** full access to all **PDF** files within the bucket `test-bucket`.
+
+``` Allow user <user_OCID> to manage objects in compartment Acme
+where target.bucket.name = 'test-bucket'
+
+and target.object.name = '*.pdf'
+
+```
+- Uses the pattern `*.pdf` combined with the **unique user OCID**.
+
+- Ensures that **only the specified user** can list, read, write, delete, or copy PDF files.
+
+### 5. Use Cases Taught
+
+| Use Case | Description |
+
+|-------------|-----------|
+
+| **Folder-Specific Access** | Restrict access to objects within a specific folder (e.g., `prod*`, `dev*`). |
+| **Overwrite Restriction** | Allow only creation and reading, without modification or deletion. |
+| **File Type-Specific Permissions** | Grant access to files with a specific extension (e.g., `*.pdf`). |
+
+| **User-Specific Access** | Combine `target.object.name` with the user's OCID
 
 <img width="1625" height="809" alt="Screenshot from 2026-09-24 12-31-05" src="https://github.com/user-attachments/assets/d84b1319-6eb0-431a-92c0-3eb4139c14d6" />
 
