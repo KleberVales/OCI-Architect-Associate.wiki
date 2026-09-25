@@ -126,6 +126,28 @@ In IAM, a group is a collection of users who share common roles, permissions, an
 
 # 5. Managing User
 
+User management in OCI IAM involves controlling the entire lifecycle of an identity, from creation to deletion, as well as defining permissions, groups, and administrative roles.
+
+- User Lifecycle
+   - Non-existent: profile not yet created.
+   - Activated: user created and with active access to resources and applications according to permissions.
+   - Deactivated: user cannot log in or use resources; can be reactivated.
+   - Deleted: when the user leaves the company; groups, applications, and privileges are revoked.
+- Who can manage/create users?
+   - Tenancy admin: manages all tenancy resources.
+   - Domain admin: manages users, groups, and domain capabilities.
+   - Administrator with a delegated role: e.g., user manager admin.
+   - User with permission via policy: e.g., allow group <name> to manage users in tenancy.
+- User Onboarding Methods
+   - OCI Console or API.
+   - CSV import for large volumes.
+   - Self-registration for consumer users.
+   - Integration with external sources via:
+      - App Catalog (Oracle HCM, Oracle Unified Directory, Oracle Internet Directory);
+      - SCIM APIs;
+      - Active Directory Bridge and Provisioning Bridge (on-premises);
+      - Just-In-Time provisioning via federation.
+
 <img width="1400" height="852" alt="Screenshot from 2026-09-24 10-08-27" src="https://github.com/user-attachments/assets/9e01fa06-fa22-4cdc-826a-a8f280f4685c" />
 
 <img width="1524" height="862" alt="Screenshot from 2026-09-24 10-09-18" src="https://github.com/user-attachments/assets/84137c72-3803-4ca2-a201-ae2c859460d2" />
