@@ -98,6 +98,28 @@ Key points taught:
 
 # 4. Managing Groups
 
+In IAM, a group is a collection of users who share common roles, permissions, and access policies. Instead of granting permissions individually to each user, you grant permissions to the group, which simplifies administration and facilitates auditing and security.
+
+- Groups help to:
+   - Simplify resource access management;
+   - Organize users by role, team, or department;
+   - Facilitate auditing and compliance by showing which groups have access to which resources.
+- Após criar um identity domain, o domain admin pode criar grupos alinhados à estrutura da organização, como:
+   - Engineering, Marketing, Finance, etc.;
+   - Adicionar usuários a esses grupos conforme seus papéis;
+   - Definir permissões por meio de políticas.
+- In each domain, there are two default groups created by IAM:
+   - Domain Administrators
+       - The domain admin is added to this group;
+       - It cannot be deleted;
+       - It must contain at least one user;
+       - Any user added to it will have full control over the identity domain.
+   - All Domain Users
+       - Automatically assigned to every new user;
+       - Does not appear in the Groups tab;
+       - Cannot be deleted;
+       - If this group is associated with an application, all users in the domain will be able to access it.
+
 <img width="1550" height="801" alt="Screenshot from 2026-09-24 10-06-15" src="https://github.com/user-attachments/assets/210bece6-f84d-42a0-b207-c16d61aad1f8" />
 
 <img width="1588" height="784" alt="Screenshot from 2026-09-24 10-06-53" src="https://github.com/user-attachments/assets/f9ab96a4-57eb-4d9a-b315-cbc7826f9585" />
