@@ -450,6 +450,96 @@ This lesson presents an architecture with:
 
 # 5. Subnets
 
+This video lesson teaches the concept of **subnets** in OCI (Oracle Cloud Infrastructure), a fundamental component of a VCN (Virtual Cloud Network). Subnets are **sub-networks** created by dividing a VCN, with their own IP ranges, types, and configuration rules.
+
+### 1. What is a Subnet?
+
+**Definition:** A subnet is a **sub-network** — a division of the VCN into smaller networks. It is represented in **CIDR notation**.
+
+**Example taught:**
+- VCN: `10.0.0.0/16`
+- Subnet A: `10.0.1.0/24`
+- Subnet B: `10.0.2.0/24`
+
+**Important rule:**
+> The **larger** prefix number, the **smaller** the network.
+
+> - `/16` = larger network
+> - `/24` = smaller network
+
+### 2. Non-Overlapping Rule
+
+If a VCN has multiple subnets (A, B, C, D), each has its own **IP address range**, and these ranges **cannot overlap**.
+
+**Example 1 — Overlapping:**
+- CIDR 1: `10.0.0.0/16`
+- CIDR 2: `10.0.0.0/24`
+- **Result:** There is overlap, because `/24` is part of `/16`.
+
+**Example 2 — No overlap:**
+- CIDR 1: `10.0.1.0/24`
+- CIDR 2: `10.0.2.0/24`
+- **Result:** There is no overlap — they can be used as subnet ranges. **Flexibility:** Just like the VCN, the subnet's CIDR can be **changed after creation**.
+
+### 3. Subnet Types Regarding Availability
+
+#### 3.1 AD-Specific Subnet
+
+- Created in a **specific Availability Domain**.
+
+- Example:
+
+- Subnet A → AD1
+
+- Subnet B → AD2
+
+- Subnet C → AD3
+
+#### 3.2 Regional Subnet
+
+- **Recommended as best practice.**
+
+- Can **cover all Availability Domains** in a region.
+
+- Valid only in **multi-AD regions**.
+
+- In regions with **a single AD**, creating an AD-specific or regional subnet is the same thing.
+
+### 4. Subnet-Level Configurations
+
+When creating a subnet, you specify:
+
+- Associated **Route Table**.
+
+- Associated **Security List**.
+
+- Associated **DHCP Options**.
+
+**Importance:** All instances within the subnet **inherit the configuration** defined at the subnet level.
+
+**Example:** If the Default Route Table is associated with the subnet, all instances in that subnet will use the routing information from that table.
+
+**Key Concept:** The subnet is the **configuration unit** of the VCN.
+
+### 5. Subnet Types Regarding Access
+
+#### 5.1 Public Subnet
+
+- VMs within it receive a **public IP** and a **private IP** on the vNIC.
+
+- **Typical Use:** Web servers.
+
+5.2 Private Subnet
+
+- VMs within it receive **only private IPs**.
+
+- They **do not** receive a public IP on the vNIC.
+
+- **Typical use:** Database servers.
+
+**Important decision:**
+> When creating the subnet, you must decide whether it will be **public or private**. This choice **cannot be changed later**.
+
 <img width="1190" height="719" alt="Screenshot from 2026-09-24 14-00-12" src="https://github.com/user-attachments/assets/eb120724-4168-4653-bada-20d2018dd7c4" />
 
 <img width="1190" height="719" alt="Screenshot from 2026-09-24 14-00-43" src="https://github.com/user-attachments/assets/bea5d573-2b1f-4d79-b611-2fef0ee47eaa" />
