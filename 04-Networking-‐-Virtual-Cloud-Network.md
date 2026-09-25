@@ -321,6 +321,127 @@ In any CIDR (example: `192.168.0.0/24`), the following IPs are **reserved** and 
 
 # 4. VCN Components - Quick Overview
 
+This video lesson provides a **10,000-foot overview** of the **components of a VCN (Virtual Cloud Network)** in OCI. The goal is to give a high-level introduction before delving deeper into each component in subsequent lessons.
+
+### 1. Subnet
+
+**Definition:** A subnet is a **division of the VCN**—a smaller network within the larger network.
+
+**Example taught:**
+
+- VCN CIDR: `10.0.0.0/16`
+
+- Divided into three subnets:
+
+- `10.0.1.0/24`
+
+- `10.0.2.0/24`
+
+- `10.0.3.0/24`
+
+**Why it's important:**
+
+- It's the **configuration unit** of the VCN.
+
+- Virtual machine (VM) instances reside within the subnet.
+
+- Some constructs are defined **at the subnet level**:
+
+- **Route table**
+
+- **Security list**
+
+- **DHCP options**
+
+- If you attach a route table to a subnet, it affects **all VMs** within it.
+
+**Subnet Types:**
+| Type | Description |
+|------|-----------|
+| **Public Subnet** | Public subnet. |
+| **Private Subnet** | Private subnet. |
+
+### 2. Route Table
+
+**Definition:** Determines **how traffic flows** within the VCN and defines the **path to the destination**.
+
+**Analogy taught:**
+
+- Roads with intersections and a **traffic warden** controlling the flow of vehicles.
+
+- The route table is like that warden: it decides where the traffic goes.
+
+**Note:** Every VCN has a **default route table** when it is created.
+
+### 3. DHCP Options
+
+**Definition:** DHCP = **Dynamic Host Configuration Protocol**.
+
+**Function:** To **automatically provide configuration information** to instances when they initialize (boot).
+
+**Importance:** Essential component for the automatic configuration of instances.
+
+### 4. Security Components
+
+There are **two main** security components in the VCN:
+
+**Security List**
+
+- Defines **which traffic is allowed to enter and exit**.
+
+- **Associated with a subnet**.
+
+**Network Security Group (NSG)**
+
+- Also defines **which traffic is allowed to enter and exit**.
+
+- **Associated with a Virtual Network Interface Card (VNIC)**.
+
+**Main difference:**
+
+| Component | Associated with |
+|------------|-------------|
+| **Security List** | Subnet |
+| **NSG** | Virtual Network Interface Card (VNIC) |
+
+## 5. Gateways (Communication Portals)
+
+**Definition:** These are "portals" that allow communication between the VCN and other destinations.
+
+**Analogy taught:**
+
+- To go from home to the market, you need to **exit through a gate**.
+
+- In the VCN, gateways are these "gates" to different destinations.
+
+**Types of gateways presented:**
+
+| Gateway | Function |
+|---------|--------|
+| **Internet Gateway** | Allows communication with the **internet**. |
+| **NAT Gateway** | Allows instances in a **private subnet** to access the internet (without being accessed from outside). |
+| **Service Gateway** | Allows communication with the **Oracle Services Network** (e.g., Object Storage). |
+
+### 6. Visualized Architecture
+
+This lesson presents an architecture with:
+
+- **OCI Region**
+
+- **VCN**
+
+- **Public Subnet**
+
+- **Private Subnet**
+
+- **Customer Data Center** (left) — with Customer Premises Equipment.
+
+- **Oracle Services Network** (right) — e.g., Object Storage.
+
+- **Gateways** (middle) — Internet Gateway, NAT Gateway, Service Gateway.
+
+**Note:** The terms will be detailed in subsequent lessons; the objective here is only to **visualize** the architecture.
+
 <img width="1190" height="719" alt="Screenshot from 2026-09-24 13-58-21" src="https://github.com/user-attachments/assets/1b70a158-6c5f-4b64-95cf-2a497bf39f9d" />
 
 <img width="1190" height="719" alt="Screenshot from 2026-09-24 13-59-04" src="https://github.com/user-attachments/assets/e67ffd1a-6233-4719-8858-84568546358e" />
