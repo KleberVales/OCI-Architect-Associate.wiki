@@ -121,6 +121,85 @@ where any { request.region = 'Phoenix', request.region = 'Ashburn' }
 
 # 3. Advanced Polices
 
+How to apply the Least Privilege Principle when writing policies in Oracle Cloud Infrastructure (OCI), going beyond the permissions predefined by verbs (manage, inspect, use, read) and using individual permissions, API operations, conditions, and even time-based variables.
+
+### What are Permissions?
+
+- Definition: Permissions are the atomic units of authorization that control a user's ability to perform operations on resources.
+- In OCI, permission management is done through verbs: manage, inspect, use, read.
+- These verbs simplify the granting of multiple related permissions, covering a broad set of access rights.
+- When writing a policy, we use verb + resource type. OCI, in the background, grants one or more predefined permissions.
+
+### Applying the Principle of Least Privilege
+
+Example 1: Restricting manage access to a specific bucket and permission 
+
+- Original policy (without least privilege):
+```text
+Allow group Audit to manage objects in compartment Acme
+```
+The verb "manage" grants all permissions, violating even the least privileged.
+
+- Policy rewritten (with less privilege):
+```text
+Allow group Audit to manage objects in compartment Acme
+where target.bucket.name = 'bucket-name'
+```
+
+- Restricts it to a specific bucket.
+```text
+Allow group Audit to manage objects in compartment Acme
+where request.permission = 'OBJECT_CREATE'
+```
+
+### Allow everything except volume deletion
+
+Purpose: Group XYZ can list, create, update, write, and move block volumes, but cannot delete them.
+
+Approach 1 — List allowed permissions:
+
+```text
+Allow group XYZ to manage volumes in compartment Acme
+where request.permission = 'VOLUME_LIST'
+   or request.permission = 'VOLUME_CREATE'
+   or request.permission = 'VOLUME_UPDATE'
+   or request.permission = 'VOLUME_WRITE'
+   or request.permission = 'VOLUME_MOVE'
+```
+
+VOLUME_DELETE is not included.
+
+Approach 2 — Use inequality operator:
+
+```text
+Allow group XYZ to manage volumes in compartment Acme
+where request.permission != 'VOLUME_DELETE'
+```
+
+### Inspect or upload objects in a specific bucket
+
+Purpose: The group can inspect or upload objects in any bucket within a compartment, but is limited to a specific bucket.
+
+```text
+Allow group GroupName to manage objects in compartment Acme
+where any {
+   request.permission = 'OBJECT_CREATE',
+   request.permission = 'OBJECT_INSPECT'
+}
+``` 
+
+### Time-Based Access
+
+Objective: A group of contractors can access or use instances only during a specific period.
+
+```text
+Allow group Contractors to use instances in compartment Acme
+where request.time >= '2024-01-01T00:00:00Z'
+  and request.time <= '2024-12-31T23:59:59Z'
+```
+It uses time-based variables to restrict access to specific time intervals.
+
+
 <img width="1610" height="826" alt="Screenshot from 2026-09-24 11-46-10" src="https://github.com/user-attachments/assets/c61c9598-93d3-4211-b788-33be187a1b92" />
 
 <img width="1598" height="768" alt="Screenshot from 2026-09-24 11-46-42" src="https://github.com/user-attachments/assets/0d5f5e11-b193-4dbf-8a99-73fc78df8ac6" />
