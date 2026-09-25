@@ -53,6 +53,62 @@ Important point: The policy can be attached at any level of the hierarchy, but t
 
 # 2. Conditional Policies
 
+This section explains how to create conditional policies in Oracle Cloud Infrastructure (OCI) using the `where` clause to add conditions that make access control more advanced, refined, and granular. The complete content definition follows.
+
+### What are Conditional Policies?
+
+Definition: These are policies that, in addition to the basic structure Allow <subject> to <action> in <location>, include a where clause with conditions. These conditions are evaluated as True, False, or Not Applicable.
+
+Why use them?
+
+- They allow for more complex, advanced, and refined access control.
+- They restrict broad permissions to specific cases (e.g., region, compartment, resource type, specific permission).
+
+### Condition Variables
+
+Conditions use variables prefixed by request or target, followed by a period.
+
+Request variable
+
+Refers to attributes about the request itself (who is making the request and what is being requested).
+
+Examples:
+
+- request.user.id → allows access only to a user with a specific OCID.
+- request.permission → restricts a broad permission (e.g., manage) to only specific permissions such as `OBJECT_INSPECT` and `OBJECT_CREATE`.
+- request.region → restricts access to a specific region.
+
+Target variable
+
+Refers to the resource targeted by the request and its attributes.
+
+Examples:
+
+- target.bucket.name → limits access to a specific bucket.
+- target.compartment.id → restricts access to a specific compartment.
+- target.workload.type → restricts access to specific workload types (e.g., OLTP, Data Warehouse, Autonomous JSON Database).
+
+### Types of Conditions
+
+Single Condition
+
+Uses an equality (=) or inequality (!=) operator. The result is True or False.
+
+Example:
+```text
+request.region = 'Phoenix'
+target.compartment.id != 'ocid1.compartment.oc1..xxxx'
+```
+
+Multiple Conditions
+
+They use two keywords: any and all.
+
+Example with any:
+```text
+where any { request.region = 'Phoenix', request.region = 'Ashburn' }
+```
+
 <img width="1558" height="794" alt="Screenshot from 2026-09-24 11-38-53" src="https://github.com/user-attachments/assets/7afce8ba-5fe9-48d1-8bc6-8b58f7d0cf87" />
 
 <img width="1569" height="799" alt="Screenshot from 2026-09-24 11-39-49" src="https://github.com/user-attachments/assets/9a351fe2-2b9c-4d80-a0ac-e3ab9bd86a0c" />
