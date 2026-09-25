@@ -30,6 +30,128 @@
 
 # 2. CIDR Blocks/Prefixes 
 
+This video lesson teaches the concept of **CIDR (Classless Inter-Domain Routing)** and how to interpret **CIDR block notations**, including conversion between IP address ranges, CIDR notation, and binary representation. It is the first lesson in the **networking** section of the course.
+
+### 1. What is CIDR?
+
+**Definition:**
+- **CIDR** stands for **Classless Inter-Domain Routing**.
+
+- In layman's terms, it denotes a **range of IP addresses** — from an initial IP to a final IP.
+
+**CIDR Notation:**
+```
+A.B.C.D/x
+```
+Where:
+
+- `A.B.C.D` = IP address.
+
+- `/` = slash character.
+
+- `x` = decimal number (prefix length).
+
+**Example:**
+- Range: `10.0.0.0` to `10.0.255.255`
+- Equivalent CIDR notation: `10.0.0.0/16`
+
+### 2. Octets and Bits
+
+**Definition of Octet:** An octet is a group of **8 bits**. An IPv4 address has **4 octets**, totaling **32 bits**.
+
+**Example:** `10.0.0.0`
+- `10` → 1st octet
+- `0` → 2nd octet
+- `0` → 3rd octet
+- `0` → 4th octet
+
+**Note:** In the example `10.0.0.0/16`, the **first two octets do not change** (10.0), so the prefix is ​​16 (2 octets × 8 bits = 16 bits).
+
+### 3. Formula to Calculate the Number of IPs
+
+**Formula:**
+
+``` Number of IPs = 2^(32 - prefix length)
+
+```
+
+**Example:** For `10.0.0.0/16`:
+
+```
+2^(32 - 16) = 2^16 = 65,536 IPs
+
+```
+
+### 4. Decimal to Binary Conversion
+
+This lesson explains how to convert decimal numbers (octets) to binary using powers of 2:
+
+| Power | Value |
+|----------|-------|
+| 2^0 | 1 |
+| 2^1 | 2 |
+| 2^2 | 4 |
+| 2^3 | 8 |
+| 2^4 | 16 |
+| 2^5 | 32 |
+| 2^6 | 64 |
+| 2^7 | 128 |
+
+**Rule:** Bits are written in **reverse order** (from 128 to 1).
+
+**Example 1: Convert 10 to binary**
+
+**Calculation:** 10 = 8 + 2
+
+| Bit | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+|-----|-----|----|----|----|---|---|---|---|
+| Value | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
+
+**Result:** `00001010`
+
+**Example 2: Convert 192.168.0.2 to binary**
+
+**Octet 192:** 192 = 128 + 64
+
+| Bit | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+|-----|-----|----|----|---|---|---|---|---|
+| Value | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Result:** `11000000`
+
+---
+
+**Octet 168:** 168 = 128 + 32 + 8
+
+| Bit | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+|-----|-----|----|----|----|---|---|---|---|
+| Value | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+
+**Result:** `10101000`
+
+---
+
+**Octet 0:** 0 = no active bits
+
+**Result:** `00000000`
+
+---
+
+**Octet 2:** 2 = 2
+
+| Bit | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+|-----|-----|----|----|----|---|---|---|---|
+| Value | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+
+**Result:** `00000010`
+
+---
+
+**Full binary address:**
+```
+192.168.0.2 = 11000000.10101000.00000000.00000010
+```
+
 <img width="1210" height="718" alt="Screenshot from 2026-09-24 13-50-02" src="https://github.com/user-attachments/assets/964ba672-989f-43c0-b51b-32265185107e" />
 
 <img width="1210" height="718" alt="Screenshot from 2026-09-24 13-50-40" src="https://github.com/user-attachments/assets/3c62e467-11de-47d9-a8d3-3bbd80a7eaba" />
