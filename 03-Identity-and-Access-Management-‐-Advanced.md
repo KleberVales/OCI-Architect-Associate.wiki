@@ -462,6 +462,50 @@ where <condições adicionais>
 
 # 7. IAM Policy Optimization 
 
+This video tutorial teaches practical ways to simplify and optimize IAM policies in Oracle Cloud Infrastructure (OCI) by removing redundancies and duplicates, grouping policies, and applying appropriate conditions. The goal is to stay within policy boundaries, facilitate management, and simplify security audits.
+
+### 1. Why Optimize IAM Policies?
+
+Analog used: IAM policies are like a lock and key system. Having multiple keys for the same lock complicates access and creates vulnerabilities. Ideally, the right person should have the right key for the right resource.
+
+Reasons to optimize:
+
+- Performance: Many policies can delay API calls and impact application performance.
+- OCI Limits: OCI imposes limits on the number of policies and statements. Reaching these limits restricts the scalability of the environment.
+- Management: Fewer policies are easier to manage, audit, and update.
+- Security: A leaner access control model is more secure and efficient.
+
+### 2. Optimization Examples
+
+**Removing Exact Duplicates**
+
+- Scenario: Identical policy statements attached to the same compartment, granting the same permissions to the same groups/users/resources.
+- Cause: Different teams manage policies in the same scope without proper coordination.
+- Solution:
+   - Remove duplicate statements.
+   - Establish clear policy ownership within the organization.
+   - Implement a review process for new policies.
+
+**Removing Redundant Policies Due to Inheritance**
+
+Scenario: Compartment A has a policy that allows the Network Admins group to manage virtual-network-family. Compartment B (child of A) has a similar policy with the same permissions.
+
+Problem: The second policy is redundant because IAM policies follow the inheritance model—any policy attached to a parent compartment is automatically inherited by all children.
+
+Solution: Remove the policy from compartment B. Always check the permission scope before writing a policy.
+
+**Redundancy by Maximum Permission**
+
+Scenario 1:
+
+Compartment A: group can manage virtual-network-family.
+
+Compartment B (child): same group can use virtual-network-family.
+
+Problem: The policy in B is redundant because B inherits manage from A — and manage already includes use and all lower levels.
+
+Solution: Remove the redundant policy from B.
+
 <img width="1535" height="773" alt="Screenshot from 2026-09-24 12-16-09" src="https://github.com/user-attachments/assets/e8f5a979-26ea-40e5-b5ed-be3c47f77a0c" />
 
 <img width="1576" height="725" alt="Screenshot from 2026-09-24 12-16-37" src="https://github.com/user-attachments/assets/1509acc7-e473-4ce5-b54d-3998b98df1f5" />
