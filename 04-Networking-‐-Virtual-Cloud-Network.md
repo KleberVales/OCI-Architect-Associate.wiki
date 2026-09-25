@@ -236,6 +236,79 @@ A.B.C.D/x
 
 # 3. Virtual Cloud Network
 
+This video lesson teaches the concept of a **Virtual Cloud Network (VCN)**, one of the fundamental network constructs in Oracle Cloud Infrastructure (OCI). A VCN is a **virtual private network** created within an OCI region, serving as the main building block for networking.
+
+### 1. What is a VCN?
+
+**Definition:** A VCN (Virtual Cloud Network) is a **virtual private network** that you create within an Oracle Cloud Infrastructure **region**.
+
+**Analogy taught:**
+- The **OCI region** is like the **company building** (data center).
+
+- The **VCN** is like an **isolated room** (auditorium/amphitheater) within that building — a private and isolated space for communication.
+
+### 2. CIDR Blocks in the VCN
+
+When creating a VCN, it is mandatory to associate **at least one CIDR block**.
+
+**Limits:**
+| Type | Limit | 
+|------|--------|
+| IPv4 | Up to **5** CIDR blocks |
+| IPv6 | Up to **5** CIDR blocks (if enabled) |
+
+**Important condition:** CIDR blocks **cannot overlap** (non-overlapping).
+
+**Flexibility:** Even after creating the VCN, you can **resize** the CIDR blocks (e.g., change to `/24`).
+
+### 3. Allowed VCN Size
+
+**Size range:** The VCN can be created with a prefix from **`/16` to `/30`**.
+
+### 4. Reserved IP Addresses
+
+In any CIDR (example: `192.168.0.0/24`), the following IPs are **reserved** and **cannot be assigned to hosts**:
+
+| Position | Address (example `192.168.0.0/24`) | Function |
+|---------|-------------------------------------|--------|
+| **First IP** | `192.168.0.0` | **Network address** |
+| **Second IP** | `192.168.0.1` | **Subnet default gateway address** |
+| **Last IP** | `192.168.0.255` | **Broadcast address** |
+
+**Rule:** The **first two** and the **last** IP addresses of a CIDR are always reserved.
+
+### 5. VCN as a Regional Construct
+
+**Definition:** A VCN is a **regional construct** — it always resides in **a single region**.
+
+**Behavior Regarding Availability Domains (ADs):**
+
+- An OCI region can have **1 or 3 Availability Domains**.
+
+- A VCN **can encompass multiple ADs** within the same region (in multi-AD regions).
+
+- A VCN **cannot encompass multiple regions**.
+
+**Summary:**
+| Characteristic | Behavior |
+|----------------|---------------|
+| Residence | Always in **a single region** |
+| AD Coverage | Can encompass **multiple ADs** in the same region |
+| Region Coverage | **Cannot** encompass multiple regions |
+
+### 6. VCN as a Software-Defined Network
+
+**Definition:** A VCN is a **software-defined network** — a virtual private network within the OCI region.
+
+7. IPv6 in the VCN
+
+**IPv6 Prefix Options:**
+
+| Option | Description |
+|-------|-----------|
+| **Oracle-allocated prefix** | Oracle allocates a **`/56`** prefix. |
+| **Bring Your Own IPv6 prefix** | You bring your own IPv6 prefix. |
+
 <img width="1190" height="719" alt="Screenshot from 2026-09-24 13-55-08" src="https://github.com/user-attachments/assets/93cf73aa-93f9-4d35-a01c-a0fe5247e4b8" />
 
 <img width="1190" height="719" alt="Screenshot from 2026-09-24 13-55-50" src="https://github.com/user-attachments/assets/9dc3bfbf-df07-4c7a-9e64-06c55cf938b6" />
