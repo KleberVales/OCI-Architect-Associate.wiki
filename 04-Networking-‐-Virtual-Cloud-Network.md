@@ -160,6 +160,73 @@ This lesson explains how to convert decimal numbers (octets) to binary using pow
 
 # CIDR Blocks/Prefixes - part 2
 
+This video lesson is a **revision** of the content studied on **CIDR Block Prefixes**, reinforcing the main concepts and briefly introducing the concept of **subnetting** and **subnet masks**.
+
+### 1. Review of CIDR Notation
+
+**Definition:** A CIDR prefix represents an IP address or a range of IP addresses in the form:
+
+```
+A.B.C.D/x
+```
+
+**Components:**
+- **Network address** — the fixed part of the address.
+
+- **Network prefix** — indicated by `/x`.
+
+- **Slash character (/)** — separator between address and prefix.
+
+### 2. Subnetting
+
+**Definition:** It is the concept of **dividing a larger network into smaller networks**. From a CIDR prefix (larger network), it is possible to create smaller subnets. **Note:** This topic will be explored in more detail in future sections.
+
+### 3. Important Rule: "Small Means Large"
+
+**Fundamental rule taught:**
+
+> **The smaller the prefix number, the larger the network.**
+
+**Explanation:**
+
+- `/16` → `2^(32-16) = 2^16 = 65,536` addresses → **larger network**.
+
+- `/24` → `2^(32-24) = 2^8 = 256` addresses → **smaller network**.
+
+**Conclusion:** `/16` is a **larger** network than `/24`, because the **smaller** the number after the slash, the **greater** the number of available IP addresses.
+
+4. Example: /24 and /16 Structure
+
+**For `/24`:**
+- **First 24 bits** → network address.
+- **Last 8 bits** → host address (0 to 255).
+
+**For `/16`:**
+- **First 16 bits** → network address.
+- **Last 16 bits** → host addresses (0.0 to 255.255).
+
+5. Practical Example: 192.168.1.2/24
+
+**IP Address:** `192.168.1.2`
+**CIDR Prefix:** `/24`
+
+**Subnet Mask for /24:**
+```
+255.255.255.0
+```
+
+**Conversion to Binary:**
+```
+192.168.1.2 = 11000000.10101000.00000001.00000010
+255.255.255.0 = 11111111.11111111.11111111.00000000
+```
+
+**Logical AND Operation:**
+- AND Rule: **1 AND 1 = 1**; any other case = 0.
+- Result: `192.168.1.0` → **network address**.
+
+**Explanation:** The last octet (`0`) represents the network address, while the host bits (last 8 bits) are zeroed.
+
 <img width="1309" height="827" alt="Screenshot from 2026-09-24 13-52-33" src="https://github.com/user-attachments/assets/e634dc8e-58a8-474b-8102-f569b509b43c" />
 
 <img width="1381" height="890" alt="Screenshot from 2026-09-24 13-53-07" src="https://github.com/user-attachments/assets/ad84733a-9a6c-42b7-913e-1768cd84ce90" />
