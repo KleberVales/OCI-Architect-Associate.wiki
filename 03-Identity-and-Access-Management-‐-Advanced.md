@@ -785,14 +785,11 @@ and target.object.name = '*.pdf'
 ### 5. Use Cases Taught
 
 | Use Case | Description |
-
 |-------------|-----------|
-
 | **Folder-Specific Access** | Restrict access to objects within a specific folder (e.g., `prod*`, `dev*`). |
 | **Overwrite Restriction** | Allow only creation and reading, without modification or deletion. |
 | **File Type-Specific Permissions** | Grant access to files with a specific extension (e.g., `*.pdf`). |
-
-| **User-Specific Access** | Combine `target.object.name` with the user's OCID
+| **User-Specific Access** | Combine `target.object.name` with the user's OCID|
 
 <img width="1625" height="809" alt="Screenshot from 2026-09-24 12-31-05" src="https://github.com/user-attachments/assets/d84b1319-6eb0-431a-92c0-3eb4139c14d6" />
 
