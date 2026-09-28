@@ -26,6 +26,8 @@
 
 # 1. Introduction to OCI IAM 
 
+IAM is the security foundation of OCI. It controls who can access what resources and how. The exam tests your ability to design compartment structures for isolation, write IAM policies using the specific OCI syntax (subject, verb, resource, location), implement federation with external identity providers, and use dynamic groups for resource-based policies. A key concept is that OCI denies all access by default; permissions must be explicitly granted via policies.
+
 ## 1.1 What is  OCI IAM?
 
 Oracle Cloud Infrastructure Identity and Access Management (OCI IAM) is Oracle Cloud Infrastructure's cloud-native service that provides identity and access management capabilities. It controls who can access which OCI resources and what actions can be performed on them.
