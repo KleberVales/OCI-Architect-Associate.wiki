@@ -215,7 +215,7 @@ With an Oracle partner, the physical connection between the partner and Oracle a
 
 This Oracle University lesson explains how to configure **FastConnect with an Oracle partner**, which is the first connectivity model mentioned in the previous lesson on FastConnect concepts.
 
-## Scenario
+### Scenario
 
 The architecture shows the OCI region (with VCN, private subnet, and public subnet), the FastConnect location with the Oracle cage and edge device, and the customer's data centers with their CPEs.
 
@@ -225,7 +225,7 @@ The key point: the **partner already has redundant cross-connects** with Oracle'
 
 - You only need to work with the partner to **provision the physical connection from your data center to the partner's edge**.
 
-## Step-by-step
+### Step-by-step
 
 1. **Request the connection from the Oracle partner.** This may take some time, depending on the partner.
 
