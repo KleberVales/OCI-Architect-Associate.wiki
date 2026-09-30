@@ -33,10 +33,8 @@ An **overview of VCN (Virtual Cloud Network) connectivity options** in Oracle Cl
 ### 1. Connecting one VCN to another (peering)
 
 - **Local peering**: the two VCNs are in the **same region**. It can be configured in two ways:
-
-- with **Local Peering Gateways (LPG)**, one in each VCN;
-
-- with **Dynamic Routing Gateway (DRG)**: instead of two LPGs, you use a single DRG and attach both VCNs to it.
+   - with **Local Peering Gateways (LPG)**, one in each VCN;
+   - with **Dynamic Routing Gateway (DRG)**: instead of two LPGs, you use a single DRG and attach both VCNs to it.
 
 - **Remote peering**: the VCNs are in **different regions**. Uses the **DRG**.
 
