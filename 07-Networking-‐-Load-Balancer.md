@@ -150,6 +150,30 @@ The way the load balancer applies the policy and weight varies drastically depen
 * **Non-Sticky HTTP Requests (No Persistence):** The load balancing policy and weights are **evaluated individually for each received HTTP request**. This means that an `R1` request from a client might go to Server 1, and the `R2` request from the same client might go to Server 2.
 
 # 3. Healthchecks
+
+This lesson teaches how the Load Balancer continuously monitors backend servers to ensure high availability and how to configure the parameters of this monitoring.
+
+### 1. The Concept of Health Check
+
+* **Objective:** To confirm that the backend servers are available and healthy to receive requests.
+
+* **Protection Mechanism:** If a server fails or becomes ill, the Load Balancer temporarily removes it from the traffic route (*out of rotation*), ensuring that users do not receive errors.
+
+### 2. Protocol Implementation Levels
+
+* **TCP Level (Connection Attempt):** Attempts to establish a low-level TCP connection with the server. If the connection is accepted, the server is considered healthy.
+
+* **HTTP Level (Request Submission):** Sends a real HTTP request to a path/URI and validates the response (status code) returned by the application.
+
+### 3. Practical Configuration Parameters
+
+This lesson details the 4 main fields configured in the console during the creation of a Health Check:
+
+1. **Protocol:** Selection of the protocol (HTTP or TCP) aligned with the type of hosted application.
+2. **Interval in milliseconds:** The frequency with which the test is executed. The default is **10,000 ms (10 seconds)**.
+3. **Timeout in milliseconds:** The maximum time the load balancer waits for a response before considering that attempt a failure. The default displayed is **3,000 ms (3 seconds)**.
+4. **Number of Retries:** How many consecutive failures must occur before the server is officially marked as *unhealthy*. The default is **3 attempts**. *(This same rule of consecutive successful attempts is used to mark the server as healthy again when it recovers.)*
+
 # 4. Public Load Balancer
 # 5. Private Load Balancer
 # 6. Network Load Balancer
