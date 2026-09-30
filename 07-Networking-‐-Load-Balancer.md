@@ -59,13 +59,96 @@ The instructor presents 4 of the 9 fundamental concepts:
 
 4. **Listener:** The component that listens for incoming traffic on the load balancer's IP. It is configured by specifying the **protocol** (HTTP, HTTP/2, HTTPS, TCP) and the **access port**. At least one **listener** is required per traffic type.
 
-# 1. Load Balancer - Part 2
+# Load Balancer - Part 2
 
-# 1. Load Balancer - Part 3
+This is the second part of the lesson on **Load Balancers**, focusing on completing the 9 fundamental concepts and advanced routing rules in cloud infrastructure (specifically aligned with Oracle Cloud Infrastructure - OCI).
 
+The instructor covers the following main topics:
+
+### 1. Load Balancing Policies
+
+Defines the rule/algorithm used to distribute incoming traffic between backend servers:
+
+* **Round Robin (Default):** Distributes requests sequentially and circularly between servers.
+
+* **Least Connection:** Forwards the new request to the backend server with the fewest active connections at the moment.
+
+* **IP Hash:** Uses the client's source IP address as a hash key to route requests from the same IP to the same backend server.
+
+### 2. Format and Bandwidth (*Shape*)
+
+At OCI, the concept of **Flexible Shape** is used, where the following is defined:
+
+* **Minimum Value (Mbps):** Guarantees the immediate bandwidth capacity (*instant readiness*) allocated to the load balancer.
+
+* **Maximum Value (Mbps):** Defines the upper limit to control infrastructure costs.
+
+* **Supported Range:** From **10 Mbps to 8,000 Mbps** (8 Gbps).
+
+### 3. SSL/TLS Operating Modes
+
+This lesson covers 3 approaches to handling encrypted traffic:
+
+* **SSL Termination:** Traffic between the client and the load balancer is encrypted, but the load balancer decrypts the traffic and sends it unencrypted to the backend servers.
+
+* **Point-to-Point SSL:** Traffic is encrypted between the client and the load balancer; the load balancer decrypts and initiates a new encrypted SSL connection towards the backend.
+
+* **SSL Tunneling:** The load balancer only forwards the encrypted SSL traffic directly to the backend servers without decrypting it.
+
+### 4. Session Persistence (*Session Persistence / Sticky Sessions*)
+
+Ensures that all requests from the same client are always directed to the **same backend server**.
+
+* **Use Cases:** E-commerce shopping carts, user login sessions.
+
+* **Implementation Methods:** Via *Application Cookie* or *Load Balancer Cookie*.
+
+### 5. Digital Certificates
+
+For listener configurations operating over HTTPS, it is necessary to associate an SSL/TLS certificate with the load balancer to enable connection termination and request decryption.
+
+### 6. Advanced Routing Policies
+
+Explains how to direct requests to specific backend pools based on traffic properties:
+
+**Path-based Routing:** Directs traffic depending on the URL path (e.g., `/app`, `/videos`, `/images` go to different servers).
+
+**Host-Based Routing:** Directs traffic based on the requested domain/subdomain name (e.g., `abc.example.com` goes to one group of servers, while `xyz.example.com` goes to another).
+
+# Load Balancer - Part 3
 
 
 # 2. Load Balancer Policies
+
+This lesson teaches in detail how the three distribution algorithms work, how weighting applies, and how traffic behavior varies depending on the protocol and session state (TCP, HTTP *sticky*, and HTTP *non-sticky*).
+
+### 1. The 3 Main Load Balancing Policies
+
+* **Round Robin (Default):** Distributes traffic sequentially among the servers in the *backend set* list.
+
+* **When to Use (Use Cases):**
+1. When the backend servers have similar hardware capabilities.
+
+2. When the load/processing time required by each request does not vary significantly between users.
+
+* **Least Connections:** Forwards the new request to the server with the fewest active connections at the moment, balancing the actual workload.
+
+* **IP Hash:** Uses the client's source IP as a hash key to map and direct all requests from the same client to the same backend server.
+
+### 2. Weighting Policies
+
+The instructor highlights that it is possible to assign weights to backend servers. More powerful servers can receive a larger proportion of traffic in weighted algorithms (e.g., Weighted Round Robin or Weighted Least Connections).
+
+### 3. How Policies Behave by Traffic Type
+
+The way the load balancer applies the policy and weight varies drastically depending on the connection type:
+
+* **TCP Traffic:** The defined policy and weights are applied only to the initial request/connection. All subsequent packets from that same TCP connection are maintained and sent to the same backend endpoint.
+
+* **Sticky HTTP Requests (Persistent Session):** The load balancer ignores the default policy from the first request and routes traffic to the specific server based on the information contained in the **session cookie**.
+
+* **Non-Sticky HTTP Requests (No Persistence):** The load balancing policy and weights are **evaluated individually for each received HTTP request**. This means that an `R1` request from a client might go to Server 1, and the `R2` request from the same client might go to Server 2.
+
 # 3. Healthchecks
 # 4. Public Load Balancer
 # 5. Private Load Balancer
