@@ -18,7 +18,7 @@
 
 ---
 
-# 1. Load Balancer 
+# 1. Load Balancer - Part 1
 
 This lesson is an **introduction to the fundamental concepts of Load Balancers** in IT infrastructure and cloud computing (specifically aligned with Oracle Cloud Infrastructure - OCI concepts).
 
@@ -58,6 +58,12 @@ The instructor presents 4 of the 9 fundamental concepts:
 * **HTTP:** Sends a request to a specific URL and validates the received response.
 
 4. **Listener:** The component that listens for incoming traffic on the load balancer's IP. It is configured by specifying the **protocol** (HTTP, HTTP/2, HTTPS, TCP) and the **access port**. At least one **listener** is required per traffic type.
+
+# 1. Load Balancer - Part 2
+
+# 1. Load Balancer - Part 3
+
+
 
 # 2. Load Balancer Policies
 # 3. Healthchecks
