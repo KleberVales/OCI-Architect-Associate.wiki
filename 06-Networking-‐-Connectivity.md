@@ -250,9 +250,115 @@ The key point: the **partner already has redundant cross-connects** with Oracle'
 
 # 10. Fast Connect With a Third-Party Provider
 
+With a third-party provider, you create the cross-connect, receive the LOA, deliver it to the provider, validate and activate the physical connection, create the virtual circuits, and configure BGP directly with Oracle.
+
+### Scenario
+
+The third-party provider (or network carrier) is **not an Oracle partner**. Therefore, it is responsible for the **physical connection** between your on-premises environment and the Oracle edge devices in the FastConnect location. There are two physical connections:
+
+1. **From your data center to the provider.**
+2. **From the provider to Oracle:** the physical fiber (**cross-connect**) that the provider installs in the FastConnect data center on your behalf.
+
+Since the provider has no prior connection with Oracle, **a Letter of Authorization (LOA) is required.** Oracle issues it to you, and you forward it to the provider.
+
+**When to use this model:**
+- You already have a relationship with the provider.
+- No Oracle partner serves your data center.
+
 # 11. Fast Connect Colocation with Oracle
+
+In co-location, your equipment is already in the same Oracle data center, so the work boils down to creating the cross-connect, delivering the LOA to the technician, activating the physical connection, creating the virtual circuits, and configuring BGP directly with Oracle.
+
+This Oracle University lesson explains **FastConnect co-location with Oracle**, the third and final connectivity model of FastConnect.
+
+### Scenario
+
+The customer **already has a physical presence at the FastConnect location**: their own cage and CPE are located in the same data center as the Oracle cage with the edge devices. Therefore, it is sufficient to create a **redundant cross-connect** between their equipment and the Oracle FastConnect edge.
+
+Since there is no intermediary provider, you deliver the **LOA** (provided by Oracle) to the **data center technician**, who configures the cross-connect directly.
+
+**When to use this model:** when you already have a presence at a FastConnect location.
 
 # 12. FastConnect Redundancy Best Practices
 
+To achieve high availability, distribute cross-connects across different locations or edge devices, use redundant virtual circuits (except at the partner's Layer 3, which is already redundant), and have a site-to-site VPN as a backup. Oracle guarantees the redundancy of your infrastructure, and you guarantee the redundancy of the physical path between your network and Oracle or the partner.
+
+This Oracle University lesson presents **FastConnect redundancy best practices**: how to design the connection so that it continues to function if one component fails, and who is responsible for each part.
+
+### Basis of redundancy in OCI
+
+- Oracle offers **multiple partners per region**.
+- Between each partner and Oracle there are **multiple physical connections**.
+- Each region has **at least one FastConnect location** (some have more).
+- Each FastConnect location has **at least two routers (edge ​​devices)**.
+
+### How to distribute cross-connects
+
+With a first cross-connect already configured, the second depends on the scenario:
+
+- **Region with more than one FastConnect location:** the second cross-connect should go to **another location**, so that the connection remains active even if the first location fails.
+- **Only one location available:** the second cross-connect should go to the **other edge device** of the same location.
+
+Responsibilities: Oracle x Client
+
+| Model | Oracle handles | Client handles |
+|---|---|---|
+| **Oracle partner** | Redundancy of the physical connection between the partner and their network, and of the routers in the FastConnect locations | Ensure that the physical connection between your network and the partner's network is **redundant** |
+| **Third-party provider / co-location** | Redundancy of routers in the FastConnect locations | Make the physical connection between your network and Oracle **redundant** |
+
 # 13. Transit Routing Scenarios
+
+Transit routing avoids creating a VPN or FastConnect per VCN. With a hub VCN connected to the on-premises environment via DRG and spokes linked by local peering, traffic passes through the hub. This only works with the correct route tables in each VCN's subnet, in the DRG (via the VCN route table), and in the hub's LPGs.
+
+This Oracle University lesson explains **transit routing** in OCI: how to allow an on-premises network to access multiple VCNs using **a single** connection (site-to-site VPN or FastConnect), through a **hub and spoke** topology.
+
+### The Problem
+
+A company has three departments, each with its own VCN (A, B, and C), and an on-premises network that needs to access all three. Creating a VPN or FastConnect for each VCN would be impractical for two reasons:
+
+- **Higher cost**.
+- **Administrative overhead** to maintain multiple connections.
+
+### The Solution: Hub and Spoke
+
+- **Hub VCN:** Central VCN, which has the **single** connection (site-to-site VPN or FastConnect) to the on-premises network, terminated at the **DRG**.
+- **Spoke VCNs:** VCNs that perform **local peering (LPG)** with the hub VCN.
+- Traffic between the on-premises and the spokes **transits through the hub VCN**.
+- **Condition:** hub and spokes must be in the **same region**, but can be in **different tenancies**.
+
+### Routing Example
+
+The example uses:
+- **On-premises:** `172.16.0.0/12`
+- **Hub VCN:** `10.0.0.0/16` (subnet H)
+- **Spoke VCN 1:** `192.168.0.0/24` (subnet 1)
+- **Spoke VCN 2:** `192.168.1.0/24` (subnet 2)
+
+Six route tables are required:
+
+| Route table | Destination | Next hop |
+|---|---|---|
+| **Subnet 1** (spoke 1) | `172.16.0.0/12` and `10.0.0.0/16` | LPG1 |
+| **Subnet 2** (spoke 2) | `172.16.0.0/12` and `10.0.0.0/16` | LPG2 |
+| **DRG** (route table of the VCN associated with the DRG) | `192.168.0.0/24` | LPG Hub 1 |
+| | `192.168.1.0/24` | LPG Hub 2 |
+| **Subnet H** (hub) | `172.16.0.0/12` | DRG |
+| | `192.168.0.0/24` | LPG Hub 1 |
+| | `192.168.1.0/24` | LPG Hub 2 |
+| **LPG Hub 1** | `172.16.0.0/12` | DRG |
+| **LPG Hub 2** | `172.16.0.0/12` | DRG |
+
+### Console Demonstration
+
+**1. Associating a VCN route table with the DRG**
+
+- Open the DRG, go to **VCN attachment**, click **Edit** and then **Show Advanced Options**.
+- There are two options: the **DRG route table** and the **VCN route table**.
+- Initially, the VCN route table is "none"; after associating it, you can change it, but **you cannot revert to none**.
+- This advanced feature should only be used for **transit routing**.
+
+**2. Associating a route table with an LPG**
+- When creating the LPG, click **Show Advanced Options** to choose the route table.
+
+The rules in this route table **must target a DRG or a private IP address**. Otherwise, the console returns the error "rules in the route table must use a dynamic routing gateway as a target".
 
