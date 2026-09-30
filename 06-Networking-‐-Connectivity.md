@@ -117,6 +117,22 @@ There are three options:
 
 # 5. BGP Basics
 
+The fundamentals of BGP (Border Gateway Protocol) are explained, along with why it is important for connectivity in the OCI.
+
+BGP chooses the best path between autonomous systems by exchanging routes between BGP peers. In the OCI, it is optional in site-to-site VPNs and mandatory in FastConnect.
+
+### What is BGP?
+
+- It is the **internet routing protocol**.
+- Its function is to **discover routes** and **select the best path** for data to travel from origin to destination, since it typically passes through several networks along the way.
+- **Analogy used:** It works like a map application, showing the optimized route for traffic.
+
+### Key Concepts
+
+- **Autonomous System (AS):** A smaller network, or a set of connected IP networks, under the control of **a single administrative entity**. Each AS has an **Autonomous System Number (ASN)**.
+
+- **BGP peer:** A device located at the **edge** of an autonomous system. Peers from neighboring autonomous systems **exchange routing information** with each other.
+
 <img width="1044" height="469" alt="Screenshot from 2026-09-24 17-08-53" src="https://github.com/user-attachments/assets/b504b431-cc94-4021-b97c-f925968b099e" />
 
 <img width="1052" height="526" alt="Screenshot from 2026-09-24 17-09-19" src="https://github.com/user-attachments/assets/32a235f7-ca85-47fe-80bf-87072240dfc0" />
