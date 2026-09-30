@@ -28,6 +28,30 @@
 
 # 2. VCN Connectivity Options
 
+An **overview of VCN (Virtual Cloud Network) connectivity options** in Oracle Cloud Infrastructure (OCI). This is an introductory overview: the instructor advises that each topic will have dedicated lessons later on.
+
+### 1. Connecting one VCN to another (peering)
+
+- **Local peering**: the two VCNs are in the **same region**. It can be configured in two ways:
+
+- with **Local Peering Gateways (LPG)**, one in each VCN;
+
+- with **Dynamic Routing Gateway (DRG)**: instead of two LPGs, you use a single DRG and attach both VCNs to it.
+
+- **Remote peering**: the VCNs are in **different regions**. Uses the **DRG**.
+
+- After configuring peering, you need to add **route rules** to the route tables.
+
+### 2. Connecting the VCN to the on-premises network
+
+There are three options:
+
+| Option | How it works | Features |
+|---|---|---|
+| **Public Internet** | Uses Internet Gateway or NAT Gateway | Unencrypted traffic (encryption may be applied at the application layer). Useful for POC and SaaS applications. |
+| **Site-to-site VPN** | Encrypted IPsec tunnel over the internet | Secure, but **no guaranteed throughput**, as it passes through the internet. Free service, managed by OCI. Recommended for POC. |
+| **FastConnect** | **Dedicated** connection between the client's location and OCI | Low latency, high bandwidth (up to **100 Gbps**), consistent and secure performance. No egress data transfer charges; you only pay for **port usage per hour**. Suitable for critical and latency-sensitive applications, and for compliance and security requirements.
+
 <img width="1183" height="690" alt="Screenshot from 2026-09-24 16-48-26" src="https://github.com/user-attachments/assets/4cff390c-82f0-4534-a8d6-5c144a868766" />
 
 <img width="1183" height="690" alt="Screenshot from 2026-09-24 16-48-49" src="https://github.com/user-attachments/assets/77d7c5b8-c853-4c7d-a458-a1e8dadc8fff" />
