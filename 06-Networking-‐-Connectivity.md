@@ -154,6 +154,61 @@ A site-to-site VPN creates an encrypted IPsec connection in tunnel mode, with tw
 - Traffic passes through the public internet, but in encrypted form: IP packets are encrypted before sending and decrypted upon arrival.
 
 # 8. Fast Connect Overview - Part 1
+
+FastConnect combines a physical layer (cross-connect, terminated at the Oracle edge physical device) and a logical layer (virtual circuit, terminated at the logical device), using BGP for routing and BFD for fault detection. Understanding the difference between Oracle partner, third-party provider, and co-location is essential because it defines whether you need LOA and how the physical connection is set up.
+
+### What is it?
+
+FastConnect is a **dedicated and private** connection between the on-premises environment and the OCI. This brings three benefits: **greater bandwidth**, **more reliability**, and **a more consistent network experience**.
+
+### Key Concepts
+
+**Locations and Providers**
+- **FastConnect location:** Oracle data center where it is possible to connect to the OCI.
+
+- **Metro area:** Geographic area with multiple FastConnect locations.
+
+- **Oracle partner:** Network provider that is **already integrated** with Oracle in a FastConnect location.
+
+- **Third-party provider:** Network provider that is **not** on Oracle's list of partners.
+
+- **Co-location:** Your equipment (cage and edge servers) is also located within the FastConnect location.
+
+**Physical and Logical Connection**
+
+| Aspect | Component | Function |
+|---|---|---|
+| **Physical** | **Cross-connect** | Physical cable that connects your network to Oracle at the FastConnect location. |
+| **Physical** | **Cross-connect group** | Set of cross-connects, used when bandwidth needs increase. |
+| **Logical** | **Virtual circuit** | Isolated network path that runs over the physical network. |
+
+**Types of virtual circuit**
+- **Private:** connects the on-premises system to the **VCN**. Requires a **DRG** attached to the VCN (private peering).
+
+- **Public:** connects the on-premises system to **OCI public services**. The DRG **does not** come into play.
+
+**Protocols**
+- **BGP session:** exchanges routing information between two autonomous systems.
+
+- **BFD (Bidirectional Forwarding Detection):** only **verifies connectivity** between devices and detects faults between adjacent networks. Does not exchange routes.
+
+**Oracle Edge**
+Within the Oracle cage at the FastConnect location, the Oracle edge has two types of devices:
+
+- **Physical Device:** terminates the physical connection (cross-connect).
+
+- **Logical Device:** terminates the logical connection (virtual circuit).
+
+### LOA (Letter of Authorization)
+
+This is a letter issued by Oracle authorizing another party to establish the physical connection within the data center.
+
+| Template | Applicable LOA? | Who receives the letter? |
+|---|---|---|
+| **Oracle Partner** | **No**, as the partner already has the physical connection with Oracle | (not applicable) |
+| **Third-party Provider** | **Yes** | The provider, who then installs the physical connection |
+| **Co-location** | **Yes** | The FastConnect location data center technician |
+
 # 9. Fast Connect With an Oracle Partner
 # 10. Fast Connect With a Third-Party Provider
 # 11. Fast Connect Colocation with Oracle
