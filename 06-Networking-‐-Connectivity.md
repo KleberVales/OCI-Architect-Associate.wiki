@@ -144,6 +144,15 @@ The DRG is the virtual router that connects the VCN to other VCNs (in the same r
 The Dynamic Routing Gateway (DRG) is an OCI virtual router that allows private traffic between your VCN and external networks. It acts as the entry and exit point for private VCN traffic, bypassing the public internet.
 
 # 7. Site-to-Site VPN 
+
+A site-to-site VPN creates an encrypted IPsec connection in tunnel mode, with two redundant tunnels, between the client's CPE and the VCN's DRG. It is inexpensive and quick to set up, but it uses internet traffic. This connects to the first lesson, where it was recommended for POC purposes, without guaranteed throughput.
+
+### What is it?
+
+- It provides an IPsec connection between the on-premises environment and the VCN, terminating at the DRG on the OCI side and the CPE on the client side.
+- Former service names: VPN Connect and IPsec VPN.
+- Traffic passes through the public internet, but in encrypted form: IP packets are encrypted before sending and decrypted upon arrival.
+
 # 8. Fast Connect Overview - Part 1
 # 9. Fast Connect With an Oracle Partner
 # 10. Fast Connect With a Third-Party Provider
