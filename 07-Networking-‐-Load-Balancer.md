@@ -175,6 +175,35 @@ This lesson details the 4 main fields configured in the console during the creat
 4. **Number of Retries:** How many consecutive failures must occur before the server is officially marked as *unhealthy*. The default is **3 attempts**. *(This same rule of consecutive successful attempts is used to mark the server as healthy again when it recovers.)*
 
 # 4. Public Load Balancer
+
+This lesson teaches the operation, deployment requirements, and architecture of **Public Load Balancers** in Oracle Cloud Infrastructure (OCI).
+
+The instructor's main focus is to explain how OCI ensures the **high availability and fault tolerance** of the load balancer itself at the infrastructure level.
+
+
+### 1. Subnet Requirements and IP Addressing
+
+* **Required in Public Subnets:** A *Public Load Balancer* can only be created in public subnets, receiving a **floating public IP** accessible from the internet.
+
+* **Private Hosting IPs:** Each node in the load balancer pair also reserves 1 private IP from the subnet where it is hosted.
+
+
+### 2. Regional Scope and Paired Architecture (Active/Standby)
+
+The scope of the *Public Load Balancer* is **regional**. To ensure high availability, OCI always creates a **pair of load balancers** (one primary/active and one secondary/standby):
+
+1. **In Regional Subnets:** OCI automatically places the primary load balancer in Availability Domain 1 (AD1) and the secondary load balancer in Availability Domain 2 (AD2).
+
+2. **In AD-Specific Subnets:** If no regional subnet is available, it is mandatory to select **two subnets** in different ADs (e.g., Subnet in AD1 and Subnet in AD2) so that OCI allocates a node in each.
+
+### 3. Failover and Matching Mechanism
+
+**Floating Public IP:** Under normal conditions, all internet traffic arrives at the public IP and is processed by the active node.
+
+* **Failure Behavior:** If the AD where the primary node is hosted goes down, the **floating public IP automatically moves** to the standby node on the other AD, keeping the service online without interruption.
+
+* **Technical Equivalence:** Although they are called "primary" and "standby" for didactic purposes, OCI treats both nodes as **technically equivalent** — the user does not choose which one is the primary.
+
 # 5. Private Load Balancer
 # 6. Network Load Balancer
 # 7. Web Application Acceleration Overview
