@@ -138,6 +138,11 @@ BGP chooses the best path between autonomous systems by exchanging routes betwee
 <img width="1052" height="526" alt="Screenshot from 2026-09-24 17-09-19" src="https://github.com/user-attachments/assets/32a235f7-ca85-47fe-80bf-87072240dfc0" />
 
 # 6. Dynamic Routing Gateway 
+
+The DRG is the virtual router that connects the VCN to other VCNs (in the same region or in different regions) and to the on-premises network via VPN or FastConnect, always through private paths.
+
+The Dynamic Routing Gateway (DRG) is an OCI virtual router that allows private traffic between your VCN and external networks. It acts as the entry and exit point for private VCN traffic, bypassing the public internet.
+
 # 7. Site-to-Site VPN 
 # 8. Fast Connect Overview - Part 1
 # 9. Fast Connect With an Oracle Partner
