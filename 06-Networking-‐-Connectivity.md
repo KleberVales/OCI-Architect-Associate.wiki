@@ -210,7 +210,49 @@ This is a letter issued by Oracle authorizing another party to establish the phy
 | **Co-location** | **Yes** | The FastConnect location data center technician |
 
 # 9. Fast Connect With an Oracle Partner
+
+With an Oracle partner, the physical connection between the partner and Oracle already exists. You request the connection from the partner, create the DRG (if it's private) and the virtual circuits, provide the OCIDs to the partner, configure BGP on your CPE, and validate the physical layer, BGP, and connectivity.
+
+This Oracle University lesson explains how to configure **FastConnect with an Oracle partner**, which is the first connectivity model mentioned in the previous lesson on FastConnect concepts.
+
+## Scenario
+
+The architecture shows the OCI region (with VCN, private subnet, and public subnet), the FastConnect location with the Oracle cage and edge device, and the customer's data centers with their CPEs.
+
+The key point: the **partner already has redundant cross-connects** with Oracle's edge devices. Therefore:
+
+- **No LOA (Letter of Authorization) is required.**
+
+- You only need to work with the partner to **provision the physical connection from your data center to the partner's edge**.
+
+## Step-by-step
+
+1. **Request the connection from the Oracle partner.** This may take some time, depending on the partner.
+
+2. **Create the DRG**, if using **private virtual circuit** (private peering).
+
+3. **Create the virtual circuits.** You can create one or more, and each one generates an **OCID**.
+4. **Send the OCID** of each virtual circuit to the partner. The partner configures each one on their side to complete the connectivity.
+5. **Configure your edge (CPE)** with the BGP peering information. There are two scenarios:
+
+- the BGP session goes **directly to Oracle**, or
+- the BGP session goes **to the partner's edge**.
+
+6. **Verify the physical layer:** confirm that the **light levels** are good on each physical connection with the partner and that the **interfaces are active (up)**.
+
+7. **Validate the connectivity**, according to the BGP scenario:
+
+| BGP Scenario | What to verify |
+|---|---|
+| **Your edge → Oracle** | Ping the Oracle BGP IP address and confirm that the BGP session has been established. |
+| Your edge → partner's edge | Ping the partner's edge address, confirm the BGP session with the partner, and then ping the Oracle BGP IP address.
+
+
 # 10. Fast Connect With a Third-Party Provider
+
 # 11. Fast Connect Colocation with Oracle
+
 # 12. FastConnect Redundancy Best Practices
+
 # 13. Transit Routing Scenarios
+
