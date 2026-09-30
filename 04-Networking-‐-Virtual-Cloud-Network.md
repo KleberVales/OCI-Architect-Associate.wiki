@@ -25,6 +25,8 @@
 
 # 1. Module Overview
 
+In Oracle Cloud Infrastructure (OCI), a VCN (Virtual Cloud Network) is a logically isolated virtual network that you create inside your own cloud tenancy. Another customer creates their own VCN(s) inside their tenancy. Those VCNs are separate and cannot see each other unless you explicitly connect them, such as through VCN peering, a Dynamic Routing Gateway (DRG), or another approved connection.
+
 <img width="924" height="870" alt="Screenshot from 2026-09-24 13-47-50" src="https://github.com/user-attachments/assets/7a7a083f-bd62-4fb6-bb4c-e10ef744357d" />
 
 
