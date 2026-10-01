@@ -210,20 +210,17 @@ This lesson teaches the operation, use cases, architecture, and network requirem
 
 The main points covered are:
 
-
 ### 1. Use Case and Security Isolation
 
 * **Security and Isolation:** The *Private Load Balancer* is used to isolate the load balancer from the public internet, improving the application's security posture.
 
 * **Restricted Accessibility:** Because it is deployed in a private subnet, it **does not have a public IP address** and is only accessible from within the VCN (*Virtual Cloud Network*) where the subnet is hosted or via connected networks (such as VPN / FastConnect).
 
-
 ### 2. Subnetting and High Availability Requirements
 
 * **Only One Subnet Required:** Unlike a public load balancer (which may require two subnets in specific cases), a *Private Load Balancer* needs **only a single subnet** to host both the primary node and the standby node.
 
 * **Automatic High Availability:** Even within a single regional or AD subnet, OCI continues to guarantee redundancy with the active/standby pair.
-
 
 ### 3. IP Addressing Requirement (Consumption of 3 Private IPs)
 
@@ -235,6 +232,82 @@ Therefore, creating a *Private Load Balancer* consumes a total of **3 private IP
 3. **1 floating private IP**, which serves as the single entry point for incoming traffic and migrates to the standby node in case of failure.
 
 # 6. Network Load Balancer
+
+This lesson teaches the concept, characteristics, and operation of the **Network Load Balancer (NLB)** in Oracle Cloud Infrastructure (OCI).
+
+The instructor's main focus is to highlight how the NLB differs from traditional load balancers by operating at lower network layers, offering very high performance and very low latency.
+
+### 1. Operation Layer and Header Preservation
+
+* **Network/Transport Layer (L3/L4):** The Network Load Balancer operates at the connection layer (Layer 3 and Layer 4 of the OSI model).
+
+* **IP Preservation:** One of its most important characteristics is that it **preserves the original source and destination IP addresses and ports** of the client when forwarding packets to the backend servers.
+
+
+### 2. Performance and Automatic Scalability
+
+* **Ultra-Low Latency and High Throughput:** Designed specifically for extremely latency-sensitive workloads and highly volatile traffic patterns.
+
+* **Elastic Scalability Without Bandwidth Configuration:** Unlike the traditional OCI Load Balancer (where you define the minimum/maximum bandwidth in the *Flexible Shape*), the NLB **requires no bandwidth configuration**. It automatically scales (up or down) according to traffic demand.
+
+
+### 3. Load Balancing Policies (Hash Algorithms)
+
+NLB offers 3 policies to determine how traffic is distributed:
+
+1. **5-Tuple Hash (Default):** Calculates the hash based on 5 packet parameters:
+* Source IP
+* Source Port
+* Destination IP
+* Destination Port
+* Protocol
+
+2. **3-Tuple Hash:** Considers only:
+* Source IP
+* Destination IP
+* Protocol
+
+3. **2-Tuple Hash:** Considers only:
+* Source IP
+* Destination IP
+
 # 7. Web Application Acceleration Overview
+
+This lesson teaches the operation, objectives, and components of **Web Application Acceleration (WAA)** in Oracle Cloud Infrastructure (OCI).
+
+The instructor's main focus is to explain how WAA improves the performance of web applications directly on the **Layer 7 Load Balancer (HTTP/HTTPS)**, reducing latency for users and relieving the load on backend application servers.
+
+
+### 1. What is Web Application Acceleration (WAA)?
+
+It is an OCI service designed to **accelerate and optimize network traffic on Layer 7 (Application)** of the Load Balancer. It uses two main mechanisms:
+
+1. **Caching:** Stores responses to frequent/static requests directly on the Load Balancer. This prevents repeated requests from reaching backend servers, **improving application performance and reducing server load**.
+
+2. **Compression:** Compresses the data content before sending it to the client. This **reduces network bandwidth consumption and decreases transfer latency**.
+
+
+### 2. Configuration Flow and Main Components
+
+To use WAA, you need to configure two key elements:
+
+* **Acceleration Policy:** This is where you define the rules for what will be accelerated. When creating it, you must choose between two options:
+* **Caching only.**
+* **Caching + Compression** (recommended combination for maximum optimization).
+* **Acceleration Resource:** This is the link (association) that connects an Acceleration Policy to a specific Load Balancer.
+
+
+### 3. Policy Reuse Rule
+
+* A **single Acceleration Policy** can be reused across **multiple Load Balancers**.
+* However, for each Load Balancer that uses the policy, you must create a separate **Acceleration Resource** to perform the individual linking.
+
+
+### 4. Practical Benefits
+
+* **For the End User:** Shorter page load times and faster responses (better customer experience).
+* **For the Network:** Reduced network traffic consumption (*network load*) due to compressed data.
+* **For Backend Servers:** Fewer direct requests processed by the application, freeing up processing and memory in the internal infrastructure.
+
 # 8. Web Application Acceleration Concepts
 
