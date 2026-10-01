@@ -138,8 +138,52 @@ Whenever you create a zone, two records are **automatically created**:
 - In the first lesson, we saw that the **authoritative** server is the one that stores the records. The zone is precisely where these records are located.
 - In the second lesson, we saw that every zone starts with **SOA and NS**. This is reinforced here.
 
-
 # 5. Public DNS Zones
+
+To publish a domain on the internet using OCI, you create a zone with the same name as the domain, delegate the zone by changing the name servers at the registrar, and add the desired records.
+
+A **public DNS zone** is used to **resolve hostnames on the internet**. Because it's a zone, it stores **trusted DNS records**, which are located on the **OCI name servers**. (The other option is the private zone, which will be covered in another lesson.)
+
+### The 3 steps to implement
+
+#### 1. Create the public zone
+
+When creating it, the OCI automatically generates the **NS** (name server) and **SOA** (start of authority) records. The generated list of name servers will be used in step 2.
+
+**Important rule:** the zone name must be **exactly the same as the domain name** you purchased. If you purchased `abc.com`, create the zone `abc.com` in the OCI.
+
+#### 2. Delegate the zone
+
+While the zone is not delegated, it is **not accessible from the internet**. Delegating means:
+
+1. Copying the **NS** records generated in the OCI when you created the zone.
+2. Go to the DNS panel of your **domain registrar** (in the example, **GoDaddy**).
+3. **Replace** the name servers that the registrar provided when you purchased the domain with those from the OCI.
+
+**Example from the lesson:** You buy `samvit.site` from GoDaddy. GoDaddy gives you default name servers. You create the public zone `samvit.site` in the OCI and replace the GoDaddy servers with those from the OCI. From then on, queries to your domain will be answered by the OCI.
+
+#### 3. Add records to the zone
+
+After delegation, you add the records. Every record has **record data**. For example, in an **A** record, the data is an **IP address**.
+
+### Visual Summary
+
+``` Buy domain (registrar)
+
+↓ Create public zone in OCI (same name as domain) → generates NS + SOA
+↓ Copy NS from OCI → paste into the registrar panel (delegation)
+↓ Add records (A, MX, etc.) with your data
+
+```
+
+## Key Concepts
+
+| Term | Meaning |
+|---|---|
+| **Registrar** | Company where you buy the domain (e.g., GoDaddy) |
+| **Delegating the zone** | Pointing the domain, in the registrar, to the OCI name servers |
+| **Record data** | The information contained in the record (e.g., the IP of an A record) |
+
 # 6. Private DNS Zones
 # 7. Private Views
 # 8. HTTP redirects
