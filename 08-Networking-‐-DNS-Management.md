@@ -60,6 +60,52 @@ Benefits of OCI Public DNS
 - **Fast propagation** of DNS changes.
 
 # 3. DNS Service Components
+
+To publish a domain on the internet, you create a zone (with SOA and NS), add resource records (A, AAAA, MX...), use labels to form subdomains, and, if you want to separate administration, create child zones delegated by an NS in the parent zone.
+
+This lesson presents the **building blocks** used to assemble a DNS zone and make it accessible over the internet.
+
+### The Components
+
+**1. Domain**
+A location, or group of locations, on the internet. Example: `oracle.com`. It is a complete part of the DNS tree that has been **delegated to a user's control**.
+
+**2. Zone**
+A part of the DNS *namespace*. Whenever you create a zone, two records are automatically created:
+- **SOA** (Start of Authority)
+- **NS** (Name Server)
+
+**3. Label**
+This is the part that comes before the zone name, separated by a dot, to form a subdomain. In `www.oracle.com`, the **`www`** is the label.
+
+**4. Child Zone**
+An **independent subdomain**. Because it is independent, it has its **own SOA and NS records**. Important point: the **parent zone** needs to have an **NS** record that forwards DNS queries to the name servers responsible for the child zone. Without this, delegation doesn't work.
+
+**5. Resource Records**
+
+These contain domain-specific information within a zone. Examples:
+
+| Record | What it stores |
+|---|---|
+| **A** | IPv4 address of a domain name |
+| **AAAA** | IPv6 address of a domain name |
+| **MX** | Email server for the domain |
+
+*(The lesson mentions A and AAAA together; the IPv4/IPv6 distinction is my addition, it wasn't explicitly stated.)*
+
+### How everything connects
+
+```
+oracle.com (domain / zone)
+
+├── SOA + NS (created with the zone)
+├── www (label → forms www.oracle.com)
+├── A, AAAA, MX records...
+└── sub.oracle.com (child zone, with its own SOA and NS)
+
+↑ the parent zone needs an NS pointing to it
+```
+
 # 4. Zones
 # 5. Public DNS Zones
 # 6. Private DNS Zones
