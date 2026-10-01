@@ -205,6 +205,35 @@ The scope of the *Public Load Balancer* is **regional**. To ensure high availabi
 * **Technical Equivalence:** Although they are called "primary" and "standby" for didactic purposes, OCI treats both nodes as **technically equivalent** — the user does not choose which one is the primary.
 
 # 5. Private Load Balancer
+
+This lesson teaches the operation, use cases, architecture, and network requirements of **Private Load Balancers** in Oracle Cloud Infrastructure (OCI).
+
+The main points covered are:
+
+
+### 1. Use Case and Security Isolation
+
+* **Security and Isolation:** The *Private Load Balancer* is used to isolate the load balancer from the public internet, improving the application's security posture.
+
+* **Restricted Accessibility:** Because it is deployed in a private subnet, it **does not have a public IP address** and is only accessible from within the VCN (*Virtual Cloud Network*) where the subnet is hosted or via connected networks (such as VPN / FastConnect).
+
+
+### 2. Subnetting and High Availability Requirements
+
+* **Only One Subnet Required:** Unlike a public load balancer (which may require two subnets in specific cases), a *Private Load Balancer* needs **only a single subnet** to host both the primary node and the standby node.
+
+* **Automatic High Availability:** Even within a single regional or AD subnet, OCI continues to guarantee redundancy with the active/standby pair.
+
+
+### 3. IP Addressing Requirement (Consumption of 3 Private IPs)
+
+Unlike a public load balancer that uses a floating public IP, a private load balancer uses a **floating private IP.**
+Therefore, creating a *Private Load Balancer* consumes a total of **3 private IP addresses** from the hosting subnet:
+
+1. **1 private IP** for the primary node.
+2. **1 private IP** for the standby node.
+3. **1 floating private IP**, which serves as the single entry point for incoming traffic and migrates to the standby node in case of failure.
+
 # 6. Network Load Balancer
 # 7. Web Application Acceleration Overview
 # 8. Web Application Acceleration Concepts
