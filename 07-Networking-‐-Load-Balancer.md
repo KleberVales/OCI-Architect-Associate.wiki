@@ -311,3 +311,48 @@ To use WAA, you need to configure two key elements:
 
 # 8. Web Application Acceleration Concepts
 
+This lesson provides a technical and practical overview of the concepts of **Caching** and **Compression** within the **Web Application Acceleration (WAA)** service on Oracle Cloud Infrastructure (OCI).
+
+## 1. Caching and Compression (In-Depth)
+
+* **Caching (Caching Storage):**
+* **Functioning:** The Load Balancer (Layer 7) stores copies of backend responses.
+
+* **Advantages:** Drastically reduces latency for the client and decreases the load on backend servers.
+
+* **Compression:**
+* **Functioning:** Backend responses are compressed before being sent to the client.
+
+* **Advantages:** Reduces bandwidth consumption and increases network transfer speed.
+
+* **Supported Algorithm:** WAA currently supports **only the `gzip` algorithm.
+
+### 2. Key Infrastructure Concepts
+
+1. **Acceleration:** This is the physical/logical association that connects a WAA Policy to a specific Load Balancer.
+2. **Cache Purge:**
+
+* Manually removes cached content to force the Load Balancer to fetch updated data directly from the backend.
+* **Irreversible Action:** Once cleared, it is not possible to restore the previous cache.
+* **Use Case:** When the content on the backend server changes, but the Load Balancer still has an older version in cache.
+
+### 3. Important Cache Rules and Restrictions
+
+| Parameter | WAA Rule |
+| --- | --- |
+| **Supported HTTP Methods** | Only `GET` and `HEAD` requests. |
+| **HTTP Status Code** | Only responses with status **`200 OK`**. |
+| **Maximum Cache Size** | Maximum limit of **100 MB**. |
+| **Eviction Policy (100 MB)** | Removes **least frequently used** items to retain the most frequently used ones. |
+| **Default Retention Time** | **10 minutes** by default (adjustable: longer for static, shorter for dynamic). |
+| **Set-Cookie Header** | Responses containing `Set-Cookie` are **NOT cached**. |
+| **Dynamic Pages** | Oracle **recommends NOT caching** dynamic pages to prevent the leakage of sensitive data/secrets (e.g., OAuth tokens). |
+
+### 4. Graph Metrics Analysis (Baseline)
+
+When enabling WAA with Caching and Compression, the impact on traffic metrics is as follows:
+
+1. **Client Bytes Received:** Gradually decreases due to **compression** of responses via `gzip`.
+2. **Load Balancer Bytes Sent:** Decreases because the data sent over the network is compressed.
+3. **Backend Bytes Sent:** Suffers a **drastic drop** due to **caching**, as most requests are now answered directly by the Load Balancer, without consulting the backend server.
+
