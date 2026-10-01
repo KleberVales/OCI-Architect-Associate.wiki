@@ -188,7 +188,7 @@ After delegation, you add the records. Every record has **record data**. For exa
 
 The private zone allows you to resolve hostnames in private networks (within the VCN, between VCNs, and with on-premises), and works through resolver → views → zones → records, with listeners and forwarders handling queries entering and leaving the VCN.
 
-Before the private zone: the 3 DNS options in the VCN
+### Before the private zone: the 3 DNS options in the VCN
 
 For instances within a VCN (Virtual Cloud Network), there are three name resolution choices. The configuration is done **per subnet**.
 
@@ -236,7 +236,7 @@ Imagine an on-premises network connected to the VCN via **site-to-site VPN** (wi
 - If an **on-premises** VM wants to resolve the name of a VM **in the OCI**, the **listener** comes into play, listening for queries coming from outside.
 - If a VM **in the OCI** wants to resolve a name that is **on-premises**, the query goes to the **forwarder**, which redirects it to the appropriate DNS server.
 
-## The hierarchy you need to memorize
+### The hierarchy you need to memorize
 
 ```
 Resolver
