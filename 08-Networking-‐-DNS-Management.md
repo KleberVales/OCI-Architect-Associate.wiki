@@ -107,6 +107,38 @@ oracle.com (domain / zone)
 ```
 
 # 4. Zones
+
+A zone is the administrative space where a domain's DNS records are located, and in the OCI it can be public (accessible via the internet) or private (resolves names only within its VCN).
+
+A **DNS zone** is the part of the DNS *namespace* that is managed by a specific organization or administrator. Think of it as an **administrative space** that gives more granular control over DNS components, primarily the **authoritative name servers**.
+
+### What it stores
+
+The zone stores **trusted (authoritative) DNS records**, which reside on the **OCI name servers**. Examples of records:
+
+- **A**: name → IPv4 address
+- **AAAA**: name → IPv6 address
+- **MX**: email server
+- **CNAME**: alias that points to another name
+
+Whenever you create a zone, two records are **automatically created**:
+
+- **NS** (Name Server)
+- **SOA** (Start of Authority)
+
+### Types of zones in the OCI
+
+| Type | Purpose |
+|---|---|
+| **Public Zone** | Stores trusted DNS records, hosted on OCI name servers, accessible via the internet |
+| **Private Zone** | Contains domain names that resolve DNS queries to **private addresses within the VCN** (Virtual Cloud Network) |
+
+### How this connects to previous lessons
+
+- In the first lesson, we saw that the **authoritative** server is the one that stores the records. The zone is precisely where these records are located.
+- In the second lesson, we saw that every zone starts with **SOA and NS**. This is reinforced here.
+
+
 # 5. Public DNS Zones
 # 6. Private DNS Zones
 # 7. Private Views
