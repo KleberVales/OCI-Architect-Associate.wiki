@@ -185,6 +185,75 @@ After delegation, you add the records. Every record has **record data**. For exa
 | **Record data** | The information contained in the record (e.g., the IP of an A record) |
 
 # 6. Private DNS Zones
+
+The private zone allows you to resolve hostnames in private networks (within the VCN, between VCNs, and with on-premises), and works through resolver → views → zones → records, with listeners and forwarders handling queries entering and leaving the VCN.
+
+Before the private zone: the 3 DNS options in the VCN
+
+For instances within a VCN (Virtual Cloud Network), there are three name resolution choices. The configuration is done **per subnet**.
+
+| Option | What it does |
+|---|---|
+| **Internet and VCN Resolver** (default) | Resolves names published on the internet **and** names of other instances in the **same VCN** (e.g., instance A accesses B by FQDN, even in different subnets) |
+| **Custom Resolver** | You choose the DNS server: it can be on the internet, in your VCN, or in your on-premises environment |
+| **Private DNS** | Resolves names **within the VCN, between VCNs, and between the VCN and on-premises networks or other private networks** |
+
+The strength of Private DNS: before it, resolving names between VCNs required a **custom solution**. Now OCI offers this natively.
+
+### Private DNS Features
+
+#### Zone
+Contains the **DNS data** (the records).
+
+#### Records
+The private zone supports several types, for example:
+
+- **A**: hostname → IPv4
+- **AAAA**: hostname → IPv6
+- **PTR** (pointer): the reverse, IP → hostname
+
+#### View
+
+It is a **collection of private zones**. Each zone belongs to **a single view**.
+
+#### Resolver
+
+Contains the **configuration that responds to DNS queries within the VCN**. The resolver views determine **which zones and records** are valid for the response.
+
+#### Resolver Endpoints
+
+Configure the **ingress and egress** of queries in the VCN. Each endpoint **consumes a private IP** and has a **VNIC** created for it. There are two types:
+
+| Endpoint | Function |
+|---|---|
+| Listener | **Responds** to queries coming from **outside** the VCN/OCI |
+| Forwarder | Uses **rules** to **redirect** queries to other DNS servers |
+
+### Example from the lesson: VCN connected to on-premises
+
+Imagine an on-premises network connected to the VCN via **site-to-site VPN** (with CPE on the on-premises side and DRG on the VCN side):
+
+- If an **on-premises** VM wants to resolve the name of a VM **in the OCI**, the **listener** comes into play, listening for queries coming from outside.
+- If a VM **in the OCI** wants to resolve a name that is **on-premises**, the query goes to the **forwarder**, which redirects it to the appropriate DNS server.
+
+## The hierarchy you need to memorize
+
+```
+Resolver
+└── Views
+└── Zones
+└── Records
+```
+
+The professor insists: **resolver → views → zones → records**. Understanding this chain well makes everything else easier.
+
+### Comparison with the public zone (previous lesson)
+
+| | Public zone | Private zone |
+|---|---|---|
+| Resolves | Names on the **internet** | **Private** names (VCN, between VCNs, on-premises) |
+| Requires delegation in the registrar | Yes | Not mentioned in the lesson |
+
 # 7. Private Views
 # 8. HTTP redirects
 # 9. Traffic Management
