@@ -343,5 +343,57 @@ After creating the redirect, you need to **create the corresponding DNS record, 
 
 # 9. Traffic Management
 
+Traffic Management uses steering policies (with rules and answer pools), attached to a public zone, to intelligently respond to DNS queries, choosing the endpoint based on conditions such as location and health, instead of using the zone's fixed records.
+
+### What is it?
+
+Traffic Management is a key component of the OCI DNS service that sits between the user and the endpoints. Instead of always returning the same fixed response, it serves intelligent responses to DNS queries based on conditions you define.
+
+Example from the lesson: A user tries to access `abc.com` (this is a DNS query). Traffic Management evaluates the conditions and decides whether the traffic goes to endpoint 1, 2, or 3.
+
+What conditions can be used?
+
+- User's geographic location
+- Endpoint health
+
+Usage examples
+
+| Objective | How it works |
+|---|---|
+| Load balancing | Distributes traffic between endpoints |
+| Failover | Sends traffic to the primary endpoint; if it is unavailable, sends it to endpoint 2 |
+
+### The 4 Components
+
+| Component | What it is |
+|---|---|
+| **Steering policy** | Contains the **rules/logic** for intelligently serving DNS responses. It's the framework that defines the traffic behavior of public zones |
+| **Attachment** | The **link** between the steering policy and a **public DNS zone** |
+| **Rule** | The guideline that the policy uses to **filter responses** based on query properties (e.g., geolocation, endpoint health) |
+| **Answer pool** | Contains the **records that will be delivered as a response**. These are the "endpoints" in the example |
+
+### Important point: attachment changes the origin of the response
+
+When a steering policy is **attached to a public zone**, the DNS response is **constructed from the steering policy**, and **not from the records** you created in the zone. The zone still has its records, but they are **not used** to assemble the response.
+
+### Types of steering policy
+
+This lesson only **mentions** the types (they will be detailed in the next lesson):
+
+- **Failover**
+- **Load balancer**
+- **Geolocation steering**
+- **ASN steering**
+
+- **IP prefix steering**
+
+### Where it acts in the flow
+
+```
+User → Recursive server → OCI DNS (steering policies apply here)
+↓
+Endpoint 1 / 2 / 3 (answer pool)
+```
+
 # 10. Traffic Management-Policy Types
 
