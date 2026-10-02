@@ -99,7 +99,7 @@ The **OCI Backbone Network** is the **global private IP network** that Oracle Cl
 
 The **Inter-Region Latency** reflects the traffic passing through this backbone network.
 
-## 2. What is the Inter-Region Latency Dashboard?
+### 2. What is the Inter-Region Latency Dashboard?
 
 It's a dashboard that displays the **average round-trip latency** between **all region pairs** within an OCI **realm**.
 
