@@ -255,6 +255,52 @@ The professor insists: **resolver → views → zones → records**. Understandi
 | Requires delegation in the registrar | Yes | Not mentioned in the lesson |
 
 # 7. Private Views
+
+A private view groups private zones (each zone in a single view) and, when attached to the resolver of one or more VCNs, makes those zones resolvable within them, allowing private DNS sharing between VCNs. 
+
+### What is a private view?
+
+A **private view** is a **collection of private DNS zones**. It serves to **logically group** a set of private zones.
+
+### Most Important Rule
+
+**Each zone can belong to only one view.**
+
+Example from the lesson: if the zone `samvit.com` is in view A, it **cannot** also be in view B.
+
+### Default View and Custom View
+
+When you create a **VCN**, it already comes with a **resolver**, and this resolver has a **default view**:
+
+- You can add zones **to the default view**.
+- You can also **create another view** and **attach it to the resolver**, in addition to the default one. The default view **always exists**.
+
+```
+VCN
+└── Resolver
+├── Default view (always present) → zones → records
+└── View created by you (attached) → zones → records
+
+```
+
+### Why create and attach a view to the resolver?
+
+So that the **zones in this view are resolvable within the VCN**, since the zones contain the records. In practice, the goal is to **share private DNS data between VCNs**.
+
+### Relationship between view and resolver
+
+| Relationship | Allowed? |
+|---|---|
+| One **zone** in **multiple views** | No |
+| One **view** used by **multiple resolvers** | Yes |
+
+Therefore, the view is the component that allows sharing: you create the view once, with its zones, and **attach it to resolvers from different VCNs**.
+
+### Connection to the previous lesson
+
+Reinforces the hierarchy: **Resolver → Views → Zones → Records**. Now you also know that a view can be reused by more than one resolver.
+
+
 # 8. HTTP redirects
 # 9. Traffic Management
 # 10. Traffic Management-Policy Types
