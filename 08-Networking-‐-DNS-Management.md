@@ -397,3 +397,67 @@ Endpoint 1 / 2 / 3 (answer pool)
 
 # 10. Traffic Management-Policy Types
 
+OCI offers five types of steering policy (Failover, Load Balancer, Geolocation, ASN, and IP Prefix) to decide which endpoint responds to each DNS query, addressing scenarios such as failover, gradual migration, canary testing, and zero-rating, provided the endpoints are publicly accessible.
+
+### The 5 Types of Steering Policy
+
+| Type | How it decides where to send DNS traffic |
+|---|---|
+| **Failover** | By **priority** (primary and secondary) |
+| **Load Balancer** | By **weights** distributed among endpoints |
+| **Geolocation** | By **end user location** |
+| **ASN Steering** | By **ASN** (Autonomous System Number) of the query origin |
+| **IP Prefix** | By **IP prefix** of the query origin |
+
+### Detailing each type
+
+#### 1. Failover
+You define the **priority order** of responses: one **primary** endpoint and one **secondary** endpoint. The OCI **health check** monitors both.
+
+- If both are healthy, DNS traffic goes to the **primary** endpoint.
+
+- If the primary endpoint becomes unavailable (*unhealthy*), traffic will **automatically** be routed to the **secondary** endpoint.
+
+#### 2. Load Balancer
+
+Distributes traffic among multiple endpoints, with **configurable weights**:
+- **50/50**: uniform distribution.
+- **Custom**: for example, 10% to one endpoint and 90% to another.
+
+- If one endpoint becomes *unhealthy*, traffic will be routed to the other.
+
+Reminder: here we are talking about **DNS traffic** (the responses to queries), not the application traffic itself.
+
+#### 3. Geolocation Steering
+Distributes traffic according to **where the user is**. Example: a user in **Australia** is sent to a different endpoint than the others.
+
+#### 4. ASN Steering
+Directs traffic based on the **ASN** (Autonomous System Number). Queries originating from a specific ASN, or a set of ASNs, go to a specific endpoint.
+
+#### 5. IP Prefix Steering
+Directs based on the **IP prefix** of the originating query.
+
+### Use Cases
+
+| Use Case | Policy Involved | How it Works |
+|---|---|---|
+| **Automatic Failover** | Failover | Switches between primary and secondary |
+| **Cloud Migration** | Load Balancer (weights) | Sends, for example, **10%** of the traffic to the new cloud resource to test and **increases** until 100% is migrated |
+| **Balancing / Scaling** | Load Balancer | Distributes across multiple servers |
+| **Global Geolocation** | Geolocation | Divides the global database into **regions**, even by **country** |
+| **Canary Testing** | IP Prefix | Different responses for **internal** and **external** users |
+| **Zero-rating** | ASN | Preferred ASNs (operator or originating company) go to **free** resources; the rest go to **paid** resources |
+
+### Important point: service agnostic
+
+Traffic Management can direct to:
+- **OCI** resources
+- **Other cloud provider** resources
+- **On-premises** data centers
+
+**Requirement:** the resource needs to be **publicly exposed**, i.e., resolvable on the internet.
+
+### Connection to the previous lesson
+
+In the previous lesson we saw the components (steering policy, attachment, rule, answer pool). Now we see the **types of logic** that the steering policy can use to choose the response.
+
