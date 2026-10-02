@@ -178,6 +178,77 @@ Allows you to **validate network performance**, both **in real time** (current g
 8. Access via **Monitoring API** to integrate with on-premises tools and alerts.
 
 # 4. Network Path Analyzer
+
+### 1. What is it?
+
+The **Network Path Analyzer** is a tool in the **Network Command Center** that **identifies connectivity problems** in your virtual network.
+
+*Think of it as a "diagnostic GPS": you provide the origin and destination, and it shows you if the path exists and, if not, where the blockage is.*
+
+### 2. How does it work?
+
+- **Automated configuration analysis**: analyzes **routing rules** (route tables) and **security rules** (security lists / NSGs).
+- **Consults network resources** (networking constructs) to verify if the configuration allows **reachability**.
+- Offers **hop-by-hop path visualization**.
+- Supports **bidirectional** (round-trip path) and **unidirectional** analysis.
+
+#### ⚠️ Important Point
+**No real traffic is sent.** The tool only **examines the configuration** and, based on it, confirms whether there would be connectivity. This is different from a ping or traceroute.
+
+### 3. Main Features
+
+| Feature | Detail |
+|---|---|
+| Diagnostics | Accurately points out **routing and security** problems |
+| Oracle Services Network | Supports connectivity via **service gateway** or **private endpoint** |
+| Traffic | **Does not send real traffic**, only analyzes configuration |
+| Cost | **Free**, no matter how many analyses you run |
+| Direction | **Bidirectional** (round trip) or **unidirectional** |
+
+### 4. Supported Scenarios
+
+Source and destination can be:
+
+- Within the **OCI** (e.g., between VCNs)
+- Between **OCI and on-premises**
+- Between **OCI and the internet**
+
+### 5. Lesson Examples
+
+#### Scenario 1: VCN to VCN via DRG
+
+- An instance in one VCN attempts to access another instance in another VCN.
+- Both VCNs are connected to the **DRG (Dynamic Routing Gateway)** via **VCN attachments**.
+- Traffic is **denied** in the segment from the DRG to the destination instance because the **security list is misconfigured**.
+- **Result: "Unreachable" status**.
+
+#### Scenario 2: OCI to Internet
+
+- Analyzes the flow of a resource in the OCI to a resource on the internet (example: **Google Public DNS**).
+- Problems encountered:
+- **No route configured**
+
+- An **egress rule** is **denying** access
+- **Solution:** Configure the route and necessary security rules.
+
+### 6. Use Cases
+
+1. **Troubleshooting** routing and security errors that cause connectivity problems, which **reduces MTTR** (Mean Time To Resolution).
+2. **On-demand validation** of logical network paths to confirm they match the **project intent**, **before putting applications into production**. This avoids deployment delays.
+3. **Proactive verification** of routing configurations and security policies.
+
+### 7. Key points to remember
+
+1. Network Path Analyzer = **connectivity diagnostic tool**.
+2. Analyzes **routes + security rules**.
+3. **Does not send real traffic**, only analyzes the configuration. 4. It is **free** and **unlimited** in the number of analyses.
+5. It supports **bidirectional** and **unidirectional** analysis.
+6. It provides **hop-by-hop** visualization.
+7. It works between **OCI ↔ OCI**, **OCI ↔ on-premises**, and **OCI ↔ internet**.
+8. It supports **Oracle Services Network** via **service gateway** or **private endpoint**.
+9. Typical failure result: **Unreachable** status.
+10. Main uses: **reduce MTTR** and **validate before production**.
+
 # 5. Network Visualizer
 # 6. Capture filters
 # 7. Virtual Test Access Points
