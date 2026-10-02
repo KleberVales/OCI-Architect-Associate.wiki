@@ -302,6 +302,46 @@ Reinforces the hierarchy: **Resolver → Views → Zones → Records**. Now you 
 
 
 # 8. HTTP redirects
+
+OCI DNS HTTP Redirect allows you to send traffic from one domain or subdomain to another URL (including port), either temporarily (302) or permanently (301), but only works if there is a CNAME record in the zone.
+
+### What is it?
+
+The OCI DNS service allows you to **redirect HTTP traffic to another URL**. It is one of the services that supports DNS management.
+
+Example from the lesson:** A company owns `test.net` and `test.com`. It can redirect all traffic from `test.net` to `test.com`. This redirection is **one-to-one**.
+
+The 4 scenarios
+
+| # | Scenario | Example |
+|---|---|---|
+| 1 | Redirect **all HTTP traffic from one zone** to another | `test.net` → `test.com` |
+| 2 | Redirect a **specific subdomain** to an HTTP URL | a subdomain of `test.net` → a URL |
+| 3 | Redirect a subdomain to a **URL with a port number** | `example.test.net` → `http://sample.test.net:8080` |
+| 4 | Permanently redirect a domain name | Deprecated domain |
+
+### Permanent redirect (301)
+
+Used, for example, when a domain has been deprecated. The 301 code informs search engines and browsers what to do with that information (the address has changed permanently).
+
+### Response codes
+
+| Code | Meaning |
+|---|---|
+| 301 | Moved permanently |
+| 302 | Temporary redirect |
+
+### What you specify when creating the redirect
+
+- The **zone** and the **source domain/subdomain**
+- The **target**: **protocol**, **host**, **port**, and optionally, **path** and **query**
+- The **response code** (301 or 302)
+
+### Critical point: the CNAME record
+
+After creating the redirect, you need to **create the corresponding DNS record, a CNAME**, in the DNS zone. **Without the CNAME, the redirect will not work.** The creation screen has an option that helps create this record automatically.
+
 # 9. Traffic Management
+
 # 10. Traffic Management-Policy Types
 
