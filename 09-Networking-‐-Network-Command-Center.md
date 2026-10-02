@@ -250,6 +250,63 @@ Source and destination can be:
 10. Main uses: **reduce MTTR** and **validate before production**.
 
 # 5. Network Visualizer
+
+### 1. The problem it solves
+
+In a simple OCI architecture, it's easy to see everything: a region with some VCNs, gateways (**service gateway**, **local peering gateway**, **DRG**), a **CPE** (Customer Premises Equipment) on the on-premises side, subnets with resources such as **VMs**, **database systems**, and **Object Storage** in the Oracle Services Network.
+
+But as you add more VCNs, subnets, and gateways, it becomes **difficult to visualize the complete architecture**.
+
+That's where the **Network Visualizer** comes in.
+
+### 2. What is it?
+
+It's a service that helps you **visualize networks of any complexity** in a simple way. It generates a **diagram of the implemented topology** of **all VCNs** in a selected **region and tenancy**.
+
+*Think of it as a "Google Maps" of your network: you start with the overview and zoom in to the details.*
+
+**Example from the lesson:** a **hub-and-spoke** architecture:
+- **Spoke VCNs** connected to the **Hub VCN**
+- The Hub VCN is connected to the **DRG**
+- The DRG connects to the **remote peering connection** (other regions) and the **on-premises network**
+- You can **quickly navigate** between the main components
+
+### 3. The three levels of topology
+
+Navigation is **from general to specific**: it starts at the regional level and **drills down** to the subnet.
+
+| Level | What it shows |
+|---|---|
+| **Regional Topology Map** | **High-level** view of the entire configuration: **DRGs, VCNs, CPEs** and the different types of **gateways** |
+| **VCN Topology Map** | The organization of **a single VCN**: its **subnets** and **routing configuration** |
+**Subnet Topology** | Information about **instances, load balancers**, and services such as **OKE clusters** within the subnet |
+
+### 4. Use Cases
+
+#### 1️⃣ Visualize and troubleshoot security issues
+
+Shows the **relationship between security lists and NSGs** (Network Security Groups) and other network resources.
+
+#### 2️⃣ Understand the impact of changes
+
+Provides **deeper insights** into the **relationships between resources**, helping to understand the **impact of any change** to the architecture before or after making it.
+
+#### 3️⃣ DRG Troubleshooting
+
+Offers an **enhanced view of DRG attachments**, making it easier to identify **transit routing configuration** problems.
+
+### 5. Key Points to Remember
+
+1. Network Visualizer = **diagram of the implemented topology** of all VCNs in a **region and tenancy**.
+2. Solves the difficulty of visualizing **large and complex** networks.
+3. Three levels: **Regional → VCN → Subnet** (drill down).
+4. **Regional**: DRGs, VCNs, CPEs, gateways.
+5. **VCN**: subnets and routing.
+6. **Subnet**: instances, load balancers, OKE.
+7. Shows the relationship of **security lists and NSGs** with other resources.
+8. Helps assess the **impact of changes**.
+9. Facilitates troubleshooting of **DRG attachments** and **transit routing**.
+
 # 6. Capture filters
 # 7. Virtual Test Access Points
 
