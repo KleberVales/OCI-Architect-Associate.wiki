@@ -308,5 +308,94 @@ Offers an **enhanced view of DRG attachments**, making it easier to identify **t
 9. Facilitates troubleshooting of **DRG attachments** and **transit routing**.
 
 # 6. Capture filters
+
+### 1. What is it?
+
+Within the **Network Command Center**, there are **Flow Logs** and **VTAPs** (Virtual Test Access Points). Both can capture traffic, and the **Capture Filter** is the feature that defines **which traffic will be included** in each.
+
+*Think of it as an "email filter": instead of receiving everything, you define rules for what goes in and what stays out.*
+
+### 2. Why use it?
+
+Capturing **all** the traffic passing through the network can cause **performance degradation**. With the capture filter, you include **only the necessary traffic**.
+
+### 3. Basic rules (appear on exams!)
+
+| Item | Detail |
+|---|---|
+| Association | The capture filter is **associated with the VTAP configuration** |
+| Requirement | **Every VTAP needs to have a capture filter** |
+| Number of rules | **Minimum 1, maximum 10** per filter |
+| Evaluation order | Rules are evaluated **sequentially (in order)** |
+| Match behavior | The rule is executed and **the others are not evaluated** for that package |
+
+4. Elements of a Rule
+
+Each rule can have an **Include** or **Exclude** action, and can specify:
+
+- **Source CIDR**
+- **Destination CIDR**
+- **Protocol** (TCP, UDP, etc.)
+- **Source port** and **Destination port**
+- **Traffic direction**: **ingress** or **egress**
+
+⚠️ "Blank field" rule
+If the rule **does not specify** a CIDR/prefix or an IP protocol, **all** IP addresses or **all** protocols are accepted in that rule.
+
+### 5. Lesson Example: Detecting Anomalous Web Traffic
+
+**Scenario:**
+- **VTAP source:** a **load balancer** that distributes web traffic to back-end servers (on **subnet A**)
+- **VTAP target:** a **network load balancer**
+- **Objective:** capture incoming **HTTP** traffic from the internet to identify anomalous web traffic
+
+**Rule created:**
+
+| Field | Value |
+|---|---|
+| Direction | **Ingress** |
+| Source CIDR | **0.0.0.0/0** (internet) |
+| Destination CIDR | CIDR of **subnet A** |
+| Protocol | **TCP** |
+| Destination port | **80** (HTTP) |
+
+### 6. The Importance of Rule ORDER
+
+**Objective:** Capture **all traffic from CIDR 10.1.0.0/16, except IP 10.1.1.1**.
+
+#### ✅ Correct Form
+
+| # | Action | Source CIDR |
+|---|---|---|
+| 1 | **Exclude** | 10.1.1.1/32 |
+| 2+ | **Include** | 10.1.0.0/16 (other rules include) |
+
+**What happens:** A packet from 10.1.1.1 matches **rule 1**, is **excluded**, and the evaluation stops. The remaining packets from 10.1.0.0/16 proceed to the include rules.
+
+#### ❌ Wrong Format
+
+If the **Exclude** rule for 10.1.1.1/32 is moved to **position 3**:
+
+- A packet from 10.1.1.1 matches the **Include** rule first (which covers 10.1.0.0/16).
+- It is **included** in the mirrored traffic.
+- Rule 3 is **never evaluated**.
+- **Result: the objective is not achieved.**
+
+**Lesson:** **Changing the order changes the behavior** of the filter. More **specific** rules (such as exceptions) should come **before** more **general** ones.
+
+### 7. Key Points to Remember
+
+1. Capture Filter defines **which traffic** Flow Logs and VTAP capture.
+2. Prevents **performance degradation** due to excessive capture.
+3. **Every VTAP needs** a capture filter.
+4. **1 to 10 rules** per filter.
+5. Rules are evaluated **in order**; on the **first match**, the others are ignored.
+6. Actions: **Include** or **Exclude**.
+7. Criteria: CIDR source/destination, protocol, source/destination ports, direction (ingress/egress).
+8. Blank field = **accepts all**.
+9. **The order of the rules is critical.**
+10. Exceptions (**Exclude**) usually come **first**.
+
+
 # 7. Virtual Test Access Points
 
