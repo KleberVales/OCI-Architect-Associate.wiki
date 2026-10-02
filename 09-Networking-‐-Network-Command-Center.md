@@ -399,3 +399,75 @@ If the **Exclude** rule for 10.1.1.1/32 is moved to **position 3**:
 
 # 7. Virtual Test Access Points
 
+### 1. What is it?
+
+The **VTAP** allows you to **mirror** traffic from a **designated source** to a **chosen destination**, facilitating:
+- **Troubleshooting**
+- **Security analysis**
+- **Data monitoring**
+
+*Analogy: It's like a "carbon copy" of the traffic. The original follows its normal path, and the copy goes to an analysis tool.*
+
+#### ⚠️ Overlap Rule
+If there are **multiple VTAPs with overlapping source configurations**, the traffic is mirrored by the VTAP with the **most specific source**.
+
+### 2. The three components of a VTAP
+
+| Component | Function |
+|---|---|
+| **VTAP Source** | The resource that the VTAP **monitors** |
+| **VTAP Target** | Who **receives** the mirrored traffic |
+| **Capture Filter** | **Rules** that define which traffic will be mirrored |
+
+### ⚠️ Important Rule
+**Source and target must be in the same VCN.**
+
+### 3. VTAP Source: What can be monitored?
+
+- **VNIC of a compute instance** in a subnet
+- **Load balancer**
+- **Database system**
+- **Exadata VM cluster**
+- **Autonomous Database**
+
+### 4. VTAP Target
+
+| Requirement | Detail |
+|---|---|
+| Type | Must be a **Network Load Balancer (NLB)** |
+| Listener | **UDP on port 4789** |
+| Location | **Same VCN** as the VTAP source |
+| Analysis | The NLB's **backend set** analyzes the mirrored traffic |
+
+### 5. How Traffic Travels
+
+Mirrored traffic is **encapsulated in VXLAN** and sent to the target (the NLB) via **UDP port 4789**.
+
+### 6. Example from the lesson
+
+1. A **VM in subnet A** sends traffic to a **VM in subnet B**.
+2. The **VTAP** in subnet A monitors the traffic **leaving** the VM.
+3. If the traffic **matches the capture filter**, the VTAP **mirrors** it.
+4. The target is a **Network Load Balancer** in **subnet C**.
+5. The NLB's **backend set** performs the **analysis** of the mirrored traffic.
+
+**Flow:** VM (subnet A) → VTAP + Capture Filter → VXLAN/UDP 4789 → NLB (subnet C) → Backend set (analysis)
+
+### 7. Use Cases
+
+1. **Deep packet inspection** to detect **anomalous behavior**.
+2. **Compliance**: when there is a requirement to **log and monitor traffic**.
+3. **Troubleshooting**: to identify problems that affect **application performance**.
+
+### 8. Key Points to Remember
+
+1. VTAP = **traffic mirroring** from a source to a destination.
+2. Three components: **Source, Target, Capture Filter**.
+3. Source and target in the **same VCN**.
+
+4. Sources: **VNIC of compute, load balancer, database system, Exadata VM cluster, Autonomous Database**.
+5. Target: **Network Load Balancer** with **UDP listener port 4789**.
+6. Encapsulation: **VXLAN**.
+7. Source overlap: VTAP is valid with the **most specific origin**.
+8. Uses: **deep packet inspection, compliance, troubleshooting**.
+
