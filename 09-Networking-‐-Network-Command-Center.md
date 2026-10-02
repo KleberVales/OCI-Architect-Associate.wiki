@@ -92,6 +92,91 @@ A set of **rules that defines which traffic will be captured** by a VTAP or a Fl
 7. **Capture Filter** → *filter* what VTAP and Flow Logs capture.
 
 # 3. Inter-Region Latency
+
+### 1. Basic Concept: OCI Backbone Network
+
+The **OCI Backbone Network** is the **global private IP network** that Oracle Cloud workloads use to communicate **between different regions**.
+
+The **Inter-Region Latency** reflects the traffic passing through this backbone network.
+
+## 2. What is the Inter-Region Latency Dashboard?
+
+It's a dashboard that displays the **average round-trip latency** between **all region pairs** within an OCI **realm**.
+
+*Example from the lesson: current and historical latency information between the **Phoenix** and **Melbourne** regions, helping clients choose regions intelligently (e.g., for business expansion).*
+
+#### ⚠️ Points to note (may be on the exam!)
+
+- **Not available in realms with only one region.**
+- The information is **not specific to your tenancy's workloads**. It's general statistics between regions.
+
+- It serves to provide **visibility** and help **plan scenarios** such as **data transfer** and **backups**.
+
+### 3. The two dashboard graphs
+
+#### 📍 Graph 1: Current Inter-Region Round-Trip Time
+
+| Characteristic | Detail |
+|---|---|
+| What it shows | A **current/near real-time** "snapshot" |
+| Unit | **Milliseconds (ms)** | | Calculation | **Average of values ​​over the last 5 minutes** |
+| Update | **Every 1 minute** |
+
+**How ​​to read:** This is a matrix where each cell shows the round-trip time between an **origin** and a **destination**.
+
+*Example from the lesson: from **Frankfurt (Central Germany)** to **Ashburn (US East)** the latency was approximately **97.24 ms**, based on the average of the last 5 minutes.*
+
+#### 📈 Graph 2: Inter-Region Round-Trip Time (historical)
+
+| Characteristic | Detail |
+|---|---|
+| What it shows | **Historical view** |
+| Period | **Last 30 days** |
+| Unit | **Milliseconds (ms)** |
+| How to use | You choose the **origin and destination region** |
+
+**Purpose:** Use historical data to **validate network performance**.
+
+### 4. Quick Graph Comparison
+
+| | Current RTT | Historical RTT |
+|---|---|---|
+| Period | Average of the last **5 min** | Last **30 days** |
+| Update | Every **1 min** | N/A (historical) |
+| Typical Use | See current status | See **trends** and validate performance |
+
+### 5. Use Cases
+
+#### 1️⃣ Network Planning
+Several factors are considered when choosing a region:
+- **Disaster recovery**
+- **Compliance**
+- **Data residency**
+- **Performance**
+
+The dashboard shows the **performance impact** of each regional choice, helping you make the **best selection** for your deployment.
+
+#### 2️⃣ Performance Troubleshooting
+
+Allows you to **validate network performance**, both **in real time** (current graph) and **historically** (last 30 days).
+
+#### 3️⃣ Monitoring and Alerts
+
+- Latency data is available through the **Monitoring API**.
+- You can **integrate the metrics into your on-premises monitoring platform**.
+- This way, you receive **notifications when defined latency thresholds are exceeded**.
+
+### 6. Key points to remember
+
+1. **OCI Backbone** = global private network between regions.
+2. The dashboard shows the **average round-trip latency** between **all region pairs in the realm**.
+3. **Does not work** in **single-region** realms.
+4. The data is **not specific to your tenancy**.
+5. **Current graph**: **5-minute** average, updated every **1 minute**.
+6. **Historical graph**: **30 days**.
+7. Unit: **milliseconds**.
+8. Access via **Monitoring API** to integrate with on-premises tools and alerts.
+
 # 4. Network Path Analyzer
 # 5. Network Visualizer
 # 6. Capture filters
