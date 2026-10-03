@@ -126,10 +126,10 @@ This lesson teaches in detail how the three distribution algorithms work, how we
 
 * **Round Robin (Default):** Distributes traffic sequentially among the servers in the *backend set* list.
 
-* **When to Use (Use Cases):**
-1. When the backend servers have similar hardware capabilities.
+   * **When to Use (Use Cases):**
+      1. When the backend servers have similar hardware capabilities.
 
-2. When the load/processing time required by each request does not vary significantly between users.
+      2. When the load/processing time required by each request does not vary significantly between users.
 
 * **Least Connections:** Forwards the new request to the server with the fewest active connections at the moment, balancing the actual workload.
 
