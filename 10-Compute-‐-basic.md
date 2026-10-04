@@ -394,4 +394,58 @@ They help in scenarios such as:
 
 # 10. Capacity Types Dedicated VM Host
 
+This transcription is a lesson about the **dedicated virtual machine host (DVH) capacity type** in Oracle Cloud Infrastructure (OCI).
+
+A **dedicated virtual machine host** gives you a single-tenant physical server for running OCI VM instances. You pay for the host itself, not for each VM’s compute. It is useful for isolation, compliance, and host-based licensing. However, it has important limitations, including no support for autoscaling, capacity reservations, instance pools, burstable instances, and remote migration.
+
+### What a dedicated virtual machine host is
+
+A **dedicated virtual machine host** is a physical server dedicated to a **single tenant**. You can run compute VM instances on it, and those VMs are **not shared with other customers**.
+
+Key billing point:
+- You are billed for the **dedicated VM host** as soon as you create it.
+- You are **not billed for the individual VM instances** you place on that host.
+
+### How capacity is determined
+When you create a dedicated VM host, you choose a **shape** for the host. That shape determines:
+- how much capacity is available
+- what type of VM instances can be launched on the host
+
+Some OCPUs are reserved for **virtual machine management**, so there is a difference between:
+- **billed OCPUs** — the number you pay for
+- **usable/available OCPUs** — the number actually available for your VMs
+
+### Use cases
+Dedicated VM hosts are useful when you need:
+
+1. **Compliance and regulatory isolation**  
+   Because you are not using shared infrastructure, you can meet strict isolation requirements.
+
+2. **Host-based licensing requirements**  
+   Some software licenses require you to license an entire physical server. A dedicated host fits that model.
+
+### Example shapes and capacity
+The lesson gives examples:
+
+- **DVH.Standard3.64**
+  - 60 usable OCPUs
+  - 960 GB usable memory
+
+- **DVH.Standard2.52**
+  - Supports `VM.Standard2` series instances
+
+The usable OCPUs and usable memory depend on the host shape you choose. The supported VM shapes also depend on the host shape.
+
+### Limitations
+Most compute features for VM instances are supported on dedicated VM hosts, but the following are **not supported**:
+
+- Autoscaling
+- Capacity reservations
+- Instance configurations
+- Instance pools
+- Burstable instances
+- Remote migration
+
+So if your design depends on any of those features, a dedicated VM host may not be suitable.
+
 # 11. Dedicated VM Host
