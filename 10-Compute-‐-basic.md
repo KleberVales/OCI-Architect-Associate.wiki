@@ -120,6 +120,56 @@ Note: the transcript says “good disk,” but that is likely a transcription er
 
 
 # 4. Import Export and BYOI
+
+This transcription is a lesson about **OCI image import/export** and the **Bring Your Own Image (BYOI)** feature.
+
+### 1. Image import/export
+
+You can use image import/export to share **custom images across tenancies and regions**. When you replicate an image to another region, OCI uses **Object Storage** as the transfer mechanism.
+
+When importing an image, you can choose a **launch mode** depending on where the image came from and what drivers it supports:
+
+- **Emulation mode**  
+  Use this for virtual machines that do **not** support paravirtualized drivers. These are typically older on-premises physical or virtual machines created outside OCI.
+
+- **Paravirtualized mode**  
+  Use this for virtual machines that **do** support paravirtualized drivers, but were created outside OCI.
+
+- **Native mode**  
+  Use this for images that were originally **exported from OCI**.
+
+### 2. Steps to replicate an image across regions
+
+To copy a custom image from one region to another:
+
+1. **Export** the image to an Object Storage bucket in the **same region** as the image.
+2. **Copy** the image to an Object Storage bucket in the **destination region**.
+3. Get the **URL path** to the image object.
+4. **Import** the image in the destination region.
+
+So Object Storage acts as the middle step for moving images between regions.
+
+### 3. Bring Your Own Image (BYOI)
+
+BYOI lets you take virtual machines from your existing virtualization environment and import them directly into OCI as **custom images**.
+
+Supported image formats include:
+
+- **qcow2**
+- **VMDK**
+
+After importing the image, you can create an OCI instance from that custom image.
+
+BYOI is useful because it:
+
+- Helps with **virtual machine cloud migration** projects
+- Supports both **old and new operating systems**
+- Encourages **experimentation**
+- Increases **infrastructure flexibility**
+
+However, you must comply with all **licensing requirements** for the operating systems and software you import.
+
+
 # 5. Compute Shapes
 # 6. GPU Shapes
 # 7. Bare Metal vs Virtual Machine vs Dedicated Hosts
