@@ -4024,6 +4024,148 @@ If you can clearly distinguish **Management Agent vs Management Station**, **Use
 
 
 # 9. OS Management Hub for OCI Instances
+
+
+## Lesson Overview
+This lesson explains how to configure the OS Management Hub (OSMH) service for OCI compute instances. It covers the end-to-end workflow: verifying network connectivity, setting up software sources, configuring profiles, and registering instances so they appear as managed instances in OSMH.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Describe the prerequisites for using OS Management Hub with OCI instances.
+- Verify network configuration for private and public subnets.
+- Explain the three types of software sources.
+- Configure profiles to standardize instance registration.
+- Register an OCI instance with OS Management Hub.
+- Confirm that an instance appears as a managed instance.
+
+## Prerequisites
+Before starting, ensure that:
+
+- OS Management Hub is enabled in your tenancy.
+- Required IAM policies and dynamic groups are already in place.
+- You have a working compartment and compute instances to manage.
+- For Windows instances, security rules allow access to Windows Update servers.
+
+## Scenario
+Suppose you want to manage four compute instances in your working compartment using OS Management Hub. The service is already enabled in your tenancy, and all required IAM policies and dynamic groups are configured. You now need to prepare the environment and register the instances.
+
+## Workflow Overview
+The configuration workflow has three main stages:
+
+1. Verify network configuration.
+2. Set up software sources and profiles.
+3. Create and register compute instances with OSMH.
+
+---
+
+## 1. Verify Network Configuration
+Network connectivity is required for instances to communicate with OS Management Hub and external update services.
+
+### Private Subnet
+If your instances are in a private subnet, you need one of the following:
+
+- A VCN connected to a **service gateway** with the **All region** label in the Oracle Services network.
+- A **NAT gateway** configured for the VCN to allow outbound internet access.
+
+### Public Subnet
+If your instances are in a public subnet, you need an **internet gateway** so the instances can communicate with required external services.
+
+### Windows Instances
+For Windows instances, make sure security lists or network security groups allow access to Windows Update servers. Open the necessary ports and IP addresses so Windows updates can function properly.
+
+---
+
+## 2. Set Up Software Sources
+Software sources are the first level of control over the content available to instances managed by OS Management Hub.
+
+A software source is a collection of packages and modules, similar to repositories used for updates. Once added to OS Management Hub, it is available across all compartments, regions, and management stations. This helps administrators control which packages can be installed without manually setting up repositories.
+
+You must add **at least one vendor software source** before registering any instances.
+
+### Types of Software Sources
+
+| Type | Description | Key Use |
+|---|---|---|
+| Vendor | Basic repository of all software provided by the OS vendor. It is the foundation for other software sources. | Required before registering instances. |
+| Custom | Starts with a vendor software source and applies filters to include or exclude specific packages. | Tailor repositories to specific instance needs. |
+| Versioned Custom | Similar to a custom source, but assigned a specific version number. Once created, its contents cannot be modified. | Maintain consistency across development, testing, and production lifecycle environments. |
+
+---
+
+## 3. Configure Profiles
+Profiles simplify and standardize instance registration. Instead of manually configuring each instance, you can use a profile to apply the same settings to multiple instances at once.
+
+A profile acts as a template that defines:
+
+- **Software sources** – locations from which updates and packages are retrieved.
+- **Lifecycle stage membership** – where an instance fits in the lifecycle, such as development, testing, or production.
+- **Group membership** – which groups an instance belongs to, making it easier to manage and update instances together.
+
+Important notes:
+
+- Profiles only affect instances during the registration process.
+- Once an instance is registered, the profile no longer affects it.
+- Profiles are location-specific, so verify compatibility with the target environment.
+
+---
+
+## 4. Create and Register Instances
+Registering an instance with OS Management Hub involves three main steps.
+
+### Step 1: Create the Instance
+Create the instance based on your required configuration. Ensure the network setup includes the required gateways:
+
+- Service gateway for private subnets, or NAT gateway for outbound internet.
+- Internet gateway for public subnets.
+
+### Step 2: Enable the OS Management Hub Agent
+From the Oracle Cloud Agent, activate the **OS Management Hub agent plugin**. This plugin allows communication between your instance and the OS Management Hub service.
+
+During activation, select a profile for the instance. The profile automatically applies the necessary configurations, including:
+
+- Software sources
+- Lifecycle stage membership
+- Group membership
+
+Once complete, the instance becomes ready for centralized management and appears as a managed instance in OS Management Hub.
+
+### Step 3: Verify the Oracle Cloud Agent Version
+Verify the version of the Oracle Cloud Agent. Run the documented command to install or update to the latest version to ensure compatibility. This is especially useful when registering existing OCI instances.
+
+After confirming the agent version, enable the OS Management Hub agent plugin. Within a few minutes, the instance should appear in the **Managed Instances** list and be ready for management through OS Management Hub.
+
+---
+
+## Knowledge Check
+
+1. What must be added before registering any instance with OS Management Hub?  
+   **Answer:** At least one vendor software source.
+
+2. Which software source type cannot be modified after creation?  
+   **Answer:** Versioned custom software source.
+
+3. What settings can a profile define?  
+   **Answer:** Software sources, lifecycle stage membership, and group membership.
+
+4. When does a profile affect an instance?  
+   **Answer:** Only during the registration process.
+
+5. What plugin must be enabled for an instance to communicate with OS Management Hub?  
+   **Answer:** The OS Management Hub agent plugin in Oracle Cloud Agent.
+
+6. What network option is needed for a private subnet?  
+   **Answer:** A service gateway with the All region label in the Oracle Services network, or a NAT gateway for outbound internet access.
+
+7. What network option is needed for a public subnet?  
+   **Answer:** An internet gateway.
+
+---
+
+## Summary
+In this lesson, you learned the workflow for configuring OS Management Hub for OCI instances. You reviewed network requirements, software source types, profile configuration, and the steps to register an instance. Once registered, the instance appears in the Managed Instances list and can be managed centrally through OS Management Hub.
+
+
 # 10. Run Command
 # 11. Instance Console Connection
 # 12. Infrastructure Maintenance
