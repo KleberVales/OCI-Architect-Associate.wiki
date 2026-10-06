@@ -4368,6 +4368,146 @@ Instance Console Connection helps you troubleshoot instances by showing the boot
 
 # 12. Infrastructure Maintenance
 
+
+## Lesson Overview
+This lesson explains how Oracle Cloud Infrastructure (OCI) performs routine maintenance on the physical infrastructure that supports virtual machine instances. It covers the three migration options OCI offers to minimize disruption: live migration, reboot migration, and manual migration. It also describes how OCI recovers instances when underlying infrastructure fails.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Explain why infrastructure maintenance is necessary.
+- Describe live migration and its limitations.
+- Explain reboot migration and how to control downtime.
+- Identify when manual migration is required.
+- Describe how OCI recovers standard VMs and dense I/O VMs after infrastructure failure.
+
+---
+
+## Why Maintenance Matters
+Maintenance is a necessary part of any environment. OCI performs routine maintenance on the physical infrastructure for virtual machine instances. To reduce inconvenience, OCI offers different options to relocate virtual machines:
+
+1. Live migration
+2. Reboot migration
+3. Manual migration
+
+---
+
+## 1. Live Migration
+During an infrastructure maintenance event, OCI live migrates supported virtual machine instances from the physical VM host that needs maintenance to a healthy VM host.
+
+Key points:
+
+- There is **minimal disruption** to running instances.
+- Infrastructure maintenance events are emitted when live migration begins and ends.
+- Live migration is only supported by **Linux operating systems**.
+- It is restricted to **specific shapes**.
+
+---
+
+## 2. Reboot Migration
+If a virtual machine instance does not support live migration, OCI schedules a due date for reboot migration within **14 to 16 days** and sends you a notification.
+
+How it works:
+
+- If you do **not** proactively reboot the instance before the due date, the instance is stopped, migrated to a healthy host, and restarted.
+- There is a **short downtime** during the migration.
+- You can control when the downtime occurs by proactively reboot migrating the instance before the maintenance due date.
+
+Important note:
+
+- Rebooting the operating system is **not** the same as rebooting the instance from the Console, CLI, or API.
+- An operating system reboot does **not** trigger the migration.
+
+---
+
+## 3. Manual Migration
+Sometimes manual migration is required.
+
+When manual migration applies:
+
+- For instances **without a date** in the reboot maintenance field, you must move the instance manually.
+- In this scenario, the instance must be **terminated and recreated**.
+
+Important reminder:
+
+- When it is time to terminate, do **not** forget to **preserve the boot volume**.
+
+---
+
+## Infrastructure Failure Recovery
+When the underlying infrastructure of a virtual machine instance fails, OCI automatically attempts to recover the instance.
+
+### Standard Virtual Machine Instances
+- Recovered using **reboot migration**.
+- OCI automatically restores the virtual machine on a healthy host.
+
+### Dense I/O VMs
+- Recovered by rebooting the instance on the **same physical host**.
+- If recovering the dense I/O instance on the same physical host is not possible, OCI notifies you to delete or terminate the instance within **14 days**.
+- If you do not delete the instance before the deadline:
+  - OCI disables the instance on the deadline.
+  - OCI deletes it within the next **seven days**.
+
+Preserved volumes:
+
+- The **boot volume** and **remote-attached data volumes** are preserved.
+
+---
+
+## Comparison of Migration Options
+
+| Migration Type | Disruption | When Used | Key Notes |
+|---|---|---|---|
+| Live Migration | Minimal | Supported instances during infrastructure maintenance | Linux only; specific shapes; events emitted at start and end |
+| Reboot Migration | Short downtime | Instances that do not support live migration | Due date in 14–16 days; proactive reboot controls downtime |
+| Manual Migration | Requires terminate and recreate | Instances without a reboot maintenance date | Preserve boot volume before termination |
+
+---
+
+## Knowledge Check
+
+1. What are the three migration options for infrastructure maintenance?  
+   **Answer:** Live migration, reboot migration, and manual migration.
+
+2. What is live migration?  
+   **Answer:** OCI migrates supported VM instances from a physical host needing maintenance to a healthy host with minimal disruption.
+
+3. Which operating system supports live migration?  
+   **Answer:** Linux.
+
+4. What happens if an instance does not support live migration?  
+   **Answer:** OCI schedules a due date for reboot migration within 14 to 16 days and sends a notification.
+
+5. How can you control when reboot migration downtime occurs?  
+   **Answer:** Proactively reboot migrate the instance before the maintenance due date.
+
+6. Does rebooting the operating system trigger migration?  
+   **Answer:** No. An OS reboot does not trigger migration.
+
+7. When is manual migration required?  
+   **Answer:** For instances without a date in the reboot maintenance field.
+
+8. What must you remember before terminating an instance for manual migration?  
+   **Answer:** Preserve the boot volume.
+
+9. How are standard VM instances recovered after infrastructure failure?  
+   **Answer:** Using reboot migration, which automatically restores the VM on a healthy host.
+
+10. How are dense I/O VMs recovered?  
+    **Answer:** By rebooting the instance on the same physical host. If that is not possible, OCI notifies you to delete or terminate it within 14 days.
+
+11. What happens if you do not delete a dense I/O instance before the deadline?  
+    **Answer:** OCI disables the instance on the deadline and deletes it within the next seven days.
+
+12. What volumes are preserved during dense I/O failure recovery?  
+    **Answer:** The boot volume and remote-attached data volumes.
+
+---
+
+## Summary
+
+OCI performs routine maintenance on physical infrastructure and offers live, reboot, and manual migration options. Live migration provides minimal disruption for supported Linux instances and specific shapes. Reboot migration gives you a 14–16 day window to control downtime. Manual migration requires terminating and recreating the instance while preserving the boot volume. When infrastructure fails, standard VMs use reboot migration, while dense I/O VMs attempt recovery on the same host. If that fails, OCI follows a 14-day notification and deletion process while preserving boot and remote-attached data volumes.
+
 # 13. Shielded Instances
 
 # 14. Confidential Computing
