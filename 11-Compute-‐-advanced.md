@@ -4510,5 +4510,241 @@ OCI performs routine maintenance on physical infrastructure and offers live, reb
 
 # 13. Shielded Instances
 
+
+## Lesson Overview
+This lesson introduces **shielded instances** in Oracle Cloud Infrastructure (OCI). Shielded instances protect virtual machines and bare metal instances against low-level threats such as rootkits and bootkits.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Explain what shielded instances protect against.
+- Describe how to enable a shielded instance.
+- Identify the three main features of shielded instances.
+- Differentiate Secure Boot, Measured Boot, and Trusted Platform Module.
+- Explain the role of Platform Configuration Registers (PCRs).
+- State availability and cost considerations.
+
+---
+
+## What Are Shielded Instances?
+Threats like **rootkits** and **bootkits** can have kernel-level privileges, infect firmware and the operating system, and are very difficult to detect.
+
+Shielded instances protect **virtual machines** and **bare metal instances** against these low-level threats.
+
+---
+
+## Enabling Shielded Instances
+Enabling shielded instances is simple. Follow the standard instance deployment flow.
+
+1. Choose an image and shape that support shielded instances.
+   - Supported images and shapes have a **shield icon** next to them.
+2. In the advanced options, enable **Secure Boot** and **Measured Boot**.
+3. For virtual machines, enabling **Measured Boot** automatically enables **Trusted Platform Module (TPM)** as well.
+
+---
+
+## Core Features of Shielded Instances
+Shielded instances use a combination of:
+
+- Secure Boot
+- Measured Boot
+- Trusted Platform Module (TPM)
+
+| Feature | Description | Availability |
+|---|---|---|
+| Secure Boot | A Unified Extensible Firmware Interface (UEFI) feature that prevents unauthorized bootloaders and operating systems from booting. Boot components that are not properly signed are not allowed to run, preventing the system from booting. | Available on all supported bare metal and virtual machine instances. |
+| Measured Boot | Complements and enhances Secure Boot by storing measurements of boot components, such as bootloaders, drivers, and operating systems. It verifies that these measurements do not change from one boot to the next. | Only available on VM instances. |
+| Trusted Platform Module | A specialized security chip used by Measured Boot to store boot measurements securely. Enabling Measured Boot for virtual machines automatically enables the virtual TPM. | Available on all supported bare metal and virtual machine instances. |
+
+These services are provided for the OCI platform **at no charge**.
+
+---
+
+## Platform Configuration Registers (PCRs)
+Measurements taken by Measured Boot are stored in **Platform Configuration Registers (PCRs)** inside the Trusted Platform Module.
+
+A PCR is a memory location in the TPM that holds a value summarizing all the measurement results.
+
+---
+
+## Knowledge Check
+
+1. What types of threats do shielded instances protect against?  
+   **Answer:** Rootkits and bootkits.
+
+2. What do shielded instances protect?  
+   **Answer:** Virtual machines and bare metal instances against low-level threats.
+
+3. How do you know an image or shape supports shielded instances?  
+   **Answer:** It has a shield icon next to it.
+
+4. Where do you enable Secure Boot and Measured Boot?  
+   **Answer:** In the advanced options during instance deployment.
+
+5. What happens when you enable Measured Boot for a virtual machine?  
+   **Answer:** Trusted Platform Module is automatically enabled.
+
+6. What is Secure Boot?  
+   **Answer:** A UEFI feature that prevents unauthorized bootloaders and operating systems from booting.
+
+7. What does Secure Boot do with improperly signed boot components?  
+   **Answer:** It does not allow them to run, preventing the system from booting.
+
+8. What does Measured Boot do?  
+   **Answer:** It stores measurements of boot components and verifies they do not change from one boot to the next.
+
+9. What is Trusted Platform Module?  
+   **Answer:** A specialized security chip used by Measured Boot to store boot measurements securely.
+
+10. Where are Measured Boot measurements stored?  
+    **Answer:** In Platform Configuration Registers (PCRs) inside the TPM.
+
+11. What is a PCR?  
+    **Answer:** A memory location in the TPM that holds a value summarizing all measurement results.
+
+12. Which feature is only available on VM instances?  
+    **Answer:** Measured Boot.
+
+13. What is the cost of these services on the OCI platform?  
+    **Answer:** They are provided at no charge.
+
+---
+
+## Summary
+Shielded instances protect OCI virtual machines and bare metal instances from low-level threats like rootkits and bootkits. You enable them through the standard instance deployment flow by choosing a supported image and shape with a shield icon and enabling Secure Boot and Measured Boot in advanced options. Secure Boot prevents unauthorized boot components from running, Measured Boot verifies boot measurements over time, and TPM securely stores those measurements in PCRs. Secure Boot and TPM are available on supported bare metal and VM instances, while Measured Boot is only available on VMs. These services are provided at no charge.
+
 # 14. Confidential Computing
+
+
+## Lesson Overview
+This lesson introduces **Confidential Computing** in Oracle Cloud Infrastructure (OCI). Confidential Computing protects data while it is loaded in memory, not just at rest or in transit. It uses hardware-level security features to encrypt and isolate data and applications during processing.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Explain what Confidential Computing is.
+- Describe how it protects data in use.
+- Identify the AMD technologies used for confidential VMs and bare metal servers.
+- List the OCI compute shapes that support Confidential Computing.
+- Explain the benefits of Confidential Computing.
+
+---
+
+## What Is Confidential Computing?
+Before Confidential Computing, all data running in memory was accessible as clear text.
+
+Confidential Computing takes encryption to the next level by securing data while it is loaded in memory, not just at rest or in transit. It protects data in use at the hardware level.
+
+In Confidential Computing:
+
+- Both the data and the application processing the data are encrypted and isolated while the application processes the data.
+- Unauthorized access or modification of either the data or the application is prevented.
+- The list of trusted parties is minimized, including the operating system, ecosystem partners, and administrators.
+- This helps reduce the risk of data exposure.
+
+---
+
+## Technologies Behind Confidential Computing
+Confidential Computing is powered by **AMD EPYC processors**.
+
+It uses **AMD Infinity Guard** features:
+
+| Technology | Used For | Description |
+|---|---|---|
+| Secure Encrypted Virtualization (SEV) | Confidential virtual machines | Enables confidential VMs. |
+| Secure Memory Encryption (SME) | Confidential bare metal servers | Enables confidential bare metal servers. |
+
+These features take advantage of security components available in **second and third generation AMD EPYC processors**, available in all OCI **E3 and E4 shapes**.
+
+---
+
+## Supported Compute Shapes
+The following compute shapes support Confidential Computing.
+
+### Virtual Machine Compute Shapes
+- `VM.Standard.E4.Flex`
+- `VM.Standard.E3.Flex`
+
+Supported on **Oracle Linux 7.x or 8.x platform images**.
+
+### Bare Metal Instance Compute Shapes
+- `BM.DenseIO.E4.128`
+- `BM.Standard.E4.128`
+- `BM.Standard.E3.128`
+
+Supported on **any platform image**.
+
+---
+
+## Benefits of Confidential Computing
+
+1. **Improves isolation using real-time encryption**  
+   Data and applications are encrypted using a per-VM encryption key generated during VM creation.
+
+2. **Key resides solely in the AMD secure processor**  
+   The AMD secure processor is part of the CPU.
+
+3. **Key is not accessible from any application**  
+   This includes the VM, the instance, the hypervisor, or Oracle Cloud Infrastructure.
+
+4. **No application changes required**  
+   You do not need to change your application to enable confidential VMs.
+
+5. **Little to no performance impact**  
+   Applications experience little to no performance impact with Confidential Computing enabled.
+
+---
+
+## Knowledge Check
+
+1. What does Confidential Computing protect?  
+   **Answer:** Data while it is loaded in memory, not just at rest or in transit.
+
+2. At what level does Confidential Computing protect data in use?  
+   **Answer:** At the hardware level.
+
+3. What is encrypted and isolated during processing?  
+   **Answer:** Both the data and the application processing the data.
+
+4. Which processor family powers Confidential Computing in OCI?  
+   **Answer:** AMD EPYC processors.
+
+5. Which AMD Infinity Guard feature enables confidential virtual machines?  
+   **Answer:** Secure Encrypted Virtualization (SEV).
+
+6. Which AMD Infinity Guard feature enables confidential bare metal servers?  
+   **Answer:** Secure Memory Encryption (SME).
+
+7. Which generation of AMD EPYC processors support these features in OCI?  
+   **Answer:** Second and third generation AMD EPYC processors.
+
+8. Which VM compute shapes support Confidential Computing?  
+   **Answer:** `VM.Standard.E4.Flex` and `VM.Standard.E3.Flex`.
+
+9. Which platform images are supported for confidential VM shapes?  
+   **Answer:** Oracle Linux 7.x or 8.x platform images.
+
+10. Which bare metal compute shapes support Confidential Computing?  
+    **Answer:** `BM.DenseIO.E4.128`, `BM.Standard.E4.128`, and `BM.Standard.E3.128`.
+
+11. What platform images are supported for confidential bare metal shapes?  
+    **Answer:** Any platform image.
+
+12. Where does the per-VM encryption key reside?  
+    **Answer:** Solely in the AMD secure processor, which is part of the CPU.
+
+13. Who cannot access the encryption key?  
+    **Answer:** Any application, the VM, the instance, the hypervisor, or Oracle Cloud Infrastructure.
+
+14. Does Confidential Computing require application changes?  
+    **Answer:** No.
+
+15. What is the performance impact of Confidential Computing?  
+    **Answer:** Little to no performance impact.
+
+---
+
+## Summary
+
+Confidential Computing protects data in use at the hardware level by encrypting and isolating both data and applications while they are processed in memory. It uses AMD EPYC processor features such as SEV for confidential VMs and SME for confidential bare metal servers. Supported OCI shapes include `VM.Standard.E4.Flex`, `VM.Standard.E3.Flex`, `BM.DenseIO.E4.128`, `BM.Standard.E4.128`, and `BM.Standard.E3.128`. Benefits include stronger isolation with real-time encryption, a per-VM key stored in the AMD secure processor, no application changes, and little to no performance impact.
 
