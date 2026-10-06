@@ -4167,6 +4167,109 @@ In this lesson, you learned the workflow for configuring OS Management Hub for O
 
 
 # 10. Run Command
+
+
+## Lesson Overview
+This lesson introduces the **Run Command** feature. Run Command allows you to remotely configure, manage, and troubleshoot compute instances by running scripts directly within the instance.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Define what Run Command is.
+- Identify the supported operating systems.
+- Describe how scripts run on Linux and Windows instances.
+- Explain script and output size limits.
+- List common use cases for Run Command.
+
+---
+
+## What Is Run Command?
+Run Command lets you remotely configure, manage, and troubleshoot compute instances by running scripts within the instance.
+
+A key benefit is that you can run commands on an instance **even when the instance does not have SSH access or open inbound ports**.
+
+---
+
+## Supported Platforms
+Run Command is supported on compute instances that use platform images.
+
+### Supported
+- Oracle Autonomous Linux
+- Oracle Linux
+- CentOS
+- Windows Server
+
+### Not Supported
+- Ubuntu
+
+---
+
+## Script Execution Environment
+The script execution environment depends on the instance operating system:
+
+| Instance OS | Default Script Environment |
+|---|---|
+| Linux | Bash shell |
+| Windows | Batch file |
+
+---
+
+## Script and Output Limits
+There are limits to what you can upload and retrieve directly in plain text.
+
+| Item | Limit | Workaround for Larger Size |
+|---|---|---|
+| Script file uploaded directly in plain text | 4 KB | Save the file in Object Storage |
+| Script output written as plain text | Last 1 KB | Save the output to Object Storage |
+
+---
+
+## Common Use Cases
+Run Command can be used for tasks such as:
+
+- Automating tasks.
+- Configuring secondary virtual network interface cards (VNICs).
+- Troubleshooting SSH connectivity.
+
+---
+
+## Knowledge Check
+
+1. What can Run Command do?  
+   **Answer:** Remotely configure, manage, and troubleshoot compute instances by running scripts within the instance.
+
+2. Does Run Command require SSH access or open inbound ports?  
+   **Answer:** No. It can run commands even when the instance does not have SSH access or open inbound ports.
+
+3. Which operating systems are supported?  
+   **Answer:** Oracle Autonomous Linux, Oracle Linux, CentOS, and Windows Server.
+
+4. Which operating system is not supported?  
+   **Answer:** Ubuntu.
+
+5. What environment runs scripts on Linux instances?  
+   **Answer:** Bash shell.
+
+6. What environment runs scripts on Windows instances?  
+   **Answer:** Batch file.
+
+7. What is the maximum plain text script size that can be uploaded directly?  
+   **Answer:** 4 KB.
+
+8. What is the plain text output limit?  
+   **Answer:** The last 1 KB.
+
+9. How can you handle larger scripts or outputs?  
+   **Answer:** Save them in Object Storage.
+
+10. Name two example uses of Run Command.  
+    **Answer:** Configuring secondary VNICs and troubleshooting SSH connectivity.
+
+---
+
+## Summary
+Run Command provides a way to run scripts on supported compute instances without needing SSH access or open inbound ports. Remember that it supports Oracle Autonomous Linux, Oracle Linux, CentOS, and Windows Server, but not Ubuntu. Linux scripts run in Bash by default, while Windows scripts run as batch files. Keep the 4 KB script limit and 1 KB plain text output limit in mind, and use Object Storage for larger files or outputs.
+
 # 11. Instance Console Connection
 # 12. Infrastructure Maintenance
 # 13. Shielded Instances
