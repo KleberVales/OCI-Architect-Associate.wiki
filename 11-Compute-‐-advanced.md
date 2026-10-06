@@ -4271,7 +4271,104 @@ Run Command can be used for tasks such as:
 Run Command provides a way to run scripts on supported compute instances without needing SSH access or open inbound ports. Remember that it supports Oracle Autonomous Linux, Oracle Linux, CentOS, and Windows Server, but not Ubuntu. Linux scripts run in Bash by default, while Windows scripts run as batch files. Keep the 4 KB script limit and 1 KB plain text output limit in mind, and use Object Storage for larger files or outputs.
 
 # 11. Instance Console Connection
+
+
+## Lesson Overview
+This lesson introduces **Instance Console Connection** in OCI. An instance console connection gives you a display of what is happening during the boot process so you can remotely troubleshoot malfunctioning instances.
+
+This is a special troubleshooting feature, not something you use for normal operations.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Explain what an instance console connection is.
+- Identify the two ways to launch a console connection.
+- Differentiate between serial console connection and VNC console connection.
+- Describe common use cases for instance console connections.
+
+---
+
+## What Is an Instance Console Connection?
+An instance console connection provides a display of the instance boot process. It allows you to remotely troubleshoot instances that are malfunctioning or unresponsive.
+
+It is intended for **troubleshooting only**, not for normal day-to-day operations.
+
+---
+
+## Connection Options
+There are two options for launching a console connection:
+
+| Option | Description |
+|---|---|
+| Cloud Shell connection | Automatically creates the instance console connection and a temporary SSH key. |
+| Local connection | Requires you to generate an SSH key pair or upload your own public key. |
+
+---
+
+## Types of Instance Console Connections
+
+### 1. Serial Console Connection
+- Mainly used for **Linux servers** and other CLI-based operating systems.
+- After creating the console connection, you connect to the serial console using **SSH**.
+
+### 2. VNC Console Connection
+- Commonly used for servers with a **graphical user interface (GUI)**.
+- Requires setting up a **secure tunnel** to the VNC server on the instance.
+- You then connect with a **VNC client**.
+- **Note:** Cloud Shell cannot be used for VNC console connections. Cloud Shell can only be used for serial console connections.
+
+---
+
+## Common Use Cases
+Once connected through an instance console connection, you can:
+
+- Edit system configuration files.
+- Add or reset SSH keys for the **OPC user**.
+- Troubleshoot an imported or customized image that is not booting successfully.
+- Troubleshoot an instance that was working fine but suddenly stops responding.
+
+---
+
+## Knowledge Check
+
+1. What is the purpose of an instance console connection?  
+   **Answer:** To display what is happening during the boot process and remotely troubleshoot malfunctioning instances.
+
+2. Is an instance console connection used for normal operations?  
+   **Answer:** No. It is a special case used for troubleshooting.
+
+3. What are the two options for launching a console connection?  
+   **Answer:** Cloud Shell connection and local connection.
+
+4. What does Cloud Shell integration automatically create?  
+   **Answer:** The instance console connection and a temporary SSH key.
+
+5. What is required for a local connection?  
+   **Answer:** You must generate an SSH key pair or upload your own public key.
+
+6. Which type of console connection is mainly used for Linux and CLI-based systems?  
+   **Answer:** Serial console connection.
+
+7. How do you connect to a serial console?  
+   **Answer:** Using SSH.
+
+8. Which type of console connection is used for GUI-based servers?  
+   **Answer:** VNC console connection.
+
+9. Can Cloud Shell be used for VNC console connections?  
+   **Answer:** No. Cloud Shell can only be used for serial console connections.
+
+10. Name two tasks you can perform with a console connection.  
+    **Answer:** Editing system configuration files and adding or resetting SSH keys for the OPC user.
+
+---
+
+## Summary
+Instance Console Connection helps you troubleshoot instances by showing the boot process and allowing remote access when normal access methods are unavailable. You can launch it through Cloud Shell or a local connection. Use serial console connections for Linux and CLI-based systems, and VNC console connections for GUI-based systems. Remember that Cloud Shell works only with serial console connections. This feature is designed for troubleshooting, not routine operations.
+
 # 12. Infrastructure Maintenance
+
 # 13. Shielded Instances
+
 # 14. Confidential Computing
 
