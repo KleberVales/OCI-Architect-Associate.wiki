@@ -1161,6 +1161,503 @@ The most important mental model from this lesson is:
 > **Instance Configuration defines how instances are created, Instance Pool manages multiple instances as a group, and Autoscaling automatically changes the number of instances according to metrics or a schedule.**
 
 # 5. Oracle Cloud Agent
+
+
+## 1. What is Oracle Cloud Agent?
+
+**Oracle Cloud Agent** is a lightweight software process that runs on an OCI Compute instance.
+
+Its main responsibility is to **manage plugins** that provide additional management and monitoring capabilities for the instance.
+
+A simplified model is:
+
+```text
+OCI Compute Instance
+        │
+        ↓
+Oracle Cloud Agent
+        │
+   ┌────┼────┬────────┐
+   ↓    ↓    ↓        ↓
+Bastion OSMS Metrics Run Command
+Plugin  Plugin Plugin  Plugin
+```
+
+Think of the **Oracle Cloud Agent as a manager for OCI plugins running inside the VM**.
+
+---
+
+# 2. Is Oracle Cloud Agent Installed by Default?
+
+Yes, in many cases.
+
+If you create a Compute instance using a **current OCI platform image**, Oracle Cloud Agent is installed by default.
+
+For example:
+
+```text
+Current Platform Image
+        │
+        ↓
+Create Compute Instance
+        │
+        ↓
+Oracle Cloud Agent
+   installed by default
+```
+
+However, there is an important exception.
+
+If you are using another supported image, you may need to **manually install Oracle Cloud Agent**.
+
+So:
+
+| Instance Image             | Oracle Cloud Agent        |
+| -------------------------- | ------------------------- |
+| Current OCI platform image | Installed by default      |
+| Other supported image      | Can be manually installed |
+
+---
+
+# 3. What Are Plugins?
+
+Plugins are components managed by Oracle Cloud Agent that provide specific functionality.
+
+For example, one plugin may allow OCI to collect metrics from the VM, while another allows OCI to execute commands inside the instance.
+
+The architecture is:
+
+```text
+             Oracle Cloud Agent
+                     │
+       ┌─────────────┼─────────────┐
+       ↓             ↓             ↓
+    Plugin A      Plugin B      Plugin C
+       │             │             │
+    Metrics        Bastion      Run Command
+```
+
+Each plugin has a specific responsibility.
+
+---
+
+# 4. Three Requirements for Using a Plugin
+
+For a plugin to work, **three conditions** must be satisfied.
+
+### 1. Oracle Cloud Agent must be installed
+
+```text
+Oracle Cloud Agent
+       ↓
+    Installed
+```
+
+### 2. The plugin must be enabled
+
+```text
+Plugin
+  ↓
+Enabled
+```
+
+### 3. The plugin must be running
+
+```text
+Plugin
+  ↓
+Running
+```
+
+Therefore:
+
+```text
+Agent installed
+      +
+Plugin enabled
+      +
+Plugin running
+      =
+Plugin functionality available
+```
+
+### Exam Tip
+
+Don't confuse **installed**, **enabled**, and **running**.
+
+Having Oracle Cloud Agent installed does not automatically mean every plugin is active.
+
+---
+
+# 5. Bastion Plugin
+
+One important plugin is the **Bastion plugin**.
+
+OCI Bastion provides restricted and time-limited access to resources that don't have a public endpoint.
+
+For example, imagine a private VM:
+
+```text
+Internet
+   │
+   X
+   │
+Private VM
+10.0.1.20
+```
+
+The VM doesn't have a public endpoint.
+
+OCI Bastion can provide controlled access to that resource.
+
+For the Bastion functionality to work with the instance:
+
+```text
+Oracle Cloud Agent
+        │
+        ↓
+Bastion Plugin
+        │
+        ↓
+Enabled + Running
+```
+
+### Important
+
+> The Bastion plugin must be **enabled and running** on the instance.
+
+---
+
+# 6. OSMS Plugin
+
+Another example is the **OSMS plugin**.
+
+OSMS refers to OCI's **Operating System Management** capabilities.
+
+It can be used to manage things such as:
+
+* Operating system patches
+* Operating system updates
+* Instance OS management
+
+The relationship is:
+
+```text
+OCI OS Management
+        │
+        ↓
+OSMS Plugin
+        │
+        ↓
+Oracle Cloud Agent
+        │
+        ↓
+Compute Instance
+```
+
+For OS management functionality to work, the **OSMS plugin must be enabled and running**.
+
+---
+
+# 7. Run Command Plugin
+
+Another useful plugin is the **Compute Instance Run Command plugin**.
+
+It allows OCI to execute scripts or commands inside a Compute instance through the **Run Command** feature.
+
+Conceptually:
+
+```text
+OCI Console
+     │
+     │ Run Command
+     ↓
+Oracle Cloud Agent
+     │
+     ↓
+Run Command Plugin
+     │
+     ↓
+Execute script
+inside VM
+```
+
+For example, you could use Run Command to execute an administrative script without manually connecting to the VM.
+
+---
+
+# 8. Performance Metrics
+
+Oracle Cloud Agent can also manage plugins that collect **performance metrics** from the Compute instance.
+
+For example:
+
+```text
+Compute Instance
+      │
+      ↓
+Cloud Agent
+      │
+      ↓
+Metrics Plugin
+      │
+      ↓
+Performance Metrics
+```
+
+These metrics can be useful for monitoring the health and performance of the instance.
+
+Examples of monitored resources can include:
+
+* CPU utilization
+* Memory
+* Network activity
+* Other instance performance information
+
+---
+
+# 9. Enabling and Disabling Plugins
+
+OCI provides the ability to **enable or disable plugins**.
+
+Conceptually:
+
+```text
+Oracle Cloud Agent
+       │
+       ├── Bastion Plugin       → Enabled
+       ├── OSMS Plugin          → Enabled
+       ├── Run Command Plugin   → Disabled
+       └── Metrics Plugin       → Enabled
+```
+
+You don't necessarily need every plugin for every instance.
+
+You can enable the plugins required for the functionality you want to use.
+
+---
+
+# 10. Oracle Cloud Agent vs. Plugins
+
+This distinction is important.
+
+### Oracle Cloud Agent
+
+The **agent** is the software running on the Compute instance that manages the plugins.
+
+### Plugin
+
+A **plugin** provides a specific capability.
+
+Think about it like this:
+
+```text
+              Oracle Cloud Agent
+              = Plugin Manager
+                     │
+       ┌─────────────┼──────────────┐
+       ↓             ↓              ↓
+    Bastion         OSMS        Run Command
+    Plugin         Plugin          Plugin
+       │             │              │
+    Secure        Patching       Execute
+     Access        & Updates      Scripts
+```
+
+So:
+
+> **Agent = manages plugins**
+
+> **Plugin = provides functionality**
+
+---
+
+# 11. Practical Example
+
+Imagine you create an OCI Compute instance using a current platform image.
+
+```text
+Create VM
+   │
+   ↓
+Current Platform Image
+   │
+   ↓
+Oracle Cloud Agent
+   Installed by default
+```
+
+Now you want to use OCI Bastion.
+
+You check:
+
+```text
+Oracle Cloud Agent
+        │
+        ↓
+Bastion Plugin
+```
+
+If the plugin is:
+
+```text
+Installed → Yes
+Enabled   → Yes
+Running   → Yes
+```
+
+then the Bastion functionality can operate with the instance.
+
+If the plugin is disabled:
+
+```text
+Installed → Yes
+Enabled   → No
+Running   → No
+```
+
+the functionality won't work until the plugin is enabled and running.
+
+---
+
+# 12. Common Plugin Examples
+
+| Plugin                      | Purpose                                            |
+| --------------------------- | -------------------------------------------------- |
+| **Bastion**                 | Enables OCI Bastion functionality for the instance |
+| **OSMS**                    | Operating system patch/update management           |
+| **Run Command**             | Execute scripts/commands inside the instance       |
+| **Metrics-related plugins** | Collect instance performance metrics               |
+
+The important thing for the exam is understanding the **purpose and relationship**, rather than memorizing every available plugin.
+
+---
+
+# 13. Oracle Cloud Agent Architecture
+
+Putting everything together:
+
+```text
+                         OCI
+                          │
+            ┌─────────────┼──────────────┐
+            ↓             ↓              ↓
+         Bastion         OSMS        Run Command
+            │             │              │
+            └─────────────┼──────────────┘
+                          ↓
+                 Oracle Cloud Agent
+                          │
+                          ↓
+                  Compute Instance
+```
+
+The agent runs **inside the Compute instance** and manages the plugins that enable OCI management capabilities.
+
+---
+
+# 14. Important Exam Concepts
+
+### Oracle Cloud Agent
+
+> Lightweight process that manages plugins running on OCI Compute instances.
+
+### Current platform images
+
+> Oracle Cloud Agent is installed by default.
+
+### Other supported images
+
+> Oracle Cloud Agent can be manually installed.
+
+### Plugin requirements
+
+To use a plugin:
+
+```text
+Agent installed
+       +
+Plugin enabled
+       +
+Plugin running
+```
+
+### Bastion
+
+> Requires the **Bastion plugin** to be enabled and running.
+
+### OS Management
+
+> Requires the **OSMS plugin** to be enabled and running.
+
+### Run Command
+
+> Uses the **Compute Instance Run Command plugin** to execute scripts/commands inside the instance.
+
+---
+
+# 🧠 Exam Questions
+
+### 1. What is Oracle Cloud Agent?
+
+A lightweight process that manages plugins running on OCI Compute instances.
+
+### 2. Is Oracle Cloud Agent installed by default?
+
+**Yes**, when using current OCI platform images.
+
+### 3. Can you install Oracle Cloud Agent manually?
+
+**Yes**, on supported images where it isn't already installed.
+
+### 4. What three conditions are required for a plugin to work?
+
+1. Oracle Cloud Agent is installed.
+2. The plugin is enabled.
+3. The plugin is running.
+
+### 5. Which plugin is required for OCI Bastion?
+
+**Bastion plugin.**
+
+### 6. Which plugin is required for OS patch and update management?
+
+**OSMS plugin.**
+
+### 7. Which plugin allows scripts to be executed inside a Compute instance?
+
+**Compute Instance Run Command plugin.**
+
+### 8. Can plugins be enabled or disabled?
+
+**Yes.**
+
+---
+
+## 🎯 Final Mental Model
+
+Remember this hierarchy:
+
+```text
+                 OCI Compute
+                      │
+                      ↓
+             Oracle Cloud Agent
+                      │
+          ┌───────────┼───────────┐
+          ↓           ↓           ↓
+      Bastion        OSMS      Run Command
+      Plugin         Plugin       Plugin
+          │           │           │
+          ↓           ↓           ↓
+     Secure       OS Updates   Execute
+      Access                    Scripts
+```
+
+The **Oracle Cloud Agent is the foundation**, while the **plugins provide specific management capabilities**.
+
+> **Agent installed + Plugin enabled + Plugin running = OCI functionality available on the instance.**
+
 # 6. Oracle OS Management Hub
 # 7. OS Management Hub - Workflow
 # 8. OS Management Hub - Components
