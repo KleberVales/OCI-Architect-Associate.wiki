@@ -3,7 +3,7 @@
 
 ## 2.1 Key Rule: Volume Size Can Only Increase
 ## 2.2 Online Resizing
-## 2.3 ## Offline Resizing Options
+## 2.3 Offline Resizing Options
 
 # 3. Block Volume Backups
 # 4. Block Volume Clones
