@@ -1,15 +1,14 @@
-# 1. Module Overview
-# 2. Overview of Block Volume
+# 1. Block Volume
 
-## 2.1 What Is Block Volume?
-## 2.2 OCI Storage Services
-## 2.3 Block Volume Specifications
+## 1.1 What Is Block Volume?
+## 1.2 OCI Storage Services
+## 1.3 Block Volume Specifications
 
-# 3. Volume Attachment Types
+# 2. Volume Attachment Types
 
-# 4. Volume Access Types
+# 3. Volume Access Types
 
-# 5. Boot Volumes
+# 4. Boot Volumes
 
 ## 5.1 What Is a Boot Volume?
 ## 5.2 Boot Volume Performance
@@ -34,9 +33,8 @@
 
 ---
 
-# 1. Module Overview
 
-# 2. Overview of Block Volume
+# 1. Block Volume
 
 OCI offers two block storage options: **Block Volume** and **Local NVMe**. Block Volume provides persistent, durable (99.99% annual durability), and high-performance storage with automatic replication and encryption. It is ideal for persistent storage, expanding instance storage, and scaling. Local NVMe provides extremely low latency and high performance but is non-persistent and not protected by OCI—customers are responsible for data durability. Block Volumes range from 50 GB to 32 TB, with up to 32 volumes per instance, and are always encrypted at rest with AES 256-bit encryption. Local NVMe devices are found on certain instance shapes like BM.DenseIO2.52 and are best for high-performance workloads such as big data and OLTP.
 
@@ -173,7 +171,7 @@ You can use the command `lsblk` to display details about block devices. Dependin
 16. What is the key difference between Block Volume and Local NVMe in terms of data protection?  
     **Answer:** Block Volume is automatically replicated and protected by OCI, while Local NVMe data protection is the customer's responsibility.
 
-# 3. Volume Attachment Types
+# 2. Volume Attachment Types
 
 When attaching a block volume to a VM instance, you can choose between **iSCSI** and **paravirtualized** attachment types. iSCSI uses the guest OS storage stack and network hardware virtualization without hypervisor involvement, making it the better choice for high IOPS workloads. Paravirtualized attachment uses hypervisor APIs for direct access, simplifying configuration but reducing maximum IOPS for larger block volumes due to virtualization overhead. Choose iSCSI when performance is critical, and paravirtualized when simpler configuration is more important.
 
@@ -269,7 +267,7 @@ When you attach a block volume to a VM instance, you have two options for attach
 10. Which attachment type is simpler to configure?  
     **Answer:** Paravirtualized.
 
-# 4. Volume Access Types
+# 3. Volume Access Types
 
 OCI Block Volume service offers three access types: **Read/Write**, **Read/Write Shareable**, and **Read-Only Shareable**. Read/Write is the default and attaches to a single instance. Read/Write Shareable and Read-Only Shareable can attach to up to eight instances. When using Read/Write Shareable, you must configure a clustered file system, such as OCFS2, because OCI does not coordinate concurrent write operations to a shared volume. Choose the access type that matches your workload’s sharing and performance requirements.
 
@@ -369,7 +367,7 @@ The OCI Block Volume service supports three access types:
 
 ---
 
-# 5. Boot Volumes
+# 4. Boot Volumes
 
 Boot volumes in OCI provide remote boot disks for bare metal and virtual machine instances. They are encrypted by default, offer faster performance and lower launch times, and provide higher durability. Both backup and clone operations are supported. After instance creation, you can change the boot volume performance to balanced or higher performance. Default boot volume sizes are 46.6 GB for Linux and 47 GB for Windows, but you can specify any size from 50 GB to 32 TB. When terminating an instance, you can preserve the boot volume and its data. For troubleshooting, you can detach a boot volume and attach it as a block volume to another instance.
 
@@ -464,7 +462,7 @@ This allows you to access and repair the boot volume without booting the origina
 
 ---
 
-# 6. Block Volume Performance
+# 5. Block Volume Performance
 
 OCI Block Volume service offers four performance levels: **Lower Cost**, **Balanced**, **Higher Performance**, and **Ultra High Performance**. Balanced is the default and provides a good balance between performance and cost. Lower Cost is ideal for throughput-intensive workloads but is not available for boot volumes. Higher Performance is for high I/O workloads, while Ultra High Performance is for the most demanding workloads and is only available for block volumes. Each level has specific IOPS, throughput, and VPU cost characteristics. Choose the performance level that best matches your workload requirements.
 
@@ -620,7 +618,7 @@ There are four block volume performance levels:
 
 ---
 
-# 7. Dynamic performance scaling
+# 6. Dynamic performance scaling
 
 Block Volume dynamic performance scaling with autotuning allows OCI to automatically adjust volume performance. There are two types:
 
