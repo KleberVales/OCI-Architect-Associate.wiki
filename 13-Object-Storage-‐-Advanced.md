@@ -282,8 +282,292 @@ There are three versioning statuses: **Disabled**, **Enabled**, and **Suspended*
 
 ## Summary
 Object Versioning is a bucket-level feature that automatically creates versions when objects are uploaded, overwritten, or deleted. It protects against accidental or malicious changes. You can enable it at bucket creation or later, but you cannot disable it—only suspend it. There are three statuses: Disabled, Enabled, and Suspended. Enabled versioning retains previous versions and assigns unique version identifiers. Suspended versioning behaves like Disabled for new operations but retains existing versions. Versioning interacts with re-encryption, lifecycle policies, copy, replication, and retention rules in specific ways. Remember that you are charged for all versions, replication does not replicate previous versions, and you cannot enable versioning on a replication destination bucket or a bucket with active retention rules.
+
 # 4. Retention Rules
+
+
+## Lesson Overview
+This lesson introduces **Retention Rules** in Oracle Cloud Infrastructure (OCI) Object Storage. Retention rules protect your data from accidental or malicious update, overwrite, or deletion. They provide immutable WORM-compliant (Write Once, Read Many) storage options for data in Object Storage and Archive Storage. Retention rules can also be locked to prevent rule modification and data deletion or modification, even by administrators.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Explain what retention rules are and why they are used.
+- Differentiate between time-bound and indefinite retention rules.
+- Describe the purpose and implications of the Retention Rule Lock.
+- Explain how retention duration is applied to individual objects.
+- Identify common use cases for retention rules.
+- Describe how retention rules integrate with other Object Storage features.
+
+---
+
+## What Are Retention Rules?
+Retention rules protect your data from accidental or malicious update, overwrite, or deletion. They also provide immutable WORM-compliant storage options for data stored in Object Storage and Archive Storage.
+
+Key characteristics:
+
+- Configured at the **bucket level**.
+- Can be **locked** to prevent rule modification and data deletion or modification, even by administrators.
+
+---
+
+## Types of Retention Rules
+There are two types of retention rules:
+
+| Type | Description |
+|---|---|
+| Time-Bound | You specify a duration during rule creation. Object modification and deletion are prevented for the duration you specify. |
+| Indefinite | Object modification and deletion are prevented until you delete the rule. |
+
+### Time-Bound Rules
+When you select **Time-Bound**, you must specify:
+
+- **Retention Time Amount**
+- **Retention Time Unit**
+
+You can optionally enable **Retention Rule Lock**.
+
+### Indefinite Rules
+When you select **Indefinite**, you do **not** specify a Retention Time Amount. The rule remains in effect until you delete it.
+
+---
+
+## Retention Rule Lock
+When you select **Time-Bound**, there is an option to enable **Retention Rule Lock**.
+
+Important points:
+
+- Enabling the lock is an **irreversible operation**.
+- Not even a tenancy administrator can delete a locked rule.
+- There is a **mandatory 14-day delay** before a rule is locked.
+- During this delay, you can test, modify, or delete the rule or the rule lock before it is permanently locked.
+- When a retention rule is locked, the rule can only be deleted by **deleting the bucket**.
+
+---
+
+## Retention Duration for Time-Bound Rules
+Even though you create retention rules for a bucket, the duration of a rule is applied to **each object in the bucket individually**. The duration is based on the object's **last modified timestamp**.
+
+### Example
+Suppose you have a bucket named **OCI** with two objects:
+
+| Object | Last Modified |
+|---|---|
+| OCI test | 14 months ago |
+| OCI demo | 3 months ago |
+
+You create a time-bound retention rule with a duration of **1 year**.
+
+What happens?
+
+- **OCI test**: The rule allows modification or deletion because the duration (1 year) is less than the last modified time (14 months).
+- **OCI demo**: The rule prevents modification or deletion for the next **9 months** (1 year − 3 months = 9 months).
+
+---
+
+## Multiple Retention Rules and Precedence
+You can create multiple retention rules for a bucket.
+
+- An **indefinite retention rule** is applied **before** any time-bound rule is considered.
+- In the example above, the rule prevents modification or deletion of **OCI demo** for the next 9 months and allows modification or deletion of **OCI test** because its last modified time exceeds the duration specified in the retention rule.
+
+---
+
+## Use Cases
+Retention rules support several important use cases:
+
+| Use Case | Description | Recommended Rule Type |
+|---|---|---|
+| Regulatory Compliance | Your industry may require you to retain a certain class of data for a defined length of time. | Time-bound (possibly locked) |
+| Data Governance | You may need to protect certain data sets as part of internal business process requirements. The retention period can change, so you may not want to lock the rule. | Time-bound (not locked) |
+| Legal Hold | You may need to preserve certain business data in response to potential or ongoing lawsuits. A legal hold does not have a defined retention period and remains in effect until removed. | Indefinite |
+
+---
+
+## Integration with Other Object Storage Features
+Retention rules interact with other Object Storage features in specific ways:
+
+| Feature | Interaction |
+|---|---|
+| Bucket Re-encryption | Retention rules do **not** block bucket re-encryption using either Oracle-managed or your own Vault Master encryption keys. |
+| Lifecycle Policies | Lifecycle policies can update the storage tier of objects protected by retention rules. However, lifecycle management **cannot remove** objects protected by active retention rules. |
+| Replication | You can create retention rules on a replication **source** bucket. |
+| Versioning | You **cannot** add retention rules to a bucket that has versioning enabled. |
+
+---
+
+## Knowledge Check
+
+1. What do retention rules protect against?  
+   **Answer:** Accidental or malicious update, overwrite, or deletion.
+
+2. At what level are retention rules configured?  
+   **Answer:** Bucket level.
+
+3. What are the two types of retention rules?  
+   **Answer:** Time-bound and indefinite.
+
+4. What must you specify when creating a time-bound retention rule?  
+   **Answer:** Retention Time Amount and Retention Time Unit.
+
+5. What is the purpose of the Retention Rule Lock?  
+   **Answer:** To prevent rule modification and data deletion or modification, even by administrators.
+
+6. Is enabling the Retention Rule Lock reversible?  
+   **Answer:** No, it is an irreversible operation.
+
+7. How long is the mandatory delay before a rule is locked?  
+   **Answer:** 14 days.
+
+8. How is the retention duration applied to objects in a bucket?  
+   **Answer:** Individually, based on each object's last modified timestamp.
+
+9. In the example, which object could be modified or deleted and why?  
+   **Answer:** OCI test, because its last modified time (14 months) exceeded the retention duration (1 year).
+
+10. Which rule type is applied before any time-bound rule?  
+    **Answer:** Indefinite retention rule.
+
+11. What is a common use case for an indefinite retention rule?  
+    **Answer:** Legal hold.
+
+12. Do retention rules block bucket re-encryption?  
+    **Answer:** No.
+
+13. Can lifecycle management remove objects protected by active retention rules?  
+    **Answer:** No.
+
+14. Can you add retention rules to a bucket with versioning enabled?  
+    **Answer:** No.
+
+15. Can you create retention rules on a replication source bucket?  
+    **Answer:** Yes.
+
+---
+
+## Summary
+Retention rules protect data in OCI Object Storage from accidental or malicious modification or deletion. They are configured at the bucket level and come in two types: time-bound and indefinite. Time-bound rules apply a specified duration to each object based on its last modified timestamp. You can optionally lock a time-bound rule, but this is irreversible and includes a mandatory 14-day delay. Indefinite rules remain until deleted and take precedence over time-bound rules. Retention rules support regulatory compliance, data governance, and legal hold use cases. They do not block bucket re-encryption, but they prevent lifecycle management from removing protected objects. You cannot add retention rules to a bucket with versioning enabled, but you can create them on a replication source bucket.
+
 # 5. Object Copy
+
+
+## Lesson Overview
+This lesson introduces **Object Copy** in Oracle Cloud Infrastructure (OCI) Object Storage. Using object copy, you can copy objects to other buckets in the same region or to buckets in other regions. The Object Storage service handles copy requests asynchronously. This lesson covers how object copy works, the four overwrite rules, required parameters, and important limitations.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Explain what Object Copy is and how it works.
+- Describe the asynchronous nature of copy requests.
+- Identify the four overwrite rules and when to use each.
+- List the parameters required to perform a copy operation.
+- State key limitations of Object Copy.
+
+---
+
+## What Is Object Copy?
+Using object copy, you can copy objects to:
+
+- Other buckets in the **same region**.
+- Buckets in **other regions**.
+
+Important characteristics:
+
+- The Object Storage service handles copy requests **asynchronously**.
+- Objects **cannot** be copied directly from **Archive Storage**.
+- The copy operation does **not** automatically create the destination bucket.
+- When an object is copied, the destination object receives a **new ETag value**.
+
+---
+
+## Overwrite Rules
+There are four different overwrite rules you can choose from when performing a copy operation.
+
+| Rule | Description | When to Use |
+|---|---|---|
+| Override destination object | The default option. Can be used for any copy operation. Does not limit the copy operation by ETag value. | When you do not want to limit the copy operation by ETag value. |
+| Do not overwrite any destination object | Prevents overwriting of an existing copy of an object in the destination location, regardless of the destination object's ETag value. | To prevent overwriting an existing object in the destination location. |
+| Override destination object only if it matches the specified ETag | The copy operation only succeeds if the ETag you supply matches the ETag of the **destination** object. | To prevent accidental overwriting of an object in the destination location that does not have the specified ETag. |
+| Copy object only if the source matches the specified ETag | The copy operation is successful only if the ETag you supply matches the ETag of the **source** object. | To ensure that only the specified version of the object is allowed to be copied. |
+
+---
+
+## Parameters Required for Object Copy
+To perform a copy operation, you need to provide:
+
+- **Destination namespace**
+- **Destination region**
+- **Destination bucket**
+- **Destination object name** (optional)
+- **Destination storage tier** (optional)
+
+You also select one of the four overwrite rules based on your requirements.
+
+---
+
+## Key Limitations and Considerations
+Keep the following in mind when using Object Copy:
+
+- Objects cannot be copied directly from **Archive Storage**.
+- The copy operation does **not** automatically create the destination bucket.
+- The destination object receives a **new ETag value**.
+- Copy requests are handled **asynchronously**.
+- You can copy objects to buckets in the same region or different regions.
+
+---
+
+## Knowledge Check
+
+1. What does Object Copy allow you to do?  
+   **Answer:** Copy objects to other buckets in the same region or to buckets in other regions.
+
+2. How does Object Storage handle copy requests?  
+   **Answer:** Asynchronously.
+
+3. Can objects be copied directly from Archive Storage?  
+   **Answer:** No.
+
+4. Does the copy operation automatically create the destination bucket?  
+   **Answer:** No.
+
+5. What happens to the ETag value of the destination object after a copy?  
+   **Answer:** It receives a new ETag value.
+
+6. What is the default overwrite rule?  
+   **Answer:** Override destination object.
+
+7. When would you use the "Do not overwrite any destination object" rule?  
+   **Answer:** To prevent overwriting an existing copy of an object in the destination location, regardless of the destination object's ETag value.
+
+8. What does the "Override destination object only if it matches the specified ETag" rule do?  
+   **Answer:** The copy operation only succeeds if the ETag you supply matches the ETag of the destination object.
+
+9. When would you use the "Override destination object only if it matches the specified ETag" rule?  
+   **Answer:** To prevent accidental overwriting of an object in the destination location that does not have the specified ETag.
+
+10. What does the "Copy object only if the source matches the specified ETag" rule do?  
+    **Answer:** The copy operation succeeds only if the ETag you supply matches the ETag of the source object.
+
+11. What is the benefit of the "Copy object only if the source matches the specified ETag" rule?  
+    **Answer:** It ensures that only the specified version of the object is allowed to be copied.
+
+12. What parameters are required to perform a copy operation?  
+    **Answer:** Destination namespace, destination region, destination bucket, and optionally destination object name and destination storage tier.
+
+13. Can you copy objects to a bucket in a different region?  
+    **Answer:** Yes.
+
+14. Can you copy objects to a bucket in the same region?  
+    **Answer:** Yes.
+
+15. What happens if you do not specify a destination object name?  
+    **Answer:** The object is copied with its original name (implied, though not explicitly stated, this is typical behavior).
+
+---
+
+## Summary
+Object Copy allows you to copy objects to other buckets in the same or different regions. Copy requests are handled asynchronously, and objects cannot be copied directly from Archive Storage. The destination bucket must already exist, and the copied object receives a new ETag. You can choose from four overwrite rules: override destination (default), do not overwrite, override only if destination ETag matches, and copy only if source ETag matches. Required parameters include destination namespace, region, and bucket, with optional object name and storage tier. This feature provides flexibility and control over how objects are copied across your Object Storage environment.
+
 # 6. Object Storage Logging
 # 7. Securing Object Storage
 # 8. Pre-Authenticated Requests
