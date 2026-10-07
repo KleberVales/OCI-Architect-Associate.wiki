@@ -682,4 +682,142 @@ Object Storage Logging allows you to send read and write access events to the OC
 
 # 7. Securing Object Storage
 
+
+## Lesson Overview
+This lesson covers how to secure Object Storage in Oracle Cloud Infrastructure (OCI). It is divided into two parts: initial security tasks and routine security tasks. You will learn about IAM policies, network sources, encryption keys, security zones, key rotation, security audits, object versioning, data integrity verification, and retention rules.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Identify initial security tasks for Object Storage.
+- Explain how to restrict access using IAM policies and network sources.
+- Describe the importance of custom encryption keys and key rotation.
+- Explain how security zones help with compliance.
+- Describe routine security tasks including audits, versioning, and integrity verification.
+- Explain the role of retention rules in securing Object Storage.
+
+---
+
+## Part 1: Initial Security Tasks
+
+### 1. Use IAM Policies
+Use **IAM policies** to grant access to users and resources. This ensures that only authorized users can access your Object Storage resources.
+
+### 2. Restrict Access by IP Address
+Use a **network source** to restrict access to requests that originate from an allowed IP address. This adds an additional layer of security by limiting where requests can come from.
+
+### 3. Prevent Deletion of Buckets and Objects
+Ensure that you are preventing the deletion of buckets and objects. This can be done by limiting permissions and using retention rules.
+
+### 4. Create and Manage Custom Encryption Keys
+Although default encryption keys can be generated automatically when you create certain OCI resources, Oracle recommends that you **create and manage your own custom encryption keys** in the **Vault service**.
+
+### 5. Secure Network Access
+Ensure that you have secured network access to resources.
+
+- Data in transit between customers, clients, and Object Storage public endpoints is encrypted with **TLS 1.2** by default.
+
+### 6. Create a Security Zone
+Use **security zones** to ensure that your resources in Object Storage comply with security best practices. Security zones help enforce policies that prevent actions that could compromise security.
+
+---
+
+## Part 2: Routine Security Tasks
+
+### 1. Rotate Encryption Keys
+Each master encryption key is automatically assigned a **key version**. When you rotate a key, the Vault service generates a **new key version**.
+
+Benefits of periodic key rotation:
+
+- Limits the amount of data encrypted or signed by one key version.
+- If a key is ever compromised, you can rotate the key to reduce the risk to your data.
+
+### 2. Perform Security Audits
+Consider performing a **security audit**. The **Audit service** is provided automatically and records all API calls to OCI resources. This helps you monitor and review activity for security purposes.
+
+### 3. Use Object Versioning
+Consider strategies like **object versioning** to minimize data loss due to:
+
+- Inadvertent deletes by an authorized user.
+- Malicious deletes.
+
+### 4. Limit Delete Permissions
+Ensure that you give **BUCKET_DELETE** and **OBJECT_DELETE** permissions to a **minimum set** of IAM users or groups. This reduces the risk of accidental or malicious deletion.
+
+### 5. Verify Data Integrity
+Ensure the integrity of the data when it is moved or copied to a different location.
+
+- An **MD5 Checksum** is provided for all objects uploaded to Object Storage.
+- Oracle recommends that you verify the offline MD5 Checksum of an object matches the Checksum value returned by the console or the API after the upload operation.
+
+### 6. Configure Retention Rules
+Configure **retention rules** to protect your data from accidental or malicious update, overwrite, or deletion. Retention rules were discussed in a previous lesson.
+
+---
+
+## Summary of Security Tasks
+
+| Task | Description |
+|---|---|
+| IAM Policies | Grant access to users and resources. |
+| Network Source | Restrict access to allowed IP addresses. |
+| Prevent Deletion | Prevent deletion of buckets and objects. |
+| Custom Encryption Keys | Create and manage your own keys in the Vault service. |
+| Secure Network Access | Data in transit encrypted with TLS 1.2 by default. |
+| Security Zone | Ensure resources comply with security best practices. |
+| Key Rotation | Periodically rotate keys to limit data exposure. |
+| Security Audit | Audit service records all API calls. |
+| Object Versioning | Minimize data loss from inadvertent or malicious deletes. |
+| Limit Delete Permissions | Give BUCKET_DELETE and OBJECT_DELETE to minimum users/groups. |
+| Verify Data Integrity | Verify MD5 Checksum after upload. |
+| Retention Rules | Protect data from modification or deletion. |
+
+---
+
+## Knowledge Check
+
+1. What can you use to grant access to users and resources?  
+   **Answer:** IAM policies.
+
+2. What can you use to restrict access to requests from an allowed IP address?  
+   **Answer:** Network source.
+
+3. What does Oracle recommend for encryption keys?  
+   **Answer:** Create and manage your own custom encryption keys in the Vault service.
+
+4. What encryption protocol is used by default for data in transit?  
+   **Answer:** TLS 1.2.
+
+5. What can you create to ensure resources comply with security best practices?  
+   **Answer:** A security zone.
+
+6. What happens when you rotate a master encryption key?  
+   **Answer:** The Vault service generates a new key version.
+
+7. Why should you periodically rotate keys?  
+   **Answer:** To limit the amount of data encrypted or signed by one key version and reduce risk if a key is compromised.
+
+8. What service automatically records all API calls to OCI resources?  
+   **Answer:** The Audit service.
+
+9. What strategy can minimize data loss from inadvertent or malicious deletes?  
+   **Answer:** Object versioning.
+
+10. Which permissions should be given to a minimum set of IAM users or groups?  
+    **Answer:** BUCKET_DELETE and OBJECT_DELETE.
+
+11. What is provided for all objects uploaded to Object Storage to verify integrity?  
+    **Answer:** An MD5 Checksum.
+
+12. What should you verify after an upload operation?  
+    **Answer:** That the offline MD5 Checksum matches the Checksum value returned by the console or API.
+
+13. What should you configure to protect data from accidental or malicious modification or deletion?  
+    **Answer:** Retention rules.
+
+---
+
+## Summary
+Securing Object Storage involves both initial and routine tasks. Initial tasks include using IAM policies, network sources, custom encryption keys, securing network access, and creating security zones. Routine tasks include rotating encryption keys, performing security audits, using object versioning, limiting delete permissions, verifying data integrity with MD5 checksums, and configuring retention rules. By following these practices, you can protect your Object Storage resources from unauthorized access, accidental deletion, and malicious activity.
+
 # 8. Pre-Authenticated Requests
