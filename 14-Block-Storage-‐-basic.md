@@ -10,18 +10,18 @@
 
 # 4. Boot Volumes
 
-## 5.1 What Is a Boot Volume?
-## 5.2 Boot Volume Performance
-## 5.3 Boot Volume Size Options
-## 5.4 Boot Volume Preservation
-## 5.5 Troubleshooting with Boot Volumes
+## 4.1 What Is a Boot Volume?
+## 4.2 Boot Volume Performance
+## 4.3 Boot Volume Size Options
+## 4.4 Boot Volume Preservation
+## 4.5 Troubleshooting with Boot Volumes
 
-# 6. Block Volume Performance
+# 5. Block Volume Performance
 
-## 6.1 Default Performance Configuration
-## 6.2 Four Block Volume Performance Levels
+## 5.1 Default Performance Configuration
+## 5.2 Four Block Volume Performance Levels
 
-# 7. Dynamic performance scaling
+# 6. Dynamic performance scaling
 
 ---
 
