@@ -367,6 +367,139 @@ Important note:
 Block Volume Backups provide point-in-time snapshots of volume data. Backups are encrypted and stored in OCI Object Storage, and they can be restored as new volumes to any availability domain within the same region. You can copy backups between regions for broader disaster recovery. Backups can be initiated manually or through policies. Oracle-defined policies include Bronze, Silver, and Gold, while user-defined policies let you customize schedules and retention. Backup types are incremental and full, with the first incremental backup effectively acting as a full backup. You can back up volumes whether they are attached or detached, and after a resize, the first backup is always a full backup.
 
 # 4. Block Volume Clones
+
+# Lesson: Block Volume Clones
+
+## Lesson Overview
+This lesson discusses **Block Volume Clones** in Oracle Cloud Infrastructure (OCI). Cloning enables you to make a copy of an existing block volume without going through the backup and restore process. You will learn how cloning works, its characteristics, limitations, and use cases.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Explain what a block volume clone is.
+- Describe how cloning differs from the backup and restore process.
+- Identify the scope and location requirements for cloning.
+- Explain clone limits based on source volume state.
+- Describe what can be cloned.
+
+---
+
+## What Is a Block Volume Clone?
+Cloning enables you to make a **copy of an existing block volume** without needing to go through the backup and restore process.
+
+Key characteristics:
+
+- A cloned volume is a **point-in-time, direct disk-to-disk deep copy** of the source volume.
+- All data in the source volume at the time the clone is created is copied to the cloned volume.
+- **Subsequent changes** to the data on the source volume are **not copied** to the clone.
+
+---
+
+## Clone Operation and Availability
+
+| Aspect | Description |
+|---|---|
+| Operation Timing | The clone operation occurs **immediately**. |
+| Usability | You can attach and use the cloned volume as a regular volume as soon as the state changes to **available**. |
+| Background Copy | Volume data is copied in the background. |
+| Copy Duration | Can take up to **30 minutes**, depending on the size of the volume. |
+
+---
+
+## Clone Scope and Location
+You can only create a clone for a volume within the:
+
+- **Same region**
+- **Same Availability Domain**
+- **Same tenant**
+
+The clone is created in the **same Availability Domain** as the original volume.
+
+**Example:** If you have a block volume created in **Availability Domain 81** in the Phoenix region, and you create a clone, the clone is created in the same **Availability Domain 81**.
+
+---
+
+## Clone Limits Based on Source Volume State
+
+| Source Volume State | Clone Limit |
+|---|---|
+| Attached | You can only create **one clone at a time**. You must wait for the first clone operation to complete before creating additional clones. |
+| Detached | You can create up to **10 clones** from the same source volume simultaneously. |
+
+---
+
+## What Can Be Cloned?
+You can create clones of:
+
+- **Volumes**
+- **Volume groups**
+
+---
+
+## Comparison: Clone vs. Backup and Restore
+
+| Feature | Clone | Backup and Restore |
+|---|---|---|
+| Process | Direct disk-to-disk deep copy | Backup to Object Storage, then restore |
+| Speed | Immediate (available quickly) | Requires backup and restore steps |
+| Background Copy | Yes, up to 30 minutes | N/A |
+| Scope | Same region, Availability Domain, and tenant | Can restore to any Availability Domain in the same region; can copy backups across regions |
+| Subsequent Changes | Not copied to clone | Depends on backup type |
+
+---
+
+## Knowledge Check
+
+1. What is a block volume clone?  
+   **Answer:** A copy of an existing block volume created without going through the backup and restore process.
+
+2. What type of copy is a cloned volume?  
+   **Answer:** A point-in-time, direct disk-to-disk deep copy of the source volume.
+
+3. Are subsequent changes to the source volume copied to the clone?  
+   **Answer:** No.
+
+4. When does the clone operation occur?  
+   **Answer:** Immediately.
+
+5. When can you attach and use the cloned volume?  
+   **Answer:** As soon as the state changes to available.
+
+6. How long can the background copy process take?  
+   **Answer:** Up to 30 minutes, depending on the size of the volume.
+
+7. Where can you create a clone?  
+   **Answer:** Within the same region, Availability Domain, and tenant.
+
+8. In the example, if the source volume is in Availability Domain 81, where is the clone created?  
+   **Answer:** In the same Availability Domain 81.
+
+9. If the source volume is attached, how many clones can you create at a time?  
+   **Answer:** Only one clone at a time.
+
+10. If the source volume is detached, how many clones can you create simultaneously?  
+    **Answer:** Up to 10 clones.
+
+11. What can you create clones of?  
+    **Answer:** Volumes and volume groups.
+
+12. What must you wait for before creating additional clones when the source volume is attached?  
+    **Answer:** The first clone operation to complete from the source volume.
+
+13. Does cloning require the backup and restore process?  
+    **Answer:** No.
+
+14. What happens to data in the source volume when the clone is created?  
+    **Answer:** All data in the source volume at the time the clone is created is copied to the cloned volume.
+
+15. Can you create a clone in a different region?  
+    **Answer:** No, the clone must be in the same region.
+
+---
+
+## Summary
+Block Volume Clones provide a fast way to create a copy of an existing block volume without using the backup and restore process. A clone is a point-in-time, direct disk-to-disk deep copy of the source volume. The clone operation occurs immediately, and the volume becomes available quickly, though data is copied in the background and can take up to 30 minutes. Clones must be created within the same region, Availability Domain, and tenant. If the source volume is attached, you can only create one clone at a time; if detached, you can create up to 10 clones simultaneously. You can clone both volumes and volume groups. Remember that subsequent changes to the source volume are not copied to the clone.
+
 # 5. Block Volume Backup vs Clone Operation
 # 6. Block Volume: Cross-Region Replication
 # 7. Volume Groups
