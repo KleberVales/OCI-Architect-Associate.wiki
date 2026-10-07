@@ -38,20 +38,9 @@
 
 # 2. Overview of Block Volume
 
+## What Is Block Volume?
 
-## Lesson Overview
-This lesson provides an overview of **Block Volume** in Oracle Cloud Infrastructure (OCI). It covers the two flavors of block storage—Local NVMe and Block Volume—along with their features, use cases, specifications, and key differences. By the end of this lesson, you will understand when to use each type of block storage.
-
-## Learning Objectives
-By the end of this lesson, you should be able to:
-
-- Differentiate between Local NVMe and Block Volume storage.
-- Describe the durability and performance characteristics of each.
-- Identify typical use cases for Block Volume.
-- List key Block Volume features and specifications.
-- Explain the customer's responsibility for Local NVMe devices.
-
----
+OCI offers two block storage options: **Block Volume** and **Local NVMe**. Block Volume provides persistent, durable (99.99% annual durability), and high-performance storage with automatic replication and encryption. It is ideal for persistent storage, expanding instance storage, and scaling. Local NVMe provides extremely low latency and high performance but is non-persistent and not protected by OCI—customers are responsible for data durability. Block Volumes range from 50 GB to 32 TB, with up to 32 volumes per instance, and are always encrypted at rest with AES 256-bit encryption. Local NVMe devices are found on certain instance shapes like BM.DenseIO2.52 and are best for high-performance workloads such as big data and OLTP.
 
 ## OCI Storage Services Overview
 OCI provides two flavors of block storage:
@@ -66,6 +55,7 @@ OCI provides two flavors of block storage:
 ## Block Volume: Features and Use Cases
 
 ### What Is Block Volume?
+
 Oracle Block Volumes provide **persistent, durable, and high-performance storage** for your data. They let you store data independently and beyond the lifespan of a compute instance. You can create, attach, connect, and move volumes as needed. Once attached and connected to an instance, you can use a volume like a regular hard drive.
 
 ### Typical Use Cases
@@ -95,6 +85,7 @@ Oracle Block Volumes provide **persistent, durable, and high-performance storage
 ## Local NVMe SSD Devices
 
 ### What Are Local NVMe Devices?
+
 Some compute instance shapes, such as **BM.DenseIO2.52**, include locally attached NVMe devices.
 
 ### Characteristics
@@ -108,9 +99,11 @@ Some compute instance shapes, such as **BM.DenseIO2.52**, include locally attach
 | Data Protection | OCI does **not** take images, backups, or use RAID or other methods to protect data on NVMe devices |
 
 ### Customer Responsibility
+
 It is the **customer's responsibility** to protect and manage the durability of data on Local NVMe devices.
 
 ### Viewing Block Devices
+
 You can use the command `lsblk` to display details about block devices. Depending on the compute instance shape, you will see different drives.
 
 **Example:** For the BM.DenseIO2.52 shape, you will see eight drives: NVMe0 to NVMe7.
@@ -182,29 +175,12 @@ You can use the command `lsblk` to display details about block devices. Dependin
 16. What is the key difference between Block Volume and Local NVMe in terms of data protection?  
     **Answer:** Block Volume is automatically replicated and protected by OCI, while Local NVMe data protection is the customer's responsibility.
 
----
-
-## Summary
-OCI offers two block storage options: **Block Volume** and **Local NVMe**. Block Volume provides persistent, durable (99.99% annual durability), and high-performance storage with automatic replication and encryption. It is ideal for persistent storage, expanding instance storage, and scaling. Local NVMe provides extremely low latency and high performance but is non-persistent and not protected by OCI—customers are responsible for data durability. Block Volumes range from 50 GB to 32 TB, with up to 32 volumes per instance, and are always encrypted at rest with AES 256-bit encryption. Local NVMe devices are found on certain instance shapes like BM.DenseIO2.52 and are best for high-performance workloads such as big data and OLTP.
-
 # 3. Volume Attachment Types
 
-
-## Lesson Overview
-This lesson discusses the two attachment types available when you attach a **block volume** to a **VM instance** in Oracle Cloud Infrastructure (OCI): **iSCSI** and **paravirtualized**. You will learn how each attachment type works, their differences, and which one to choose based on performance requirements.
-
-## Learning Objectives
-By the end of this lesson, you should be able to:
-
-- Identify the two block volume attachment types for VM instances.
-- Explain how iSCSI attachment works.
-- Explain how paravirtualized attachment works.
-- Compare the performance and configuration characteristics of each.
-- Choose the appropriate attachment type based on workload needs.
-
----
-
 ## Block Volume Attachment Types
+
+When attaching a block volume to a VM instance, you can choose between **iSCSI** and **paravirtualized** attachment types. iSCSI uses the guest OS storage stack and network hardware virtualization without hypervisor involvement, making it the better choice for high IOPS workloads. Paravirtualized attachment uses hypervisor APIs for direct access, simplifying configuration but reducing maximum IOPS for larger block volumes due to virtualization overhead. Choose iSCSI when performance is critical, and paravirtualized when simpler configuration is more important.
+
 When you attach a block volume to a VM instance, you have two options for attachment type:
 
 1. **iSCSI**
@@ -215,10 +191,12 @@ When you attach a block volume to a VM instance, you have two options for attach
 ## iSCSI Attachment
 
 ### How It Works
+
 - iSCSI block storage attachment utilizes the **internal storage stack in the guest operating system** and **network hardware virtualization** to access block volumes.
 - The **hypervisor is not involved** in the iSCSI attachment process.
 
 ### Key Characteristics
+
 - Uses the guest OS storage stack.
 - Uses network hardware virtualization.
 - Hypervisor is not part of the data path.
@@ -229,11 +207,13 @@ When you attach a block volume to a VM instance, you have two options for attach
 ## Paravirtualized Attachment
 
 ### How It Works
+
 - Paravirtualization is a **light virtualization technique**.
 - The VM or guest operating system utilizes **hypervisor APIs** to access remote storage directly as if it were a local device.
 - This is **more efficient than full virtualization**.
 
 ### Key Characteristics
+
 - Simplifies block storage configuration.
 - Removes the extra commands needed before accessing a volume.
 - Due to virtualization overhead, it **reduces maximum IOPS performance** for larger block volumes compared to iSCSI attachments.
@@ -291,29 +271,12 @@ When you attach a block volume to a VM instance, you have two options for attach
 10. Which attachment type is simpler to configure?  
     **Answer:** Paravirtualized.
 
----
-
-## Summary
-When attaching a block volume to a VM instance, you can choose between **iSCSI** and **paravirtualized** attachment types. iSCSI uses the guest OS storage stack and network hardware virtualization without hypervisor involvement, making it the better choice for high IOPS workloads. Paravirtualized attachment uses hypervisor APIs for direct access, simplifying configuration but reducing maximum IOPS for larger block volumes due to virtualization overhead. Choose iSCSI when performance is critical, and paravirtualized when simpler configuration is more important.
-
 # 4. Volume Access Types
 
-
-## Lesson Overview
-This lesson discusses the volume access types available in the OCI Block Volume service. OCI allows multiple instances to connect to the same block volume, and the access type you choose determines whether the volume is read/write, shareable, or read-only. This lesson covers the three access types, their use cases, and important configuration requirements.
-
-## Learning Objectives
-By the end of this lesson, you should be able to:
-
-- Identify the three block volume access types.
-- Explain the difference between read/write, read/write shareable, and read-only shareable.
-- Describe when a clustered file system is required.
-- State the maximum number of instances for shareable access types.
-- Explain why the Block Volume service does not coordinate concurrent write operations.
-
----
-
 ## Volume Access Types
+
+OCI Block Volume service offers three access types: **Read/Write**, **Read/Write Shareable**, and **Read-Only Shareable**. Read/Write is the default and attaches to a single instance. Read/Write Shareable and Read-Only Shareable can attach to up to eight instances. When using Read/Write Shareable, you must configure a clustered file system, such as OCFS2, because OCI does not coordinate concurrent write operations to a shared volume. Choose the access type that matches your workload’s sharing and performance requirements.
+
 The OCI Block Volume service supports three access types:
 
 1. Read/Write
@@ -408,27 +371,12 @@ The OCI Block Volume service supports three access types:
 
 ---
 
-## Summary
-OCI Block Volume service offers three access types: **Read/Write**, **Read/Write Shareable**, and **Read-Only Shareable**. Read/Write is the default and attaches to a single instance. Read/Write Shareable and Read-Only Shareable can attach to up to eight instances. When using Read/Write Shareable, you must configure a clustered file system, such as OCFS2, because OCI does not coordinate concurrent write operations to a shared volume. Choose the access type that matches your workload’s sharing and performance requirements.
-
 # 5. Boot Volumes
 
-
-## Lesson Overview
-This lesson introduces **Boot Volumes** in Oracle Cloud Infrastructure (OCI). Boot volumes provide remote boot disks for bare metal and virtual machine instances. They are encrypted by default, offer faster performance and lower launch times, and provide higher durability. This lesson covers boot volume features, size options, performance changes, and troubleshooting use cases.
-
-## Learning Objectives
-By the end of this lesson, you should be able to:
-
-- Explain what a boot volume is and its key features.
-- Describe the default and customizable boot volume sizes for Linux and Windows.
-- Explain how to change boot volume performance after instance creation.
-- Describe what happens to the boot volume when an instance is terminated.
-- Explain how to use a boot volume for troubleshooting.
-
----
-
 ## What Is a Boot Volume?
+
+Boot volumes in OCI provide remote boot disks for bare metal and virtual machine instances. They are encrypted by default, offer faster performance and lower launch times, and provide higher durability. Both backup and clone operations are supported. After instance creation, you can change the boot volume performance to balanced or higher performance. Default boot volume sizes are 46.6 GB for Linux and 47 GB for Windows, but you can specify any size from 50 GB to 32 TB. When terminating an instance, you can preserve the boot volume and its data. For troubleshooting, you can detach a boot volume and attach it as a block volume to another instance.
+
 Boot volumes provide **remote boot disks** for your bare metal and virtual machine instances.
 
 Key features:
@@ -518,27 +466,12 @@ This allows you to access and repair the boot volume without booting the origina
 
 ---
 
-## Summary
-Boot volumes in OCI provide remote boot disks for bare metal and virtual machine instances. They are encrypted by default, offer faster performance and lower launch times, and provide higher durability. Both backup and clone operations are supported. After instance creation, you can change the boot volume performance to balanced or higher performance. Default boot volume sizes are 46.6 GB for Linux and 47 GB for Windows, but you can specify any size from 50 GB to 32 TB. When terminating an instance, you can preserve the boot volume and its data. For troubleshooting, you can detach a boot volume and attach it as a block volume to another instance.
-
 # 6. Block Volume Performance
 
-
-## Lesson Overview
-This lesson discusses **Block Volume Performance** in Oracle Cloud Infrastructure (OCI). The Block Volume service uses NVMe-based storage infrastructure designed for consistency and offers flexible, elastic performance. You will learn about the four performance levels, their characteristics, and how to choose the right one for your workload.
-
-## Learning Objectives
-By the end of this lesson, you should be able to:
-
-- Explain how block volume performance is configured and controlled.
-- Identify the four block volume performance levels.
-- Describe the IOPS, throughput, and cost characteristics of each performance level.
-- Determine which performance levels are available for block volumes and boot volumes.
-- Choose the appropriate performance level based on workload requirements.
-
----
+OCI Block Volume service offers four performance levels: **Lower Cost**, **Balanced**, **Higher Performance**, and **Ultra High Performance**. Balanced is the default and provides a good balance between performance and cost. Lower Cost is ideal for throughput-intensive workloads but is not available for boot volumes. Higher Performance is for high I/O workloads, while Ultra High Performance is for the most demanding workloads and is only available for block volumes. Each level has specific IOPS, throughput, and VPU cost characteristics. Choose the performance level that best matches your workload requirements.
 
 ## Default Performance Configuration
+
 When you create a volume:
 
 - By default, it is configured for **Balanced** performance level.
@@ -689,27 +622,17 @@ There are four block volume performance levels:
 
 ---
 
-## Summary
-OCI Block Volume service offers four performance levels: **Lower Cost**, **Balanced**, **Higher Performance**, and **Ultra High Performance**. Balanced is the default and provides a good balance between performance and cost. Lower Cost is ideal for throughput-intensive workloads but is not available for boot volumes. Higher Performance is for high I/O workloads, while Ultra High Performance is for the most demanding workloads and is only available for block volumes. Each level has specific IOPS, throughput, and VPU cost characteristics. Choose the performance level that best matches your workload requirements.
-
 # 7. Dynamic performance scaling
 
+Block Volume dynamic performance scaling with autotuning allows OCI to automatically adjust volume performance. There are two types:
 
-## Lesson Overview
-This lesson covers **Block Volume dynamic performance scaling with autotuning** in Oracle Cloud Infrastructure (OCI). This feature enables you to configure volumes so that the service automatically adjusts the performance level to optimize performance. You will learn about the two types of autotuning: performance-based and detached-volume.
+- **Performance-Based Autotuning**: Adjusts performance between default and maximum VPU levels based on monitored metrics such as throttled operations, guaranteed VPUs, IOPS, and throughput. Default VPUs cannot be 0 or 120, and maximum must be at least 10 VPUs higher than default.
+- **Detached-Volume Autotuning**: Adjusts performance to Lower Cost (0 VPUs per GB) when the volume is detached and returns to the previous setting when reattached.
 
-## Learning Objectives
-By the end of this lesson, you should be able to:
-
-- Explain what dynamic performance scaling with autotuning is.
-- Differentiate between performance-based autotuning and detached-volume autotuning.
-- Describe how to configure each autotuning type.
-- Identify the metrics Block Volume uses to determine performance adjustments.
-- Explain the behavior when autotuning is turned off.
-
----
+If both are enabled, performance-based autotuning takes over when the volume is reattached. When performance-based autotuning is turned off, the volume reverts to the default VPUs per GB setting. This feature helps optimize performance and cost based on actual workload demands and volume attachment state.
 
 ## What Is Dynamic Performance Scaling with Autotuning?
+
 Block Volume provides **dynamic performance scaling with autotuning**. This feature enables you to configure your volumes so that the service can **adjust the performance level automatically** to optimize performance.
 
 There are two types of dynamic performance scaling with autotuning:
@@ -825,14 +748,3 @@ If performance-based dynamic scaling with autotuning is also enabled, it will ta
 
 15. Which autotuning type requires no additional configuration?  
     **Answer:** Detached-volume autotuning.
-
----
-
-## Summary
-Block Volume dynamic performance scaling with autotuning allows OCI to automatically adjust volume performance. There are two types:
-
-- **Performance-Based Autotuning**: Adjusts performance between default and maximum VPU levels based on monitored metrics such as throttled operations, guaranteed VPUs, IOPS, and throughput. Default VPUs cannot be 0 or 120, and maximum must be at least 10 VPUs higher than default.
-- **Detached-Volume Autotuning**: Adjusts performance to Lower Cost (0 VPUs per GB) when the volume is detached and returns to the previous setting when reattached.
-
-If both are enabled, performance-based autotuning takes over when the volume is reattached. When performance-based autotuning is turned off, the volume reverts to the default VPUs per GB setting. This feature helps optimize performance and cost based on actual workload demands and volume attachment state.
-
