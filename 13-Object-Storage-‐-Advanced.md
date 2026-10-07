@@ -569,5 +569,117 @@ Keep the following in mind when using Object Copy:
 Object Copy allows you to copy objects to other buckets in the same or different regions. Copy requests are handled asynchronously, and objects cannot be copied directly from Archive Storage. The destination bucket must already exist, and the copied object receives a new ETag. You can choose from four overwrite rules: override destination (default), do not overwrite, override only if destination ETag matches, and copy only if source ETag matches. Required parameters include destination namespace, region, and bucket, with optional object name and storage tier. This feature provides flexibility and control over how objects are copied across your Object Storage environment.
 
 # 6. Object Storage Logging
+
+
+## Lesson Overview
+This lesson introduces **Object Storage Logging** in Oracle Cloud Infrastructure (OCI). You can configure Object Storage to send read access and write access events to the OCI Logging service. This lesson covers what service logs are, how logging works at the bucket level, the two log categories, and how to enable logging.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Explain what Object Storage Logging is.
+- Describe the format and integration of service logs.
+- Differentiate between read access and write access log categories.
+- Identify the request action values for each log category.
+- Explain how to enable logging at the bucket level.
+
+---
+
+## What Is Object Storage Logging?
+You can configure Object Storage to send **read access** and **write access** events to the **OCI Logging service**.
+
+Key points:
+
+- **Service logs** are logs emitted by OCI services, such as Object Storage.
+- Service logs are based on the open source **Fluentd** format.
+- The Logging service integrates with **OCI Logging Analytics Service**, which can help you enrich and visualize log data.
+
+---
+
+## Logging at the Bucket Level
+Logging is enabled at the **bucket level**.
+
+There are two log categories:
+
+| Log Category | Description | Request Action Values |
+|---|---|---|
+| Read Access Events | Logs read access events. | GET, LIST, HEAD |
+| Write Access Events | Logs write access events. | PUT, POST, DELETE |
+
+---
+
+## How to Enable Logging
+You can enable service logs in two ways:
+
+### Option 1: From the Bucket
+1. Go to the bucket.
+2. Under **Resources**, select **Logs**.
+3. Enable both **read** and **write** access events.
+
+### Option 2: From Observability and Management
+1. Go to the **Observability and Management** section.
+2. Enable the service log.
+
+When you enable these logs, you must specify:
+
+- A **log group**
+- A **log name**
+
+---
+
+## Key Reminders
+- Logging is enabled at the **bucket level**.
+- There are **two log categories**: one for read access events and one for write access events.
+- Read access events include request actions: **GET, LIST, HEAD**.
+- Write access events include request actions: **PUT, POST, DELETE**.
+- Service logs are based on the **Fluentd** format.
+- The Logging service integrates with **OCI Logging Analytics Service** for enrichment and visualization.
+
+---
+
+## Knowledge Check
+
+1. What can you configure Object Storage to send to the OCI Logging service?  
+   **Answer:** Read access and write access events.
+
+2. What are service logs?  
+   **Answer:** Logs emitted by OCI services, such as Object Storage.
+
+3. What format are service logs based on?  
+   **Answer:** Open source Fluentd format.
+
+4. Which OCI service can help you enrich and visualize log data?  
+   **Answer:** OCI Logging Analytics Service.
+
+5. At what level is logging enabled?  
+   **Answer:** Bucket level.
+
+6. What request action values are included in read access logs?  
+   **Answer:** GET, LIST, HEAD.
+
+7. What request action values are included in write access logs?  
+   **Answer:** PUT, POST, DELETE.
+
+8. How many log categories are there for Object Storage?  
+   **Answer:** Two.
+
+9. What are the two log categories?  
+   **Answer:** Read access events and write access events.
+
+10. Where can you enable logs from the bucket?  
+    **Answer:** Under Resources, select Logs.
+
+11. Where else can you enable service logs?  
+    **Answer:** From the Observability and Management section.
+
+12. What must you specify when enabling logs?  
+    **Answer:** A log group and a log name.
+
+---
+
+## Summary
+Object Storage Logging allows you to send read and write access events to the OCI Logging service. Logging is enabled at the bucket level, and there are two log categories: read access events (GET, LIST, HEAD) and write access events (PUT, POST, DELETE). Service logs are based on the Fluentd format and integrate with OCI Logging Analytics Service for enrichment and visualization. You can enable logging from the bucket's Resources section or from the Observability and Management section, specifying a log group and log name.
+
 # 7. Securing Object Storage
+
 # 8. Pre-Authenticated Requests
