@@ -22,21 +22,9 @@
 
 ---
 
-# 1. Module Overview
-# 2. Resizing a Volume
+# 1. Resizing a Volume
 
-
-## Lesson Overview
-This lesson discusses how to **resize a block volume** in Oracle Cloud Infrastructure (OCI). You will learn about online resizing, offline resizing options, key rules, and important considerations for expanding volume size.
-
-## Learning Objectives
-By the end of this lesson, you should be able to:
-
-- Explain what online resizing is and how it works.
-- Describe the rules and limitations of volume resizing.
-- Identify the steps required after resizing a volume.
-- Describe offline options for increasing volume size.
-- Explain the impact of resizing on backups and cross-region replication.
+Resizing a block volume in OCI allows you to increase storage capacity, but you cannot decrease it. **Online resizing** is the preferred method, allowing you to expand a volume without detaching it from an instance. If cross-region replication is enabled, you must disable it before resizing and re-enable it afterward. After resizing, you must extend the partition, and if the volume is attached, you must also run rescan commands. **Offline options** include expanding a detached volume, restoring from a backup to a larger volume, or cloning to a new, larger volume. Remember that the first backup after a resize is a full backup, and the key rule is that volume size can only increase.
 
 ---
 
@@ -167,11 +155,6 @@ There are three offline options to increase volume size:
 
 15. What is the maximum size a volume can be increased to?  
     **Answer:** 32 TB.
-
----
-
-## Summary
-Resizing a block volume in OCI allows you to increase storage capacity, but you cannot decrease it. **Online resizing** is the preferred method, allowing you to expand a volume without detaching it from an instance. If cross-region replication is enabled, you must disable it before resizing and re-enable it afterward. After resizing, you must extend the partition, and if the volume is attached, you must also run rescan commands. **Offline options** include expanding a detached volume, restoring from a backup to a larger volume, or cloning to a new, larger volume. Remember that the first backup after a resize is a full backup, and the key rule is that volume size can only increase.
 
 # 3. Block Volume Backups
 
