@@ -155,7 +155,7 @@ There are three offline options to increase volume size:
 15. What is the maximum size a volume can be increased to?  
     **Answer:** 32 TB.
 
-# 3. Block Volume Backups
+# 2. Block Volume Backups
 
 
 ## Lesson Overview
@@ -263,99 +263,13 @@ Important note:
 
 - If the first backup on a volume is created as **incremental**, it is **effectively a full backup**.
 
----
-
-## Knowledge Check
-
-1. What is a Block Volume backup?  
-   **Answer:** A point-in-time snapshot of the data on a Block Volume.
-
-2. Are backups encrypted?  
-   **Answer:** Yes.
-
-3. Where are backups stored?  
-   **Answer:** In OCI Object Storage.
-
-4. Where can backups be restored?  
-   **Answer:** As new volumes to any availability domain within the same region.
-
-5. What disaster recovery benefit do backups provide?  
-   **Answer:** Disaster recovery within the same region.
-
-6. What is automatically included when a volume backup is created?  
-   **Answer:** The source volume stacks.
-
-7. Can you copy block volume backups between regions?  
-   **Answer:** Yes.
-
-8. Why would you copy backups between regions?  
-   **Answer:** To rebuild applications and data in the destination region if a region-wide disaster occurs in the source region.
-
-9. What is the first backup on a resized volume?  
-   **Answer:** A full backup.
-
-10. Can you back up a volume when it is attached to an instance?  
-    **Answer:** Yes.
-
-11. Can you back up a volume when it is detached?  
-    **Answer:** Yes.
-
-12. What are the two ways to initiate a backup?  
-    **Answer:** Manual backup and policy-based backup.
-
-13. What is a manual backup?  
-    **Answer:** An on-demand, one-off backup where you specify incremental or full.
-
-14. What is a policy-based backup?  
-    **Answer:** A backup defined by a set backup schedule.
-
-15. What are the two kinds of backup policies?  
-    **Answer:** Oracle-defined and user-defined.
-
-16. Can you modify Oracle-defined backup policies?  
-    **Answer:** No.
-
-17. What are the three Oracle-defined backup policies?  
-    **Answer:** Bronze, Silver, and Gold.
-
-18. What does the Bronze policy include?  
-    **Answer:** Monthly incremental backups on the first day of the month retained for 12 months, and a yearly incremental backup during the first part of January retained for 5 years.
-
-19. What does the Silver policy add to Bronze?  
-    **Answer:** Weekly incremental backups on Sunday retained for weeks.
-
-20. What does the Gold policy add to Silver and Bronze?  
-    **Answer:** Daily incremental backups retained for seven days, plus weekly, monthly, and yearly backups.
-
-21. What are the two parts of a user-defined backup policy?  
-    **Answer:** The backup policy itself and one or more schedules.
-
-22. What do schedules define?  
-    **Answer:** Backup frequency (daily, weekly, monthly, yearly) and retention period (days, weeks, months, years).
-
-23. What can you enable using user-defined policies?  
-    **Answer:** Scheduled cross-region automated backups.
-
-24. What are the two volume backup types?  
-    **Answer:** Incremental and full.
-
-25. What does an incremental backup include?  
-    **Answer:** Only the changes since the last backup.
-
-26. What does a full backup include?  
-    **Answer:** All changes since the volume was created.
-
-27. If the first backup on a volume is incremental, what is it effectively?  
-    **Answer:** A full backup.
 
 ---
 
 ## Summary
 Block Volume Backups provide point-in-time snapshots of volume data. Backups are encrypted and stored in OCI Object Storage, and they can be restored as new volumes to any availability domain within the same region. You can copy backups between regions for broader disaster recovery. Backups can be initiated manually or through policies. Oracle-defined policies include Bronze, Silver, and Gold, while user-defined policies let you customize schedules and retention. Backup types are incremental and full, with the first incremental backup effectively acting as a full backup. You can back up volumes whether they are attached or detached, and after a resize, the first backup is always a full backup.
 
-# 4. Block Volume Clones
-
-# Lesson: Block Volume Clones
+# 3. Block Volume Clones
 
 ## Lesson Overview
 This lesson discusses **Block Volume Clones** in Oracle Cloud Infrastructure (OCI). Cloning enables you to make a copy of an existing block volume without going through the backup and restore process. You will learn how cloning works, its characteristics, limitations, and use cases.
@@ -487,7 +401,7 @@ You can create clones of:
 ## Summary
 Block Volume Clones provide a fast way to create a copy of an existing block volume without using the backup and restore process. A clone is a point-in-time, direct disk-to-disk deep copy of the source volume. The clone operation occurs immediately, and the volume becomes available quickly, though data is copied in the background and can take up to 30 minutes. Clones must be created within the same region, Availability Domain, and tenant. If the source volume is attached, you can only create one clone at a time; if detached, you can create up to 10 clones simultaneously. You can clone both volumes and volume groups. Remember that subsequent changes to the source volume are not copied to the clone.
 
-# 5. Block Volume Backup vs Clone Operation
+# 4. Block Volume Backup vs Clone Operation
 
 Block Volume Backups and Clones both provide point-in-time copies, but they serve different needs. Backups are slower, stored in Object Storage, can restore multiple volumes, and support retention policies—making them ideal for business continuity and compliance. Clones are faster, stored as Block Volumes, create a single copy with no expiration, and are best for rapidly duplicating environments for testing. Both can be applied to volume groups. Choose the method that matches your speed, cost, retention, and use-case requirements.
 
@@ -590,7 +504,7 @@ Block Volume Backups and Clones both provide point-in-time copies, but they serv
     **Answer:** A single copy.
 
 
-# 6. Block Volume: Cross-Region Replication
+# 5. Block Volume: Cross-Region Replication
 
 Cross-region replication provides ongoing asynchronous replication of boot and block volumes to other regions. It is complementary to backup, not a replacement. Replication starts with an initial sync, then continues continuously without downtime. You cannot resize a volume while replication is enabled, and replication is not supported for volumes using customer-managed vault encryption keys. You can create a new volume by activating a replica. Costs include replica storage in the destination region and network costs, with the replica billed at the lower cost block storage price. Use cases include disaster recovery, migration, and business expansion. To enable replication, ensure you are subscribed to the target region, then edit the volume and select the destination region, availability domain, and replica name.
 
@@ -753,7 +667,7 @@ Steps to enable:
     **Answer:** Destination region, applicable availability domain, and a name for the volume replica.
 
 
-# 7. Volume Groups
+# 6. Volume Groups
 
 Volume groups in OCI allow you to group multiple volumes—both boot and block volumes—into a single logical unit. You can create point-in-time, crash-consistent backups and clones of the entire group. A volume group can contain up to 32 volumes with a maximum combined size of 128 TB. Each volume can only belong to one volume group. Deleting a volume group does not delete its volumes, and you must remove a volume from a group before deleting it. Volume groups simplify backing up multi-tier enterprise applications and support scheduled, policy-based backups with full group restore capability. Best of all, volume groups are available at no additional charge.
 
@@ -875,7 +789,7 @@ Volume groups are available at **no additional charge**.
 15. In the enterprise application example, what tiers were mentioned?  
     **Answer:** Web tier, application tier, and database tier.
 
-# 8. Block Volume: Cross Availability Domain Replication
+# 7. Block Volume: Cross Availability Domain Replication
 
 
 Cross availability domain replication allows you to replicate block volumes, boot volumes, and volume groups to another availability domain within the same region. Key points to remember:
