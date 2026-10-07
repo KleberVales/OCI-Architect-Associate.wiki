@@ -1,16 +1,15 @@
-# 1. Module Overview
-# 2. Resizing a Volume
+# 1. Resizing a Volume
 
-## 2.1 Key Rule: Volume Size Can Only Increase
-## 2.2 Online Resizing
-## 2.3 Offline Resizing Options
+## 1.1 Key Rule: Volume Size Can Only Increase
+## 1.2 Online Resizing
+## 1.3 Offline Resizing Options
 
-# 3. Block Volume Backups
-# 4. Block Volume Clones
-# 5. Block Volume Backup vs Clone Operation
-# 6. Block Volume: Cross-Region Replication
-# 7. Volume Groups
-# 8. Block Volume: Cross Availability Domain Replication
+# 2. Block Volume Backups
+# 3. Block Volume Clones
+# 4. Block Volume Backup vs Clone Operation
+# 5. Block Volume: Cross-Region Replication
+# 6. Volume Groups
+# 7. Block Volume: Cross Availability Domain Replication
 
 ---
 
