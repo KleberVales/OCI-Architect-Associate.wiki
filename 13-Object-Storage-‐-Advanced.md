@@ -821,3 +821,130 @@ Configure **retention rules** to protect your data from accidental or malicious 
 Securing Object Storage involves both initial and routine tasks. Initial tasks include using IAM policies, network sources, custom encryption keys, securing network access, and creating security zones. Routine tasks include rotating encryption keys, performing security audits, using object versioning, limiting delete permissions, verifying data integrity with MD5 checksums, and configuring retention rules. By following these practices, you can protect your Object Storage resources from unauthorized access, accidental deletion, and malicious activity.
 
 # 8. Pre-Authenticated Requests
+
+# Lesson: Pre-Authenticated Requests
+
+## Lesson Overview
+This lesson introduces **Pre-Authenticated Requests (PARs)** in Oracle Cloud Infrastructure (OCI) Object Storage. A pre-authenticated request allows users to access a bucket or an object without having their own credentials. This lesson covers what PARs are, how they work, their key characteristics, access types, and important limitations.
+
+## Learning Objectives
+By the end of this lesson, you should be able to:
+
+- Explain what a Pre-Authenticated Request is and why it is useful.
+- Describe how a PAR URL works.
+- Identify the key characteristics of PARs.
+- Differentiate the access types available for PARs.
+- Explain important limitations and considerations.
+
+---
+
+## What Is a Pre-Authenticated Request?
+It is not a best practice to make a bucket public. Using a **Pre-Authenticated Request**, you can let users access a bucket or an object **without having their own credentials**.
+
+### Example Use Case
+You can create a request that lets a business partner access quarterly financial reports in a bucket without owning API keys.
+
+### How It Works
+When you create a pre-authenticated request:
+
+- A **unique URL** is generated.
+- Anyone you provide the URL to can access the Object Storage resources identified in the pre-authenticated request using standard SDK tools.
+
+---
+
+## Key Characteristics of Pre-Authenticated Requests
+
+| Characteristic | Description |
+|---|---|
+| Expiration Date | Required, but has no limits. You can set it as far out in the future as you want. |
+| Editing | You cannot edit a pre-authenticated request. |
+| Changing Access | If you want to change user access options or enable object listing, you must create a new pre-authenticated request. |
+| Creator Dependency | If the creator of a pre-authenticated request is deleted or loses the required permissions after creating the request, the request will not work. |
+| Permission Dependency | Users continue to have access to the bucket or object as long as the creator of the request has permissions to access those resources. |
+
+---
+
+## Access Types
+You can create a pre-authenticated request that grants:
+
+| Access Type | Description |
+|---|---|
+| Read | Allows read access to the specified resources. |
+| Write | Allows write access to the specified resources. |
+| Read and Write | Allows both read and write access to the specified resources. |
+
+---
+
+## Resource Scope
+When creating a PAR, you can select:
+
+- A **bucket**, which means all the objects in the bucket.
+- A **specific object** in the bucket.
+- **All objects in the bucket that have a specified prefix**.
+
+---
+
+## Important Limitations
+Keep the following limitations in mind:
+
+- Pre-authenticated requests **cannot** be used to **delete buckets or objects**.
+- You **cannot edit** a pre-authenticated request after creation.
+- If the creator loses permissions or is deleted, the request **stops working**.
+- To change access options or enable object listing, you must **create a new** pre-authenticated request.
+
+---
+
+## Knowledge Check
+
+1. What is a Pre-Authenticated Request?  
+   **Answer:** A feature that allows users to access a bucket or object without having their own credentials.
+
+2. Why would you use a Pre-Authenticated Request?  
+   **Answer:** To let users access Object Storage resources without owning API keys or credentials, without making the bucket public.
+
+3. What is generated when you create a pre-authenticated request?  
+   **Answer:** A unique URL.
+
+4. How can users access the resources identified in a PAR?  
+   **Answer:** Using the unique URL with standard SDK tools.
+
+5. Is an expiration date required for a PAR?  
+   **Answer:** Yes.
+
+6. Are there limits on how far in the future the expiration date can be set?  
+   **Answer:** No limits.
+
+7. Can you edit a pre-authenticated request after creation?  
+   **Answer:** No.
+
+8. What must you do if you want to change user access options or enable object listing?  
+   **Answer:** Create a new pre-authenticated request.
+
+9. What happens if the creator of a PAR is deleted or loses required permissions?  
+   **Answer:** The request will not work.
+
+10. How long do users continue to have access to the bucket or object?  
+    **Answer:** As long as the creator of the request has permissions to access those resources.
+
+11. What access types can a PAR grant?  
+    **Answer:** Read, write, or read and write.
+
+12. What resource scopes can a PAR target?  
+    **Answer:** A bucket (all objects), a specific object, or all objects with a specified prefix.
+
+13. Can pre-authenticated requests be used to delete buckets or objects?  
+    **Answer:** No.
+
+---
+
+## Summary
+Pre-Authenticated Requests provide a way to grant access to Object Storage resources without requiring users to have their own credentials. When you create a PAR, a unique URL is generated that anyone with the URL can use to access the specified resources. Key points to remember:
+
+- Expiration date is required but has no limits.
+- PARs cannot be edited; you must create a new one to change access options.
+- If the creator loses permissions or is deleted, the request stops working.
+- You can grant read, write, or read and write access.
+- You can target a bucket, a specific object, or objects with a specified prefix.
+- PARs cannot be used to delete buckets or objects.
+
+This feature is useful for sharing resources with business partners or external users without compromising security by making buckets public.
