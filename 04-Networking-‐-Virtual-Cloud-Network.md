@@ -152,7 +152,7 @@ This lesson explains how to convert decimal numbers (octets) to binary using pow
 
 <img width="1210" height="718" alt="Screenshot from 2026-09-24 13-51-07" src="https://github.com/user-attachments/assets/c42a891e-c0ce-4652-b408-3aac4900f636" />
 
-# 2. CIDR Blocks/Prefixes - part 2
+# CIDR Blocks/Prefixes - part 2
 
 This video lesson is a **revision** of the content studied on **CIDR Block Prefixes**, reinforcing the main concepts and briefly introducing the concept of **subnetting** and **subnet masks**.
 
