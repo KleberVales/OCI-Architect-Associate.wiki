@@ -298,4 +298,224 @@ If you move a **secondary private IP** from VNIC 1 to VNIC 2:
 
 # 3. BYOIP
 
+
+
+**Bring Your Own IP (BYOIP)** allows customers to migrate their own public IPv4 CIDR blocks or IPv6 prefixes from their on-premises environment to Oracle Cloud Infrastructure. This is particularly valuable when applications have hard-coded IP addresses or architectural dependencies on specific IPs, enabling smooth migration and solution continuity. The process involves requesting an import, receiving a verification token from Oracle, adding that token to your Regional Internet Registry (RIR) records, creating a Route Origin Authorization (ROA) with Oracle's BGP ASN, and waiting for Oracle to validate ownership. Once validated, the IP addresses are provisioned to your compartment, where you can manage them through IP pools and advertise them to the internet.
+
+---
+
+## Lesson Definition
+
+**Bring Your Own IP (BYOIP)** is an OCI service that enables customers to import their own public IPv4 CIDR blocks or IPv6 prefixes into Oracle Cloud Infrastructure. Oracle validates ownership of these addresses through a supported Regional Internet Registry (RIR) before provisioning them to the customer's compartment. This service provides solution continuity for migrations, supports IP reputation, and allows customers to maintain control over their public IP address space.
+
+---
+
+## Learning Objectives
+
+By the end of this lesson, you will be able to:
+- Define Bring Your Own IP (BYOIP) and its purpose.
+- Explain why organizations use BYOIP for cloud migration.
+- Describe the BYOIP import process step by step.
+- Identify the role of Regional Internet Registry (RIR) and Route Origin Authorization (ROA).
+- Understand the limits for IPv4 CIDR blocks and IPv6 prefixes.
+- Recognize the benefits of using BYOIP.
+
+---
+
+## 1. What Is Bring Your Own IP (BYOIP)?
+
+When you use a public IP address in OCI, it is typically owned by Oracle. However, some organizations have their own public IP addresses that they want to use in the cloud.
+
+**BYOIP** allows you to:
+- Bring your own IPv4 CIDR block or IPv6 prefix to OCI.
+- Use those IP addresses with your OCI resources.
+- Maintain IP address continuity during migration.
+
+### Why Use BYOIP?
+- **Hard-coded IP addresses:** Applications may have IP addresses hard-coded in devices or configurations.
+- **Smooth migration:** Enables seamless migration to OCI without changing IP addresses.
+- **Solution continuity:** Ensures that existing architectures and dependencies remain intact.
+
+---
+
+## 2. Prerequisites and Limits
+
+### Ownership Validation
+- You must be the **owner** of the IPv4 CIDR block or IPv6 prefix.
+- Ownership must be registered with a **supported Regional Internet Registry (RIR)** .
+- Oracle validates your ownership before importing the addresses.
+
+### Limits
+
+| Address Type | Minimum | Maximum |
+|---|---|---|
+| **IPv4 CIDR Block** | /24 | /8 |
+| **IPv6 Prefix** | /48 or larger | — |
+
+---
+
+## 3. BYOIP Process Overview
+
+The BYOIP import process involves several steps:
+
+### Step 1: Request to Import
+- You request to import a public IPv4 CIDR block or IPv6 prefix that you own into OCI.
+
+### Step 2: Receive Verification Token
+- Oracle issues a **verification token**.
+- You must add this token to the information about your IP addresses kept by your **Regional Internet Registry (RIR)** .
+- This step can take up to **one day**.
+
+### Step 3: Create Route Origin Authorization (ROA)
+- Create a **ROA** with your RIR.
+- Provide Oracle's **BGP ASN** for the commercial cloud.
+- The ROA allows Oracle to advertise the BYOIP CIDR block.
+
+### Step 4: Request Oracle to Finish Import
+- Request that Oracle complete the import process.
+- This workflow can take up to **10 business days**.
+- Oracle communicates with the RIR to verify ownership.
+
+### Step 5: Provisioning
+- Oracle provisions the BYOIP addresses to your **compartment** within your tenancy.
+- The IPv4 CIDR block or IPv6 prefix is now yours to manage.
+
+### Step 6: Advertise to Internet
+- You can advertise the CIDR block or prefix to the internet.
+
+---
+
+## 4. Key Concepts
+
+### Regional Internet Registry (RIR)
+- An organization that manages the allocation and registration of IP addresses.
+- Your IP addresses must be registered with a supported RIR.
+- Oracle validates ownership through the RIR.
+
+### Route Origin Authorization (ROA)
+- A cryptographic signed statement that authorizes an ASN to advertise a specific IP prefix.
+- You provide Oracle's BGP ASN to the RIR as part of the ROA.
+- The ROA allows Oracle to advertise your BYOIP CIDR block.
+
+---
+
+## 5. Managing BYOIP Addresses
+
+After the import process is complete:
+- The BYOIP addresses are provisioned to your **compartment**.
+- You can manage IPv4 addresses through **IP pools**.
+- IP pools allow you to:
+  - Summarize groups of IPv4 addresses.
+  - Create resources for deployment, such as load balancers.
+
+> **Note:** IP pools are specifically for IPv4 addresses.
+
+---
+
+## 6. Benefits of BYOIP
+
+| Benefit | Description |
+|---|---|
+| **Smooth Migration** | Enables migration to OCI without changing hard-coded IP addresses. |
+| **Solution Continuity** | Maintains architectural dependencies on specific IP addresses. |
+| **IP Reputation** | Some internet services rely on contiguous IP address space. |
+| **IP Pool Management** | Allows summarization of IPv4 addresses into pools for resource deployment. |
+| **Load Balancer Support** | BYOIP addresses can be used with load balancers and other resources. |
+
+---
+
+
 # 4. Public IP Pools
+
+## Paragraph Summary
+
+**Public IP Pools** are sets of IPv4 CIDR blocks allocated to a tenancy, created from Bring Your Own IP (BYOIP) address space. These pools are exclusively available for your tenancy and provide a centralized way to manage your public IP addresses. Once you import your addresses and create a public IP pool, you have two options: create reserved public IPs from the pool and attach them to resources like NAT gateways, load balancers, or compute instances, or enable direct launch from the pool where resources are launched with an IP directly allocated from the pool. Public IP pools currently support IPv4 CIDR blocks, with a minimum size of /28 and a maximum size of /24.
+
+---
+
+## Lesson Definition
+
+A **Public IP Pool** is a collection of IPv4 CIDR blocks allocated to a tenancy, derived from Bring Your Own IP (BYOIP) address space. It is exclusively available for use within that tenancy and allows you to create reserved public IPs or directly allocate public IPs to resources during launch.
+
+---
+
+## 1. What Is a Public IP Pool?
+
+A **Public IP Pool** is a set of IPv4 CIDR blocks allocated to a tenancy.
+
+### Key Characteristics
+- Created from your **Bring Your Own IP (BYOIP)** CIDR block.
+- Can be the **entire BYOIP CIDR block** or **part of it**.
+- **Exclusively available** for your tenancy — no other tenancy can use it.
+- Currently supports **IPv4 CIDR blocks only**.
+- IPv6 addresses do **not** use the IP pools functionality.
+
+### Prerequisites
+Before creating a Public IP Pool:
+1. You must **import your addresses** using the BYOIP process.
+2. After import, you can create a Public IP Pool from your BYOIP CIDR block.
+
+---
+
+## 2. Using Public IP Pools
+
+Once you have a Public IP Pool, you have two options for using the IP addresses:
+
+### Option 1: Create Reserved Public IPs
+- Create a **reserved public IP** from the pool.
+- Attach the reserved IP to resources such as:
+  - **NAT Gateway**
+  - **Load Balancer**
+  - **Compute Instances**
+- This provides flexibility to reassign the IP as needed.
+
+### Option 2: Direct Launch from Pool
+- **Launch resources directly** with an IP allocated from the pool.
+- No need to create a reserved IP first.
+- The IP is **directly allocated** from the Public IP Pool during resource creation.
+
+### Comparison
+
+| Method | Description | Use Case |
+|---|---|---|
+| **Create Reserved IP** | Reserve an IP from the pool, then attach to a resource | When you need flexibility to reassign IPs |
+| **Direct Launch from Pool** | Launch a resource with an IP directly from the pool | When you want immediate allocation without reservation |
+
+---
+
+## 3. Limits and Quotas
+
+When creating a Public IP Pool:
+
+| Parameter | Value |
+|---|---|
+| **Number of CIDR Ranges** | Zero or more |
+| **Minimum Size Range** | /28 |
+| **Maximum Size Range** | /24 |
+
+> **Note:** The pool can have zero CIDR ranges initially, and you can add ranges later.
+
+---
+
+## 4. Benefits of Public IP Pools
+
+| Benefit | Description |
+|---|---|
+| **Exclusive Access** | Available only for your tenancy. |
+| **Centralized Management** | Manage all your BYOIP addresses in one place. |
+| **Flexibility** | Choose between reserving IPs or direct allocation. |
+| **Resource Integration** | Works with NAT gateways, load balancers, and compute instances. |
+| **IP Reputation** | Maintain consistent IP addresses for your resources. |
+
+---
+
+## 5. Workflow Summary
+
+1. **Import your IP addresses** using the BYOIP process.
+2. **Create a Public IP Pool** from your BYOIP CIDR block.
+   - Use the entire CIDR block or part of it.
+3. **Choose how to use the pool:**
+   - **Option A:** Create a reserved public IP and attach it to a resource.
+   - **Option B:** Launch a resource directly from the pool.
+4. **Manage your IPs** through the Public IP Pool.
+
