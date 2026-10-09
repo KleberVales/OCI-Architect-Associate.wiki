@@ -31,9 +31,6 @@
 ### 4. Subnet-Level Configurations
 ### 5. Subnet Types Regarding Access
 
-
-
-
 # 5. Route Tables
 # 6. Internet Gateway
 # 7. NAT Gateway
@@ -584,6 +581,62 @@ When creating a subnet, you specify:
 
 # 6. Route Tables 
 
+## Introduction
+
+In this lesson, we will explore the concept of **Route Tables** within a Virtual Cloud Network (VCN). We will cover what they are, the different types available, and how they function to direct traffic flow within and outside your network.
+
+---
+
+## What is a Route Table?
+
+A route table is a set of rules that determines how traffic flows inside a VCN and how traffic originating from the VCN flows to external destinations. Essentially, it defines the path for data packets to reach their destination.
+
+## Types of Route Tables
+
+There are two primary types of route tables in a VCN:
+
+### 1. Default Route Table
+- **Creation:** This is automatically created when you create a VCN.
+- **Implicit Rules:** The default route table contains an **implicit local route**.
+    - *What this means:* All subnets within the VCN are associated with this table by default.
+    - *Function:* This rule allows all subnets and instances within the VCN to communicate with each other without requiring any additional configuration.
+    - *Note:* While the table may appear empty in the interface, this local route exists behind the scenes to facilitate internal communication.
+
+### 2. Custom Route Table
+- **Creation:** This is a user-created route table.
+- **Implicit Rules:** Like the default table, a custom route table also includes the implicit local route for internal VCN communication.
+- **Purpose:** Custom route tables are used to influence the routing of specific subnets.
+    - *Example:* If you have both **Public** and **Private** subnets in your VCN, they likely require different routing rules. A single route table cannot handle both scenarios efficiently, so you create custom tables to associate with specific subnets (e.g., a custom table for the public subnet).
+
+## Anatomy of a Route Rule
+A route table consists of two main columns that define a route rule:
+
+1.  **Destination CIDR Block:** This defines the IP range of the traffic's destination.
+2.  **Target (Next Hop):** This defines where the traffic should be sent to reach that destination.
+
+### Example Scenario
+Imagine an instance in a subnet that wants to communicate with the Internet.
+
+- **Destination:** The Internet is the destination. In CIDR notation, this is represented as `0.0.0.0/0`.
+- **Target:** The traffic needs to pass through an **Internet Gateway**.
+- **The Rule:** To enable this, you create a rule where the Destination is `0.0.0.0/0` and the Target is the Internet Gateway.
+
+## Types of Targets (Next Hops)
+While the Internet Gateway is a common target, route tables can direct traffic to various other targets, including:
+
+- **Service Gateway:** For accessing Oracle services without going over the internet.
+- **NAT Gateway:** For allowing private subnets to access the internet for updates without being exposed.
+- **Dynamic Routing Gateway (DRG):** For connecting to on-premises networks or other VCNs.
+- **Local Peering Gateway (LPG):** For connecting to another VCN in the same region.
+- **Private IP:** For routing traffic to a specific private IP address (e.g., a firewall appliance).
+
+## Summary
+- **Route Tables** determine traffic flow.
+- **Default Route Tables** are created automatically with a VCN.
+- **Custom Route Tables** are created by users for specific routing needs.
+- Both table types include an **implicit local route** for internal communication.
+- Route rules consist of a **Destination CIDR** and a **Target (Next Hop)**.
+
 <img width="1184" height="703" alt="Screenshot from 2026-09-24 15-32-44" src="https://github.com/user-attachments/assets/16050a46-c901-42b8-804e-cde0234f1270" />
 
 <img width="1184" height="703" alt="Screenshot from 2026-09-24 15-33-18" src="https://github.com/user-attachments/assets/e74e46ea-2535-4a42-89df-0377bc20fdd7" />
@@ -596,7 +649,199 @@ When creating a subnet, you specify:
 
 <img width="1184" height="703" alt="Screenshot from 2026-09-24 15-35-16" src="https://github.com/user-attachments/assets/bc3f96bd-eb19-4009-b9a2-7d6a2219391a" />
 
+# Route Table part 2
+
+
+
+## 1. Route Table Basics
+A **route table** defines the path for a destination. It determines how traffic flows, especially when traffic is leaving the VCN. Traffic **inside** the VCN is handled by the **local route**, so internal communication does not require additional route rules.
+
+A route table is always associated with a **subnet**. The association rules are important:
+
+- **One subnet can be associated with only one route table.**
+- **One route table can be associated with multiple subnets.**
+
+For example:
+- The **default route table** can be associated with multiple subnets (e.g., Subnet A, Subnet B, Subnet C).
+- You cannot associate a single subnet with two different route tables at the same time.
+
+This means:
+- ✅ One route table → many subnets
+- ❌ One subnet → many route tables
+
+---
+
+## 2. Local Routing Inside the VCN
+Inside a VCN, instances in different subnets can communicate with each other because of the **VCN local route**. This local route is implicit and enables internal communication without any extra configuration.
+
+Key point:
+- Local traffic is automatically handled by the local route.
+- Route tables mainly influence traffic leaving the VCN or going to specific external destinations.
+
+---
+
+## 3. Rule Priority: Most Specific Rule Wins
+When multiple route rules overlap, the **most specific rule wins**.
+
+### Example 1: Specific vs. Generic
+Compare these two CIDR blocks:
+
+- `0.0.0.0/0` — generic, matches all internet traffic.
+- A specific IP range — more specific.
+
+The specific range is considered the **most specific** and will be chosen.
+
+### Example 2: Internet Gateway vs. Service Gateway
+Imagine a VCN with a subnet and two possible destinations:
+
+| Destination CIDR | Target |
+|---|---|
+| `0.0.0.0/0` | Internet Gateway |
+| Object Storage CIDR | Service Gateway |
+
+Object Storage is part of the Oracle Services Network and has its own IP range. Because `0.0.0.0/0` also matches Object Storage traffic, both rules could apply. However, the Object Storage CIDR is **more specific**, so traffic to Object Storage goes through the **Service Gateway**, not the Internet Gateway.
+
+> **Critical rule:** Most specific route wins in case of overlapping rules.
+
+### What if no rule matches?
+If traffic does not match any route in the route table, the traffic is **dropped**.
+
+---
+
+## 4. Default vs. Custom Route Tables
+There are two types of route tables:
+
+### Default Route Table
+- Automatically created when you create a VCN.
+- Contains an **implicit local route**.
+- In the console, the number of rules may show **0**, but the local route still exists behind the scenes.
+- Can be associated with multiple subnets.
+
+### Custom Route Table
+- Created by you whenever needed.
+- Also contains the implicit local route.
+- Used to influence routing for specific subnets, such as separating public and private subnet behavior.
+
+Each rule in a route table has:
+1. **Destination CIDR block**
+2. **Route target** (next hop)
+
+---
+
+## 5. Example: Public and Private Subnets
+Consider a VCN with:
+- A **public subnet**
+- A **private subnet**
+
+### Private Subnet Route Table
+Private instances may need to download patches from the internet or access Oracle services.
+
+| Destination | Target |
+|---|---|
+| `0.0.0.0/0` | NAT Gateway |
+| Object Storage CIDR | Service Gateway |
+
+- Internet-bound traffic uses the **NAT Gateway**.
+- Object Storage traffic uses the **Service Gateway** because it is more specific.
+
+### Public Subnet Route Table
+Public instances may need direct internet access.
+
+| Destination | Target |
+|---|---|
+| `0.0.0.0/0` | Internet Gateway |
+
+- Internet-bound traffic uses the **Internet Gateway**.
+
+If Object Storage is also required from the public subnet, a more specific Service Gateway rule can be added.
+
+---
+
+## 6. Supported Route Target Types
+The following target types are valid for a route rule:
+
+| Target Type | Typical Use Case |
+|---|---|
+| **Internet Gateway** | Public subnets that need direct internet access. |
+| **NAT Gateway** | Private subnets that need to download from the internet. This is unidirectional, not bidirectional. |
+| **Service Gateway** | Private access to Oracle services such as Object Storage. |
+| **Local Peering Gateway** | Access to another VCN in the same region after peering. |
+| **Dynamic Routing Gateway** | Communication between an on-premises network and your VCN. |
+| **Private IP** | Route traffic to a specific instance in the VCN. |
+
+---
+
 # 7. Internet Gateway
+
+
+
+## 1. What Is an Internet Gateway?
+An **Internet Gateway (IGW)** is a VCN component that enables direct connectivity between a VCN and the internet. It is a **managed service**, meaning Oracle Cloud Infrastructure handles scaling, high availability, and fault tolerance automatically.
+
+Key characteristics:
+- Supports **bidirectional communication** (ingress and egress).
+- Enables instances in a VCN to communicate with the internet.
+- Allows internet hosts to initiate communication with instances in the VCN.
+- Only **one Internet Gateway per VCN** is required — and you cannot create multiple IGWs for a single VCN.
+
+---
+
+## 2. Ingress vs. Egress Traffic
+An Internet Gateway supports both directions of traffic:
+
+| Direction | Description | Example |
+|---|---|---|
+| **Ingress** | Traffic entering the VCN from the internet. | An external user connects to a web server in your VCN. |
+| **Egress** | Traffic leaving the VCN to the internet. | A VM in your VCN downloads updates from the internet. |
+
+Because it supports both, the IGW enables full bidirectional communication.
+
+---
+
+## 3. Conditions for Internet Access
+For an instance to send traffic to the internet through an Internet Gateway, **three conditions must be met**:
+
+1. **The instance must be in a public subnet.**
+2. **The instance must have a public IP address.**
+3. **The subnet’s route table must have a valid route entry pointing to the Internet Gateway.**
+
+> **Note:** Only one Internet Gateway is needed per VCN. It is associated at the VCN level and used by subnets via route tables.
+
+---
+
+## 4. Route Table Configuration Example
+Consider a public subnet with a VM that needs to access the internet.
+
+| Destination CIDR | Target |
+|---|---|
+| `0.0.0.0/0` | Internet Gateway |
+
+- **Destination:** `0.0.0.0/0` represents all internet traffic.
+- **Target:** The Internet Gateway.
+
+This route entry allows the VM in the public subnet to send traffic to the internet. The IGW then handles both outbound (egress) and inbound (ingress) traffic.
+
+---
+
+## 5. Important Reminder: Security Rules
+Routing alone is not enough. Even if:
+- The VM has a public IP,
+- The VM is in a public subnet,
+- The route table points to the Internet Gateway,
+
+you still need to **open the required ports** using **Security Lists** or **Network Security Groups (NSGs)**. These security rules control which traffic is allowed to reach or leave the instance. Without them, communication will fail.
+
+> **Key takeaway:** Routing determines the path; security rules determine whether traffic is permitted.
+
+---
+
+## 6. Summary
+- An **Internet Gateway** provides direct internet connectivity for a VCN.
+- It supports both **ingress** and **egress** traffic.
+- It is a **managed service** with built-in high availability.
+- **One IGW per VCN** is sufficient and is the maximum allowed.
+- To use an IGW, an instance must be in a **public subnet**, have a **public IP**, and be associated with a **route table** that points to the IGW.
+- **Security rules** (Security Lists or NSGs) must also allow the traffic.
 
 <img width="1184" height="703" alt="Screenshot from 2026-09-24 15-36-44" src="https://github.com/user-attachments/assets/2ae99cd6-731a-46a0-903c-6eacb4a648d1" />
 
