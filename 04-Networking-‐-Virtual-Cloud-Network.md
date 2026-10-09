@@ -1003,7 +1003,7 @@ Service Gateway is a **regional service**. It enables access to supported Oracle
 - Service Gateway is **regional** and provides access to supported services in the same region.
 - Route table entry example: Services CIDR Label → Service Gateway.
 
-# 10. Public Subnet
+# 9. Public Subnet
 
 # Lesson: Public Subnet in Oracle Cloud Infrastructure
 
@@ -1097,7 +1097,7 @@ This configuration allows the VM in the public subnet to communicate with the in
   4. Security rules (Security Lists or NSGs) allowing the traffic.
 - Public IP addresses are assigned to the **VNIC** of the instance, not the subnet.
 
-# 12. VCN Security
+# 10. Private Subnet
 
 
 A **Private Subnet** is a subnet within a VCN that **prohibits public IP addresses** for instances deployed inside it. Instances in a private subnet can only have **private IP addresses**. To enable outbound internet access, a **NAT Gateway** is used. To communicate with an on-premises environment, a **Dynamic Routing Gateway (DRG)** is used.
@@ -1202,9 +1202,125 @@ This setup allows private instances to:
 
 ---
 
-# 13. Network Security Groups
+# 11. VCN Security
 
-# VCN Security Part 2
 
-# 14. Security Lists
+**VCN Security** refers to the set of strategies, constructs, and policies used to control and protect network traffic within a Virtual Cloud Network. It includes the use of public and private subnets, Security Lists, Network Security Groups (NSGs), firewall rules, IAM policies, and Security Zones to ensure that resources are protected and comply with Oracle security principles and best practices.
+
+---
+
+## Learning Objectives
+By the end of this lesson, you will be able to:
+- Identify the different strategies for securing a VCN.
+- Explain the purpose of Security Lists and Network Security Groups (NSGs).
+- Distinguish between Security Lists and NSGs using an analogy.
+- Understand the association limits for Security Lists and NSGs.
+- Describe the role of IAM policies and Security Zones in VCN security.
+
+---
+
+## 1. Strategies for VCN Security
+There are multiple ways to control and secure a Virtual Cloud Network:
+
+| Strategy | Description |
+|---|---|
+| **Public and Private Subnets** | Designate subnets as private to restrict public IP addresses. |
+| **Security Lists** | A virtual firewall associated with a subnet. |
+| **Network Security Groups (NSGs)** | A virtual firewall associated with a VNIC. |
+| **Firewall Rules on Instance** | Configure firewall rules directly on the instance. |
+| **IAM Policies** | Control who can set up VCNs, subnets, security lists, and NSGs. |
+| **Security Zones** | Ensure networking resources comply with Oracle security principles and best practices. |
+
+---
+
+## 2. Security Lists and Network Security Groups (NSGs)
+In OCI, there are two main constructs for controlling traffic:
+
+### Security List
+- Associated with a **subnet**.
+- Acts as a **virtual firewall** for the subnet.
+- Applies to all instances within the subnet.
+
+### Network Security Group (NSG)
+- Associated with a **VNIC** (Virtual Network Interface Card).
+- Acts as a **virtual firewall** for specific instances.
+- Provides more granular control than Security Lists.
+
+You may choose to use:
+- Security Lists alone
+- NSGs alone
+- Both together
+
+---
+
+## 3. Layman Analogy: Housing Society
+To understand the difference between Security Lists and NSGs, consider a **Housing Society**:
+
+- **Housing Society** = Subnet
+- **Individual Houses** = Virtual Machine Instances
+- **Main Gate Guard** = Security List
+- **Dedicated Guard at Each House** = Network Security Group
+
+### How It Works
+1. A person (traffic) must first pass through the **main gate** (Security List) to enter the society (subnet).
+2. Then, to enter a specific house (instance), the person must be allowed by the **dedicated guard** (NSG).
+
+This means:
+- **Security List** controls traffic at the subnet level.
+- **NSG** controls traffic at the instance (VNIC) level.
+
+---
+
+## 4. Association Limits
+There are limits to how many Security Lists and NSGs can be associated:
+
+| Resource | Maximum Associations |
+|---|---|
+| **Subnet** | Up to **5 Security Lists** |
+| **VNIC** | Up to **5 Network Security Groups (NSGs)** |
+
+---
+
+## 5. Default Security List
+Just as a VCN automatically creates a **default route table**, it also creates a **default security list** when the VCN is created. This default security list provides initial security rules for the VCN.
+
+---
+
+## 6. IAM Policies
+IAM (Identity and Access Management) policies control:
+- Who can set up VCNs and subnets.
+- Who can configure Security Lists and NSGs.
+- Who can manage other networking resources.
+
+This adds an additional layer of security by restricting administrative access.
+
+---
+
+## 7. Security Zones
+A **Security Zone** is a construct that ensures networking resources comply with Oracle security principles and best practices.
+
+Key characteristics:
+- Always associated with a **compartment**.
+- Does **not** permit the use of public IP addresses.
+- Allows only **private subnets**.
+
+Security Zones help enforce strict security policies across your cloud resources.
+
+---
+
+## 8. Summary
+- **VCN Security** involves multiple strategies: subnets, Security Lists, NSGs, firewall rules, IAM policies, and Security Zones.
+- **Security Lists** are associated with subnets and act as the main gate guard.
+- **Network Security Groups (NSGs)** are associated with VNICs and act as dedicated guards for instances.
+- Up to **5 Security Lists** can be associated with a subnet.
+- Up to **5 NSGs** can be associated with a VNIC.
+- A **default security list** is created automatically with each VCN.
+- **IAM policies** control administrative access.
+- **Security Zones** enforce Oracle security best practices and prohibit public IP addresses.
+
+---
+
+# 12. Network Security Groups
+
+# 13. Security Lists
 
