@@ -17,7 +17,11 @@
 # 1. IP Management 
 
 
-**IP Management** in OCI covers the allocation, assignment, and use of **private IP addresses** and **public IP addresses** for cloud resources. It explains how private IPs enable internal, peered, and on-premises communication, how IPs are assigned to VNICs, and the difference between **ephemeral** and **reserved** public IPs.
+Private IP addresses serve several important purposes in OCI. They are used for communication within the same VCN, allowing instances in different subnets to communicate with each other. They also enable communication between peered VCNs, whether in the same region or different regions. Additionally, private IP addresses facilitate on-premises communication through Site-to-Site VPN or FastConnect connections.
+
+A VNIC can have one primary private IP address and up to 32 secondary private IPs, giving a total of 33 private IPv4 addresses per VNIC.
+
+Public IP addresses, on the other hand, are reachable from the internet. OCI offers two types of public IPs. Ephemeral public IPs are temporary and tied to the instance's lifetime, meaning they are released when the instance is terminated. Reserved public IPs are persistent and can be reassigned to other resources even after the original instance is terminated. It is important to note that ephemeral public IPs can only be assigned to a primary private IP, while reserved public IPs can be assigned to either a primary or secondary private IP.
 
 ---
 
@@ -111,28 +115,12 @@ There are two types:
 
 ---
 
-## 5. Summary
-- **Private IP addresses** are used for:
-  - Communication within the same VCN.
-  - Peered VCN communication.
-  - On-premises communication via VPN or FastConnect.
-- A VNIC can have:
-  - **1 primary private IP**
-  - **32 secondary private IPs**
-  - **Total: 33 private IPv4 addresses**
-- **Public IP addresses** are reachable from the internet.
-- OCI offers two types of public IPs:
-  - **Ephemeral** — temporary, tied to instance lifetime.
-  - **Reserved** — persistent, can be reassigned.
-- Ephemeral public IPs can only be assigned to a **primary private IP**.
-- Reserved public IPs can be assigned to a **primary or secondary private IP**.
-
----
-
 # IP Manage - part 2
 
 
-**IP Management Overview** covers how private and public IP addresses are assigned and managed for OCI resources. Every instance has at least one **primary private IP address**, and each VNIC can have **one primary private IP plus up to 32 secondary private IPs**. Public IP addresses are reachable from the internet and are always assigned to a private IP object on a resource. Public IPs can be either **ephemeral** or **reserved**, and their reachability depends on proper routing, an Internet Gateway, and correctly configured security rules.
+Every instance in OCI has at least one primary private IP address. Each VNIC supports one primary private IP and up to 32 secondary private IPs, and if a secondary VNIC is added, it also receives its own primary private IP plus up to 32 secondary private IPs. Public IP addresses are assigned to private IP objects, and they become reachable from the internet only when an Internet Gateway exists in the VCN, the subnet’s route table points to that Internet Gateway, and the relevant Security Lists allow the traffic. Public IPs can be either ephemeral or reserved. Importantly, public IP usage is free, even for reserved public IPs that are not currently associated with any resource.
+
+
 
 ---
 
@@ -214,25 +202,18 @@ There are two types of public IP addresses in OCI:
 - There is **no charge** for using public IP addresses.
 - Even a **reserved public IP** that is **unassociated** with any resource is **not charged**.
 
----
-
-## 5. Summary
-- Every instance has at least one **primary private IP**.
-- Each VNIC supports **1 primary private IP** and up to **32 secondary private IPs**.
-- A secondary VNIC also gets its own primary private IP and up to 32 secondary private IPs.
-- Public IPs are assigned to private IP objects and are reachable from the internet if:
-  - An Internet Gateway exists.
-  - The route table points to the Internet Gateway.
-  - Security Lists allow the traffic.
-- Public IPs can be **ephemeral** or **reserved**.
-- Public IP usage is **free**, including unassociated reserved IPs.
 
 ---
 
 # 2. Reserved Public IP
 
+A **Reserved Public IP Address** is a persistent public IP that exists beyond the lifetime of an instance. Unlike ephemeral public IPs, which are temporary and tied to the instance's lifecycle, reserved public IPs remain available even after the instance is terminated. This persistence provides greater control and flexibility in managing public IP addresses within Oracle Cloud Infrastructure.
 
-A **Reserved Public IP Address** is a **persistent** public IP address that exists beyond the lifetime of an instance. Unlike ephemeral public IPs, reserved public IPs are not automatically deleted when an instance is terminated. They can be unassigned and reassigned to other resources, providing flexibility and reducing security risks.
+Reserved public IPs are created one at a time, and there is a limit of **50 reserved public IP addresses per region**. The scope of a reserved public IP is regional, meaning it can be assigned to a private IP in any Availability Domain within the region. This regional availability ensures that the IP can be used flexibly across different resources and locations within the same region.
+
+One of the key characteristics of a reserved public IP is that it is **never automatically deleted**. It exists until you explicitly delete it, giving you full control over its lifecycle. Additionally, reserved public IPs are reassignable — they can be unassigned from one resource and reassigned to another whenever needed. When a private IP moves between VNICs, the associated reserved public IP moves along with it, ensuring continuity and consistency.
+
+Overall, reserved public IPs provide flexibility by allowing you to maintain consistent public IP addresses while changing underlying resources. This reduces security risks and simplifies IP management, making reserved public IPs an essential tool for managing public connectivity in OCI.
 
 ---
 
@@ -311,16 +292,7 @@ If you move a **secondary private IP** from VNIC 1 to VNIC 2:
 - **Reduced security risk:** Allows you to maintain consistent public IPs while changing underlying resources.
 - **Regional availability:** Can be used across Availability Domains within a region.
 
----
 
-## 7. Summary
-- **Reserved public IP** is a persistent public IP that exists beyond instance lifetime.
-- Created **one at a time**; limit of **50 per region**.
-- **Regional scope:** Can be assigned to any Availability Domain in the region.
-- **Not automatically deleted:** Exists until you delete it.
-- **Reassignable:** Can be moved between resources and VNICs.
-- When a private IP moves between VNICs, the **reserved public IP moves with it**.
-- Provides flexibility and reduces security risk.
 
 ---
 
