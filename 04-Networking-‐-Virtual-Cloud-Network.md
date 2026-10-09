@@ -1322,5 +1322,384 @@ Security Zones help enforce strict security policies across your cloud resources
 
 # 12. Network Security Groups
 
+
+A **Network Security Group (NSG)** is a virtual firewall that consists of a collection of **ingress and egress security rules**. It is associated with the **VNIC** of a compute instance or other supported resources (such as load balancers, mount targets, and API gateways). NSGs provide granular, instance-level traffic control and support both **stateful** and **stateless** rule types.
+
+---
+
+## Learning Objectives
+By the end of this lesson, you will be able to:
+- Define a Network Security Group (NSG) and its purpose.
+- Explain ingress and egress rules and the components that define them.
+- Identify the supported source and destination types for NSG rules.
+- Distinguish between stateful and stateless rules.
+- Describe common use cases for NSGs, including tiered application architectures.
+- Understand how NSGs are associated with VNICs.
+
+---
+
+## 1. What Is a Network Security Group (NSG)?
+A **Network Security Group (NSG)** is a **virtual firewall** that allows you to define:
+- **Ingress rules** — controls incoming traffic to an instance.
+- **Egress rules** — controls outgoing traffic from an instance.
+
+### Key Points
+- NSGs are associated with **VNICs** (Virtual Network Interface Cards).
+- NSGs are **not** limited to compute instances. They also support:
+  - Load Balancers
+  - Mount Targets
+  - API Gateways
+  - Other resources with VNICs
+
+To use an NSG, you define:
+1. **Security rules** (ingress and egress).
+2. **VNICs** to which the NSG will be associated.
+
+---
+
+## 2. Ingress and Egress Rules
+
+### Ingress Rule
+An **ingress rule** controls traffic **entering** an instance. The direction of traffic is from outside to the instance.
+
+Components of an ingress rule:
+| Component | Description |
+|---|---|
+| **Source Type** | Where the traffic is coming from. |
+| **Source** | Depends on the source type (CIDR, Service, or NSG). |
+| **IP Protocol** | The protocol used (e.g., RDP, SSH, ICMP). |
+| **Source Port Range** | Optional. |
+| **Destination Port Range** | Optional; auto-populated based on selected protocol. |
+
+**Supported Source Types:**
+1. **CIDR Block** — e.g., `0.0.0.0/0`
+2. **Service** — e.g., Object Storage service
+3. **NSG** — Another Network Security Group
+
+### Egress Rule
+An **egress rule** controls traffic **leaving** an instance. The direction of traffic is from the instance to outside.
+
+Components of an egress rule:
+| Component | Description |
+|---|---|
+| **Destination Type** | Where the traffic is going. |
+| **Destination** | Depends on the destination type (CIDR, Service, or NSG). |
+| **IP Protocol** | The protocol used. |
+| **Source Port Range** | Optional. |
+| **Destination Port Range** | Optional. |
+
+**Supported Destination Types:**
+1. **CIDR Block**
+2. **Service**
+3. **NSG**
+
+### Applying the NSG
+After configuring rules, you associate the NSG with the desired VNICs. This determines which instances the rules apply to.
+
+---
+
+## 3. Stateful vs. Stateless Rules
+When creating ingress or egress rules, you can specify the **rule type** as either **stateful** or **stateless**.
+
+| Rule Type | Behavior |
+|---|---|
+| **Stateful** | Responses are automatically tracked and allowed. Uses connection tracking. |
+| **Stateless** | Responses are **not** automatically allowed. You must define separate egress rules to allow responses. |
+
+### Example
+- You define an **ingress rule** for destination port 80 with source `0.0.0.0/0`.
+- If the rule is **stateful**, the response traffic is automatically allowed.
+- If the rule is **stateless**, you must define an **egress rule** to allow the response.
+
+---
+
+## 4. Use Case: Tiered Application Architecture
+NSGs are ideal for environments with resources that have different security postures.
+
+### Example: Web Tier and App Tier
+- **Web Tier:** 3 instances
+- **App Tier:** 2 instances
+
+In this scenario:
+- Create **NSG 1** for all web tier instances.
+- Create **NSG 2** for all app tier instances.
+
+If the app tier needs to receive traffic from the web tier:
+- In **NSG 2** (app tier), set the **source type** to **NSG**.
+- Specify **NSG 1** (web tier) as the source.
+
+This allows controlled communication between tiers without using CIDR blocks.
+
+---
+
+## 5. Summary
+- **Network Security Group (NSG)** is a virtual firewall associated with VNICs.
+- NSGs contain **ingress** and **egress** rules.
+- Supported source/destination types: **CIDR**, **Service**, and **NSG**.
+- Rules can be **stateful** (responses auto-allowed) or **stateless** (responses require separate rules).
+- NSGs support compute instances, load balancers, mount targets, API gateways, and more.
+- NSGs are useful for grouping resources with similar security postures (e.g., web tier, app tier).
+- Communication between tiers can be controlled by referencing NSGs as sources or destinations.
+
+---
+
+# Network Security Groups - part 2
+
+
+A **Network Security Group (NSG)** is a virtual firewall that consists of a set of **VNICs** and a set of **security rules** (ingress and egress). It allows you to group resources with the same security posture within the same VCN and control traffic to and from those resources using stateful or stateless rules.
+
+---
+
+## Learning Objectives
+By the end of this lesson, you will be able to:
+- Define a Network Security Group (NSG) and its components.
+- Explain how NSGs group resources with the same security posture.
+- Identify supported resources for NSGs.
+- Configure ingress and egress rules with CIDR, Service, or NSG source/destination types.
+- Distinguish between stateful and stateless rules with examples.
+- Understand when to use stateless rules.
+- Recognize that a default NSG is not created with a VCN.
+
+---
+
+## 1. What Is a Network Security Group (NSG)?
+A **Network Security Group (NSG)** is a virtual firewall that allows you to define **ingress** and **egress** rules.
+
+An NSG consists of two main items:
+1. **A set of VNICs** — the resources to which the NSG is associated.
+2. **A set of security rules** — including both ingress and egress rules.
+
+### Key Characteristics
+- NSGs group resources with the **same security posture** (e.g., all web tier instances, all app tier instances).
+- All resources associated with an NSG must be in the **same VCN**.
+- NSGs are associated with **VNICs**, not subnets.
+
+---
+
+## 2. Supported Resources
+While NSGs are commonly associated with **compute instances**, they also support other resources, including:
+- **Load Balancers**
+- **Mount Targets**
+- **API Gateways**
+- Other resources with VNICs
+
+---
+
+## 3. NSG Architecture Example
+Consider a VCN with:
+- **Subnet A** — 2 VM instances
+- **Subnet B** — 1 VM instance
+
+Two NSGs are created:
+
+### NSG-A Rules
+| Direction | Source | Protocol | Destination Port | Rule Type |
+|---|---|---|---|---|
+| Ingress | `0.0.0.0/0` | TCP | 80 | Stateful |
+| Ingress | `0.0.0.0/0` | TCP | 22 | Stateful |
+
+### NSG-B Rules
+| Direction | Source | Protocol | Destination Port | Rule Type |
+|---|---|---|---|---|
+| Ingress | `0.0.0.0/0` | TCP | 22 | Stateful |
+
+### Association
+- **NSG-A** is associated with:
+  - Instance 1 in Subnet A
+  - Instance 2 in Subnet A
+- **NSG-B** is associated with:
+  - Instance 1 in Subnet B
+
+### Outcome
+- Instances associated with NSG-A can receive HTTP (port 80) and SSH (port 22) traffic from the internet.
+- The instance associated with NSG-B can receive SSH (port 22) traffic from the internet.
+
+---
+
+## 4. Source and Destination Types
+When configuring NSG rules:
+
+| Rule Type | Field | Supported Types |
+|---|---|---|
+| **Ingress** | Source Type | CIDR, Service, NSG |
+| **Egress** | Destination Type | CIDR, Service, NSG |
+
+### NSG-to-NSG Communication
+- You can use an **NSG as a source** (for ingress) or **destination** (for egress).
+- This allows you to control traffic between different tiers (e.g., web tier to app tier).
+- **Condition:** Both NSGs must be in the **same VCN**.
+
+### Example: Web Tier to App Tier
+- Create **NSG-Web** for web tier instances.
+- Create **NSG-App** for app tier instances.
+- In **NSG-App**, set the source type to **NSG** and specify **NSG-Web** as the source.
+- This allows the app tier to receive traffic from the web tier.
+
+---
+
+## 5. Stateful vs. Stateless Rules
+
+### Stateful Rules
+- Responses are **automatically tracked and allowed**.
+- Uses **connection tracking**.
+- You do **not** need to create a separate egress rule for response traffic.
+
+**Example:**
+- Ingress rule allows port 80 from the internet.
+- Response traffic is automatically allowed.
+
+### Stateless Rules
+- Responses are **not** automatically allowed.
+- You **must** explicitly define an egress rule to allow response traffic.
+- Does **not** use connection tracking.
+
+**Example:**
+- Ingress rule allows port 80 from the internet.
+- You must create an egress rule:
+  - Destination: `0.0.0.0/0`
+  - Protocol: TCP
+  - Source Port: 80
+  - Destination Port: All
+
+### When to Use Stateless Rules
+- Recommended for **high-volume internet-facing websites**.
+- Typical scenario: **HTTP and HTTPS traffic**.
+
+---
+
+## 6. Default NSG vs. Default Security List
+- When you create a VCN, a **default security list** is automatically created.
+- A **default NSG is NOT created** when you create a VCN.
+- To use an NSG, you must **manually create** it and define its security rules.
+
+---
+
+## 7. Summary
+- **NSG** is a virtual firewall consisting of VNICs and security rules.
+- NSGs group resources with the **same security posture** in the **same VCN**.
+- Supported resources include compute instances, load balancers, mount targets, and API gateways.
+- Source/destination types: **CIDR**, **Service**, and **NSG**.
+- **Stateful rules** automatically allow responses; **stateless rules** require explicit egress rules.
+- **Stateless rules** are recommended for high-volume HTTP/HTTPS traffic.
+- A **default NSG is not created** with a VCN; you must create it manually.
+- NSG-to-NSG communication allows tiered traffic control (e.g., web tier to app tier).
+
+---
+
+
 # 13. Security Lists
+
+
+A **Security List** is a virtual firewall consisting of a collection of **ingress and egress security rules** that is associated with a **subnet**. It is applied to all instances within the subnet and is enforced at the **VNIC level**. Security Lists provide subnet-level traffic control and support **stateful** rules.
+
+---
+
+## Learning Objectives
+By the end of this lesson, you will be able to:
+- Define a Security List and its purpose.
+- Explain how Security Lists differ from Network Security Groups (NSGs).
+- Describe how Security Lists are associated with subnets and enforced at the VNIC level.
+- Identify the supported source and destination types for Security List rules.
+- Understand how multiple Security Lists and NSGs work together.
+- Apply the guiding principle for allowing traffic.
+
+---
+
+## 1. What Is a Security List?
+A **Security List** is a common set of firewall rules — a collection of both **ingress** and **egress** security rules.
+
+### Key Characteristics
+- Associated with a **subnet**.
+- Applied to **all instances** within the subnet.
+- Enforced at the **VNIC level**.
+- Controls which traffic is allowed to enter and leave the subnet.
+
+### Comparison with Network Security Group (NSG)
+
+| Feature | Security List | Network Security Group (NSG) |
+|---|---|---|
+| **Association** | Subnet | VNIC |
+| **Scope** | All instances in the subnet | Specific instances (VNICs) |
+| **Source/Destination Types** | CIDR, Service | CIDR, Service, NSG |
+| **Rule Type** | Stateful | Stateful or Stateless |
+
+---
+
+## 2. How Security Lists Work
+Consider a VCN with three subnets:
+- **Subnet A**
+- **Subnet B**
+- **Subnet C**
+
+A single Security List is created and associated with **all three subnets**. The Security List contains:
+- One **egress rule**
+- One **ingress rule**
+
+Both rules are **stateful**.
+
+This means:
+- The same set of rules applies to all instances in all three subnets.
+- Traffic entering or leaving any instance in these subnets is controlled by the Security List rules.
+
+---
+
+## 3. Combining Security Lists and NSGs
+You can use:
+- **Security Lists alone**
+- **Network Security Groups alone**
+- **Both together**
+
+### Example
+- A subnet is associated with **Security List 1** and **Security List 2**.
+- A VNIC in that subnet is associated with **NSG-A** and **NSG-B**.
+
+### Rule Evaluation: The Union Principle
+When multiple Security Lists and NSGs are applied:
+- The effective rules are the **union** of all rules from:
+  - All Security Lists associated with the subnet.
+  - All NSGs associated with the VNIC.
+
+### Guiding Principle
+> **A packet or traffic is allowed only if there is an Allow Rule in either a Security List or a Network Security Group.**
+
+If any construct has an Allow rule for the traffic, it is allowed.
+
+---
+
+## 4. Source and Destination Types
+When configuring Security List rules:
+
+| Rule Type | Supported Source/Destination Types |
+|---|---|
+| **Ingress** | CIDR, Service |
+| **Egress** | CIDR, Service |
+
+### Key Difference from NSG
+- **NSG** supports **NSG** as a source/destination type.
+- **Security List** does **not** support **Security List** or **NSG** as a source/destination type.
+
+This is a critical distinction between the two constructs.
+
+---
+
+## 5. Use Case: Enforcing Uniform Rules
+If you want to enforce the same set of ingress and egress rules for **all instances** in a VCN:
+1. Define the rules in a **Security List**.
+2. Associate the Security List with **all subnets** in the VCN.
+
+This ensures that all instances in the VCN are subject to the same security rules.
+
+---
+
+## 6. Summary
+- **Security List** is a virtual firewall associated with a **subnet**.
+- It is applied to all instances in the subnet and enforced at the **VNIC level**.
+- Supports **stateful** ingress and egress rules.
+- Source/destination types: **CIDR** and **Service**.
+- Does **not** support Security List or NSG as a source/destination type.
+- Multiple Security Lists and NSGs result in a **union** of rules.
+- Traffic is allowed if **any** Security List or NSG has an Allow rule.
+- Use Security Lists to enforce uniform rules across all instances in a VCN.
+
+
 
