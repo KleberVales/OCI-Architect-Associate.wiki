@@ -24,7 +24,17 @@
 ### 6. Visualized Architecture
 
 # 4. Subnets
-# 5. Route Tables -
+
+### 1. What is a Subnet?
+### 2. Non-Overlapping Rule
+### 3. Subnet Types Regarding Availability
+### 4. Subnet-Level Configurations
+### 5. Subnet Types Regarding Access
+
+
+
+
+# 5. Route Tables
 # 6. Internet Gateway
 # 7. NAT Gateway
 # 8. Service Gateway
