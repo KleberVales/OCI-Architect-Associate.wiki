@@ -1099,6 +1099,109 @@ This configuration allows the VM in the public subnet to communicate with the in
 
 # 12. VCN Security
 
+
+A **Private Subnet** is a subnet within a VCN that **prohibits public IP addresses** for instances deployed inside it. Instances in a private subnet can only have **private IP addresses**. To enable outbound internet access, a **NAT Gateway** is used. To communicate with an on-premises environment, a **Dynamic Routing Gateway (DRG)** is used.
+
+---
+
+## Learning Objectives
+By the end of this lesson, you will be able to:
+- Define a private subnet and its key characteristics.
+- Explain why instances in a private subnet cannot have public IP addresses.
+- Identify the gateways used for internet and on-premises connectivity from a private subnet.
+- Describe how a route table is configured for a private subnet.
+- Visualize a typical private subnet architecture with NAT Gateway and DRG.
+
+---
+
+## 1. What Is a Private Subnet?
+When creating a subnet inside a VCN, you have two options under **Subnet Access**:
+- **Public Subnet**
+- **Private Subnet**
+
+A **private subnet**:
+- Does **not** allow public IP addresses for instances.
+- Allows instances to have **only private IP addresses**.
+- Prohibits the assignment of public IPs to the VNICs of instances created inside it.
+
+This is the opposite of a public subnet, where public IPs are allowed.
+
+---
+
+## 2. IP Addressing in a Private Subnet
+- Instances deployed in a private subnet receive **only private IP addresses**.
+- They **do not** have public IP addresses.
+- This restriction is automatically enforced when you create the subnet as a private subnet.
+
+Because instances lack public IPs, they cannot directly communicate with the internet or external networks.
+
+---
+
+## 3. Connectivity Options for Private Subnet Instances
+Even though private instances lack public IPs, they can still communicate with external networks using specific gateways:
+
+| Destination | Gateway | Purpose |
+|---|---|---|
+| **Internet** | **NAT Gateway** | Allows outbound internet access (e.g., downloading patches). |
+| **On-Premises Network** | **Dynamic Routing Gateway (DRG)** | Enables communication with your on-premises environment. |
+
+### NAT Gateway
+- Provides outbound internet access for private instances.
+- Allows responses to outbound-initiated connections.
+- Blocks inbound connections initiated from the internet.
+- Covered in detail in a previous lesson.
+
+### Dynamic Routing Gateway (DRG)
+- Used to connect your VCN to an on-premises network.
+- Will be covered in an upcoming lesson.
+- For now, note that DRG is the gateway for on-premises communication.
+
+---
+
+## 4. Route Table for a Private Subnet
+The route table for a private subnet typically contains entries that direct traffic to the appropriate gateway.
+
+Example route table for a private subnet:
+
+| Destination CIDR | Target |
+|---|---|
+| `0.0.0.0/0` | NAT Gateway |
+| On-premises CIDR | Dynamic Routing Gateway |
+
+- Internet-bound traffic (`0.0.0.0/0`) goes through the **NAT Gateway**.
+- Traffic destined for the on-premises network goes through the **DRG**.
+
+---
+
+## 5. Architecture Overview
+Consider a VCN with a private subnet containing virtual machine instances.
+
+- **Private Subnet**
+  - Instances with only private IP addresses.
+  - Route table:
+    - `0.0.0.0/0` → NAT Gateway
+    - On-prem CIDR → Dynamic Routing Gateway
+
+- **NAT Gateway** attached to the VCN for internet access.
+- **Dynamic Routing Gateway** attached to the VCN for on-premises connectivity.
+
+This setup allows private instances to:
+- Initiate outbound internet connections via NAT Gateway.
+- Communicate with on-premises resources via DRG.
+- Remain protected from inbound internet-initiated connections.
+
+---
+
+## 6. Summary
+- A **private subnet** prohibits public IP addresses for instances.
+- Instances have **only private IP addresses**.
+- **NAT Gateway** provides outbound internet access.
+- **Dynamic Routing Gateway (DRG)** enables on-premises communication.
+- The route table for a private subnet directs traffic to these gateways.
+- Private subnets are ideal for resources that should not be directly exposed to the internet, such as database servers.
+
+---
+
 # 13. Network Security Groups
 
 # VCN Security Part 2
