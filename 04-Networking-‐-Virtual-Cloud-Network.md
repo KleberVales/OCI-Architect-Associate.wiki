@@ -175,12 +175,6 @@ This lesson explains how to convert decimal numbers (octets) to binary using pow
 192.168.0.2 = 11000000.10101000.00000000.00000010
 ```
 
-<img width="1210" height="718" alt="Screenshot from 2026-09-24 13-50-02" src="https://github.com/user-attachments/assets/964ba672-989f-43c0-b51b-32265185107e" />
-
-<img width="1210" height="718" alt="Screenshot from 2026-09-24 13-50-40" src="https://github.com/user-attachments/assets/3c62e467-11de-47d9-a8d3-3bbd80a7eaba" />
-
-<img width="1210" height="718" alt="Screenshot from 2026-09-24 13-51-07" src="https://github.com/user-attachments/assets/c42a891e-c0ce-4652-b408-3aac4900f636" />
-
 # CIDR Blocks/Prefixes - part 2
 
 This video lesson is a **revision** of the content studied on **CIDR Block Prefixes**, reinforcing the main concepts and briefly introducing the concept of **subnetting** and **subnet masks**.
@@ -249,13 +243,6 @@ A.B.C.D/x
 - Result: `192.168.1.0` → **network address**.
 
 **Explanation:** The last octet (`0`) represents the network address, while the host bits (last 8 bits) are zeroed.
-
-<img width="1309" height="827" alt="Screenshot from 2026-09-24 13-52-33" src="https://github.com/user-attachments/assets/e634dc8e-58a8-474b-8102-f569b509b43c" />
-
-<img width="1381" height="890" alt="Screenshot from 2026-09-24 13-53-07" src="https://github.com/user-attachments/assets/ad84733a-9a6c-42b7-913e-1768cd84ce90" />
-
-<img width="1373" height="767" alt="Screenshot from 2026-09-24 13-53-46" src="https://github.com/user-attachments/assets/a075214b-c242-47a2-9a95-1cf878b737f9" />
-
 
 # 3. Virtual Cloud Network
 
@@ -331,16 +318,6 @@ In any CIDR (example: `192.168.0.0/24`), the following IPs are **reserved** and 
 |-------|-----------|
 | **Oracle-allocated prefix** | Oracle allocates a **`/56`** prefix. |
 | **Bring Your Own IPv6 prefix** | You bring your own IPv6 prefix. |
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-55-08" src="https://github.com/user-attachments/assets/93cf73aa-93f9-4d35-a01c-a0fe5247e4b8" />
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-55-50" src="https://github.com/user-attachments/assets/9dc3bfbf-df07-4c7a-9e64-06c55cf938b6" />
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-56-21" src="https://github.com/user-attachments/assets/46409226-0f96-4151-99d4-2e2cb2abec07" />
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-56-45" src="https://github.com/user-attachments/assets/392a0492-4950-47df-b0df-dcbfae6b2202" />
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-57-10" src="https://github.com/user-attachments/assets/1199311d-05df-412a-b2ee-db2cd23f20b3" />
 
 # 4. VCN Components - Quick Overview
 
@@ -465,12 +442,6 @@ This lesson presents an architecture with:
 
 **Note:** The terms will be detailed in subsequent lessons; the objective here is only to **visualize** the architecture.
 
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-58-21" src="https://github.com/user-attachments/assets/1b70a158-6c5f-4b64-95cf-2a497bf39f9d" />
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-59-04" src="https://github.com/user-attachments/assets/e67ffd1a-6233-4719-8858-84568546358e" />
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 13-59-40" src="https://github.com/user-attachments/assets/a0341924-f257-4d42-a43e-3f13188d1b4e" />
-
 # 5. Subnets
 
 This video lesson teaches the concept of **subnets** in OCI (Oracle Cloud Infrastructure), a fundamental component of a VCN (Virtual Cloud Network). Subnets are **sub-networks** created by dividing a VCN, with their own IP ranges, types, and configuration rules.
@@ -563,22 +534,6 @@ When creating a subnet, you specify:
 **Important decision:**
 > When creating the subnet, you must decide whether it will be **public or private**. This choice **cannot be changed later**.
 
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 14-00-12" src="https://github.com/user-attachments/assets/eb120724-4168-4653-bada-20d2018dd7c4" />
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 14-00-43" src="https://github.com/user-attachments/assets/bea5d573-2b1f-4d79-b611-2fef0ee47eaa" />
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 14-01-10" src="https://github.com/user-attachments/assets/c24d4f55-f28f-4981-a6cb-2797ea01edfe" />
-
-<img width="1190" height="719" alt="Screenshot from 2026-09-24 14-01-59" src="https://github.com/user-attachments/assets/ee5d95ee-95f5-418f-9f79-0f74c68a0249" />
-
-# Subnet part 2
-
-<img width="1561" height="781" alt="Screenshot from 2026-09-24 15-28-31" src="https://github.com/user-attachments/assets/79f23076-c7d3-44aa-a2aa-9f953f402e6f" />
-
-<img width="1561" height="781" alt="Screenshot from 2026-09-24 15-29-23" src="https://github.com/user-attachments/assets/4bff94d2-8f5a-44fe-b5d6-8d85349aa253" />
-
-<img width="1561" height="781" alt="Screenshot from 2026-09-24 15-29-47" src="https://github.com/user-attachments/assets/25373019-2688-4c62-9f7e-ff897215f969" />
-
 # 6. Route Tables 
 
 ## Introduction
@@ -637,21 +592,7 @@ While the Internet Gateway is a common target, route tables can direct traffic t
 - Both table types include an **implicit local route** for internal communication.
 - Route rules consist of a **Destination CIDR** and a **Target (Next Hop)**.
 
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-32-44" src="https://github.com/user-attachments/assets/16050a46-c901-42b8-804e-cde0234f1270" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-33-18" src="https://github.com/user-attachments/assets/e74e46ea-2535-4a42-89df-0377bc20fdd7" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-33-57" src="https://github.com/user-attachments/assets/9b707859-70f7-4d27-9371-85592394d89e" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-34-30" src="https://github.com/user-attachments/assets/5b5216d2-1d9b-4069-ab81-0617d391cb15" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-34-54" src="https://github.com/user-attachments/assets/b9c169cd-5ae6-4581-b489-28935a2e3423" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-35-16" src="https://github.com/user-attachments/assets/bc3f96bd-eb19-4009-b9a2-7d6a2219391a" />
-
 # Route Table part 2
-
-
 
 ## 1. Route Table Basics
 A **route table** defines the path for a destination. It determines how traffic flows, especially when traffic is leaving the VCN. Traffic **inside** the VCN is handled by the **local route**, so internal communication does not require additional route rules.
@@ -773,8 +714,6 @@ The following target types are valid for a route rule:
 
 # 7. Internet Gateway
 
-
-
 ## 1. What Is an Internet Gateway?
 An **Internet Gateway (IGW)** is a VCN component that enables direct connectivity between a VCN and the internet. It is a **managed service**, meaning Oracle Cloud Infrastructure handles scaling, high availability, and fault tolerance automatically.
 
@@ -843,80 +782,17 @@ you still need to **open the required ports** using **Security Lists** or **Netw
 - To use an IGW, an instance must be in a **public subnet**, have a **public IP**, and be associated with a **route table** that points to the IGW.
 - **Security rules** (Security Lists or NSGs) must also allow the traffic.
 
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-36-44" src="https://github.com/user-attachments/assets/2ae99cd6-731a-46a0-903c-6eacb4a648d1" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-37-22" src="https://github.com/user-attachments/assets/ff564296-4eb8-4cb2-a2ac-742b7e40ac19" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-37-45" src="https://github.com/user-attachments/assets/435b1908-e369-4373-9ac9-0838cd22ef2c" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-38-10" src="https://github.com/user-attachments/assets/5ab2be94-7b04-4821-bf9c-709bc0327f75" />
-
 # 8. NAT Gateway
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-39-13" src="https://github.com/user-attachments/assets/2e9356cf-a8eb-4acc-97ea-1417ed60c5ca" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-39-38" src="https://github.com/user-attachments/assets/412bdba3-4e2a-4261-bfab-928ee53ba696" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-40-00" src="https://github.com/user-attachments/assets/a0f0d953-d75d-45a2-b953-2cb6f13ad4c9" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-40-33" src="https://github.com/user-attachments/assets/6e35601d-0440-4b80-9bde-3d6e0d6530ad" />
 
 # 9. Service Gateway
 
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-41-14" src="https://github.com/user-attachments/assets/17b8ce12-15fc-4ca0-9f98-22bd69d95a27" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-41-38" src="https://github.com/user-attachments/assets/4a2a1cba-c4d2-4944-a15a-eab9ddf62b0f" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-41-59" src="https://github.com/user-attachments/assets/95d4a42b-aa85-4865-a7de-cf4ddc241626" />
-
-<img width="1184" height="703" alt="Screenshot from 2026-09-24 15-42-29" src="https://github.com/user-attachments/assets/2d584765-17e9-4d79-a048-2bbd87e48c2b" />
-
 # 10. Public Subnet
-
-<img width="1565" height="817" alt="Screenshot from 2026-09-24 15-55-54" src="https://github.com/user-attachments/assets/958c2c1a-0c24-4f56-bd9a-fb874a5c4151" />
-
-<img width="1579" height="718" alt="Screenshot from 2026-09-24 15-56-45" src="https://github.com/user-attachments/assets/32997e06-c64d-48fa-bd3d-644a4d53a2dd" />
-
-# 11. Private Subnet
-
-<img width="1588" height="812" alt="Screenshot from 2026-09-24 15-57-49" src="https://github.com/user-attachments/assets/b701ab5b-195d-4e3a-8c86-515047e59ed1" />
-
-<img width="1523" height="586" alt="Screenshot from 2026-09-24 15-58-22" src="https://github.com/user-attachments/assets/8ff63412-5755-43db-8505-0bf3716f0b94" />
-
-<img width="1590" height="795" alt="Screenshot from 2026-09-24 15-58-55" src="https://github.com/user-attachments/assets/dbab6840-67b1-40c6-b799-1676000fe21a" />
 
 # 12. VCN Security
 
-<img width="1172" height="693" alt="Screenshot from 2026-09-24 16-03-09" src="https://github.com/user-attachments/assets/e0c11fe3-1aba-4946-87e1-b01ddd2585e4" />
-
-<img width="1172" height="693" alt="Screenshot from 2026-09-24 16-03-58" src="https://github.com/user-attachments/assets/37aa5b63-afe1-41b6-8463-5063fe032566" />
-
-<img width="1172" height="693" alt="Screenshot from 2026-09-24 16-04-28" src="https://github.com/user-attachments/assets/479d564a-2086-41f8-9526-f3db85589860" />
-
-<img width="1169" height="623" alt="Screenshot from 2026-09-24 16-05-02" src="https://github.com/user-attachments/assets/6b792ffe-2f4e-4467-80bd-dbaa08d61d0d" />
-
 # 13. Network Security Groups
-
-<img width="1169" height="623" alt="Screenshot from 2026-09-24 16-05-51" src="https://github.com/user-attachments/assets/883eb82e-0f5e-4913-a207-17711fc117f5" />
-
-<img width="1195" height="700" alt="Screenshot from 2026-09-24 16-06-31" src="https://github.com/user-attachments/assets/e5ddb133-219e-41be-95fa-09f1836ded73" />
 
 # VCN Security Part 2
 
-<img width="1588" height="789" alt="Screenshot from 2026-09-24 16-07-58" src="https://github.com/user-attachments/assets/8db67542-f82c-4a7d-a582-2c9d461baae3" />
-
-<img width="1511" height="687" alt="Screenshot from 2026-09-24 16-08-51" src="https://github.com/user-attachments/assets/4ab6bc0b-fef7-4fbe-b9c1-ee293cb63f9f" />
-
-<img width="1595" height="817" alt="Screenshot from 2026-09-24 16-09-20" src="https://github.com/user-attachments/assets/7eee76ae-92f1-4e99-bafa-1b8dde07b48e" />
-
-<img width="1595" height="817" alt="Screenshot from 2026-09-24 16-09-40" src="https://github.com/user-attachments/assets/f6152384-376c-465c-9e68-1e6fae1d9ae5" />
-
-
 # 14. Security Lists
-
-<img width="1624" height="851" alt="Screenshot from 2026-09-24 16-10-30" src="https://github.com/user-attachments/assets/12210c4a-b123-4691-9489-d924718153be" />
-
-<img width="1611" height="790" alt="Screenshot from 2026-09-24 16-11-10" src="https://github.com/user-attachments/assets/b4e10030-7d38-45fd-842c-74ab3f7e02b7" />
-
-<img width="1611" height="790" alt="Screenshot from 2026-09-24 16-11-30" src="https://github.com/user-attachments/assets/4bcbf173-187e-49ef-9f09-02cbc08b92ea" />
 
