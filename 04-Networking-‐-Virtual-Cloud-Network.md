@@ -1,17 +1,16 @@
-# 1. Module Overview
-# 2. CIDR Blocks/Prefixes 
-# 3. Virtual Cloud Network
-# 4. VCN Components - Quick Overview
-# 5. Subnets
-# 6. Route Tables -
-# 7. Internet Gateway
-# 8. NAT Gateway
-# 9. Service Gateway
-# 10. Public Subnet
-# 11. Private Subnet
-# 12. VCN Security
-# 13. Network Security Groups
-# 14. Security Lists
+# 1. CIDR Blocks/Prefixes 
+# 2. Virtual Cloud Network
+# 3. VCN Components - Quick Overview
+# 4. Subnets
+# 5. Route Tables -
+# 6. Internet Gateway
+# 7. NAT Gateway
+# 8. Service Gateway
+# 9. Public Subnet
+# 10. Private Subnet
+# 11. VCN Security
+# 12. Network Security Groups
+# 13. Security Lists
 
 ---
 
@@ -23,14 +22,7 @@
 
 ---
 
-# 1. Module Overview
-
-In Oracle Cloud Infrastructure (OCI), a VCN (Virtual Cloud Network) is a logically isolated virtual network that you create inside your own cloud tenancy. Another customer creates their own VCN(s) inside their tenancy. Those VCNs are separate and cannot see each other unless you explicitly connect them, such as through VCN peering, a Dynamic Routing Gateway (DRG), or another approved connection.
-
-<img width="924" height="870" alt="Screenshot from 2026-09-24 13-47-50" src="https://github.com/user-attachments/assets/7a7a083f-bd62-4fb6-bb4c-e10ef744357d" />
-
-
-# 2. CIDR Blocks/Prefixes 
+# 1. CIDR Blocks/Prefixes 
 
 This video lesson teaches the concept of **CIDR (Classless Inter-Domain Routing)** and how to interpret **CIDR block notations**, including conversion between IP address ranges, CIDR notation, and binary representation. It is the first lesson in the **networking** section of the course.
 
@@ -160,7 +152,7 @@ This lesson explains how to convert decimal numbers (octets) to binary using pow
 
 <img width="1210" height="718" alt="Screenshot from 2026-09-24 13-51-07" src="https://github.com/user-attachments/assets/c42a891e-c0ce-4652-b408-3aac4900f636" />
 
-# CIDR Blocks/Prefixes - part 2
+# 2. CIDR Blocks/Prefixes - part 2
 
 This video lesson is a **revision** of the content studied on **CIDR Block Prefixes**, reinforcing the main concepts and briefly introducing the concept of **subnetting** and **subnet masks**.
 
