@@ -1,4 +1,10 @@
 # 1. CIDR Blocks/Prefixes 
+
+### 1. What is CIDR?
+### 2. Octets and Bits
+### 3. Formula to Calculate the Number of IPs
+### 4. Decimal to Binary Conversion
+
 # 2. Virtual Cloud Network
 # 3. VCN Components - Quick Overview
 # 4. Subnets
