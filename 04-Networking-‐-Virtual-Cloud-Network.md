@@ -6,7 +6,23 @@
 ### 4. Decimal to Binary Conversion
 
 # 2. Virtual Cloud Network
-# 3. VCN Components - Quick Overview
+
+### 1. What is a VCN?
+### 2. CIDR Blocks in the VCN
+### 3. Allowed VCN Size
+### 4. Reserved IP Addresses
+### 5. VCN as a Regional Construct
+### 6. VCN as a Software-Defined Network
+
+# 3. VCN Components 
+
+### 1. Subnet
+### 2. Route Table
+### 3. DHCP Options
+### 4. Security Components
+### 5. Gateways 
+### 6. Visualized Architecture
+
 # 4. Subnets
 # 5. Route Tables -
 # 6. Internet Gateway
