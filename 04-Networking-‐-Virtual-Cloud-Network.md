@@ -53,44 +53,44 @@
 
 # 1. CIDR Blocks/Prefixes 
 
-### 1. What is CIDR?
+### What is CIDR?
 
 <p align="justify">CIDR, or Classless Inter-Domain Routing, is a compact notation used to represent a range of IP addresses. It is written as an IP address followed by a slash and a prefix length, such as **10.0.0.0/16**. The prefix length tells how many leading bits are fixed, while the remaining bits can vary to create the address range. Since IPv4 addresses have 32 bits and each octet has 8 bits, the total number of addresses in a CIDR block is calculated with **2^(32 − prefix length)**. For example, **10.0.0.0/16** covers **10.0.0.0 through 10.0.255.255** and contains **2^16 = 65,536** total addresses. Understanding binary helps explain how CIDR works behind the scenes: each decimal octet is converted into 8 bits using place values such as 128, 64, 32, 16, 8, 4, 2, and 1. By mastering CIDR prefixes, you can quickly describe IP ranges, calculate network sizes, and understand how IPv4 addressing is organized.</p>
 
-**Definition:**
-- **CIDR** stands for **Classless Inter-Domain Routing**.
 
-- In layman's terms, it denotes a **range of IP addresses** — from an initial IP to a final IP.
+### CIDR Notation
 
-**CIDR Notation:**
-```
-A.B.C.D/x
-```
-Where:
+**A.B.C.D/x**
 
-- `A.B.C.D` = IP address.
+- **A.B.C.D** is an IP address.
+- **/** is the slash character.
+- **x** is a decimal number called the **prefix length**.
 
-- `/` = slash character.
+For example, instead of writing:
 
-- `x` = decimal number (prefix length).
+**10.0.0.0 to 10.0.255.255**
 
-**Example:**
-- Range: `10.0.0.0` to `10.0.255.255`
-- Equivalent CIDR notation: `10.0.0.0/16`
+we can write:
 
-### 2. Octets and Bits
+**10.0.0.0/16**
 
-**Definition of Octet:** An octet is a group of **8 bits**. An IPv4 address has **4 octets**, totaling **32 bits**.
+The `/16` tells us how many leading bits are fixed. In this case, the first 16 bits—the first two octets—do not change. The remaining bits can vary, which creates the address range.
 
-**Example:** `10.0.0.0`
-- `10` → 1st octet
-- `0` → 2nd octet
-- `0` → 3rd octet
-- `0` → 4th octet
+### Octets and IPv4 Bits
 
-**Note:** In the example `10.0.0.0/16`, the **first two octets do not change** (10.0), so the prefix is ​​16 (2 octets × 8 bits = 16 bits).
+An **octet** is a group of 8 bits. IPv4 addresses have four octets:
 
-### 3. Formula to Calculate the Number of IPs
+**10 . 0 . 0 . 0**
+
+Each octet contains 8 bits, so IPv4 has a total of:
+
+**4 × 8 = 32 bits**
+
+In the example **10.0.0.0/16**, the first two octets are fixed because the prefix length is 16. That means the first 16 bits are the network portion, and the remaining 16 bits are available for hosts. So the range becomes:
+
+**10.0.0.0 – 10.0.255.255**
+
+### Formula to Calculate the Number of IPs
 
 **Formula:**
 
@@ -105,7 +105,7 @@ Where:
 
 ```
 
-### 4. Decimal to Binary Conversion
+### Decimal to Binary Conversion
 
 This lesson explains how to convert decimal numbers (octets) to binary using powers of 2:
 
