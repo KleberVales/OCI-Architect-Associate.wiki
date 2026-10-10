@@ -125,7 +125,7 @@ CIDR allows networks to be described efficiently without being tied to tradition
 CIDR blocks provide a compact way to represent IP address ranges using notation such as **A.B.C.D/x**. The prefix length indicates how many bits are used for the network portion, while the remaining bits are used for hosts. Subnetting allows larger networks to be divided into smaller ones, and a key rule is that a smaller prefix number represents a larger network—so **/16** is bigger than **/24**. For example, **/16** gives **2^16 = 65,536** addresses, while **/24** gives **2^8 = 256** addresses. In a **/24** network, the first 24 bits are the network address and the last 8 bits are the host address. Using the example **192.168.1.2/24**, the subnet mask is **255.255.255.0**, and a logical AND operation between the IP address and the subnet mask produces the network address **192.168.1.0**. Understanding these concepts helps you read CIDR notation, calculate network sizes, identify network addresses, and prepare for more advanced topics such as subnetting and virtual cloud networks.
 
 
-## 1. CIDR Notation Recap
+### 1. CIDR Notation Recap
 
 A CIDR prefix represents an IP address or a range of IP addresses. It is written in the form:
 
@@ -143,7 +143,7 @@ The notation contains:
 
 The prefix length tells us how many leading bits are used for the network portion.
 
-## 2. Subnetting
+### 2. Subnetting
 
 Subnetting is the process of breaking a larger network into smaller networks. Using subnetting, a larger CIDR prefix can be divided into smaller CIDR prefixes.
 
@@ -151,7 +151,7 @@ For example, a larger network can be split into multiple smaller subnets to orga
 
 We will explore subnetting in more detail in upcoming sections.
 
-## 3. Prefix Length and Network Size
+### 3. Prefix Length and Network Size
 
 An important rule to remember is:
 
@@ -165,7 +165,7 @@ For example:
 
 So even though `/16` looks like a smaller number than `/24`, it actually represents a much larger address range.
 
-## 4. Network Bits and Host Bits
+### 4. Network Bits and Host Bits
 
 The prefix length separates the network portion from the host portion.
 
@@ -183,7 +183,7 @@ In a **/16** network, the host portion can range from:
 
 **0.0 to 255.255**
 
-## 5. Example: 192.168.1.2/24
+### 5. Example: 192.168.1.2/24
 
 Consider the IP address:
 
