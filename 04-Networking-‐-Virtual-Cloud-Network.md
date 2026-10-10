@@ -53,9 +53,9 @@
 
 # 1. CIDR Blocks/Prefixes 
 
-This video lesson teaches the concept of **CIDR (Classless Inter-Domain Routing)** and how to interpret **CIDR block notations**, including conversion between IP address ranges, CIDR notation, and binary representation. It is the first lesson in the **networking** section of the course.
-
 ### 1. What is CIDR?
+
+<p align="justify">CIDR, or Classless Inter-Domain Routing, is a compact notation used to represent a range of IP addresses. It is written as an IP address followed by a slash and a prefix length, such as **10.0.0.0/16**. The prefix length tells how many leading bits are fixed, while the remaining bits can vary to create the address range. Since IPv4 addresses have 32 bits and each octet has 8 bits, the total number of addresses in a CIDR block is calculated with **2^(32 − prefix length)**. For example, **10.0.0.0/16** covers **10.0.0.0 through 10.0.255.255** and contains **2^16 = 65,536** total addresses. Understanding binary helps explain how CIDR works behind the scenes: each decimal octet is converted into 8 bits using place values such as 128, 64, 32, 16, 8, 4, 2, and 1. By mastering CIDR prefixes, you can quickly describe IP ranges, calculate network sizes, and understand how IPv4 addressing is organized.</p>
 
 **Definition:**
 - **CIDR** stands for **Classless Inter-Domain Routing**.
