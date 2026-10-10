@@ -16,192 +16,127 @@
 
 # 1. IP Management 
 
-
-Private IP addresses serve several important purposes in OCI. They are used for communication within the same VCN, allowing instances in different subnets to communicate with each other. They also enable communication between peered VCNs, whether in the same region or different regions. Additionally, private IP addresses facilitate on-premises communication through Site-to-Site VPN or FastConnect connections.
-
-A VNIC can have one primary private IP address and up to 32 secondary private IPs, giving a total of 33 private IPv4 addresses per VNIC.
-
-Public IP addresses, on the other hand, are reachable from the internet. OCI offers two types of public IPs. Ephemeral public IPs are temporary and tied to the instance's lifetime, meaning they are released when the instance is terminated. Reserved public IPs are persistent and can be reassigned to other resources even after the original instance is terminated. It is important to note that ephemeral public IPs can only be assigned to a primary private IP, while reserved public IPs can be assigned to either a primary or secondary private IP.
-
----
-
-## Learning Objectives
-By the end of this lesson, you will be able to:
-- Distinguish between private and public IP addresses.
-- Identify the use cases for private IP addresses.
-- Describe how private IP addresses are assigned to primary and secondary VNICs.
-- Explain the maximum number of private IPv4 addresses per VNIC.
-- Differentiate between ephemeral and reserved public IP addresses.
-- Understand where each type of public IP can be assigned.
-
----
+IP management in OCI involves private IP addresses and public IP addresses. Private IP addresses are used for internal communication within a VCN, between peered VCNs, and with on-premises networks through Site-to-Site VPN or FastConnect. A VNIC can have one primary private IP address and up to 32 secondary private IP addresses, for a maximum of 33 private IPv4 addresses per VNIC. Any of these private IPs can also have a public IP assigned to it. Public IP addresses are reachable from the internet, and OCI offers two types: ephemeral and reserved. Ephemeral public IPs are temporary, last only for the lifetime of the instance, and can only be assigned to a VNIC’s primary private IP. Reserved public IPs are persistent, survive instance termination, can be reassigned to another instance, and can be assigned to either a primary or secondary private IP. Understanding these differences is essential for designing and managing network connectivity in OCI.
 
 ## 1. Private IP Addresses
 
-### What Is a Private IP?
-A private IP address is used for internal communication. It is assigned to a VNIC on an instance.
+### What Are Private IP Addresses?
+A private IP address is used for internal communication within a VCN, between peered VCNs, or between a VCN and an on-premises network. It is not directly reachable from the internet.
 
 ### Use Cases for Private IP Addresses
-1. **Communication within the same VCN**
-   - Instances can communicate with other instances in the same VCN.
-   - The instances may be in different subnets, as long as they are in the same VCN.
+Private IP addresses are used in three main scenarios:
 
-2. **Peering**
-   - When two VCNs are peered, instances communicate using private IP addresses.
-   - Peered VCNs can be in the **same region** or **different regions**.
+1. **Communication within the same VCN**  
+   An instance can communicate with other instances in the same VCN using private IP addresses. The instances may be in different subnets, as long as they are in the same VCN.
 
-3. **On-Premises Communication**
-   - Instances can communicate with hosts in an on-premises network.
-   - This is typically enabled through:
-     - **Site-to-Site VPN**
-     - **FastConnect**
-   - Communication uses private IP addresses.
+2. **Peering**  
+   When two VCNs are peered, instances in those VCNs communicate using private IP addresses. The peered VCNs can be in the same region or in different regions.
 
----
+3. **Communication with on-premises networks**  
+   An instance can communicate with hosts in an on-premises network using private IP addresses. This typically happens through:
+   - Site-to-Site VPN
+   - FastConnect
 
-## 2. Private IP Assignment to VNICs
+## 2. Private IP Addresses and VNICs
 
+### Primary and Secondary VNICs
 An instance can have:
 - A **primary VNIC**
 - One or more **secondary VNICs**
 
-### Primary VNIC
-- Has **one primary private IP address**.
-- Can have up to **32 secondary private IP addresses**.
+### Primary Private IP Addresses
+- A **primary VNIC** has **one primary private IP address**.
+- A **secondary VNIC** also has **one primary private IP address**.
 
-### Secondary VNIC
-- Also has **one primary private IP address**.
-- Can have up to **32 secondary private IP addresses**.
+So each VNIC has exactly one primary private IP address.
+
+### Secondary Private IP Addresses
+- A VNIC can also have **secondary private IP addresses**.
+- The maximum number of secondary private IP addresses per VNIC is **32**.
 
 ### Maximum Private IPv4 Addresses per VNIC
-- **1 primary private IP**
-- **32 secondary private IPs**
-- **Total: 33 private IPv4 addresses per VNIC**
+A single VNIC can have a maximum of **33 private IPv4 addresses**:
+- 1 primary private IP address
+- 32 secondary private IP addresses
 
-> **Note:** Any of these private IP addresses can have a public IP address assigned to it, at your discretion.
-
----
+All these private IP addresses can have a public IP address assigned to them at your discretion.
 
 ## 3. Public IP Addresses
 
-### What Is a Public IP?
-A public IP address is reachable from the internet. Some OCI resources, such as a **NAT Gateway**, are designed to be directly reachable from the internet and therefore come with a public IP address.
+### What Are Public IP Addresses?
+A public IP address is reachable from the internet. In OCI, some resources, such as a **NAT gateway**, are designed to be directly reachable from the internet and therefore come with a public IP address.
 
-### Types of Public IP Addresses in OCI
-There are two types:
-1. **Ephemeral Public IP**
-2. **Reserved Public IP**
+### Types of Public IP Addresses
+OCI has two types of public IP addresses:
 
----
+1. **Ephemeral public IP**
+2. **Reserved public IP**
 
-## 4. Ephemeral vs. Reserved Public IPs
+## 4. Ephemeral vs. Reserved Public IP Addresses
 
 | Feature | Ephemeral Public IP | Reserved Public IP |
 |---|---|---|
-| **Persistence** | Temporary, not permanent | Persistent |
+| **Persistence** | Temporary | Persistent |
 | **Lifetime** | Exists for the lifetime of the instance | Exists beyond the lifetime of the instance |
-| **On Instance Termination** | The public IP goes away | The public IP remains and can be reassigned |
-| **Assignment** | Can only be assigned to a VNIC’s **primary private IP** | Can be assigned to either a **primary** or **secondary private IP** |
+| **Behavior on instance termination** | The public IP goes away | The public IP remains and can be reassigned |
+| **Assignment** | Can only be assigned to a VNIC’s primary private IP | Can be assigned to either a primary or secondary private IP |
 
 ### Ephemeral Public IP
-- Temporary public IP.
-- Deleted when the instance is terminated.
-- Exists only for the lifetime of the instance.
+The word “ephemeral” means temporary. An ephemeral public IP:
+- Is associated with an instance.
+- Exists only for the lifetime of that instance.
+- Is released when the instance is terminated or deleted.
+- Can only be assigned to a VNIC’s **primary private IP**.
 
 ### Reserved Public IP
-- Persistent public IP.
-- Survives instance termination.
-- Can be reassigned to another instance whenever needed.
+A reserved public IP:
+- Is persistent.
+- Exists even after the instance it was associated with is terminated.
+- Can be reassigned to another instance whenever you want.
+- Can be assigned to either a **primary private IP** or a **secondary private IP**.
 
----
+# IP Management - part 2
 
-# IP Manage - part 2
-
-
-Every instance in OCI has at least one primary private IP address. Each VNIC supports one primary private IP and up to 32 secondary private IPs, and if a secondary VNIC is added, it also receives its own primary private IP plus up to 32 secondary private IPs. Public IP addresses are assigned to private IP objects, and they become reachable from the internet only when an Internet Gateway exists in the VCN, the subnet’s route table points to that Internet Gateway, and the relevant Security Lists allow the traffic. Public IPs can be either ephemeral or reserved. Importantly, public IP usage is free, even for reserved public IPs that are not currently associated with any resource.
-
-
-
----
-
-## Learning Objectives
-By the end of this lesson, you will be able to:
-- Describe how private IP addresses are assigned to instances and VNICs.
-- Explain the relationship between private IPs and public IPs.
-- Identify the conditions required for a public IP to be reachable over the internet.
-- Differentiate between ephemeral and reserved public IPs.
-- Understand how many private and public IP addresses a resource can have.
-- Recognize that public IP usage is not charged.
-
----
+In OCI, every instance has at least one primary private IP address, and each VNIC can have one primary private IP plus up to 32 secondary private IPs. If an instance has multiple VNICs, each VNIC follows the same pattern, allowing a resource to have many private IPs. A public IP address is reachable from the internet and is always assigned to a private IP object. For a public IP to be reachable, the VCN must have an Internet Gateway, the subnet must have a route to that gateway, and security lists must permit the traffic. Because each private IP can have a public IP, a resource can have multiple public IPs. There are two types of public IPs: ephemeral, which is temporary and disappears when the instance is terminated, and reserved, which persists beyond the instance lifetime and can be reassigned. Public IP addresses, including unassociated reserved ones, are provided at no charge. This overview reinforces the fundamentals of IP management in OCI and prepares you for more advanced topics such as Bring Your Own IP and IP pools.
 
 ## 1. Private IP Addresses
+Every instance in OCI has at least one **primary private IP address**. This private IP can optionally have a public IP assigned to it. For example, an instance in a public subnet will have both a private IP and a public IP.
 
-### Assignment
-- Every instance has **at least one primary private IP address**.
-- This primary private IP can optionally have a **public IP address** assigned to it.
-- In a **public subnet**, an instance will typically have both a **private IP** and a **public IP**.
+### VNIC IP Structure
+Each VNIC can have:
+- **One primary private IP address**
+- **Up to 32 secondary private IP addresses**
 
-### VNIC and Private IP Limits
-Each VNIC supports:
-- **1 primary private IP address**
-- Up to **32 secondary private IP addresses**
-
-If an instance has:
-- **Only a primary VNIC** → 1 primary private IP + up to 32 secondary private IPs.
-- **A primary VNIC and a secondary VNIC** → each VNIC gets its own primary private IP and up to 32 secondary private IPs.
-
-This means a single instance can have many private IP addresses across multiple VNICs.
-
----
+If an instance has multiple VNICs (a primary VNIC and one or more secondary VNICs), each VNIC follows the same structure: one primary private IP and up to 32 secondary private IPs. Therefore, a single instance can have many private IP addresses across its VNICs.
 
 ## 2. Public IP Addresses
+A **public IP address** is an IP address that is reachable from the internet. In OCI, a public IP is always assigned to a **private IP object** on a resource.
 
-### What Is a Public IP?
-A public IP address is an IP address that is **reachable from the internet**.
-
-- It is always assigned to a **private IP object** on the resource.
-- A resource can have **multiple public IP addresses** because:
-  - It can have multiple VNICs.
-  - Each VNIC can have one primary and up to 32 secondary private IPs.
-  - Each of those private IPs can have a public IP assigned.
-
-### Conditions for Internet Reachability
+### Conditions for Public IP Reachability
 For a public IP to be reachable over the internet, the following conditions must be met:
+1. An **Internet Gateway** must be created in the VCN.
+2. The public subnet must have **route tables** correctly configured with a route to the internet through the Internet Gateway.
+3. **Security lists** must be correctly configured to allow the desired traffic.
 
-1. **An Internet Gateway must be created in the VCN.**
-2. **The public subnet must have a correctly configured route table** — specifically, a route to the internet through the Internet Gateway.
-3. **Security Lists must be correctly configured** to allow the desired traffic.
-
-> Routing and security rules must both be in place for public IP communication to work.
-
----
+Because each private IP address can have a public IP assigned to it, and a resource can have multiple VNICs (each with multiple private IPs), a resource can have **multiple public IP addresses**.
 
 ## 3. Types of Public IP Addresses
-
-There are two types of public IP addresses in OCI:
-
-| Type | Description | Lifetime | Reassignment |
-|---|---|---|---|
-| **Ephemeral** | Temporary public IP | Exists only for the lifetime of the instance | Goes away when the instance is terminated |
-| **Reserved** | Persistent public IP | Exists beyond the lifetime of the instance | Can be reassigned to another resource |
+OCI offers two types of public IP addresses:
 
 ### Ephemeral Public IP
 - Temporary in nature.
-- Deleted when the instance is terminated.
-- Cannot be moved to another instance.
+- Exists only for the lifetime of the instance.
+- Is released when the instance is terminated or deleted.
+- Can only be assigned to a VNIC’s **primary private IP**.
 
 ### Reserved Public IP
-- Persistent and independent of any instance’s lifetime.
-- Survives instance termination.
-- Can be reassigned to another resource whenever needed.
+- Persistent in nature.
+- Exists beyond the lifetime of the instance.
+- Can be reassigned to another resource even after the original instance is terminated.
+- Can be assigned to either a **primary private IP** or a **secondary private IP**.
 
----
-
-## 4. Public IP Billing
-- There is **no charge** for using public IP addresses.
-- Even a **reserved public IP** that is **unassociated** with any resource is **not charged**.
-
+### Billing
+There is **no charge** for using public IP addresses in OCI. Even a reserved public IP that is not associated with any resource incurs no cost.
 
 ---
 
