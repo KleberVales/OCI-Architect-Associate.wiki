@@ -76,7 +76,7 @@ we can write:
 
 The `/16` tells us how many leading bits are fixed. In this case, the first 16 bits—the first two octets—do not change. The remaining bits can vary, which creates the address range.
 
-### Octets and IPv4 Bits
+## Octets and IPv4 Bits
 
 An **octet** is a group of 8 bits. IPv4 addresses have four octets:
 
@@ -90,90 +90,35 @@ In the example **10.0.0.0/16**, the first two octets are fixed because the prefi
 
 **10.0.0.0 – 10.0.255.255**
 
-### Formula to Calculate the Number of IPs
+## How Many IP Addresses Are in a CIDR Block?
 
-**Formula:**
+To calculate the total number of IP addresses in a CIDR block, use this formula:
 
-``` Number of IPs = 2^(32 - prefix length)
+**2^(32 − prefix length)**
 
-```
+The **32** comes from the total number of bits in an IPv4 address. The **prefix length** is the number after the slash.
 
-**Example:** For `10.0.0.0/16`:
+For **10.0.0.0/16**:
 
-```
-2^(32 - 16) = 2^16 = 65,536 IPs
+**2^(32 − 16) = 2^16 = 65,536 addresses**
 
-```
+So a `/16` block contains 65,536 total IP addresses. In practical networking, the first and last addresses may be reserved for the network address and broadcast address, but the total block size is still 2^16.
 
-### Decimal to Binary Conversion
+Another example: a `/24` block has:
 
-This lesson explains how to convert decimal numbers (octets) to binary using powers of 2:
+**2^(32 − 24) = 2^8 = 256 addresses**
 
-| Power | Value |
-|----------|-------|
-| 2^0 | 1 |
-| 2^1 | 2 |
-| 2^2 | 4 |
-| 2^3 | 8 |
-| 2^4 | 16 |
-| 2^5 | 32 |
-| 2^6 | 64 |
-| 2^7 | 128 |
+## Understanding the Binary Behind CIDR
 
-**Rule:** Bits are written in **reverse order** (from 128 to 1).
+To really understand CIDR, it helps to see how decimal octets become binary. Each octet uses these place values:
 
-**Example 1: Convert 10 to binary**
+**128, 64, 32, 16, 8, 4, 2, 1**
 
-**Calculation:** 10 = 8 + 2
+These correspond to powers of 2 from 2^7 down to 2^0.
 
-| Bit | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
-|-----|-----|----|----|----|---|---|---|---|
-| Value | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
+## Why CIDR Matters
 
-**Result:** `00001010`
-
-**Example 2: Convert 192.168.0.2 to binary**
-
-**Octet 192:** 192 = 128 + 64
-
-| Bit | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
-|-----|-----|----|----|---|---|---|---|---|
-| Value | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-**Result:** `11000000`
-
----
-
-**Octet 168:** 168 = 128 + 32 + 8
-
-| Bit | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
-|-----|-----|----|----|----|---|---|---|---|
-| Value | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
-
-**Result:** `10101000`
-
----
-
-**Octet 0:** 0 = no active bits
-
-**Result:** `00000000`
-
----
-
-**Octet 2:** 2 = 2
-
-| Bit | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
-|-----|-----|----|----|----|---|---|---|---|
-| Value | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-
-**Result:** `00000010`
-
----
-
-**Full binary address:**
-```
-192.168.0.2 = 11000000.10101000.00000000.00000010
-```
+CIDR allows networks to be described efficiently without being tied to traditional fixed address classes. The prefix length tells you how many bits identify the network, while the remaining bits identify hosts. This makes CIDR useful for subnetting, routing, and allocating IP address ranges of different sizes.
 
 # CIDR Blocks/Prefixes - part 2
 
