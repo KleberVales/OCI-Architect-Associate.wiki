@@ -1080,8 +1080,385 @@ The following concepts were covered in previous lessons and are essential for un
 
 
 # 8. Fast Connect With an Oracle Partner
+
+FastConnect with an Oracle partner uses the partner’s pre-established redundant cross-connects to the FastConnect edge devices, so no Letter of Authorization is needed. You work with the partner to provision physical connectivity from your data center to the partner edge. The configuration process involves ordering the connection from the partner, setting up a Dynamic Routing Gateway if you are using a private virtual circuit or private peering, creating one or more virtual circuits, providing each virtual circuit’s OCID to the partner, configuring your edge for BGP peering, and verifying that light levels are good and interfaces are up. The BGP session can terminate either at Oracle or at the partner edge, and validation steps differ accordingly: if the session goes to Oracle, ping the Oracle BGP IP and confirm the session; if it goes to the partner, ping the partner edge, confirm the BGP session to the partner, then ping the Oracle BGP IP. Finally, test the connection to confirm successful connectivity.
+
+## 1. Architecture Overview
+In this connectivity model:
+- The **OCI region** contains a VCN with a private subnet and a public subnet.
+- The **FastConnect location** contains an Oracle cage with an edge device.
+- The **customer data centers** contain Customer Premises Equipment (CPE).
+
+In the case of an Oracle partner, the partner has already established **redundant cross-connects** with the FastConnect edge devices. Because of this, **no Letter of Authorization (LOA) is needed**.
+
+You work with the partner to provision the physical connectivity from your data center to the partner edge device.
+
+## 2. Configuration Steps
+
+### Step 1: Order the Connection from the Oracle Partner
+Order the connection from the Oracle partner. The time required may vary depending on the partner.
+
+### Step 2: Set Up a Dynamic Routing Gateway (If Needed)
+If you plan to use a **private virtual circuit** or **private peering**, you also need to set up a **Dynamic Routing Gateway (DRG)** .
+
+### Step 3: Create Virtual Circuits
+You can create one or more virtual circuits for your FastConnect connection. When a virtual circuit is created, an **OCID** is generated.
+
+### Step 4: Provide OCIDs to the Partner
+Contact the partner and give them the **OCID for each virtual circuit** you created. The partner will then configure each virtual circuit on their end to complete the connectivity.
+
+### Step 5: Configure Your Edge
+You need to configure your edge or Customer Premises Equipment to use the **BGP peering information**.
+
+There are two possible scenarios:
+- The **BGP session can go to Oracle**.
+- The **BGP session can go to the Oracle partner edge**.
+
+Depending on which scenario applies, configure your edge accordingly.
+
+### Step 6: Verify Physical Connections
+Confirm that for each physical network connection to the partner:
+- The **light levels are good**.
+- The **interfaces are up**.
+
+## 3. BGP Session Validation
+The validation steps depend on where the BGP session terminates.
+
+### If the BGP Session Goes to Oracle
+- Ping the **Oracle BGP IP address**.
+- Confirm that the **BGP session is established**.
+
+### If the BGP Session Goes to the Oracle Partner
+- Ping the **Oracle partner’s edge**.
+- Confirm that the **BGP session to the Oracle partner is established**.
+- Then ping the **Oracle BGP IP address**.
+
+### Final Step
+After the BGP session is validated, **test the connection**.
+
+## 4. Key Points
+- Oracle partner already has redundant cross-connects with the FastConnect edge.
+- No LOA is required.
+- Work with the partner to provision physical connectivity from your data center to the partner edge.
+- Set up a DRG if using a private virtual circuit or private peering.
+- Create one or more virtual circuits and provide their OCIDs to the partner.
+- Configure your edge for BGP peering.
+- Verify light levels and interface status.
+- Validate the BGP session and test the connection.
+
 # 9. Fast Connect With a Third-Party Provider
+
+FastConnect with a third-party provider uses a network carrier that is not an Oracle partner to establish the physical connection between your on-premises environment and the Oracle FastConnect edge devices. In this model, the third-party provider is responsible for the physical connection from your data center to the provider and for setting up the physical fiber cross-connect in the FastConnect location on your behalf. Oracle provides a Letter of Authorization, which you forward to the third-party provider so they can provision the circuit. This model is suitable if you already have a relationship with a third-party provider or if Oracle partners do not serve your data center. The configuration process involves setting up a Dynamic Routing Gateway if using a private virtual circuit, creating a cross-connect group and cross-connect, receiving and forwarding the LOA, having the third-party provider request cabling, verifying light levels and interface status, activating each cross-connect, creating virtual circuits, configuring edge routers for BGP, pinging the Oracle BGP address to confirm the BGP session, and testing the connection. This model provides flexibility for customers who are not served by Oracle partners or who prefer to work with their existing network carrier.
+
+## 1. Architecture Overview
+In this connectivity model:
+- The **OCI region** contains the VCN.
+- The **FastConnect location** contains the Oracle cage and FastConnect edge devices.
+- A **third-party provider** (network carrier) is responsible for the physical connection between the on-premises environment and the Oracle FastConnect edge devices.
+
+The third-party provider is **not an Oracle partner**.
+
+## 2. Physical Connections
+There are two physical connections in this model:
+
+1. **Connection from the customer data center to the provider**  
+   This connects your on-premises environment to the third-party provider.
+
+2. **Physical fiber connection (cross-connect) in the FastConnect data center**  
+   The third-party provider sets up this cross-connect in the FastConnect location on your behalf.
+
+## 3. When to Use This Model
+This connectivity model is suitable when:
+- You already have an existing relationship with a third-party provider.
+- Oracle partners are not currently serving your data center.
+
+## 4. Role of the Letter of Authorization (LOA)
+In this model, Oracle provides you with a **Letter of Authorization (LOA)** . You must provide this LOA to the third-party provider. The third-party provider then uses it to provision the circuit for you.
+
+## 5. Configuration Steps
+
+### Step 1: Set Up a Dynamic Routing Gateway (If Needed)
+If you are working with a **private virtual circuit**, create and set up a **Dynamic Routing Gateway (DRG)** .
+
+### Step 2: Set Up Cross-Connect Group and Cross-Connect
+Set up your **cross-connect group** and **cross-connect**.
+
+### Step 3: Receive and Forward the LOA
+After setting up the cross-connect group and cross-connect, you will receive an **LOA from Oracle**. Forward this LOA to the **third-party provider**.
+
+### Step 4: Third-Party Provider Requests Cabling
+The third-party provider requests cabling at the FastConnect location.
+
+### Step 5: Verify Physical Connections
+After the third-party provider completes the physical cross-connect setup:
+- Confirm that the **light levels** for each physical connection are good.
+- Confirm that the **interfaces** are up for each cross-connect.
+
+### Step 6: Activate Each Cross-Connect
+When the physical fiber cables in the FastConnect location are set up and ready, **activate each cross-connect**. This activation informs Oracle that the physical fiber cable is ready.
+
+### Step 7: Set Up Virtual Circuits
+Create one or more **virtual circuits** for your connection.
+
+### Step 8: Configure Edge Routers
+Configure your edge routers to use the **BGP information**. Then ping the **Oracle BGP address** and confirm that the **BGP session to Oracle is established**.
+
+### Step 9: Test the Connection
+After confirming the BGP session, **test the connection**.
+
+## 6. Key Points
+- The third-party provider is a network carrier that is **not an Oracle partner**.
+- The provider is responsible for the physical connection between your on-premises network and the Oracle FastConnect edge devices.
+- An **LOA is required** and must be forwarded to the third-party provider.
+- You must set up a **cross-connect group** and **cross-connect**.
+- After physical setup, **activate each cross-connect** to inform Oracle that the fiber cable is ready.
+- Configure **BGP** and confirm the session with Oracle.
+- **Test the connection** to verify successful connectivity.
+
+
 # 10. Fast Connect Colocation with Oracle
+
+FastConnect co-location with Oracle is a connectivity model where the customer already has a presence in the FastConnect data center location, with their own cage and Customer Premises Equipment deployed there. This model is suitable when you already have equipment in an Oracle FastConnect location. To establish the connection, you create a direct cross-connect between your edge and the FastConnect edge device in the Oracle cage. Oracle provides a Letter of Authorization, which you hand over to the data center provider to configure the direct cross-connect. The configuration process involves setting up a Dynamic Routing Gateway if using private peering or a private virtual circuit, creating a cross-connect group and cross-connect, submitting the LOA and requesting cabling, verifying light levels and interface status, activating each cross-connect, creating virtual circuits, configuring edge routers for BGP, pinging the Oracle BGP address to confirm the BGP session, and testing the connection. This model offers a direct, high-bandwidth, private connection for customers who already have infrastructure in an Oracle FastConnect location.
+
+## 1. What Is FastConnect Co-Location with Oracle?
+FastConnect co-location with Oracle means that the **customer already has a presence** in the FastConnect data center location.
+
+In this model:
+- The **FastConnect data center location** contains an **Oracle cage** with FastConnect edge devices.
+- The customer also has a **cage** in the same data center location.
+- The customer's **Customer Premises Equipment (CPE)** is already deployed in the customer cage.
+
+All you need to do is create a **cross-connect** between your edge (customer premises equipment) and the FastConnect edge (Oracle edge).
+
+## 2. Architecture Overview
+The architecture includes:
+- **OCI region** containing the VCN.
+- **FastConnect location** containing:
+  - Oracle cage with FastConnect edge devices.
+  - Customer cage with Customer Premises Equipment.
+- **Customer data center** (separate from the FastConnect location).
+
+In co-location, you establish a **redundant physical connection** (cross-connect) between the customer equipment and the FastConnect edge device deployed in the Oracle cage.
+
+## 3. When to Use This Model
+This connectivity model is suitable if:
+- You **already have a presence** at an Oracle FastConnect location.
+- Your customer cage and equipment are already deployed in the FastConnect data center.
+
+## 4. Role of the Letter of Authorization (LOA)
+To establish the connection:
+1. Oracle provides you with a **Letter of Authorization (LOA)** .
+2. You hand over the LOA to the **data center provider**.
+3. The data center provider configures the **direct cross-connect**.
+
+## 5. Configuration Steps
+
+### Step 1: Set Up a Dynamic Routing Gateway (If Needed)
+If you plan to use **private peering** or a **private virtual circuit**, set up a **Dynamic Routing Gateway (DRG)** .
+
+### Step 2: Set Up Cross-Connect Group and Cross-Connect
+Set up your **cross-connect group** and **cross-connect**. The connection can consist of a cross-connect group or just a single cross-connect.
+
+### Step 3: Submit LOA and Request Cabling
+At the FastConnect location, submit the **Letter of Authorization** and request **cabling for each cross-connect**.
+
+### Step 4: Verify Physical Connections
+Check the **light levels** for each cross-connect and confirm that they are good. Also confirm that the **interfaces are up**.
+
+### Step 5: Activate Each Cross-Connect
+When the physical fiber cables in the FastConnect location are set up and ready to use, **activate each cross-connect**.
+
+### Step 6: Create Virtual Circuits
+Create one or more **virtual circuits** for your connection.
+
+### Step 7: Configure Edge Routers
+Configure each of your edge routers to use the **BGP information** for the virtual circuit.
+
+### Step 8: Verify BGP Session
+Ping the **Oracle BGP address** and confirm that the **BGP session is established**.
+
+### Step 9: Test the Connection
+After confirming the BGP session, **test the connection**.
+
+## 6. Key Points
+- Co-location is suitable when you already have a presence in the FastConnect location.
+- The customer cage and CPE are already deployed in the FastConnect data center.
+- A **direct cross-connect** is established between the customer edge and the Oracle FastConnect edge.
+- An **LOA is required** and must be provided to the data center provider.
+- A **DRG** is needed if using private peering or a private virtual circuit.
+- After physical setup, **activate each cross-connect** to inform Oracle that the fiber cable is ready.
+- Configure **BGP** and confirm the session with Oracle.
+- **Test the connection** to verify successful connectivity.
+
+
 # 11. FastConnect Redundancy Best Practices
+
+FastConnect redundancy best practices focus on eliminating single points of failure. Oracle provides multiple partners per region, multiple physical connections between each partner and Oracle, at least one FastConnect location per region, and a minimum of two FastConnect routers per location. For Oracle partner connections, Oracle handles redundancy between the partner and Oracle and router redundancy in FastConnect locations, while the customer must ensure redundancy between their network and the partner network. Layer 2 partner connections use direct BGP between the customer edge and Oracle, with each virtual circuit on a different physical router, while Layer 3 connections use a single automatically redundant virtual circuit with BGP between the customer edge and the Oracle Partner. For third-party provider and co-location models, Oracle handles router redundancy, but the customer is responsible for redundant physical connections, typically using two virtual circuits on two physical connections. Finally, Site-to-Site VPN can back up FastConnect, with at least one IPsec tunnel and optional ECMP across multiple tunnels for extra bandwidth; FastConnect is preferred over VPN when the same route and routing attributes are advertised.
+
+## 1. Oracle-Provided Redundancy
+Oracle provides multiple partners for each region. Between each Oracle partner and Oracle, there are multiple physical connections. There is at least one FastConnect location for each region, and some regions have more than one.
+
+In a FastConnect location, there is a minimum of **two FastConnect routers**.
+
+## 2. Physical Overview of a FastConnect Location
+A FastConnect location contains edge devices. For example, if there are two FastConnect locations, each may have two edge devices.
+
+If you configure a cross-connect, it is represented by a physical path. If you want redundancy:
+- A second cross-connect should ideally go to a **different FastConnect location**.
+- If a second location is not available, connect to a **different FastConnect edge device** within the same location.
+
+This ensures the connection remains available even if one location or device fails.
+
+## 3. Oracle Partner Redundancy
+
+### What Oracle Handles
+For an Oracle partner, Oracle handles:
+- Redundancy of the physical connection between the partner and Oracle.
+- Redundancy of routers in FastConnect locations.
+
+### What the Customer Handles
+The customer must ensure that the physical connection between their existing network and the Oracle Partner Network is **redundant**.
+
+### Layer 2 vs. Layer 3 Connections
+Partner connections come in two types:
+
+#### Layer 2 Connection
+- The FastConnect BGP session is directly between the **customer edge and Oracle**.
+- At a minimum, each partner has **two separate physical connections** to Oracle.
+- Each virtual circuit should go to a **different physical router** in the FastConnect location.
+
+#### Layer 3 Connection
+- There is only a **single virtual circuit**, and it is automatically redundant and diverse.
+- The FastConnect BGP session is between the **customer edge and the Oracle Partner**.
+- Separate redundant BGP sessions already exist between Oracle and the Oracle Partner.
+- The customer must ensure that the connection between the customer edge and the provider is **redundant and diverse**.
+
+## 4. Third-Party Provider and Co-Location Redundancy
+For a third-party provider or co-location with Oracle:
+- Oracle handles the redundancy of the routers in FastConnect locations.
+- The customer is responsible for making the physical connection between their network and Oracle **redundant**.
+
+In FastConnect Direct (co-location or third-party provider):
+- There are typically **two virtual circuits**.
+- Each virtual circuit runs on a **different physical connection** to a different edge device.
+
+## 5. Site-to-Site VPN as a Backup
+You can configure Site-to-Site VPN as a backup for FastConnect:
+- FastConnect private peering is the primary connection.
+- IPsec VPN tunnels serve as backup.
+- Configure at least one available tunnel.
+- You can use **ECMP** across multiple tunnels for additional VPN bandwidth.
+
+When the same route and routing attributes are advertised over both connections, **FastConnect is preferred over VPN**.
+
+
 # 12. Transit Routing Scenarios
+
+Transit routing enables an on-premises network to communicate with multiple VCNs through a single connection to a hub VCN, avoiding the cost and overhead of multiple Site-to-Site VPN or FastConnect connections. The hub-and-spoke topology uses a centralized hub VCN that connects to the on-premises network via Site-to-Site VPN or FastConnect, while spoke VCNs connect to the hub via local peering gateways. All hub and spoke VCNs must be in the same region, though they can be in different tenancies. To implement transit routing, you must configure route tables for each subnet, the DRG, and each local peering gateway. In the example, six route tables are required: one for Subnet 1, one for Subnet 2, one for the DRG, one for Subnet H, and one for each LPG in the hub VCN. The route table for subnets in spoke VCNs points to the LPG as the next hop for on-premises and hub traffic. The route table for the DRG points to the LPGs for spoke VCN traffic. The route table for Subnet H points to the DRG for on-premises traffic and to the LPGs for spoke VCN traffic. The route tables for the LPGs in the hub VCN point to the DRG for on-premises traffic. In the console, you can associate a VCN route table with a DRG through the VCN attachment's advanced options, and you can associate a route table with a local peering gateway through its advanced options. The route table rules for LPGs must use a DRG as the target. This configuration enables private, efficient communication between the on-premises network and all spoke VCNs through the hub VCN.
+
+## 1. What Is Transit Routing and Why Do We Need It?
+Consider an organization with three departments: A, B, and C. Each department has its own VCN: VCN A, VCN B, and VCN C. The organization also has an on-premises network that needs access to all three VCNs.
+
+Without transit routing, you would need to set up a separate Site-to-Site VPN or FastConnect connection for each VCN. This approach:
+- Increases cost.
+- Creates administration overhead for maintaining multiple connections.
+
+Transit routing solves this problem by allowing the on-premises network to communicate with multiple VCNs through a **single connection** to a central hub VCN.
+
+## 2. Hub-and-Spoke Topology
+In transit routing, you use a **hub-and-spoke topology**:
+
+- **Hub VCN:** A centralized VCN that connects to the on-premises network.
+- **Spoke VCNs:** Other VCNs that connect to the hub VCN via local peering.
+
+### Architecture
+- The **on-premises environment** contains a Customer Premises Equipment (CPE).
+- The **hub VCN** connects to the on-premises network using either **Site-to-Site VPN** or **FastConnect**.
+- Each **spoke VCN** connects to the hub VCN using a **local peering gateway (LPG)** .
+
+### Traffic Flow
+Traffic between the on-premises network and the peered spoke VCNs **transits through the hub VCN**.
+
+### Conditions
+- All hub and spoke VCNs must be in the **same region**.
+- They can be in **different tenancies**.
+
+## 3. Example Architecture
+Consider the following setup:
+
+- **On-premises network:** CIDR `172.16.0.0/12`
+- **Hub VCN:** CIDR `10.0.0.0/16`
+  - Contains a DRG
+  - Contains a CPE
+  - Contains Subnet H
+  - Has LPG Hub 1 and LPG Hub 2
+- **Spoke VCN 1:** CIDR `192.168.0.0/24`
+  - Contains Subnet 1
+  - Has LPG 1
+- **Spoke VCN 2:** CIDR `192.168.1.0/24`
+  - Contains Subnet 2
+  - Has LPG 2
+
+## 4. Route Table Configuration
+To enable transit routing, you must configure route tables for six entities:
+
+### Route Table for Subnet 1 (Spoke VCN 1)
+| Destination | Next Hop |
+|---|---|
+| `172.16.0.0/12` | LPG 1 |
+| `10.0.0.0/16` | LPG 1 |
+
+### Route Table for Subnet 2 (Spoke VCN 2)
+| Destination | Next Hop |
+|---|---|
+| `172.16.0.0/12` | LPG 2 |
+| `10.0.0.0/16` | LPG 2 |
+
+### Route Table for DRG (Attached to Hub VCN)
+| Destination | Next Hop |
+|---|---|
+| `192.168.0.0/24` | LPG Hub 1 |
+| `192.168.1.0/24` | LPG Hub 2 |
+
+**Note:** Do not modify the DRG's own route table. Instead, create a route table in the VCN and attach it to the DRG.
+
+### Route Table for Subnet H (Hub VCN)
+| Destination | Next Hop |
+|---|---|
+| `172.16.0.0/12` | DRG |
+| `192.168.0.0/24` | LPG Hub 1 |
+| `192.168.1.0/24` | LPG Hub 2 |
+
+### Route Table for LPG Hub 1
+| Destination | Next Hop |
+|---|---|
+| `172.16.0.0/12` | DRG |
+
+### Route Table for LPG Hub 2
+| Destination | Next Hop |
+|---|---|
+| `172.16.0.0/12` | DRG |
+
+## 5. Associating Route Tables in the Console
+
+### Associating a VCN Route Table with a DRG
+1. Navigate to the DRG.
+2. Go to the **VCN attachment**.
+3. Click **Edit**.
+4. Click **Show Advanced Options**.
+5. Select the **VCN route table** to attach.
+6. Click **Save**.
+
+**Note:** Use this advanced feature only when setting up transit routing. Once a route table is attached, you can change it but cannot set it to none.
+
+### Associating a Route Table with a Local Peering Gateway
+1. Navigate to the VCN.
+2. Click **Local Peering Gateway**.
+3. Provide a name.
+4. Click **Show Advanced Options**.
+5. Select the route table to associate.
+
+**Important:** The route table rules must use a **dynamic routing gateway** as the target (or a private IP). If you select a route table without a DRG target, you will receive an error.
+
+
 
