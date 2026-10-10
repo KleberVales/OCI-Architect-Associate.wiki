@@ -55,7 +55,7 @@
 
 ### What is CIDR?
 
-<p align="justify">CIDR, or Classless Inter-Domain Routing, is a compact notation used to represent a range of IP addresses. It is written as an IP address followed by a slash and a prefix length, such as **10.0.0.0/16**. The prefix length tells how many leading bits are fixed, while the remaining bits can vary to create the address range. Since IPv4 addresses have 32 bits and each octet has 8 bits, the total number of addresses in a CIDR block is calculated with **2^(32 − prefix length)**. For example, **10.0.0.0/16** covers **10.0.0.0 through 10.0.255.255** and contains **2^16 = 65,536** total addresses. Understanding binary helps explain how CIDR works behind the scenes: each decimal octet is converted into 8 bits using place values such as 128, 64, 32, 16, 8, 4, 2, and 1. By mastering CIDR prefixes, you can quickly describe IP ranges, calculate network sizes, and understand how IPv4 addressing is organized.</p>
+<p align="justify">CIDR, or Classless Inter-Domain Routing, is a compact notation used to represent a range of IP addresses. It is written as an IP address followed by a slash and a prefix length, such as 10.0.0.0/16. The prefix length tells how many leading bits are fixed, while the remaining bits can vary to create the address range. Since IPv4 addresses have 32 bits and each octet has 8 bits, the total number of addresses in a CIDR block is calculated with 2^(32 − prefix length). For example, 10.0.0.0/16 covers 10.0.0.0 through 10.0.255.255 and contains 2^16 = 65,536 total addresses. Understanding binary helps explain how CIDR works behind the scenes: each decimal octet is converted into 8 bits using place values such as 128, 64, 32, 16, 8, 4, 2, and 1. By mastering CIDR prefixes, you can quickly describe IP ranges, calculate network sizes, and understand how IPv4 addressing is organized.</p>
 
 
 ### CIDR Notation
@@ -122,72 +122,114 @@ CIDR allows networks to be described efficiently without being tied to tradition
 
 # CIDR Blocks/Prefixes - part 2
 
-This video lesson is a **revision** of the content studied on **CIDR Block Prefixes**, reinforcing the main concepts and briefly introducing the concept of **subnetting** and **subnet masks**.
+CIDR blocks provide a compact way to represent IP address ranges using notation such as **A.B.C.D/x**. The prefix length indicates how many bits are used for the network portion, while the remaining bits are used for hosts. Subnetting allows larger networks to be divided into smaller ones, and a key rule is that a smaller prefix number represents a larger network—so **/16** is bigger than **/24**. For example, **/16** gives **2^16 = 65,536** addresses, while **/24** gives **2^8 = 256** addresses. In a **/24** network, the first 24 bits are the network address and the last 8 bits are the host address. Using the example **192.168.1.2/24**, the subnet mask is **255.255.255.0**, and a logical AND operation between the IP address and the subnet mask produces the network address **192.168.1.0**. Understanding these concepts helps you read CIDR notation, calculate network sizes, identify network addresses, and prepare for more advanced topics such as subnetting and virtual cloud networks.
 
-### 1. Review of CIDR Notation
 
-**Definition:** A CIDR prefix represents an IP address or a range of IP addresses in the form:
+## 1. CIDR Notation Recap
 
-```
-A.B.C.D/x
-```
+A CIDR prefix represents an IP address or a range of IP addresses. It is written in the form:
 
-**Components:**
-- **Network address** — the fixed part of the address.
+**A.B.C.D/x**
 
-- **Network prefix** — indicated by `/x`.
+For example:
 
-- **Slash character (/)** — separator between address and prefix.
+**192.168.1.0/24**
 
-### 2. Subnetting
+The notation contains:
 
-**Definition:** It is the concept of **dividing a larger network into smaller networks**. From a CIDR prefix (larger network), it is possible to create smaller subnets. **Note:** This topic will be explored in more detail in future sections.
+- An IP address, such as **192.168.1.0**
+- A slash character **/**
+- A prefix length, such as **24**
 
-### 3. Important Rule: "Small Means Large"
+The prefix length tells us how many leading bits are used for the network portion.
 
-**Fundamental rule taught:**
+## 2. Subnetting
 
-> **The smaller the prefix number, the larger the network.**
+Subnetting is the process of breaking a larger network into smaller networks. Using subnetting, a larger CIDR prefix can be divided into smaller CIDR prefixes.
 
-**Explanation:**
+For example, a larger network can be split into multiple smaller subnets to organize devices, improve routing, or separate departments.
 
-- `/16` → `2^(32-16) = 2^16 = 65,536` addresses → **larger network**.
+We will explore subnetting in more detail in upcoming sections.
 
-- `/24` → `2^(32-24) = 2^8 = 256` addresses → **smaller network**.
+## 3. Prefix Length and Network Size
 
-**Conclusion:** `/16` is a **larger** network than `/24`, because the **smaller** the number after the slash, the **greater** the number of available IP addresses.
+An important rule to remember is:
 
-4. Example: /24 and /16 Structure
+**The smaller the prefix number, the larger the network.**
 
-**For `/24`:**
-- **First 24 bits** → network address.
-- **Last 8 bits** → host address (0 to 255).
+For example:
 
-**For `/16`:**
-- **First 16 bits** → network address.
-- **Last 16 bits** → host addresses (0.0 to 255.255).
+- **/16** is a larger network than **/24**
+- **/16** gives **2^(32−16) = 2^16 = 65,536** addresses
+- **/24** gives **2^(32−24) = 2^8 = 256** addresses
 
-5. Practical Example: 192.168.1.2/24
+So even though `/16` looks like a smaller number than `/24`, it actually represents a much larger address range.
 
-**IP Address:** `192.168.1.2`
-**CIDR Prefix:** `/24`
+## 4. Network Bits and Host Bits
 
-**Subnet Mask for /24:**
-```
-255.255.255.0
-```
+The prefix length separates the network portion from the host portion.
 
-**Conversion to Binary:**
-```
-192.168.1.2 = 11000000.10101000.00000001.00000010
-255.255.255.0 = 11111111.11111111.11111111.00000000
-```
+For a **/24** network:
 
-**Logical AND Operation:**
-- AND Rule: **1 AND 1 = 1**; any other case = 0.
-- Result: `192.168.1.0` → **network address**.
+- The first **24 bits** are the network address
+- The last **8 bits** are the host address
 
-**Explanation:** The last octet (`0`) represents the network address, while the host bits (last 8 bits) are zeroed.
+For a **/16** network:
+
+- The first **16 bits** are the network address
+- The remaining **16 bits** are for host addresses
+
+In a **/16** network, the host portion can range from:
+
+**0.0 to 255.255**
+
+## 5. Example: 192.168.1.2/24
+
+Consider the IP address:
+
+**192.168.1.2/24**
+
+The `/24` subnet mask is:
+
+**255.255.255.0**
+
+This is because the first 24 bits are all set to 1:
+
+**11111111.11111111.11111111.00000000**
+
+Now convert the IP address to binary:
+
+**192 = 128 + 64 = 11000000**  
+**168 = 128 + 32 + 8 = 10101000**  
+**1 = 00000001**  
+**2 = 00000010**
+
+So:
+
+**192.168.1.2 = 11000000.10101000.00000001.00000010**
+
+When we perform a logical **AND** between the IP address and the subnet mask, we get the network address.
+
+Logical AND works like this:
+
+- **1 AND 1 = 1**
+- **1 AND 0 = 0**
+- **0 AND 1 = 0**
+- **0 AND 0 = 0**
+
+Applying the AND operation:
+
+**11000000.10101000.00000001.00000010**  
+AND  
+**11111111.11111111.11111111.00000000**  
+=  
+**11000000.10101000.00000001.00000000**
+
+This gives:
+
+**192.168.1.0**
+
+So **192.168.1.0** is the network address for **192.168.1.2/24**.
 
 # 3. Virtual Cloud Network
 
