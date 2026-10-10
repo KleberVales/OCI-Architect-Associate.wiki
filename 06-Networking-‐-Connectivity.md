@@ -263,8 +263,422 @@ In other words, a peered VCN’s internet gateway cannot be used by the other VC
 | Main idea | Peer two VCNs using LPGs | Peer two VCNs using a single DRG |
 
 # 3. Remote VCN Peering
+
+Remote VCN peering connects two VCNs located in different regions so that their resources can communicate privately using private IP addresses without sending traffic over the internet. To set it up, you need two VCNs with non-overlapping CIDRs, a dynamic routing gateway attached to each VCN, a remote peering connection on each DRG, and a connection between the two RPCs. You must also configure route tables and security lists. Remote peering connections are typically used across different regions but can technically be used within the same region. Finally, legacy DRGs only support remote peering within the same tenancy, while upgraded DRGs support both same-tenancy and cross-tenancy connections.
+
+## 1. What Is Remote VCN Peering?
+In the previous lesson, local VCN peering connected two VCNs in the **same region**. Remote VCN peering connects two VCNs in **different regions**.
+
+For example:
+- Region A contains VCN-1.
+- Region B contains VCN-2.
+- Connecting VCN-1 and VCN-2 across these regions is **remote VCN peering**.
+
+When remote VCN peering is configured, instances in VCN-1 can communicate with instances in VCN-2 using **private IP addresses**. The communication happens privately, and the traffic is **not routed over the internet**.
+
+The VCNs can be in the **same tenancy** or in **different tenancies**. The same is true for local VCN peering.
+
+## 2. Components Required for Remote VCN Peering
+To configure remote VCN peering, you need:
+
+1. Two VCNs with **non-overlapping CIDRs** in **different regions**.
+2. A **dynamic routing gateway (DRG)** created and attached to each VCN.
+3. A **remote peering connection (RPC)** created on each DRG.
+4. A connection between the two RPCs.
+5. Supporting **route tables** and **security lists**.
+
+In short:
+- Two VCNs
+- Two DRGs
+- Two RPCs
+- One connection between the RPCs
+- Route and security configuration
+
+## 3. Remote VCN Peering Architecture
+A typical architecture looks like this:
+
+- Region 1 contains VCN-1.
+- Region 2 contains VCN-2.
+- VCN-1 is attached to DRG-1.
+- VCN-2 is attached to DRG-2.
+- DRG-1 has RPC-1.
+- DRG-2 has RPC-2.
+- A connection is established between RPC-1 and RPC-2.
+
+This allows resources in the two VCNs to communicate using private IP addresses across regions.
+
+## 4. Role of the Remote Peering Connection
+A **remote peering connection (RPC)** acts as a connection point between two VCNs in different regions. After creating and attaching the DRGs to their respective VCNs, you create an RPC on each side. Then you connect the two RPCs together.
+
+As with local peering, a key prerequisite is that the VCNs must have **non-overlapping CIDRs**.
+
+## 5. Remote Peering Connections and Regions
+Remote peering connections are typically meant for VCNs located in **different regions**. However, technically, they can also be used for VCNs in the **same region**.
+
+## 6. DRG Types and Tenancy Support
+There are two ways to use remote peering connections depending on the DRG type:
+
+- **Legacy dynamic routing gateways:**  
+  Cannot connect DRGs in different tenancies. They support **same tenancy** only.
+
+- **Upgraded dynamic routing gateways:**  
+  Can connect DRGs in both **same tenancies** and **different tenancies**.
+
+## 7. Key Points to Remember
+- Remote VCN peering connects VCNs in different regions.
+- Communication uses private IP addresses.
+- Traffic does not go over the internet.
+- Two DRGs and two RPCs are required.
+- The RPCs must be connected to each other.
+- Route tables and security lists must be configured.
+- Non-overlapping CIDRs are required.
+- Upgraded DRGs support cross-tenancy connections; legacy DRGs do not.
+
 # 4. BGP Basics
+
+Border Gateway Protocol (BGP) is the routing protocol of the internet. It determines the best network routes for data traveling across multiple networks. An autonomous system is a network controlled by a single administrative entity, and each autonomous system has an autonomous system number. BGP peers sit at the edge of autonomous systems and exchange routing information with neighboring peers. BGP performs route discovery and path selection, choosing the best path based on available routes—such as selecting the path with fewer hops in the example from AS 1 to AS 3. In OCI, BGP is especially important because Site-to-Site VPN can use BGP, static routing, or both, while FastConnect always uses BGP for route advertisements. Therefore, BGP knowledge is essential for configuring OCI connectivity to on-premises networks.
+
+## 1. What Is Border Gateway Protocol?
+BGP stands for **Border Gateway Protocol**. It is the routing protocol used on the internet. Its main job is to determine the best network routes for data transmission.
+
+When data travels from a source to a destination, it often passes through multiple networks. BGP looks at the available paths and selects the best route for the traffic.
+
+A simple analogy: when you travel from one place to another, a maps application shows you an optimized route. Similarly, BGP selects the best possible route for network traffic.
+
+## 2. Autonomous Systems and BGP Peers
+An **autonomous system (AS)** can be thought of as a smaller network under the control of a single administrative entity. It is essentially a collection of connected IP networks managed by one organization.
+
+Each autonomous system has an **autonomous system number (ASN)**. For example, you may have AS 1 and AS 2.
+
+A **BGP peer** is a device on the edge or boundary of an autonomous system. BGP peers exchange routing information with neighboring BGP peers. This exchange helps BGP discover routes and choose the best path.
+
+## 3. How BGP Works
+BGP performs two major functions:
+
+1. **Route discovery** – It learns about available network paths.
+2. **Path selection** – It chooses the best route for traffic.
+
+When data moves from source to destination, it may travel through several networks. BGP evaluates the possible paths and determines the best network route.
+
+## 4. Example: Selecting the Best Path
+Consider six autonomous systems: AS 1, AS 2, AS 3, AS 4, AS 5, and AS 6. Suppose a packet needs to travel from AS 1 to AS 3.
+
+There are two possible paths:
+
+- **Path 1:** AS 1 → AS 2 → AS 3  
+  This path has **2 hops**.
+
+- **Path 2:** AS 1 → AS 6 → AS 5 → AS 4 → AS 3  
+  This path has **4 hops**.
+
+In this example, BGP will choose Path 1 because it has fewer hops. This illustrates how BGP selects the best route among available options.
+
+## 5. Why BGP Matters in OCI
+In Oracle Cloud Infrastructure (OCI), there are two main ways to connect to an on-premises network:
+
+1. **Site-to-Site VPN**
+2. **FastConnect**
+
+For **Site-to-Site VPN**, you can use:
+- BGP
+- Static routing
+- A combination of both
+
+For **FastConnect**, BGP is always used for route advertisements.
+
+Because of this, understanding BGP is critical when configuring either Site-to-Site VPN or FastConnect virtual circuits.
+
 # 5. Dynamic Routing Gateway 
+
+A Dynamic Routing Gateway (DRG) is a virtual router that can be attached to VCNs, remote peering connections, IPsec tunnels, virtual circuits, and loopback attachments. Routing in a DRG is controlled by DRG route tables and DRG route distributions. When a DRG is created, two route tables are automatically created: one for RPC, virtual circuit, and IPsec attachments, and one for VCN attachments. Two import route distributions and one export route distribution are also automatically created. The route table for RPC, virtual circuit, and IPsec attachments uses the import route distribution for VCN routes, while the route table for VCN attachments uses the import route distribution for all routes. In a simple example with a VCN attachment and a remote peering connection, the first route table learns only the VCN route, while the second route table learns both the VCN route and the remote peering connection route. This lesson marks the first part of the DRG discussion, with more details to follow in the next part.
+
+## 1. What Is a Dynamic Routing Gateway?
+A **Dynamic Routing Gateway (DRG)** is a virtual router. It acts as a connectivity hub that can have multiple attachments to different networks and services.
+
+## 2. DRG Attachments
+A DRG can be attached to several types of resources, including:
+- **VCN attachments** – connections to Virtual Cloud Networks.
+- **Remote peering connections** – used for remote VCN peering.
+- **IPsec tunnels** – part of a Site-to-Site VPN connection.
+- **Virtual circuits** – part of a FastConnect connection.
+- **Loopback attachments** – used when you want to forward traffic from a virtual circuit attachment to an IPsec tunnel attachment within the same DRG.
+
+## 3. Routing in a DRG
+Routing in a DRG is controlled by two main entities:
+1. **DRG route tables**
+2. **DRG route distribution**
+
+## 4. Automatically Created Route Tables
+When you create a DRG, two route tables are automatically created:
+
+1. **Autogenerated DRG route table for RPC, virtual circuit, and IPsec attachments**
+2. **Autogenerated DRG route table for VCN attachments**
+
+So one route table is for VCN attachments, and the other is for all other attachments.
+
+## 5. Automatically Created Route Distributions
+There are two types of DRG route distribution:
+- **Import route distribution**
+- **Export route distribution**
+
+When you create a DRG, the following are automatically created:
+- Two import route distributions
+- One export route distribution
+
+The two import route distributions are:
+1. **Import route distribution for all routes**
+2. **Import route distribution for VCN routes**
+
+The single export route distribution is known as the **default export route distribution for DRG**.
+
+## 6. Mapping Import Route Distributions to Route Tables
+The automatically created route tables use specific import route distributions:
+
+| Route Table | Import Route Distribution Used |
+|---|---|
+| Route table for RPC, virtual circuit, and IPsec attachments | Import route distribution for **VCN routes** |
+| Route table for VCN attachments | Import route distribution for **all routes** |
+
+This mapping is important for understanding which routes appear in each route table.
+
+## 7. Example: VCN Attachment and Remote Peering Connection
+Consider a simple setup with:
+- One VCN
+- One remote peering connection
+- One DRG
+
+The VCN is attached to the DRG as a **VCN attachment**.  
+The remote peering connection is attached as an **RPC attachment**.
+
+Now consider the two route tables:
+
+### Route Table for RPC, Virtual Circuit, and IPsec Attachments
+This route table uses the import route distribution for **VCN routes**.  
+Therefore, it imports routes for **only the VCN**.  
+So this route table will contain a dynamic route for the VCN.
+
+### Route Table for VCN Attachments
+This route table uses the import route distribution for **all routes**.  
+Therefore, it imports routes for both the VCN and the remote peering connection.  
+So this route table will contain:
+- One route for the VCN
+- One route for the remote peering connection
+
+# Dynamic Routing Gateway part 2
+
+In this lesson, we continued our discussion of the Dynamic Routing Gateway by focusing on how traffic is routed between DRG attachments. Routing policies are defined using DRG route tables and DRG route distributions. A DRG can have static routes, which are created manually, and dynamic routes, which are imported automatically through import route distributions. Each DRG attachment is associated with a route table, and that route table determines the next hop for packets entering the DRG. By default, two DRG route tables are created: one for VCN attachments and one for all other attachment types. However, you can also create dedicated route tables for individual attachments or share a route table across multiple attachments. Finally, it is important to distinguish between a VCN route table, which routes packets entering the VCN, and a DRG route table, which routes packets entering the DRG. Understanding this difference is essential for correctly configuring routing in Oracle Cloud Infrastructure.
+
+## 1. Routing Between DRG Attachments
+A Dynamic Routing Gateway (DRG) can have different types of attachments, such as:
+- Virtual Cloud Network (VCN) attachments
+- IPsec attachments
+- Virtual circuit attachments
+- Remote peering connection attachments
+- Loopback attachments
+
+The main question is: **How do we route traffic between these attachments?**
+
+The answer is by using:
+- **DRG route tables**
+- **DRG route distributions**
+
+Together, these two entities define routing policies. A routing policy determines what happens to traffic after it enters the DRG. For example, if traffic enters through a VCN attachment, the DRG route table assigned to that attachment decides the next hop.
+
+## 2. Types of Routes in a DRG
+There are two types of routes inside a DRG:
+
+1. **Static routes**  
+   These are created manually.
+
+2. **Dynamic routes**  
+   These are imported automatically into the DRG route tables using **import route distributions**.
+
+In the previous lesson, we discussed import route distributions and how they relate to DRG route tables. The key point is that dynamic routes are learned automatically, while static routes require manual configuration.
+
+## 3. Route Tables and Attachments
+Each DRG attachment has an associated route table. For example:
+- A VCN attachment has an associated route table.
+- A remote peering connection attachment has an associated route table.
+
+The purpose of these route tables is to route packets entering the DRG to the **next hop**.
+
+If a packet enters the DRG through a VCN attachment, the DRG route table assigned to that attachment determines where the packet goes next.
+
+By default, two DRG route tables are automatically created:
+1. One for **VCN attachments**
+2. One for **all other attachment types**
+
+However, you can also:
+- Create a **dedicated route table** for each attachment.
+- Use the **same route table** for multiple DRG attachments.
+
+## 4. DRG Route Table vs. VCN Route Table
+It is important to distinguish between a VCN route table and a DRG route table.
+
+| Route Table Type | Purpose |
+|---|---|
+| **VCN route table** | Routes packets entering the VCN. |
+| **DRG route table** | Routes packets entering the Dynamic Routing Gateway. |
+
+When you configure a VCN attachment, there are typically two route tables involved:
+- One **VCN route table**
+- One **DRG route table**
+
+The **VCN route table** controls how routing happens inside the VCN.  
+The **DRG route table** controls the next hop for packets entering the DRG through the attachment.
+
+So:
+- Packets entering the VCN are routed using the VCN route table.
+- Packets entering the DRG are routed using the DRG route table.
+
+## 5. Key Points to Remember
+- DRG route tables and route distributions define routing policies.
+- Static routes are manual; dynamic routes are imported automatically.
+- Each DRG attachment has an associated route table.
+- The DRG route table decides the next hop for packets entering the DRG.
+- By default, there are two DRG route tables: one for VCN attachments and one for all other attachments.
+- You can use dedicated or shared route tables for attachments.
+- VCN route tables and DRG route tables serve different purposes.
+
+# Dynamic Routing Gateway part 3
+
+In this lesson, we covered dynamic route import and export distribution in a Dynamic Routing Gateway. Import distribution controls how route advertisements from attachments are inserted into DRG route tables using statements and match criteria, with lower statement numbers having higher priority. Export distribution controls how routes are advertised from route tables to attachments, with the exception that routes imported from an IPsec tunnel are never exported to other IPsec tunnel or virtual circuit attachments. ECMP is off by default, can be enabled on a route table, and supports load balancing over multiple FastConnect virtual circuits or IPsec tunnels using BGP. Route conflicts are resolved with static routes taking highest priority, followed by VCN, virtual circuit, IPsec tunnel, and remote peering connection. Finally, in the default DRG behavior, the VCN attachment route table learns all routes from all attachment types, while the route table for other attachments learns only VCN routes.
+
+## 1. Dynamic Route Import Distribution
+A **dynamic route import distribution** controls how route advertisements coming in through DRG attachments are inserted into the DRG route table.
+
+It contains a list of **statements** with **match criteria**. For example, if a statement uses the match criteria **all traffic**, then all route advertisements coming through the attachments are inserted into the respective DRG route table.
+
+The flow works like this:
+1. Write a statement with a match criteria.
+2. The statement matches an attachment.
+3. Routes associated with that attached object are dynamically imported into the DRG route table assigned to the distribution.
+
+Each DRG route table has a dynamic route import distribution assigned to it. When writing statements, you assign a number to each statement. The **lowest number has the highest priority**.
+
+## 2. Dynamic Route Export Distribution
+A **dynamic route export distribution** is the reverse of import distribution. It specifies how routes are advertised to attachments from their assigned route tables.
+
+In other words, it controls how routes from a DRG route table are exported or advertised to DRG attachments.
+
+There is an important exception:
+- Routes imported from an **IPsec tunnel** are **never exported** to other IPsec tunnel or virtual circuit attachments.
+
+By default, one route export distribution is created when you create a DRG.
+
+## 3. ECMP – Equal Cost Multipath Routing
+**ECMP** stands for **Equal Cost Multipath Routing**.
+
+- By default, ECMP is **off**.
+- It is enabled on a DRG route table.
+- When enabled, ECMP facilitates **load balancing of network traffic**.
+- It can load balance traffic over multiple **FastConnect virtual circuits** or multiple **IPsec tunnels** using **Border Gateway Protocol (BGP)**.
+
+## 4. Route Conflicts and Priority
+When multiple routes exist, conflicts may occur. The following rules apply:
+
+1. **Static routes always have higher preference than dynamic routes.**
+2. If there is a conflict between dynamic routes, it is resolved by the route’s **autonomous system (AS) path**.
+   - For VCN and static routes, the AS path is normally **empty**.
+   - For IPsec tunnel and virtual circuit, the AS path is **populated**.
+
+The priority order for route conflicts is:
+
+1. **Static**
+2. **VCN**
+3. **Virtual circuit**
+4. **IPsec tunnel**
+5. **Remote peering connection (RPC)**
+
+## 5. Default DRG Routing Behavior: Example
+Consider a DRG with two attachments:
+- A **VCN attachment**
+- A **remote peering connection (RPC) attachment**
+
+When you create a DRG, two route tables are automatically created:
+1. **Autogenerated DRG route table for VCN attachments**
+2. **Autogenerated DRG route table for all other attachments** (in this case, the RPC)
+
+### Before Attachment
+Initially, before attaching the VCN and RPC:
+- There are no static routes.
+- There are no dynamic routes.
+
+### After Attaching VCN and RPC
+After attaching the VCN and RPC:
+- If you do not add any rules manually, there are still **no static routes**.
+- For dynamic routes:
+  - The **VCN route table** will have entries for **VCN** and entries for **remote peering connection**.
+  - The **other attachments route table** will have only **VCN** routes.
+
+If the VCN has two subnets, there will be two VCN entries.
+
+### Key Default Behavior
+- By default, the **VCN route table** learns **all routes from all attachment types**.
+- By default, the **DRG route table for other attachments** learns **only VCN routes**.
+
+# Dynamic Routing Gateway part 4
+
+A Dynamic Routing Gateway is a virtual router that connects on-premises networks and VCNs in Oracle Cloud Infrastructure. It supports many attachment types, including VCNs, remote peering connections, IPsec tunnels, virtual circuits, cross-tenancy attachments, and loopback attachments. Each attachment has an associated route table, and by default a DRG creates two route tables: one for VCN attachments and one for all other attachments. DRG route tables can contain static routes and dynamic routes imported through route distributions. DRGs provide simplified configuration, high availability, increased scale—up to 300 VCNs per DRG—and support for transit routing, hub-and-spoke topologies, and complex routing with network virtual appliances. When a packet enters a DRG, the routing engine performs a route lookup in the route table associated with the ingress attachment and forwards the packet based on the next-hop parameters. This lesson revisits the core DRG concepts and prepares for the upcoming demonstration.
+
+## 1. What Is a Dynamic Routing Gateway?
+A **Dynamic Routing Gateway (DRG)** is a virtual router that facilitates communication between an on-premises network and Virtual Cloud Networks (VCNs). It acts as a central routing hub in Oracle Cloud Infrastructure.
+
+## 2. DRG Attachments
+A DRG can have several types of attachments, including:
+- **VCN attachments** – connections to Virtual Cloud Networks.
+- **Remote peering connection (RPC) attachments** – used for remote VCN peering.
+- **IPsec tunnel attachments** – part of Site-to-Site VPN.
+- **Virtual circuit attachments** – part of FastConnect.
+- **Cross-tenancy attachments** – attachments involving different tenancies.
+- **Loopback attachments** – used for specific routing scenarios within the same DRG.
+
+Every attachment has its own associated route table.
+
+## 3. DRG Route Tables and Route Distributions
+When you create a DRG, **two default route tables** are automatically created:
+1. One for **VCN attachments**
+2. One for **all other attachments**
+
+Although these two default route tables are created, you can also create a custom DRG route table and associate it with a specific network resource attached to the DRG.
+
+Inside a DRG route table, you can have:
+- **Static routes** – manually created.
+- **Dynamic routes** – imported automatically through **import route distributions**.
+
+Communication between DRG attachments is controlled by these routing tables and the associated import policies.
+
+## 4. Equal Cost Multipath Routing (ECMP)
+ECMP, or **Equal Cost Multipath Routing**, can be used with DRGs. It supports load balancing of traffic across multiple paths, such as multiple FastConnect virtual circuits or IPsec tunnels.
+
+## 5. Common DRG Use Cases
+DRGs provide several important benefits:
+
+### Simplified Configuration
+A single DRG can have multiple VCNs attached to it. These VCNs can belong to the same tenancy or different tenancies. For local VCN peering in the same region, one DRG can replace the need for multiple local peering gateways.
+
+### High Availability
+Using a DRG, you can use OCI FastConnect in one region to communicate with resources in a VCN in another region.
+
+### Increased Scale
+A single DRG can have up to **300 VCNs** attached to it.
+
+### Transit Routing
+DRGs support transit routing scenarios, including **hub-and-spoke architectures**.
+
+### Complex Routing
+A DRG allows you to specify a unique route table for each attached network. This supports complex routing requirements and topologies such as hub-and-spoke. It also allows you to use a **network virtual appliance (NVA)** in a hub VCN to filter or inspect traffic between an on-premises network and a spoke VCN.
+
+## 6. How the DRG Routing Engine Works
+The DRG routing engine processes packets as follows:
+
+1. A packet arrives into the DRG from one of its attachments.
+2. A route lookup is performed on the route table associated with the **ingress attachment**.
+   - For example, if the packet arrives through a VCN attachment, the lookup is performed in the route table associated with that VCN attachment.
+3. The packet is forwarded based on the **next-hop parameters** in the route table.
+
+This process determines how traffic moves between DRG attachments.
+
 # 6. Site-to-Site VPN 
 # 7. Fast Connect Overview - Part 1
 # 8. Fast Connect With an Oracle Partner
