@@ -229,78 +229,89 @@ So **192.168.1.0** is the network address for **192.168.1.2/24**.
 
 # 3. Virtual Cloud Network
 
-This video lesson teaches the concept of a **Virtual Cloud Network (VCN)**, one of the fundamental network constructs in Oracle Cloud Infrastructure (OCI). A VCN is a **virtual private network** created within an OCI region, serving as the main building block for networking.
+A Virtual Cloud Network, or VCN, is a software-defined private network that you create inside an Oracle Cloud Infrastructure region. It is a core OCI networking building block and acts like a private, isolated network for your cloud resources. When you create a VCN, you must attach at least one CIDR block, and you can have up to five IPv4 CIDR blocks and up to five IPv6 CIDR blocks, as long as they do not overlap. VCN CIDR sizes can range from `/16` to `/30`, and CIDR blocks can be resized after creation. Inside any CIDR, the first IP is the network address, the second IP is the subnet default gateway, and the last IP is the broadcast address; these are reserved and cannot be assigned to hosts. A VCN is regional, meaning it resides in one region, but it can span multiple availability domains within that region—it cannot span multiple regions. For IPv6, you can use an Oracle-allocated `/56` prefix or bring your own IPv6 prefix. Understanding VCNs is essential for designing secure and scalable OCI network architectures.
 
-### 1. What is a VCN?
+### What Is a VCN?
 
-**Definition:** A VCN (Virtual Cloud Network) is a **virtual private network** that you create within an Oracle Cloud Infrastructure **region**.
+A VCN is:
 
-**Analogy taught:**
-- The **OCI region** is like the **company building** (data center).
+- A virtual private network inside an OCI region
+- A software-defined network
+- A regional construct
+- A network that can span multiple availability domains (ADs) within the same region
 
-- The **VCN** is like an **isolated room** (auditorium/amphitheater) within that building — a private and isolated space for communication.
+A VCN **cannot** span multiple regions. It always resides within a single region.
 
-### 2. CIDR Blocks in the VCN
+For example, if a region has three availability domains—AD1, AD2, and AD3—a VCN can span all three. But a VCN in Region 1 cannot extend into Region 2.
 
-When creating a VCN, it is mandatory to associate **at least one CIDR block**.
+### CIDR Blocks in a VCN
 
-**Limits:**
-| Type | Limit | 
-|------|--------|
-| IPv4 | Up to **5** CIDR blocks |
-| IPv6 | Up to **5** CIDR blocks (if enabled) |
+When you create a VCN, you must associate **at least one CIDR block**. A CIDR block defines the IP address range for the VCN.
 
-**Important condition:** CIDR blocks **cannot overlap** (non-overlapping).
+Key rules for VCN CIDR blocks:
 
-**Flexibility:** Even after creating the VCN, you can **resize** the CIDR blocks (e.g., change to `/24`).
+- You can have up to **five IPv4 CIDR blocks**.
+- If IPv6 is enabled, you can also have up to **five IPv6 CIDR blocks**.
+- At least one CIDR block is mandatory.
+- CIDR blocks must be **non-overlapping**.
+- You can resize CIDR blocks even after the VCN is created.
 
-### 3. Allowed VCN Size
+#### Allowed VCN Size
 
-**Size range:** The VCN can be created with a prefix from **`/16` to `/30`**.
+A VCN can be created with a CIDR prefix length from **/16 to /30**.
 
-### 4. Reserved IP Addresses
+Examples:
 
-In any CIDR (example: `192.168.0.0/24`), the following IPs are **reserved** and **cannot be assigned to hosts**:
+- `/16` is a very large VCN.
+- `/24` is a smaller VCN.
+- `/30` is a very small VCN.
 
-| Position | Address (example `192.168.0.0/24`) | Function |
-|---------|-------------------------------------|--------|
-| **First IP** | `192.168.0.0` | **Network address** |
-| **Second IP** | `192.168.0.1` | **Subnet default gateway address** |
-| **Last IP** | `192.168.0.255` | **Broadcast address** |
+### Reserved IP Addresses
 
-**Rule:** The **first two** and the **last** IP addresses of a CIDR are always reserved.
+Within any CIDR block, some IP addresses are reserved and cannot be assigned to hosts. The reserved addresses are:
 
-### 5. VCN as a Regional Construct
+1. The **first IP address** — network address
+2. The **second IP address** — subnet default gateway address
+3. The **last IP address** — broadcast address
 
-**Definition:** A VCN is a **regional construct** — it always resides in **a single region**.
+#### Example: 192.168.0.0/24
 
-**Behavior Regarding Availability Domains (ADs):**
+Consider the CIDR block:
 
-- An OCI region can have **1 or 3 Availability Domains**.
+**192.168.0.0/24**
 
-- A VCN **can encompass multiple ADs** within the same region (in multi-AD regions).
+The reserved IP addresses are:
 
-- A VCN **cannot encompass multiple regions**.
+| Address | Purpose |
+|---|---|
+| 192.168.0.0 | Network address |
+| 192.168.0.1 | Subnet default gateway |
+| 192.168.0.255 | Broadcast address |
 
-**Summary:**
-| Characteristic | Behavior |
-|----------------|---------------|
-| Residence | Always in **a single region** |
-| AD Coverage | Can encompass **multiple ADs** in the same region |
-| Region Coverage | **Cannot** encompass multiple regions |
+These three IPs cannot be allocated to hosts.
 
-### 6. VCN as a Software-Defined Network
+### VCN and Availability Domains
 
-**Definition:** A VCN is a **software-defined network** — a virtual private network within the OCI region.
+An OCI region can have:
 
-7. IPv6 in the VCN
+- One availability domain, or
+- Three availability domains
 
-**IPv6 Prefix Options:**
+A VCN is regional, so it resides in a single region. However, if the region has multiple availability domains, the VCN can span across them. This allows resources in different ADs to be part of the same VCN.
 
-| Option | Description |
-|-------|-----------|
-| **Oracle-allocated prefix** | Oracle allocates a **`/56`** prefix. |
-| **Bring Your Own IPv6 prefix** | You bring your own IPv6 prefix. |
+Remember:
+
+- **VCN can span multiple ADs within one region.**
+- **VCN cannot span multiple regions.**
+
+### IPv6 in a VCN
+
+When using IPv6, you have two main options:
+
+1. **Oracle-allocated IPv6 prefix** — Oracle provides a `/56` prefix.
+2. **Bring Your Own IPv6 prefix (BYOIPv6)** — You can use your own IPv6 prefix.
+
+This gives flexibility depending on your organization’s addressing needs.
 
 # 4. VCN Components - Quick Overview
 
