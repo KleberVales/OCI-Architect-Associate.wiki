@@ -354,7 +354,306 @@ Imagine an OCI VCN with a subnet containing a **listener** and a **forwarder**. 
 ---
 
 # 6. Private Views
+
+This lesson explained **private views** in OCI, which are essentially **collections of private DNS zones** used to logically group zones together. The key constraint is that a zone can belong to **only a single view** — if a zone like `samvit.com` is part of one private view, it cannot be part of another. Every VCN has a **resolver** with a **default view** that is always present, and you can add zones to it. In addition to the default view, you can **create and attach additional views** to the resolver, with the goal of making the zones in those views **resolvable within the VCN**. While a zone can belong to only one view, a **single view can be used by multiple resolvers**. The overarching purpose of private views is to enable **sharing of private DNS data across VCNs** and to control which DNS zones are resolvable within a given VCN, providing flexibility and granularity in private DNS management.
+
+### What Is a Private View?
+
+A **private view** is a **collection of private DNS zones**. You can think of it as a way to **logically group a set of private DNS zones** together.
+
+**Example:** A private view could contain zones such as `samvit.com` and others.
+
+---
+
+### Key Rules
+
+#### Rule 1: A Zone Belongs to Only One View
+
+A zone — for example, `samvit.com` — can belong to **only a single view**.
+
+- If `samvit.com` belongs to Private View A, it **cannot** belong to Private View B.
+- This is **not possible**.
+
+#### Rule 2: Every VCN Resolver Has a Default View
+
+When you create a VCN, the VCN has a **resolver**, and this resolver has a **default view**. This default view is **always there**.
+
+- You can **add zones** to the default view.
+- You can also **create and attach another view** to the resolver, **in addition to** the default view.
+
+#### Why Attach Additional Views?
+
+The purpose is that the **zones that are part of a view should be resolvable in the VCN** — because ultimately, zones contain records that need to be resolved.
+
+---
+
+### Summary of Key Points
+
+| Concept | Details |
+|---------|---------|
+| **Private view** | A collection of private DNS zones |
+| **Zone membership** | A zone can belong to **only one view** — never multiple views |
+| **Default view** | Every VCN resolver has one; it is always present |
+| **Additional views** | You can create and attach additional views to a resolver |
+| **View usage** | One view can be used by **multiple resolvers** |
+| **Purpose** | Ensure zones are resolvable in the VCN; share private DNS data across VCNs |
+
+---
+
 # 7. HTTP redirects
+
+This lesson introduced **HTTP redirects**, a supporting service in DNS management that lets you redirect HTTP traffic to another URL. Four scenarios were covered: redirecting **all HTTP traffic** for an entire zone to another zone (e.g., `test.net` → `test.com`), redirecting a **specific subdomain** to an HTTP URL, redirecting a **subdomain to a URL with a port number** (e.g., `http://sample.test.net:8080`), and **permanently redirecting a domain name** using a **301 response code** — which is especially useful when a domain has been deprecated, as it informs search engines and browsers how to handle the change. For any redirect to work, you must also create the relevant **CNAME record** in the DNS zone. When configuring a redirect in the console, you select a zone and specify the domain/subdomain plus target details including protocol, host, port, and optionally path and query — along with the response code (**301 for permanent**, **302 for temporary**). The console also offers an option to automatically create the required DNS record, simplifying the setup of HTTP redirects within OCI DNS.
+
+### What Are HTTP Redirects?
+
+The DNS service lets you **redirect HTTP traffic to another URL**. This is useful when you want traffic hitting one domain or subdomain to be sent somewhere else.
+
+**Example:** A company owns both `test.net` and `test.com`. Using HTTP redirect, you can redirect all HTTP traffic for `test.net` and send it to `test.com`.
+
+> **Note:** This is a **one-to-one mapping**.
+
+---
+
+### Four HTTP Redirect Scenarios
+
+#### Scenario 1: Redirect All HTTP Traffic for a Zone
+Redirect **all HTTP traffic** for an entire zone (e.g., `test.net`) to another zone (e.g., `test.com`).
+
+#### Scenario 2: Redirect a Specific Subdomain to an HTTP URL
+Redirect a **specific subdomain** to an HTTP URL.
+
+#### Scenario 3: Redirect a Subdomain to a URL with a Port Number
+Redirect a subdomain — for example, `example.test.net` — to a URL with a port number, such as `http://sample.test.net:8080`.
+
+#### Scenario 4: Permanently Redirect a Domain Name
+Use this when a domain name has been **deprecated**. You typically want to display a **301 response code**.
+
+**Benefit:** Permanently redirecting a domain name **informs search engines and browsers** what to do with the information.
+
+---
+
+### Required DNS Record
+
+After creating the redirects, you must also create the relevant DNS record — specifically a **CNAME record**.
+
+> **Important:** You must add the **CNAME record** to the DNS zone for the redirect to work successfully.
+
+---
+
+### Configuring HTTP Redirects (Console View)
+
+When configuring an HTTP redirect, you provide:
+
+- **Zone** – Select the zone.
+- **Domain and Subdomain** – Specify the source.
+- **Target details:**
+  - **Protocol**
+  - **Host**
+  - **Port**
+  - **Path** (optional)
+  - **Query** (optional)
+
+#### Response Codes
+
+| Code | Meaning |
+|------|---------|
+| **301** | Moved **Permanently** |
+| **302** | **Temporary** redirect |
+
+> There is also an option in the console that helps you **create the DNS record** in the DNS zone automatically.
+
+---
+
+
 # 8. Traffic Management
+
+This lesson introduced **traffic management**, a key component of the OCI DNS service that sits between users making DNS queries and the endpoints that serve them, providing **intelligent responses** based on conditions rather than simply returning static records. Unlike a regular public DNS zone (which holds records like A, AAAA, and MX), traffic management defines **conditions** — such as the user's **geographical location** or the **health of endpoints** — and routes traffic accordingly to different answer pools. The lesson covered four components: **steering policies** (which contain rules/logic for intelligently serving DNS answers), **attachment** (linking a steering policy to a public DNS zone, after which DNS responses are constructed from the steering policy rather than the zone's records), **rules** (guidelines that filter answers based on DNS request properties like geolocation or endpoint health), and **answers** (answer pools containing the records provided as responses — the actual endpoints). OCI supports multiple steering policy types — **failover**, **load balancer**, **geolocation**, **ASN**, and **IP prefix** — each defining different logic for how queries are answered. In the flow, a user's query goes through a recursive server to OCI DNS, where the steering policy is applied, and the appropriate endpoint is returned based on the defined logic.
+
+### What Is Traffic Management?
+
+**Traffic management** is a key component of the OCI DNS service offering. It sits **between the user (making a DNS query) and the endpoints** on the other side.
+
+**Example:** A user tries to access a website like `abc.com`. This operation can be thought of as a **DNS query**. The traffic management service sits in between and serves **intelligent responses**.
+
+#### How It Differs from a Regular Public DNS Zone
+
+A regular **public DNS zone** can have various record types — MX records, AAAA records, A records, etc. — and it simply returns those records.
+
+**Traffic management**, however, provides **intelligent responses to DNS queries**. It does this by defining **conditions** and, based on those conditions, returning an **appropriate answer** to the DNS query.
+
+#### What Kinds of Conditions?
+
+Conditions can include:
+
+- **Geographical location** of the user trying to access the website
+- **Health of the endpoints**
+
+Based on the condition, traffic can be sent to **Endpoint 1, Endpoint 2, or Endpoint 3**.
+
+#### Policy Types (Preview)
+
+Different traffic management **steering policy types** exist, such as:
+
+- **Load balancing** traffic among endpoints
+- **Failover policies** — send traffic to Endpoint 1, but if it's unavailable, send it to Endpoint 2
+
+These are covered in the next lesson.
+
+---
+
+### Traffic Management Components
+
+#### 1. Steering Policies
+
+**Steering policies** contain **rules** that help **intelligently serve DNS answers**. Think of them as the **logic** behind traffic management.
+
+#### 2. Attachment
+
+**Attachment** means **linking a steering policy to a public DNS zone**.
+
+> **Important:** When you link a steering policy to a public DNS zone, the **DNS response is constructed from the steering policy** — **not** from the records you created in the public DNS zone.
+
+Even though the public DNS zone has its own records, the DNS response always comes from the **steering policy**.
+
+#### 3. Rule
+
+A **rule** is a **guideline** that steering policies use to **filter answers** based on the DNS request and its properties.
+
+**Examples of rule properties:**
+- **Geolocation**
+- **Health of the endpoint**
+
+#### 4. Answers
+
+When you create a traffic management steering policy, there is a concept of an **answer pool**. These answer pools **contain the records that will be provided as answers**.
+
+In the earlier example, the endpoints (Endpoint 1, Endpoint 2, Endpoint 3) are actually **answer pools**.
+
+---
+
+### How It Flows
+
+1. A user makes a request (DNS query).
+2. The query goes to a **recursive server**.
+3. The recursive server reaches **OCI DNS**, where **traffic management steering policies** are applied.
+4. Based on the defined logic, an intelligent response is returned — directing the user to the appropriate endpoint/answer pool.
+
+---
+
+### Steering Policy Types
+
+OCI supports several steering policy types, including:
+
+- **Failover policy**
+- **Load balancer policy**
+- **Geolocation steering policy**
+- **ASN steering policy**
+- **IP prefix steering policy**
+
+The **logic you define in the steering policy** determines which endpoint is served for a given query.
+
+---
+
 # 9. Traffic Management-Policy Types
+
+
+This lesson covered the **five traffic management steering policy types** in OCI — **Failover**, **Load Balancer**, **Geolocation**, **ASN Steering**, and **IP Prefix** — each defining different logic for how DNS queries are answered. **Failover** prioritizes a primary endpoint, with health checks automatically redirecting traffic to a secondary when the primary becomes unhealthy. **Load Balancer** distributes DNS traffic across endpoints using configurable weights (e.g., 50/50 or custom ratios like 10/90), falling back to healthy endpoints when needed. **Geolocation** steers traffic based on the end user's physical location, **ASN Steering** routes based on Autonomous System Numbers, and **IP Prefix Steering** routes based on the IP prefix of the originating query. The lesson then explored practical use cases: **automated failover** between primary and secondary servers; **cloud migration** using weighted load balancing to gradually shift traffic (e.g., starting at 10% and increasing); **load balancing and scaling** across many servers; **multi-environment steering** — since traffic management is agnostic, it can direct traffic to OCI resources, other clouds, on-premises data centers, or any publicly exposed resource; **worldwide geolocation steering** for dividing global users into geographic regions (e.g., by country); **canary testing** using IP Prefix steering to serve different responses to internal vs. external users; and **zero-rating services** using ASN steering to direct preferred ASNs to free resources while sending other traffic to paid resources. Together, these policies enable intelligent, condition-based DNS traffic management tailored to a wide range of business and technical needs.
+
+### The Five Traffic Management Steering Policies
+
+OCI offers **five steering policy types**:
+
+1. **Failover**
+2. **Load Balancer**
+3. **Geolocation**
+4. **ASN Steering**
+5. **IP Prefix**
+
+---
+
+### 1. Failover Policy
+
+Use this when you have multiple endpoints (e.g., two) and want to **prioritize the order** in which answers are served.
+
+**How it works:**
+- You designate one endpoint as **primary** and the other as **secondary**.
+- OCI **health checks monitor both endpoints**.
+- If **both are healthy**, DNS traffic is steered to the **primary**.
+- If the **primary goes down** (or its answer is unhealthy), traffic is **automatically sent to the secondary**.
+
+---
+
+### 2. Load Balancer Policy
+
+Use this to **distribute DNS traffic across multiple endpoints**.
+
+**How it works:**
+- You can configure **weights** for each endpoint.
+  - **50/50** → traffic distributed evenly.
+  - **Custom (e.g., 10/90)** → 10% to Endpoint 1, 90% to Endpoint 2.
+- If one endpoint becomes **unhealthy**, traffic is sent to the healthy endpoint.
+
+> **Note:** This is about **DNS traffic** distribution.
+
+---
+
+### 3. Geolocation Steering
+
+These policies distribute DNS traffic based on **where the end user is located**.
+
+**Example:**
+- A user in a particular **country** → routed to a specific endpoint.
+- A user in **Australia** → routed to a separate endpoint.
+
+---
+
+### 4. ASN Steering
+
+Steers traffic based on **ASN (Autonomous System Numbers)**.
+
+- A DNS query originating from a **specific ASN** can be steered to a **specific endpoint**.
+
+---
+
+### 5. IP Prefix Steering
+
+Enables customers to steer DNS traffic based on the **IP prefix of the originating query**.
+
+---
+
+### Use Cases for Traffic Management Steering Policies
+
+#### Automated Failover
+Provide **automated failover** between primary and secondary servers.
+
+#### Cloud Migration
+Traffic Management Steering Policies support **weighted load balancing**, which is useful for migrations:
+- Steer a **small amount of traffic** (e.g., 10%) to a new resource in the cloud to verify it works as expected.
+- **Gradually increase the ratio** until you're comfortable fully migrating all DNS traffic to the cloud.
+
+#### Load Balancing and Scaling
+Configure load balancing across **many servers** or scale as needed.
+
+#### Multi-Environment and Multi-Cloud Steering
+Traffic management is an **agnostic service** — you can steer traffic to:
+- **OCI resources**
+- **Any publicly exposed resources**
+- **Other cloud service providers**
+- **On-premises data centers**
+
+> **Only requirement:** The resource must be **publicly exposed** (resolvable on the internet).
+
+#### Worldwide Geolocation Steering
+Divide your **global user base** into **geographically defined regions** — for example, at the **country level** — and steer customers to specified resources based on their **physical location**.
+
+#### Canary Testing (via IP Prefix Steering)
+Configure policies to serve **different responses for internal users versus external users**.
+
+#### Zero-Rating Services (via ASN Steering)
+Use ASN steering based on the **originating enterprise or mobile operator**:
+- **Preferred ASNs** → directed to **free resources**.
+- **All other traffic** → directed to **paid resources**.
+
+---
+
 
