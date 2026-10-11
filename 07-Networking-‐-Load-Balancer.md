@@ -407,8 +407,212 @@ The primary and standby load balancers require an **extra private IP address** t
 
 # 6. Network Load Balancer
 
+This lesson introduced the OCI **network load balancer**, a load balancing solution that operates at the **connection level** (Layer 3 and Layer 4). Its key characteristics include preserving the **source and destination IP addresses and port**, providing **high throughput with ultra-low latency**, and handling **volatile traffic patterns** — making it ideal for **latency-sensitive workloads**. A major advantage is that it requires **no bandwidth configuration** because it is **elastically scalable by design**, automatically adjusting to client traffic demands. The network load balancer supports **three load balancing policies**: the default **5-tuple hash** (based on source IP, source port, destination IP, destination port, and protocol), the **3-tuple hash** (source IP, destination IP, and protocol), and the **2-tuple hash** (source IP and destination IP). These policies determine how incoming connections are distributed to backend servers while maintaining the high-performance, low-latency behavior that distinguishes the network load balancer from other load balancing options.
+
+## What Is a Network Load Balancer?
+
+A **network load balancer** is a load balancing solution that operates at the **connection level** — meaning it is a **Layer 3 and Layer 4** load balancer.
+
+## Key Characteristics
+
+- **Preserves source and destination IP addresses and port** — the original connection information is retained.
+- Provides **high throughput** while maintaining **ultra-low latency**.
+- Designed to handle **volatile traffic patterns**.
+- **No bandwidth configuration required** — by design, it is **elastically scalable**, meaning it automatically scales up and down based on client traffic.
+- Because of its high throughput and low latency, it is an **ideal solution for latency-sensitive workloads**.
+
+## Load Balancing Policies
+
+A network load balancer supports **three load balancing policies**:
+
+1. **5-Tuple Hash (Default)** – Routes incoming traffic based on a 5-tuple, which consists of:
+   - Source IP
+   - Source port
+   - Destination IP
+   - Destination port
+   - Protocol
+
+2. **3-Tuple Hash** – Uses a hash of:
+   - Source IP
+   - Destination IP
+   - Protocol
+
+3. **2-Tuple Hash** – Uses a hash of:
+   - Source IP
+   - Destination IP
+
+---
+
+
 # 7. Web Application Acceleration 
 
+This lesson introduced **web application acceleration**, an OCI service that speeds up traffic on a **Layer 7 load balancer** using **caching** and **compression**. To use it, you first create a **web application acceleration policy**, choosing either caching alone or caching combined with compression. Creating the policy alone is not sufficient — you must also create an **acceleration resource** to bind the policy to a specific load balancer. A single policy can be bound to multiple load balancers, but each binding requires its own acceleration resource. In a typical architecture, remote users (from on-premise or the internet) access an application through a Layer 7 load balancer with web application acceleration enabled on top. The anticipated outcomes are faster traffic, improved customer experience, reduced application latency, and reduced load on backend application servers. **Caching** improves application performance and decreases server load, while **compression** decreases network load and reduces latency — and together, they deliver the acceleration benefits that make web application acceleration a valuable enhancement for Layer 7 HTTP load balancers.
+
+### What Is Web Application Acceleration?
+
+Web application acceleration is a service that **speeds up traffic on a Layer 7 load balancer**. It achieves this through two mechanisms:
+
+1. **Caching**
+2. **Compression**
+
+By applying caching and compression, web application acceleration improves the performance of traffic flowing through a Layer 7 (HTTP) load balancer.
+
+### How to Work with Web Application Acceleration
+
+#### Step 1: Create a Web Application Acceleration Policy
+
+While creating the policy, you define what it should include. You have **two choices**:
+
+- **Caching only**
+- **Caching and compression**
+
+#### Step 2: Create an Acceleration Resource
+
+Creating the policy alone is **not enough**. To associate (bind) the policy to a specific load balancer, you must create a **separate acceleration resource**. This resource is what binds the policy to a particular load balancer.
+
+#### Important Note on Multiple Load Balancers
+
+If you have **three load balancers** and **one policy**, you can bind that single policy to each load balancer — **provided you create a separate acceleration resource for each load balancer**.
+
+### Purpose
+
+The primary purpose of web application acceleration is to **speed up traffic on your Layer 7 (HTTP) load balancer** by applying a combination of **caching and compression**.
+
+---
+
+### Architecture and Anticipated Outcomes
+
+#### The Setup
+
+Consider an **application hosting tenancy** with two types of users:
+
+- **Remote users from an on-premise environment**
+- **Internet users**
+
+Both types of users access the application via the **Layer 7 load balancer**. **Web application acceleration** is enabled on top of this Layer 7 load balancer.
+
+#### Anticipated Outcomes
+
+The goals of enabling web application acceleration are to:
+
+- **Speed up traffic** on the load balancer
+- **Improve customer experience**
+- **Reduce application latency**
+- **Reduce load on backend application servers**
+
+#### How Each Mechanism Helps
+
+| Scenario | Mechanism | Outcome |
+|----------|-----------|---------|
+| 1 | **Caching** | Improves application performance and decreases server load |
+| 2 | **Compression** | Decreases network load, which in turn reduces latency |
+
+By combining **caching and compression**, you can speed up traffic on your Layer 7 HTTP load balancer.
+
+#### Policy Reminder
+
+As discussed, when you create a web application acceleration policy, you can choose either:
+
+- **Caching**, or
+- **Caching and compression**
+
+---
+
+
 # 8. Web Application Acceleration Concepts
+
+This lesson explained the core concepts behind **web application acceleration**, which works only with **Layer 7 load balancers**. **Caching** stores backend response data at the load balancer, reducing backend load and latency by serving future requests directly from the cache. **Compression** (only **gzip** is supported) shrinks backend responses before sending them to the client, reducing bandwidth usage and speeding up network transmission. To use the service, you create a **policy** (caching, or caching plus compression) and bind it to a load balancer via an **acceleration**. **Cache purge** removes cached data — an **irreversible** action — causing requests to be served from backends again. Key considerations include: only **HTTP 200 responses to GET and HEAD requests** are cached; the maximum cache size is **100 MB**, with least-accessed resources purged first; the default cache duration is **10 minutes**, with longer or shorter times recommended based on whether content is static or changes often; responses with the **Set-Cookie header** are not cached; and dynamic pages should not be cached due to potential leakage of secrets like OAuth state parameters. The lesson concluded with a performance comparison showing that **compression** reduces client-received and load-balancer-sent bytes, while **caching** dramatically reduces backend bytes sent — together delivering faster, more efficient application delivery.
+
+### Caching and Compression Explained
+
+#### Caching
+
+Imagine a Layer 7 load balancer sitting in front of three backend servers. An application user sends a request to the load balancer, which distributes it to the backend pool, and the response is served back to the user.
+
+When **web application acceleration** is enabled, the load balancer **caches some data** from the backend responses.
+
+**Why cache?** Two main reasons:
+
+1. **Reduced load on backend servers** – Future requests can be served directly from the load balancer.
+2. **Reduced latency** – The request is served from the load balancer rather than traveling to the backend servers.
+
+#### Compression
+
+Compression means that **backend server responses are compressed** before being returned to the web application user.
+
+**Two advantages:**
+
+1. **Reduced bandwidth** required.
+2. **Increased speed** of the server's response over the network.
+
+> **Note:** Currently, only the **gzip** compression algorithm is supported by web application acceleration.
+
+---
+
+### Key Concepts
+
+#### Acceleration
+
+The service is called **web application acceleration**. To use it:
+
+1. You create a **policy** (defining whether to use caching, or caching and compression).
+2. You **bind** that policy to a load balancer through an **acceleration**.
+
+When you attach an acceleration to a web application acceleration policy, you are essentially **assigning a load balancer to that policy**. Whatever is defined in the policy (compression and/or caching) is applied to the load balancer's operation.
+
+#### Cache Purge
+
+**Cache purge** means **removing the cached data**. After purging:
+
+- Requests are served by the **backend servers** rather than the load balancer (since the cache is gone).
+
+> **Important:** Cache purge is usually an **irreversible action** — once you perform it, you **cannot restore** the cache.
+
+---
+
+### Considerations for Caching and Compression
+
+#### HTTP Status Code Requirements
+
+- Only responses that return **HTTP status code 200** are cached.
+- Caching and compression occur only for **HTTP 200 responses to GET and HEAD requests**.
+
+#### Maximum Cache Size
+
+- The cache can be at most **100 MB**.
+- When the cache reaches this size, the service removes resources that have been **accessed the fewest times**.
+- In other words, it retains **frequently accessed** resources and purges the least-used ones.
+
+#### Cache Duration
+
+- By default, responses are cached for **10 minutes**.
+- You can configure the cache time, and there are guidelines:
+  - **Static content** → configure cache for an **extended period**.
+  - **Content that changes often** → configure cache for a **shorter period**.
+
+#### Additional Considerations
+
+- **Backend content can change** while cached content becomes outdated — this is why manual cache purging is sometimes needed.
+- Until cached content expires or is manually purged, it remains available **even if the file is removed from the backend server**.
+- If backend responses return the **Set-Cookie header**, they are **not cached**.
+- **Oracle recommends not caching dynamic pages** — even if publicly accessible or behind authentication, they may contain secrets like OAuth state parameters, which could leak information if stolen.
+
+---
+
+### Understanding the Performance Screenshot
+
+The screenshot compares three parameters before and after enabling web application acceleration:
+
+| Parameter | Effect After Enabling WAA | Reason |
+|-----------|---------------------------|--------|
+| **Client — bytes received** | Gradual decrease | Compression enabled — client receives compressed data |
+| **Load balancer — bytes sent** | Reduction | Compression enabled |
+| **Backend — bytes sent** | Drastic reduction | Caching enabled — most requests served from cache, so backend sends less data |
+
+The dip in the first two parameters is due to **compression**, while the drastic reduction in backend bytes sent is due to **caching**.
+
+---
+
+
 
 
