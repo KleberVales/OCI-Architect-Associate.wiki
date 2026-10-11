@@ -1,4 +1,4 @@
-# 1.. Network Command Center Overview
+# 1. Network Command Center Overview
 # 2. Inter-Region Latency
 # 3. Network Path Analyzer
 # 4. Network Visualizer
