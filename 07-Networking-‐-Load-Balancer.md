@@ -43,7 +43,7 @@ There are two types:
 
 ### 4. The Nine Load Balancer Concepts (Part 1: Concepts 1–4)
 
-### Concept 1: Backend Servers
+#### Concept 1: Backend Servers
 Backend servers are the servers placed behind the load balancer that actually generate the content. The load balancer receives incoming traffic (which can be TCP or HTTP) and forwards or distributes it to these backend servers.
 
 #### Concept 2: Backend Set
@@ -71,34 +71,69 @@ If you are handling multiple traffic types, you need to configure at least one l
 
 # 2. Load Balancer Policies
 
-This lesson teaches in detail how the three distribution algorithms work, how weighting applies, and how traffic behavior varies depending on the protocol and session state (TCP, HTTP *sticky*, and HTTP *non-sticky*).
+This lesson completed the discussion of load balancer concepts by covering concepts five through nine, plus routing policies. The **load balancing policy** determines how traffic is distributed and includes three types: round robin (sequential, the default), least connection (fewest active connections), and IP hash (source IP as hashing key, routing non-sticky traffic to the same backend). The **shape** of an OCI load balancer is flexible, requiring a minimum bandwidth (for instant readiness) and a maximum bandwidth (for cost control), with a range of 10 Mbps to 8,000 Mbps. **SSL** can be configured in three ways: SSL termination (decrypted between LB and backend), point-to-point SSL (encrypted on both segments, with SSL re-initiated at the LB), and SSL tunneling (SSL passed through to the backend). **Session persistence** ensures all requests from a client go to a single backend server — useful for shopping carts and login sessions — and can be enabled via application cookie or load balancer cookie stickiness. **Certificates** are required when using HTTPS listeners so the load balancer can terminate connections and decrypt requests. Finally, **routing policies** enable path-based routing (routing by URL path such as `/app`, `/videos`, `/images`) and host-based routing (routing by hostname such as `abc.example.com` vs. `xyz.example.com`), each directing traffic to different backend pools.
 
-### 1. The 3 Main Load Balancing Policies
+### 5. Load Balancing Policy
 
-* **Round Robin (Default):** Distributes traffic sequentially among the servers in the *backend set* list.
+The load balancing policy tells the load balancer **how** to distribute incoming traffic among the backend servers. There are three policies:
 
-   * **When to Use (Use Cases):**
-      1. When the backend servers have similar hardware capabilities.
+1. **Round Robin** – Incoming traffic is sent sequentially to each server. This is the **default** policy.
+2. **Least Connection** – Traffic is sent to the backend server with the **fewest active connections**. For example, if Backend 1 has the fewest active connections, the load balancer sends traffic there.
+3. **IP Hash** – The incoming source IP address is used as a **hashing key**. Using this policy, the load balancer routes **non-sticky traffic** from a particular IP address to the **same backend server**.
 
-      2. When the load/processing time required by each request does not vary significantly between users.
+**Important note:** The load balancing policy applies differently depending on the traffic type:
+- TCP load balancers
+- Sticky sessions
+- Sticky HTTP
+- Non-sticky HTTP
 
-* **Least Connections:** Forwards the new request to the server with the fewest active connections at the moment, balancing the actual workload.
+### 6. Shape of the Load Balancer
 
-* **IP Hash:** Uses the client's source IP as a hash key to map and direct all requests from the same client to the same backend server.
+In OCI, load balancers use a **flexible shape**. This means you must specify two values:
 
-### 2. Weighting Policies
+- **Minimum value** – Specifies instant readiness for the load.
+- **Maximum value** – Gives you control over cost.
 
-The instructor highlights that it is possible to assign weights to backend servers. More powerful servers can receive a larger proportion of traffic in weighted algorithms (e.g., Weighted Round Robin or Weighted Least Connections).
+The "value" here refers to the load balancer's **bandwidth**. In OCI, you can specify a range from **10 Mbps to 8,000 Mbps**. For example, you could set a minimum of 10 Mbps and a maximum of 3,000 Mbps.
 
-### 3. How Policies Behave by Traffic Type
+### 7. SSL Options
 
-The way the load balancer applies the policy and weight varies drastically depending on the connection type:
+SSL provides an **encrypted link** between parties. OCI supports three SSL configurations:
 
-* **TCP Traffic:** The defined policy and weights are applied only to the initial request/connection. All subsequent packets from that same TCP connection are maintained and sent to the same backend endpoint.
+1. **SSL Termination** – The client-to-load-balancer connection is encrypted, but the load balancer **decrypts** the traffic and sends it **unencrypted** to the backend instances.
+2. **Point-to-Point SSL** – SSL is terminated at the load balancer, but the load balancer then **re-initiates SSL** to the backend. Both segments (client-to-LB and LB-to-backend) are encrypted.
+3. **SSL Tunneling** – The load balancer **tunnels** incoming SSL traffic directly to the backend/application server without terminating it.
 
-* **Sticky HTTP Requests (Persistent Session):** The load balancer ignores the default policy from the first request and routes traffic to the specific server based on the information contained in the **session cookie**.
+### 8. Session Persistence
 
-* **Non-Sticky HTTP Requests (No Persistence):** The load balancing policy and weights are **evaluated individually for each received HTTP request**. This means that an `R1` request from a client might go to Server 1, and the `R2` request from the same client might go to Server 2.
+Session persistence means that **all requests originating from a client are sent to a single backend server**. This is useful for scenarios like **shopping carts** and **login sessions**, where consistent server handling matters.
+
+There are two ways to enable session persistence:
+- **Application cookie stickiness**
+- **Load balancer cookie stickiness**
+
+### 9. Certificates
+
+When creating a listener that uses **HTTPS**, you must associate an **SSL server certificate** with the load balancer. Using this certificate, the load balancer **terminates the connection** and **decrypts the request**.
+
+---
+
+### Routing Policies
+
+Two additional routing capabilities can be configured using routing policies:
+
+#### Path-Based Routing
+The load balancer routes traffic based on the **URL path**. For example, with incoming traffic to `www.abc.com`:
+- `abc.com/app` → Backend Pool A
+- `abc.com/videos` → Backend Pool B
+- `abc.com/images` → Backend Pool C
+
+#### Host-Based Routing
+The load balancer routes traffic based on the **hostname**. For example:
+- `abc.example.com` → Backend Pool A
+- `xyz.example.com` → Backend Pool B
+
+---
 
 # 3. Healthchecks
 
