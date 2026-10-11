@@ -259,9 +259,156 @@ Specifies the **number of retries to attempt before a backend server is consider
 ---
 
 # 4. Public Load Balancer
+
+This lesson explained how public load balancers work in OCI, starting with the networking foundation of availability domains, VCNs, and the two subnet types (AD-specific and regional). A public load balancer must be deployed in a **public subnet**, has a **public IP address**, is reachable from the internet, and has a **regional scope**. It requires either a **regional subnet** or **two AD-specific subnets**. To ensure high availability, OCI provisions a **primary and standby load balancer** in different availability domains — though technically both are equivalent, and you cannot choose which is which. Each load balancer requires **one private IP from its host subnet**, and the service attaches a **floating public IP** to the primary, which switches to the standby during failover. In a regional subnet architecture, OCI automatically distributes the primary and standby across availability domains; in an AD-specific subnet architecture, the service places the active load balancer in one AD and the standby in another. In both cases, traffic normally flows through the primary load balancer, and during an availability domain outage, the standby takes over — ensuring the load balancer service remains up and running even if an entire availability domain fails.
+
+### Overview
+
+A **public load balancer** in OCI is deployed in a **public subnet** and has a **public IP address**, making it directly reachable from the internet. Its scope is **regional**.
+
+Before diving into the details, it's important to understand the underlying OCI networking concepts that determine where a public load balancer can be placed.
+
+---
+
+### OCI Networking Refresher
+
+#### Availability Domains (ADs)
+In this example, we assume a **multi-AD region** with three availability domains:
+- AD1
+- AD2
+- AD3
+
+#### Virtual Cloud Network (VCN)
+A VCN spans across multiple availability domains.
+
+#### Subnet Types
+When creating a subnet in OCI, you have two options:
+
+1. **AD-Specific Subnet** – Tied to a single availability domain (e.g., Subnet 1 in AD1, Subnet 2 in AD2, Subnet 3 in AD3).
+2. **Regional Subnet** – Spans across multiple availability domains (e.g., Subnet 4).
+
+---
+
+### Placement Requirements for Public Load Balancers
+
+Key rules for public load balancers:
+
+- A public load balancer **must be created in a public subnet** — it **cannot** be created in a private subnet.
+- Because it resides in a public subnet, it has a **public IP address** and can **directly receive traffic from the internet**.
+- The **scope is regional**.
+
+#### Subnet Requirements
+
+A public load balancer requires **either**:
+
+- A **regional subnet** (e.g., Subnet 4), **OR**
+- **Two AD-specific subnets** (e.g., Subnet 1 and Subnet 2) if a regional subnet is not available.
+
+---
+
+### Primary and Standby Load Balancers
+
+To ensure high availability, the load balancer service provisions **two load balancers** — a **primary** and a **standby** — each in a **different availability domain**.
+
+#### Why This Matters
+If there is an outage in one availability domain, the load balancer service remains accessible because the other availability domain hosts the standby.
+
+#### How Placement Works
+
+- **With a regional subnet:** The service places the primary and standby load balancers in different availability domains automatically.
+- **With two AD-specific subnets:** One subnet hosts the primary, and the other hosts the standby.
+
+#### Important Notes
+- **Technically, there is no difference** between the primary and standby load balancers — from a service standpoint, they are **equivalent**.
+- **You cannot specify** which load balancer is primary and which is standby. The terms "primary" and "standby" are used only for explanation purposes.
+
+---
+
+### IP Address Requirements
+
+Whenever you provision a load balancer, it requires:
+
+- **One private IP address** from its host subnet (for each load balancer — primary and standby).
+- **One public IP address**.
+
+So because there are two load balancers (primary and standby), **each requires one private IP** from the host subnet, in addition to the public IP.
+
+#### Floating Public IP and Failover
+- The load balancer service attaches a **floating public IP** to the primary load balancer.
+- In case of **failover**, the IP **switches to the standby load balancer**.
+
+---
+
+### Architecture: Regional Subnet
+
+In a regional subnet deployment:
+
+- The VCN spans all availability domains.
+- The public load balancer is deployed in the **public regional subnet**.
+- OCI places the **primary load balancer in one AD** and the **standby load balancer in another AD**.
+- A **public IP address** is associated with the load balancer.
+
+**Normal operation (no outage):**
+- All traffic is distributed to backend servers from the **primary (active) load balancer**.
+
+**Outage scenario (e.g., AD1 goes down):**
+- Traffic is distributed to backend servers from the **standby (failover) load balancer**.
+
+---
+
+### Architecture: AD-Specific Subnets
+
+In an AD-specific subnet deployment:
+
+- The service provisions the **active/primary load balancer in one AD**.
+- The **secondary/standby load balancer is provisioned in another AD**.
+
+This forms a **load balancer pair**, with the same behavior:
+- **No outage:** All traffic flows through the primary load balancer to backend servers.
+- **Failover:** Traffic flows through the standby load balancer.
+
+---
+
 # 5. Private Load Balancer
+
+This lesson introduced private load balancers in OCI, which are used when you want to isolate your load balancer from the internet to strengthen your security posture. Because a private load balancer is created in a **private subnet**, it is assigned a **private IP address** that acts as the entry point for incoming traffic. Unlike a public load balancer, which requires either a regional subnet or two AD-specific subnets, a private load balancer requires only **one subnet** to host both the **primary** and **standby** load balancers. Being isolated from the internet, it is accessible **only from within the VCN** that contains the host subnet. In terms of IP addressing, a private load balancer consumes **three private IP addresses** from its host subnet: one for the primary, one for the standby, and one for the **floating private IP address** — the private equivalent of the floating public IP used by public load balancers. This floating IP enables failover between the primary and standby load balancers while keeping all traffic internal to the VCN.
+
+### When to Use a Private Load Balancer
+
+A private load balancer is used when you want to **isolate your load balancer from the internet** to improve your **security posture**. By keeping the load balancer off the public internet, you reduce exposure to external threats.
+
+### Placement and IP Addressing
+
+Because a private load balancer is created in a **private subnet**, it is assigned a **private IP address**. This private IP address serves as the **entry point for incoming traffic**.
+
+### Subnet Requirement
+
+Unlike a public load balancer — which requires either a regional subnet or two AD-specific subnets — a private load balancer requires only **one subnet** to host both the **primary** and **standby** load balancers.
+
+### Accessibility
+
+Since a private load balancer is isolated from the internet, it is accessible **only from within the Virtual Cloud Network (VCN)** that contains the host subnet.
+
+### Floating Private IP Address
+
+Recall that in the public load balancer lesson, we discussed the concept of a **floating public IP address**. In the case of a private load balancer, the equivalent concept is a **floating private IP address**.
+
+#### IP Address Requirements
+
+A private load balancer created in a single subnet consumes **three private IP addresses** from the host subnet:
+
+1. **One** for the **primary** load balancer
+2. **One** for the **standby** load balancer
+3. **One** for the **floating private IP address**
+
+The primary and standby load balancers require an **extra private IP address** that acts as the floating private IP address — bringing the total to **three private IP addresses**.
+
+---
+
 # 6. Network Load Balancer
-# 7. Web Application Acceleration Overview
+
+# 7. Web Application Acceleration 
+
 # 8. Web Application Acceleration Concepts
 
 
