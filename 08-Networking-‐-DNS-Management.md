@@ -150,8 +150,209 @@ A **child zone** is fundamentally an **independent subdomain**.
 ---
 
 # 3. Zones
+
+This lesson introduced the concept of a **DNS zone**, which is the portion of the DNS namespace managed by a specific organization or administrator — essentially an **administrative space** that enables granular control over DNS components like authoritative nameservers. A zone holds **trusted DNS records** (such as A, AAAA, MX, and CNAME records) that reside on **OCI nameservers**. When you create a zone, two records are generated automatically: a **Nameserver (NS) record** and a **Start of Authority (SOA) record**. OCI offers **two types of zones**: a **Public Zone**, which holds trusted DNS records on OCI nameservers for public resolution, and a **Private Zone**, which contains domain names that resolve DNS queries for **private addresses within the Virtual Cloud Network (VCN)**. This distinction allows organizations to manage both internet-facing and internal DNS resolution within OCI.
+
+### What Is a Zone?
+
+A **DNS zone** is the **portion of the DNS namespace that is managed by a specific organization or administrator**.
+
+Think of it as an **administrative space** that allows for more granular control of DNS components — such as the nameservers, specifically **authoritative nameservers**.
+
+### What Does a Zone Hold?
+
+A DNS zone holds **trusted DNS records**. These records reside on **OCI nameservers**.
+
+**Examples of DNS records:**
+- **A record**
+- **AAAA record**
+- **MX record**
+- **CNAME record**
+- And others
+
+### Records Created Automatically
+
+Whenever you create a zone, two records are created **automatically**:
+
+1. **Nameserver (NS) record** — associated with the zone
+2. **Start of Authority (SOA) record**
+
+### Types of Zones in OCI
+
+OCI supports **two types of zones**:
+
+| Zone Type | Purpose |
+|-----------|---------|
+| **Public Zone** | Holds trusted DNS records that reside on **OCI nameservers** |
+| **Private Zone** | Contains domain names that resolve DNS queries for **private addresses within the Virtual Cloud Network (VCN)** |
+
+---
+
 # 4. Public DNS Zones
+
+This lesson explained **public DNS zones**, which are used to **resolve host names on the internet** and hold **trusted DNS records** residing on **OCI nameservers**. Implementing a public DNS zone involves **three steps**: first, **create the public DNS zone**, which automatically generates **Name Server (NS)** and **Start of Authority (SOA)** records; second, **delegate the zone** to make it accessible from the internet — this involves copying the NS records created in OCI and updating them in your **domain registrar's DNS panel** (such as GoDaddy), replacing the registrar's default nameservers; and third, **add records to the zone**, where each record type contains **RDATA** (record data), such as an IP address for an A record. The zone must be created with the **same name as your purchased domain** (e.g., create a public DNS zone for `abc.com` after purchasing that domain). Until the zone is delegated, it remains inaccessible from the internet — making delegation the critical step that connects your OCI-hosted zone to the global DNS system.
+
+### What Is a Public DNS Zone?
+
+A **public DNS zone** is used to **resolve host names on the internet**. As the name suggests, "public" means it resolves host names **on the internet**.
+
+There are **two types of DNS zones**:
+1. **Public DNS zones** (covered in this lesson) — resolve host names on the internet.
+2. **Private DNS zones** — resolve host names privately (covered elsewhere).
+
+Because a public DNS zone is still a *zone*, it **holds trusted DNS records**, and these records **reside on OCI nameservers**.
+
+---
+
+### The Three Steps to Implement a Public DNS Zone
+
+#### Step 1: Create a Public DNS Zone
+
+When you create a public DNS zone, it results in the **automatic creation** of:
+- **Name Server (NS) records**
+- **Start of Authority (SOA) record**
+
+The list of nameservers generated here is used in **Step 2**.
+
+#### Step 2: Delegate the Zone
+
+**Delegation** is what makes the hosted zone **accessible from the internet**. Until you delegate the zone, it is **not accessible** from the internet.
+
+**How delegation works — an example:**
+
+1. Assume you purchased the domain `samvit.site` from **GoDaddy** (a **domain name registrar**).
+2. When you purchased the domain, GoDaddy automatically provided you with a **list of nameservers**.
+3. To delegate the zone, you must first **create a public DNS zone in OCI with the same name as your domain** — in this case, `samvit.site`.
+4. Then, you **copy the nameserver records** that were created when you created the public DNS zone in OCI.
+5. You **update these nameserver records in your domain registrar's DNS panel** (e.g., GoDaddy) — **replacing** the original list provided by the registrar with the OCI nameservers.
+
+> **Key point:** The delegation step is performed in the **registrar's DNS panel**, not in OCI.
+
+#### Step 3: Add Records to the Zone
+
+Once the zone is delegated, you can **add records to the zone**.
+
+- Every record type contains information called **RDATA** (record data).
+- **Example:** For an **A record**, the RDATA is an **IP address**.
+
+---
+
+### Reviewing the Three Steps
+
+| Step | Action | Result |
+|------|--------|--------|
+| **1** | Create a public DNS zone | NS and SOA records are automatically created |
+| **2** | Delegate the zone | Copy NS records from OCI and update them in the domain registrar's DNS panel — makes the zone accessible from the internet |
+| **3** | Add records to the zone | Add record types (e.g., A records) with their RDATA |
+
+---
+
+### Key Points to Remember
+
+- Public DNS zones **resolve host names on the internet**.
+- They **host trusted DNS records**, which **reside on OCI nameservers**.
+- You create a public DNS zone with the **same name as your domain** (e.g., purchase `abc.com`, then create a public DNS zone named `abc.com` in OCI).
+- **Delegation** is what makes the zone publicly accessible.
+
+---
+
 # 5. Private DNS Zones
+
+This lesson covered **private DNS zones** in OCI, starting with the three DNS name resolution options available in a VCN: the **default Internet and VCN Resolver** (which resolves public hostnames and hostnames of instances within the same VCN), a **custom resolver** (allowing you to choose a DNS server over the internet, in your VCN, or on-prem), and the newer **Private DNS** service. Private DNS extends hostname resolution **within VCNs, across VCNs, and between VCNs and on-premises or other private networks** — a capability that previously required custom solutions. The lesson then detailed the resources associated with private DNS zones: the **zone** (which holds DNS data), the **view** (a collection of zones, each belonging to a single view), the **resolver** (which holds the configuration serving DNS responses within the VCN), **private DNS records** (supporting A, AAAA, and PTR records, among others), and the **resolver endpoint** (which sets up ingress and egress, consumes private IPs, and comes in two types — **listening** for queries from outside the VCN/OCI, and **forwarding** to redirect queries to other DNS servers). The most important takeaway is the hierarchy: **Resolver → Views → Zones → Records**, which determines how DNS queries are answered within a VCN. A practical on-prem-to-OCI example illustrated how the **listener** handles inbound queries from outside OCI, while the **forwarder** redirects outbound queries to external DNS servers.
+
+### DNS Options in a Virtual Cloud Network (VCN)
+
+Before diving into private DNS zones, it's important to understand the **DNS name resolution choices** available for instances provisioned in a VCN.
+
+#### Option 1: Internet and VCN Resolver (Default)
+
+This is the **default choice**, and it provides two capabilities:
+
+- **Internet Resolver** – Lets instances resolve hostnames that are **publicly published on the internet**.
+- **VCN Resolver** – Lets instances resolve hostnames of **other instances in the same VCN**.
+
+**Example:** If you have a VCN with two subnets, and an instance in each (Instance A and Instance B), Instance A can reach Instance B using its fully qualified domain name — because the **VCN resolver** handles this by default.
+
+#### Option 2: Custom Resolver
+
+With a custom resolver, you can **select a DNS server of your choice**. Multiple options exist:
+
+1. A DNS server available **over the internet**.
+2. A custom DNS server **in your VCN**.
+3. A custom DNS server **in your on-premises network**.
+
+#### Option 3: Private DNS (New)
+
+Oracle launched a service called **Private DNS**, which is now the **third option**. It provides hostname resolution:
+
+- **Within the VCN** (just like the VCN resolver).
+- **Across VCNs** — previously, this required a custom solution.
+- **Between a VCN and your on-premises network** (or any other private network).
+
+---
+
+### Private DNS Zones
+
+Private DNS provides hostname resolution **within VCNs**, **between VCNs**, and **between VCN and on-prem networks**.
+
+#### Resources Associated with Private DNS Zones
+
+1. Private DNS Zone
+The **zone itself** contains the **DNS data**.
+
+2. Private DNS View
+A **private DNS view** is a **collection of private DNS zones**. Each private DNS zone can belong to a **single view**.
+
+3. Private DNS Resolver
+The **private DNS resolver** contains the **configuration that serves responses to DNS queries within the VCN**.
+
+**Hierarchy within the resolver:**
+- The resolver contains **views**.
+- Each view contains **zones**.
+- Each zone contains **record data**.
+
+> **Key insight:** The **resolver** holds the configuration that serves responses to DNS queries within the VCN. The **views** on the resolver decide the **zone and record data** applicable for the response.
+
+4. Private DNS Records
+Private DNS zones support a number of DNS record types:
+
+| Record Type | Mapping |
+|-------------|---------|
+| **A** | Hostname to IPv4 |
+| **AAAA (Quad A)** | Hostname to IPv6 |
+| **PTR (Pointer)** | Reverse DNS mapping |
+
+5. Private DNS Resolver Endpoint
+The **private DNS resolver endpoint** sets up **ingress and egress** in the VCN.
+
+- It **consumes private IP addresses**.
+- A corresponding **VNIC** is created for each resolver endpoint.
+
+**Two types of resolver endpoints:**
+
+| Endpoint Type | Purpose |
+|---------------|---------|
+| **Listening (Listener)** | Responds to queries from **outside the VCN or OCI** |
+| **Forwarding (Forwarder)** | Uses rules to **redirect queries to different DNS servers** |
+
+#### How the Resolver Hierarchy Fits Together
+
+> **Remember:** **Resolver → Views → Zones → Records**
+
+The resolver contains the information that serves responses to DNS queries within the VCN.
+
+#### Practical Example: On-Prem to OCI Resolution
+
+Imagine an OCI VCN with a subnet containing a **listener** and a **forwarder**. An **on-premises network** is connected via **Site-to-Site VPN** (with CPE on-prem and DRG on the VCN side).
+
+- **Scenario 1:** An on-prem VM wants to resolve the hostname of a VM running in OCI.
+  - → The **listener** comes into action, listening to queries from **outside OCI**.
+
+- **Scenario 2:** An OCI VM wants to resolve the address of an **on-prem** VM.
+  - → The request is sent to the **forwarder endpoint**, which redirects queries to **different DNS servers** (e.g., a DNS server on-prem).
+
+---
+
 # 6. Private Views
 # 7. HTTP redirects
 # 8. Traffic Management
