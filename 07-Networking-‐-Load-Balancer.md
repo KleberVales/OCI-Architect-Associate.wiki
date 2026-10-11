@@ -18,7 +18,7 @@
 
 ---
 
-# 1. Load Balancer - Part 1
+# 1. Load Balancer
 
 This lesson introduced the fundamentals of load balancers. A load balancer acts as a single entry point between clients and multiple backend servers, distributing incoming traffic to ensure no single server is overwhelmed. Its three key benefits are scaling, resource utilization, and high availability. Load balancers come in two types: public (reachable from the internet via a public IP) and private (visible only within the Virtual Cloud Network via a private IP). The lesson also covered the first four of nine core load balancer concepts: **backend servers** (which generate content), **backend sets** (logical groups of servers plus health check and load balancing policies), **health check policies** (tests at the TCP or HTTP level that determine server health and remove failed servers from rotation), and **listeners** (which check for incoming traffic on the load balancer's IP address and are configured with a protocol and port number). The remaining concepts will be covered in the next lesson.
 
@@ -69,7 +69,7 @@ If you are handling multiple traffic types, you need to configure at least one l
 
 ---
 
-# 2. Load Balancer Policies
+# Load Balancer - part 2
 
 This lesson completed the discussion of load balancer concepts by covering concepts five through nine, plus routing policies. The **load balancing policy** determines how traffic is distributed and includes three types: round robin (sequential, the default), least connection (fewest active connections), and IP hash (source IP as hashing key, routing non-sticky traffic to the same backend). The **shape** of an OCI load balancer is flexible, requiring a minimum bandwidth (for instant readiness) and a maximum bandwidth (for cost control), with a range of 10 Mbps to 8,000 Mbps. **SSL** can be configured in three ways: SSL termination (decrypted between LB and backend), point-to-point SSL (encrypted on both segments, with SSL re-initiated at the LB), and SSL tunneling (SSL passed through to the backend). **Session persistence** ensures all requests from a client go to a single backend server — useful for shopping carts and login sessions — and can be enabled via application cookie or load balancer cookie stickiness. **Certificates** are required when using HTTPS listeners so the load balancer can terminate connections and decrypt requests. Finally, **routing policies** enable path-based routing (routing by URL path such as `/app`, `/videos`, `/images`) and host-based routing (routing by hostname such as `abc.example.com` vs. `xyz.example.com`), each directing traffic to different backend pools.
 
@@ -135,210 +135,133 @@ The load balancer routes traffic based on the **hostname**. For example:
 
 ---
 
+# 2. Load Balancer Policies
+This lesson covered OCI's three load balancing policies — **Round Robin**, **Least Connections**, and **IP Hash** — and explained how each distributes traffic to backend servers, with the option to assign weights to influence distribution. The key insight is that these policies behave differently depending on the traffic scenario: for **TCP load balancers**, the policy and weight criteria determine only the initial request, after which all subsequent packets on that connection go to the same endpoint; for **sticky HTTP requests**, the backend is chosen based on cookie session information, overriding the policy; and for **non-sticky HTTP requests**, the policy and weight criteria are applied to every single request, meaning traffic from the same client can be spread across different servers. Round Robin, the default, distributes traffic sequentially and works best when servers have similar capacity and request loads don't vary much. Least Connections directs traffic to the server with the fewest active connections and can be weighted. IP Hash uses the source IP as a hashing key, consistently routing requests from the same client to the same backend server for non-sticky traffic. Together, these policies give you flexibility in matching traffic distribution to your application's needs.
+
+### Overview
+
+In OCI, there are **three types of load balancing policies**:
+
+1. **Round Robin** (the default)
+2. **Least Connections**
+3. **IP Hash**
+
+In addition to selecting a policy, you also have the option to **assign a weight to each backend server**, which influences how traffic is distributed.
+
+Importantly, these policies apply **differently** depending on the traffic scenario:
+- TCP load balancer
+- Sticky HTTP requests
+- Non-sticky HTTP requests
+
+---
+
+### How Policies Apply Across Traffic Scenarios
+
+#### TCP Load Balancer
+The policy and weight criteria are used to direct the **initial incoming request** to a backend server. Once the first request is sent (for example, to Backend Server 1), all **subsequent packets on that connection** are sent to the **same endpoint**.
+
+#### Sticky HTTP Requests
+The request is forwarded to the backend server specified by the **cookie's session information**. The load balancing policy is effectively bypassed because the session determines the destination.
+
+#### Non-Sticky HTTP Requests
+The policy and weight criteria are applied to **every incoming request**. This means:
+- Request 1 from a client could go to Backend Server 1
+- Request 2 from the same client could go to Backend Server 2
+
+---
+
+### The Three Load Balancing Policies
+
+#### 1. Round Robin (Default)
+
+- Incoming traffic is distributed **sequentially** to each server in the backend set list.
+- Example order: Server 1 → Server 2 → Server 3 → Server 4 → Server 1 → ...
+
+**When to use it:**
+- When backend servers have **similar capacity** (similar virtual hardware configuration).
+- When the **processing load required by each request does not vary significantly**.
+
+**When NOT to use it:**
+- If servers have different hardware capacities — sequential distribution would not make sense.
+- If requests vary significantly in processing time (e.g., one request takes 50 seconds while another takes 10 seconds).
+
+#### 2. Least Connections
+
+- The load balancer sends traffic to the backend server with the **fewest active connections**.
+- This balances the distribution of active connections across backends.
+- You can also **assign weights** to make it a weighted distribution.
+
+#### 3. IP Hash
+
+- The **incoming IP address** is used as a **hashing key**.
+- Based on the hash, the request is routed to a specific backend server.
+- This effectively sends **non-sticky traffic to the same backend server** — requests from the same client IP will consistently go to the same backend (as long as the IP remains the same).
+
+---
+
 # 3. Healthchecks
 
-This lesson teaches how the Load Balancer continuously monitors backend servers to ensure high availability and how to configure the parameters of this monitoring.
+This lesson explained the purpose and configuration of load balancer health checks. Just as an unwell employee is given leave rather than assigned work, an unhealthy backend server is temporarily removed from rotation by the load balancer so it stops receiving traffic — this is what health checks accomplish. A health check continuously monitors backend servers to confirm they are healthy and available, and it can be configured in two ways: at the **TCP level** (a connection attempt) or at the **HTTP level** (a request). The chosen health check protocol should match the service or application running on the backend. Once created, a health check is configured and activated at the backend, backend set, and overall load balancer levels. Key configuration options include the **protocol** (HTTP or TCP), the **interval** (how frequently the check runs, defaulting to 10 seconds), the **timeout** (maximum time to wait for a reply — a reply within this window means success), and the **number of retries** (attempts before a server is marked unhealthy, defaulting to 3, which also applies when recovering a server back to healthy state). Together, these settings determine how quickly and reliably the load balancer detects and responds to failing backend servers, ensuring high availability for clients.
 
-### 1. The Concept of Health Check
+### Why Health Checks Matter
 
-* **Objective:** To confirm that the backend servers are available and healthy to receive requests.
+Imagine a load balancer sitting in front of multiple backend servers (Backend 1, Backend 2, Backend 3). If **Backend Server 1 fails**, the load balancer must stop sending traffic to it — otherwise, clients would experience errors or timeouts.
 
-* **Protection Mechanism:** If a server fails or becomes ill, the Load Balancer temporarily removes it from the traffic route (*out of rotation*), ensuring that users do not receive errors.
+This is where **health checks** come in.
 
-### 2. Protocol Implementation Levels
+A simple analogy: just as we undergo health checks ourselves, and when we are unwell we take leave from work so our manager doesn't assign us tasks, an unhealthy backend server is **temporarily taken out of rotation** by the load balancer so it stops receiving traffic.
 
-* **TCP Level (Connection Attempt):** Attempts to establish a low-level TCP connection with the server. If the connection is accepted, the server is considered healthy.
+### What Is a Health Check?
 
-* **HTTP Level (Request Submission):** Sends a real HTTP request to a path/URI and validates the response (status code) returned by the application.
+A health check is a process that **confirms whether backend servers are available and healthy**. It continuously monitors the backend servers.
 
-### 3. Practical Configuration Parameters
+### Two Ways to Configure a Health Check
 
-This lesson details the 4 main fields configured in the console during the creation of a Health Check:
+1. **TCP Level** – A **connection attempt** to the backend server.
+2. **HTTP Level** – A **request** sent to the backend server.
 
-1. **Protocol:** Selection of the protocol (HTTP or TCP) aligned with the type of hosted application.
-2. **Interval in milliseconds:** The frequency with which the test is executed. The default is **10,000 ms (10 seconds)**.
-3. **Timeout in milliseconds:** The maximum time the load balancer waits for a response before considering that attempt a failure. The default displayed is **3,000 ms (3 seconds)**.
-4. **Number of Retries:** How many consecutive failures must occur before the server is officially marked as *unhealthy*. The default is **3 attempts**. *(This same rule of consecutive successful attempts is used to mark the server as healthy again when it recovers.)*
+> **Tip:** Ensure the health check protocol you select **matches the service or application** running on the backend.
+
+### Scope of a Health Check
+
+When you create a health check, it is configured and activated for:
+- The **backend**
+- The **backend set**
+- The **overall load balancer**
+
+### Health Check Configuration Options
+
+When creating a health check (via the OCI console screenshot shown in the lesson), you configure the following:
+
+#### Protocol
+Specify **HTTP** or **TCP**.
+
+#### Interval (in milliseconds)
+Specifies **how frequently** the health check runs.
+- **Default:** 10,000 milliseconds (10 seconds)
+
+#### Timeout (in milliseconds)
+Specifies the **maximum time to wait for a reply** to a health check.
+- The load balancer sends a request to the backend server and waits for a response.
+- If the reply returns **within the timeout period**, the health check is **successful**.
+
+#### Number of Retries
+Specifies the **number of retries to attempt before a backend server is considered unhealthy**.
+- This number **also applies when recovering** a server to the healthy state.
+- **Default:** 3
+
+**Example:** Suppose the timeout is set to 3,000 milliseconds (3 seconds):
+- First attempt → no response within 3 seconds (retry 1)
+- Second attempt → no response (retry 2)
+- Third attempt → no response (retry 3)
+- After three failed attempts, the backend server is marked **unhealthy**.
+
+---
 
 # 4. Public Load Balancer
-
-This lesson teaches the operation, deployment requirements, and architecture of **Public Load Balancers** in Oracle Cloud Infrastructure (OCI).
-
-The instructor's main focus is to explain how OCI ensures the **high availability and fault tolerance** of the load balancer itself at the infrastructure level.
-
-
-### 1. Subnet Requirements and IP Addressing
-
-* **Required in Public Subnets:** A *Public Load Balancer* can only be created in public subnets, receiving a **floating public IP** accessible from the internet.
-
-* **Private Hosting IPs:** Each node in the load balancer pair also reserves 1 private IP from the subnet where it is hosted.
-
-
-### 2. Regional Scope and Paired Architecture (Active/Standby)
-
-The scope of the *Public Load Balancer* is **regional**. To ensure high availability, OCI always creates a **pair of load balancers** (one primary/active and one secondary/standby):
-
-1. **In Regional Subnets:** OCI automatically places the primary load balancer in Availability Domain 1 (AD1) and the secondary load balancer in Availability Domain 2 (AD2).
-
-2. **In AD-Specific Subnets:** If no regional subnet is available, it is mandatory to select **two subnets** in different ADs (e.g., Subnet in AD1 and Subnet in AD2) so that OCI allocates a node in each.
-
-### 3. Failover and Matching Mechanism
-
-**Floating Public IP:** Under normal conditions, all internet traffic arrives at the public IP and is processed by the active node.
-
-* **Failure Behavior:** If the AD where the primary node is hosted goes down, the **floating public IP automatically moves** to the standby node on the other AD, keeping the service online without interruption.
-
-* **Technical Equivalence:** Although they are called "primary" and "standby" for didactic purposes, OCI treats both nodes as **technically equivalent** — the user does not choose which one is the primary.
-
 # 5. Private Load Balancer
-
-This lesson teaches the operation, use cases, architecture, and network requirements of **Private Load Balancers** in Oracle Cloud Infrastructure (OCI).
-
-The main points covered are:
-
-### 1. Use Case and Security Isolation
-
-* **Security and Isolation:** The *Private Load Balancer* is used to isolate the load balancer from the public internet, improving the application's security posture.
-
-* **Restricted Accessibility:** Because it is deployed in a private subnet, it **does not have a public IP address** and is only accessible from within the VCN (*Virtual Cloud Network*) where the subnet is hosted or via connected networks (such as VPN / FastConnect).
-
-### 2. Subnetting and High Availability Requirements
-
-* **Only One Subnet Required:** Unlike a public load balancer (which may require two subnets in specific cases), a *Private Load Balancer* needs **only a single subnet** to host both the primary node and the standby node.
-
-* **Automatic High Availability:** Even within a single regional or AD subnet, OCI continues to guarantee redundancy with the active/standby pair.
-
-### 3. IP Addressing Requirement (Consumption of 3 Private IPs)
-
-Unlike a public load balancer that uses a floating public IP, a private load balancer uses a **floating private IP.**
-Therefore, creating a *Private Load Balancer* consumes a total of **3 private IP addresses** from the hosting subnet:
-
-1. **1 private IP** for the primary node.
-2. **1 private IP** for the standby node.
-3. **1 floating private IP**, which serves as the single entry point for incoming traffic and migrates to the standby node in case of failure.
-
 # 6. Network Load Balancer
-
-This lesson teaches the concept, characteristics, and operation of the **Network Load Balancer (NLB)** in Oracle Cloud Infrastructure (OCI).
-
-The instructor's main focus is to highlight how the NLB differs from traditional load balancers by operating at lower network layers, offering very high performance and very low latency.
-
-### 1. Operation Layer and Header Preservation
-
-* **Network/Transport Layer (L3/L4):** The Network Load Balancer operates at the connection layer (Layer 3 and Layer 4 of the OSI model).
-
-* **IP Preservation:** One of its most important characteristics is that it **preserves the original source and destination IP addresses and ports** of the client when forwarding packets to the backend servers.
-
-
-### 2. Performance and Automatic Scalability
-
-* **Ultra-Low Latency and High Throughput:** Designed specifically for extremely latency-sensitive workloads and highly volatile traffic patterns.
-
-* **Elastic Scalability Without Bandwidth Configuration:** Unlike the traditional OCI Load Balancer (where you define the minimum/maximum bandwidth in the *Flexible Shape*), the NLB **requires no bandwidth configuration**. It automatically scales (up or down) according to traffic demand.
-
-
-### 3. Load Balancing Policies (Hash Algorithms)
-
-NLB offers 3 policies to determine how traffic is distributed:
-
-1. **5-Tuple Hash (Default):** Calculates the hash based on 5 packet parameters:
-* Source IP
-* Source Port
-* Destination IP
-* Destination Port
-* Protocol
-
-2. **3-Tuple Hash:** Considers only:
-* Source IP
-* Destination IP
-* Protocol
-
-3. **2-Tuple Hash:** Considers only:
-* Source IP
-* Destination IP
-
 # 7. Web Application Acceleration Overview
-
-This lesson teaches the operation, objectives, and components of **Web Application Acceleration (WAA)** in Oracle Cloud Infrastructure (OCI).
-
-The instructor's main focus is to explain how WAA improves the performance of web applications directly on the **Layer 7 Load Balancer (HTTP/HTTPS)**, reducing latency for users and relieving the load on backend application servers.
-
-
-### 1. What is Web Application Acceleration (WAA)?
-
-It is an OCI service designed to **accelerate and optimize network traffic on Layer 7 (Application)** of the Load Balancer. It uses two main mechanisms:
-
-1. **Caching:** Stores responses to frequent/static requests directly on the Load Balancer. This prevents repeated requests from reaching backend servers, **improving application performance and reducing server load**.
-
-2. **Compression:** Compresses the data content before sending it to the client. This **reduces network bandwidth consumption and decreases transfer latency**.
-
-
-### 2. Configuration Flow and Main Components
-
-To use WAA, you need to configure two key elements:
-
-* **Acceleration Policy:** This is where you define the rules for what will be accelerated. When creating it, you must choose between two options:
-* **Caching only.**
-* **Caching + Compression** (recommended combination for maximum optimization).
-* **Acceleration Resource:** This is the link (association) that connects an Acceleration Policy to a specific Load Balancer.
-
-
-### 3. Policy Reuse Rule
-
-* A **single Acceleration Policy** can be reused across **multiple Load Balancers**.
-* However, for each Load Balancer that uses the policy, you must create a separate **Acceleration Resource** to perform the individual linking.
-
-
-### 4. Practical Benefits
-
-* **For the End User:** Shorter page load times and faster responses (better customer experience).
-* **For the Network:** Reduced network traffic consumption (*network load*) due to compressed data.
-* **For Backend Servers:** Fewer direct requests processed by the application, freeing up processing and memory in the internal infrastructure.
-
 # 8. Web Application Acceleration Concepts
 
-This lesson provides a technical and practical overview of the concepts of **Caching** and **Compression** within the **Web Application Acceleration (WAA)** service on Oracle Cloud Infrastructure (OCI).
-
-## 1. Caching and Compression (In-Depth)
-
-* **Caching (Caching Storage):**
-* **Functioning:** The Load Balancer (Layer 7) stores copies of backend responses.
-
-* **Advantages:** Drastically reduces latency for the client and decreases the load on backend servers.
-
-* **Compression:**
-* **Functioning:** Backend responses are compressed before being sent to the client.
-
-* **Advantages:** Reduces bandwidth consumption and increases network transfer speed.
-
-* **Supported Algorithm:** WAA currently supports **only the `gzip` algorithm.
-
-### 2. Key Infrastructure Concepts
-
-1. **Acceleration:** This is the physical/logical association that connects a WAA Policy to a specific Load Balancer.
-2. **Cache Purge:**
-
-* Manually removes cached content to force the Load Balancer to fetch updated data directly from the backend.
-* **Irreversible Action:** Once cleared, it is not possible to restore the previous cache.
-* **Use Case:** When the content on the backend server changes, but the Load Balancer still has an older version in cache.
-
-### 3. Important Cache Rules and Restrictions
-
-| Parameter | WAA Rule |
-| --- | --- |
-| **Supported HTTP Methods** | Only `GET` and `HEAD` requests. |
-| **HTTP Status Code** | Only responses with status **`200 OK`**. |
-| **Maximum Cache Size** | Maximum limit of **100 MB**. |
-| **Eviction Policy (100 MB)** | Removes **least frequently used** items to retain the most frequently used ones. |
-| **Default Retention Time** | **10 minutes** by default (adjustable: longer for static, shorter for dynamic). |
-| **Set-Cookie Header** | Responses containing `Set-Cookie` are **NOT cached**. |
-| **Dynamic Pages** | Oracle **recommends NOT caching** dynamic pages to prevent the leakage of sensitive data/secrets (e.g., OAuth tokens). |
-
-### 4. Graph Metrics Analysis (Baseline)
-
-When enabling WAA with Caching and Compression, the impact on traffic metrics is as follows:
-
-1. **Client Bytes Received:** Gradually decreases due to **compression** of responses via `gzip`.
-2. **Load Balancer Bytes Sent:** Decreases because the data sent over the network is compressed.
-3. **Backend Bytes Sent:** Suffers a **drastic drop** due to **caching**, as most requests are now answered directly by the Load Balancer, without consulting the backend server.
 
