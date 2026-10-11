@@ -20,103 +20,54 @@
 
 # 1. Load Balancer - Part 1
 
-This lesson is an **introduction to the fundamental concepts of Load Balancers** in IT infrastructure and cloud computing (specifically aligned with Oracle Cloud Infrastructure - OCI concepts).
+This lesson introduced the fundamentals of load balancers. A load balancer acts as a single entry point between clients and multiple backend servers, distributing incoming traffic to ensure no single server is overwhelmed. Its three key benefits are scaling, resource utilization, and high availability. Load balancers come in two types: public (reachable from the internet via a public IP) and private (visible only within the Virtual Cloud Network via a private IP). The lesson also covered the first four of nine core load balancer concepts: **backend servers** (which generate content), **backend sets** (logical groups of servers plus health check and load balancing policies), **health check policies** (tests at the TCP or HTTP level that determine server health and remove failed servers from rotation), and **listeners** (which check for incoming traffic on the load balancer's IP address and are configured with a protocol and port number). The remaining concepts will be covered in the next lesson.
 
-In summary, the lesson teaches the following topics:
+### 1. What Is a Load Balancer?
 
-### 1. What is a Load Balancer?
+A load balancer is an entity that sits between a client and a group of backend servers. The client sends its request to a single entry point — the load balancer — which then distributes the incoming traffic across multiple backends (servers). In simple terms, instead of one server handling all requests, the load balancer spreads the traffic across several servers so that no single server is overwhelmed.
 
-It is an intermediary entity/component that acts as a **single point of entry** for traffic coming from clients, distributing this traffic in an optimized way to multiple backend servers.
+### 2. Benefits of Load Balancing
 
-### 2. Main Benefits
+There are three main benefits:
 
-* **Scalability (*Scaling*):** Allows you to easily add or remove backend servers as demand increases or decreases.
-
-* **Resource Optimization (*Resource Utilization*):** Distributes traffic based on defined policies, ensuring that no server is overloaded while others remain idle.
-
-* **High Availability:** If one of the servers fails or becomes unavailable, the load balancer redirects traffic only to the healthy servers.
+1. **Scaling** – You can increase (or decrease) the number of backend servers at any time. For example, if you had three servers, you can easily add a fourth. This flexibility allows your system to grow with demand.
+2. **Resource Utilization** – The load balancer distributes traffic to different backends based on load balancing policies, ensuring that resources are used efficiently and properly.
+3. **High Availability** – Because there are multiple backends behind a load balancer, if one server becomes unhealthy, the load balancer continues sending traffic to the remaining healthy servers. This keeps your application available even when a server fails.
 
 ### 3. Types of Load Balancers
 
-* **Public Load Balancer:** Has a public IP address and is directly accessible via the internet.
+There are two types:
 
-* **Private Load Balancer:** Has a private IP address from its own hosting subnet and is only accessible from within the Virtual Cloud Network (VCN).
+- **Public Load Balancer** – Has a public IP address and is reachable from the internet.
+- **Private Load Balancer** – Has a private IP address taken from the hosting subnet where it resides. It is only visible from within the Virtual Cloud Network (VCN).
 
-### 4. Main Concepts/Components (Part 1)
+### 4. The Nine Load Balancer Concepts (Part 1: Concepts 1–4)
 
-The instructor presents 4 of the 9 fundamental concepts:
+### Concept 1: Backend Servers
+Backend servers are the servers placed behind the load balancer that actually generate the content. The load balancer receives incoming traffic (which can be TCP or HTTP) and forwards or distributes it to these backend servers.
 
-1. **Backend Servers:** The actual servers that process requests and generate content/responses for the user (via TCP or HTTP).
+#### Concept 2: Backend Set
+A backend set is a logical entity — essentially a list of backend servers (e.g., Backend Server 1, Backend Server 2). It also includes:
+- The **health check policy**
+- The **load balancing policy**
 
-2. **Backend Set:** A logical entity composed of:
-* The list of backend servers.
-* The Health Check Policy.
-* The Load Balancing Policy.
+So a backend set = list of backend servers + health check policy + load balancing policy.
 
-3. **Health Check Policy:** A continuous test to verify if each backend server is active and functioning. If a server fails the test, it is temporarily removed from the traffic route. This can be done via:
-* **TCP:** Attempts to establish a connection.
-* **HTTP:** Sends a request to a specific URL and validates the received response.
+#### Concept 3: Health Check Policy
+A health check policy is a test that confirms whether a backend server is available and healthy. If a backend server fails the test, the load balancer takes it out of rotation. There are two ways to perform a health check:
+- **TCP level** – a connection attempt
+- **HTTP level** – a request sent to a specific URI, with the response validated
 
-4. **Listener:** The component that listens for incoming traffic on the load balancer's IP. It is configured by specifying the **protocol** (HTTP, HTTP/2, HTTPS, TCP) and the **access port**. At least one **listener** is required per traffic type.
+The primary purpose is to determine whether backend servers are available and healthy.
 
-# Load Balancer - Part 2
+#### Concept 4: Listener
+A listener checks for incoming traffic on the load balancer's IP address. To configure a listener, you provide:
+- **Protocol** – HTTP, HTTP/2, HTTPS, or TCP
+- **Port number**
 
-This is the second part of the lesson on **Load Balancers**, focusing on completing the 9 fundamental concepts and advanced routing rules in cloud infrastructure (specifically aligned with Oracle Cloud Infrastructure - OCI).
+If you are handling multiple traffic types, you need to configure at least one listener per traffic type.
 
-The instructor covers the following main topics:
-
-### 1. Load Balancing Policies
-
-Defines the rule/algorithm used to distribute incoming traffic between backend servers:
-
-* **Round Robin (Default):** Distributes requests sequentially and circularly between servers.
-
-* **Least Connection:** Forwards the new request to the backend server with the fewest active connections at the moment.
-
-* **IP Hash:** Uses the client's source IP address as a hash key to route requests from the same IP to the same backend server.
-
-### 2. Format and Bandwidth (*Shape*)
-
-At OCI, the concept of **Flexible Shape** is used, where the following is defined:
-
-* **Minimum Value (Mbps):** Guarantees the immediate bandwidth capacity (*instant readiness*) allocated to the load balancer.
-
-* **Maximum Value (Mbps):** Defines the upper limit to control infrastructure costs.
-
-* **Supported Range:** From **10 Mbps to 8,000 Mbps** (8 Gbps).
-
-### 3. SSL/TLS Operating Modes
-
-This lesson covers 3 approaches to handling encrypted traffic:
-
-* **SSL Termination:** Traffic between the client and the load balancer is encrypted, but the load balancer decrypts the traffic and sends it unencrypted to the backend servers.
-
-* **Point-to-Point SSL:** Traffic is encrypted between the client and the load balancer; the load balancer decrypts and initiates a new encrypted SSL connection towards the backend.
-
-* **SSL Tunneling:** The load balancer only forwards the encrypted SSL traffic directly to the backend servers without decrypting it.
-
-### 4. Session Persistence (*Session Persistence / Sticky Sessions*)
-
-Ensures that all requests from the same client are always directed to the **same backend server**.
-
-* **Use Cases:** E-commerce shopping carts, user login sessions.
-
-* **Implementation Methods:** Via *Application Cookie* or *Load Balancer Cookie*.
-
-### 5. Digital Certificates
-
-For listener configurations operating over HTTPS, it is necessary to associate an SSL/TLS certificate with the load balancer to enable connection termination and request decryption.
-
-### 6. Advanced Routing Policies
-
-Explains how to direct requests to specific backend pools based on traffic properties:
-
-**Path-based Routing:** Directs traffic depending on the URL path (e.g., `/app`, `/videos`, `/images` go to different servers).
-
-**Host-Based Routing:** Directs traffic based on the requested domain/subdomain name (e.g., `abc.example.com` goes to one group of servers, while `xyz.example.com` goes to another).
-
-# Load Balancer - Part 3
-
+---
 
 # 2. Load Balancer Policies
 
