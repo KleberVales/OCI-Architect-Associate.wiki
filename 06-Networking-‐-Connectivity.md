@@ -10,8 +10,7 @@
 ## 2.3 Gateways as Virtual Routers
 ## 2.4 Two Ways to Configure Local VCN Peering
 
----
----
+# part 2
 
 ## 2.5 Prerequisites for Local VCN Peering
 ## 2.6 Approach 1: Local VCN Peering Using Local Peering Gateways
@@ -41,13 +40,13 @@
 ## 5.6 Mapping Import Route Distributions to Route Tables
 ## 5.7 Example: VCN Attachment and Remote Peering Connection
 
----
+# part 2
 
 ## 5.8 Routing Between DRG Attachments
 ## 5.9 Types of Routes in a DRG
 ## 5.10 Route Tables and Attachments
 
----
+# part 3
 
 ## 5.11 Dynamic Route Import Distribution
 ## 5.12 Dynamic Route Export Distribution
