@@ -11,8 +11,9 @@
 ### 2. CIDR Blocks in the VCN
 ### 3. Allowed VCN Size
 ### 4. Reserved IP Addresses
-### 5. VCN as a Regional Construct
-### 6. VCN as a Software-Defined Network
+### 5. Availability Domains
+### 6. IPv6 in a VCN
+### 7. VCN as a Software-Defined Network
 
 # 3. VCN Components 
 
