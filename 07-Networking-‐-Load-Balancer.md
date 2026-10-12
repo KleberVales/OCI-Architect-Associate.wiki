@@ -377,27 +377,27 @@ This forms a **load balancer pair**, with the same behavior:
 
 This lesson introduced private load balancers in OCI, which are used when you want to isolate your load balancer from the internet to strengthen your security posture. Because a private load balancer is created in a **private subnet**, it is assigned a **private IP address** that acts as the entry point for incoming traffic. Unlike a public load balancer, which requires either a regional subnet or two AD-specific subnets, a private load balancer requires only **one subnet** to host both the **primary** and **standby** load balancers. Being isolated from the internet, it is accessible **only from within the VCN** that contains the host subnet. In terms of IP addressing, a private load balancer consumes **three private IP addresses** from its host subnet: one for the primary, one for the standby, and one for the **floating private IP address** — the private equivalent of the floating public IP used by public load balancers. This floating IP enables failover between the primary and standby load balancers while keeping all traffic internal to the VCN.
 
-### When to Use a Private Load Balancer
+## 5.1 When to Use a Private Load Balancer
 
 A private load balancer is used when you want to **isolate your load balancer from the internet** to improve your **security posture**. By keeping the load balancer off the public internet, you reduce exposure to external threats.
 
-### Placement and IP Addressing
+## 5.2 Placement and IP Addressing
 
 Because a private load balancer is created in a **private subnet**, it is assigned a **private IP address**. This private IP address serves as the **entry point for incoming traffic**.
 
-### Subnet Requirement
+## 5.3 Subnet Requirement
 
 Unlike a public load balancer — which requires either a regional subnet or two AD-specific subnets — a private load balancer requires only **one subnet** to host both the **primary** and **standby** load balancers.
 
-### Accessibility
+## 5.4 Accessibility
 
 Since a private load balancer is isolated from the internet, it is accessible **only from within the Virtual Cloud Network (VCN)** that contains the host subnet.
 
-### Floating Private IP Address
+## 5.5 Floating Private IP Address
 
 Recall that in the public load balancer lesson, we discussed the concept of a **floating public IP address**. In the case of a private load balancer, the equivalent concept is a **floating private IP address**.
 
-#### IP Address Requirements
+### 5.6 IP Address Requirements
 
 A private load balancer created in a single subnet consumes **three private IP addresses** from the host subnet:
 
@@ -413,11 +413,11 @@ The primary and standby load balancers require an **extra private IP address** t
 
 This lesson introduced the OCI **network load balancer**, a load balancing solution that operates at the **connection level** (Layer 3 and Layer 4). Its key characteristics include preserving the **source and destination IP addresses and port**, providing **high throughput with ultra-low latency**, and handling **volatile traffic patterns** — making it ideal for **latency-sensitive workloads**. A major advantage is that it requires **no bandwidth configuration** because it is **elastically scalable by design**, automatically adjusting to client traffic demands. The network load balancer supports **three load balancing policies**: the default **5-tuple hash** (based on source IP, source port, destination IP, destination port, and protocol), the **3-tuple hash** (source IP, destination IP, and protocol), and the **2-tuple hash** (source IP and destination IP). These policies determine how incoming connections are distributed to backend servers while maintaining the high-performance, low-latency behavior that distinguishes the network load balancer from other load balancing options.
 
-## What Is a Network Load Balancer?
+## 6.1 What Is a Network Load Balancer?
 
 A **network load balancer** is a load balancing solution that operates at the **connection level** — meaning it is a **Layer 3 and Layer 4** load balancer.
 
-## Key Characteristics
+### Key Characteristics
 
 - **Preserves source and destination IP addresses and port** — the original connection information is retained.
 - Provides **high throughput** while maintaining **ultra-low latency**.
@@ -425,7 +425,7 @@ A **network load balancer** is a load balancing solution that operates at the **
 - **No bandwidth configuration required** — by design, it is **elastically scalable**, meaning it automatically scales up and down based on client traffic.
 - Because of its high throughput and low latency, it is an **ideal solution for latency-sensitive workloads**.
 
-## Load Balancing Policies
+## 6.2 Load Balancing Policies
 
 A network load balancer supports **three load balancing policies**:
 
@@ -452,7 +452,7 @@ A network load balancer supports **three load balancing policies**:
 
 This lesson introduced **web application acceleration**, an OCI service that speeds up traffic on a **Layer 7 load balancer** using **caching** and **compression**. To use it, you first create a **web application acceleration policy**, choosing either caching alone or caching combined with compression. Creating the policy alone is not sufficient — you must also create an **acceleration resource** to bind the policy to a specific load balancer. A single policy can be bound to multiple load balancers, but each binding requires its own acceleration resource. In a typical architecture, remote users (from on-premise or the internet) access an application through a Layer 7 load balancer with web application acceleration enabled on top. The anticipated outcomes are faster traffic, improved customer experience, reduced application latency, and reduced load on backend application servers. **Caching** improves application performance and decreases server load, while **compression** decreases network load and reduces latency — and together, they deliver the acceleration benefits that make web application acceleration a valuable enhancement for Layer 7 HTTP load balancers.
 
-### What Is Web Application Acceleration?
+## 7.1 What Is Web Application Acceleration?
 
 Web application acceleration is a service that **speeds up traffic on a Layer 7 load balancer**. It achieves this through two mechanisms:
 
@@ -461,32 +461,32 @@ Web application acceleration is a service that **speeds up traffic on a Layer 7 
 
 By applying caching and compression, web application acceleration improves the performance of traffic flowing through a Layer 7 (HTTP) load balancer.
 
-### How to Work with Web Application Acceleration
+## 7.2 How to Work with Web Application Acceleration
 
-#### Step 1: Create a Web Application Acceleration Policy
+### Step 1: Create a Web Application Acceleration Policy
 
 While creating the policy, you define what it should include. You have **two choices**:
 
 - **Caching only**
 - **Caching and compression**
 
-#### Step 2: Create an Acceleration Resource
+### Step 2: Create an Acceleration Resource
 
 Creating the policy alone is **not enough**. To associate (bind) the policy to a specific load balancer, you must create a **separate acceleration resource**. This resource is what binds the policy to a particular load balancer.
 
-#### Important Note on Multiple Load Balancers
+### Important Note on Multiple Load Balancers
 
 If you have **three load balancers** and **one policy**, you can bind that single policy to each load balancer — **provided you create a separate acceleration resource for each load balancer**.
 
-### Purpose
+## 7.3 Purpose
 
 The primary purpose of web application acceleration is to **speed up traffic on your Layer 7 (HTTP) load balancer** by applying a combination of **caching and compression**.
 
 ---
 
-### Architecture and Anticipated Outcomes
+## 7.4 Architecture and Anticipated Outcomes
 
-#### The Setup
+### The Setup
 
 Consider an **application hosting tenancy** with two types of users:
 
@@ -495,7 +495,7 @@ Consider an **application hosting tenancy** with two types of users:
 
 Both types of users access the application via the **Layer 7 load balancer**. **Web application acceleration** is enabled on top of this Layer 7 load balancer.
 
-#### Anticipated Outcomes
+### Anticipated Outcomes
 
 The goals of enabling web application acceleration are to:
 
@@ -504,7 +504,7 @@ The goals of enabling web application acceleration are to:
 - **Reduce application latency**
 - **Reduce load on backend application servers**
 
-#### How Each Mechanism Helps
+### How Each Mechanism Helps
 
 | Scenario | Mechanism | Outcome |
 |----------|-----------|---------|
@@ -513,7 +513,7 @@ The goals of enabling web application acceleration are to:
 
 By combining **caching and compression**, you can speed up traffic on your Layer 7 HTTP load balancer.
 
-#### Policy Reminder
+### Policy Reminder
 
 As discussed, when you create a web application acceleration policy, you can choose either:
 
@@ -527,9 +527,9 @@ As discussed, when you create a web application acceleration policy, you can cho
 
 This lesson explained the core concepts behind **web application acceleration**, which works only with **Layer 7 load balancers**. **Caching** stores backend response data at the load balancer, reducing backend load and latency by serving future requests directly from the cache. **Compression** (only **gzip** is supported) shrinks backend responses before sending them to the client, reducing bandwidth usage and speeding up network transmission. To use the service, you create a **policy** (caching, or caching plus compression) and bind it to a load balancer via an **acceleration**. **Cache purge** removes cached data — an **irreversible** action — causing requests to be served from backends again. Key considerations include: only **HTTP 200 responses to GET and HEAD requests** are cached; the maximum cache size is **100 MB**, with least-accessed resources purged first; the default cache duration is **10 minutes**, with longer or shorter times recommended based on whether content is static or changes often; responses with the **Set-Cookie header** are not cached; and dynamic pages should not be cached due to potential leakage of secrets like OAuth state parameters. The lesson concluded with a performance comparison showing that **compression** reduces client-received and load-balancer-sent bytes, while **caching** dramatically reduces backend bytes sent — together delivering faster, more efficient application delivery.
 
-### Caching and Compression Explained
+## 8.1 Caching and Compression Explained
 
-#### Caching
+### Caching
 
 Imagine a Layer 7 load balancer sitting in front of three backend servers. An application user sends a request to the load balancer, which distributes it to the backend pool, and the response is served back to the user.
 
@@ -540,7 +540,7 @@ When **web application acceleration** is enabled, the load balancer **caches som
 1. **Reduced load on backend servers** – Future requests can be served directly from the load balancer.
 2. **Reduced latency** – The request is served from the load balancer rather than traveling to the backend servers.
 
-#### Compression
+### Compression
 
 Compression means that **backend server responses are compressed** before being returned to the web application user.
 
@@ -553,9 +553,9 @@ Compression means that **backend server responses are compressed** before being 
 
 ---
 
-### Key Concepts
+## 8.1 Key Concepts
 
-#### Acceleration
+### Acceleration
 
 The service is called **web application acceleration**. To use it:
 
@@ -564,7 +564,7 @@ The service is called **web application acceleration**. To use it:
 
 When you attach an acceleration to a web application acceleration policy, you are essentially **assigning a load balancer to that policy**. Whatever is defined in the policy (compression and/or caching) is applied to the load balancer's operation.
 
-#### Cache Purge
+### Cache Purge
 
 **Cache purge** means **removing the cached data**. After purging:
 
@@ -574,27 +574,27 @@ When you attach an acceleration to a web application acceleration policy, you ar
 
 ---
 
-### Considerations for Caching and Compression
+## 8.3 Considerations for Caching and Compression
 
-#### HTTP Status Code Requirements
+### HTTP Status Code Requirements
 
 - Only responses that return **HTTP status code 200** are cached.
 - Caching and compression occur only for **HTTP 200 responses to GET and HEAD requests**.
 
-#### Maximum Cache Size
+### Maximum Cache Size
 
 - The cache can be at most **100 MB**.
 - When the cache reaches this size, the service removes resources that have been **accessed the fewest times**.
 - In other words, it retains **frequently accessed** resources and purges the least-used ones.
 
-#### Cache Duration
+### Cache Duration
 
 - By default, responses are cached for **10 minutes**.
 - You can configure the cache time, and there are guidelines:
   - **Static content** → configure cache for an **extended period**.
   - **Content that changes often** → configure cache for a **shorter period**.
 
-#### Additional Considerations
+### Additional Considerations
 
 - **Backend content can change** while cached content becomes outdated — this is why manual cache purging is sometimes needed.
 - Until cached content expires or is manually purged, it remains available **even if the file is removed from the backend server**.
@@ -603,7 +603,7 @@ When you attach an acceleration to a web application acceleration policy, you ar
 
 ---
 
-### Understanding the Performance Screenshot
+## 8.4 Understanding the Performance Screenshot
 
 The screenshot compares three parameters before and after enabling web application acceleration:
 
