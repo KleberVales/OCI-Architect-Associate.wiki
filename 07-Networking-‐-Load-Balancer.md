@@ -22,11 +22,11 @@
 
 This lesson introduced the fundamentals of load balancers. A load balancer acts as a single entry point between clients and multiple backend servers, distributing incoming traffic to ensure no single server is overwhelmed. Its three key benefits are scaling, resource utilization, and high availability. Load balancers come in two types: public (reachable from the internet via a public IP) and private (visible only within the Virtual Cloud Network via a private IP). The lesson also covered the first four of nine core load balancer concepts: **backend servers** (which generate content), **backend sets** (logical groups of servers plus health check and load balancing policies), **health check policies** (tests at the TCP or HTTP level that determine server health and remove failed servers from rotation), and **listeners** (which check for incoming traffic on the load balancer's IP address and are configured with a protocol and port number). The remaining concepts will be covered in the next lesson.
 
-### 1. What Is a Load Balancer?
+## 1.1 What Is a Load Balancer?
 
 A load balancer is an entity that sits between a client and a group of backend servers. The client sends its request to a single entry point — the load balancer — which then distributes the incoming traffic across multiple backends (servers). In simple terms, instead of one server handling all requests, the load balancer spreads the traffic across several servers so that no single server is overwhelmed.
 
-### 2. Benefits of Load Balancing
+## 1.2 Benefits of Load Balancing
 
 There are three main benefits:
 
@@ -34,33 +34,36 @@ There are three main benefits:
 2. **Resource Utilization** – The load balancer distributes traffic to different backends based on load balancing policies, ensuring that resources are used efficiently and properly.
 3. **High Availability** – Because there are multiple backends behind a load balancer, if one server becomes unhealthy, the load balancer continues sending traffic to the remaining healthy servers. This keeps your application available even when a server fails.
 
-### 3. Types of Load Balancers
+## 1.3 Types of Load Balancers
 
 There are two types:
 
 - **Public Load Balancer** – Has a public IP address and is reachable from the internet.
 - **Private Load Balancer** – Has a private IP address taken from the hosting subnet where it resides. It is only visible from within the Virtual Cloud Network (VCN).
 
-### 4. The Nine Load Balancer Concepts (Part 1: Concepts 1–4)
+## 1.4 The Nine Load Balancer Concepts (Part 1: Concepts 1–4)
 
 #### Concept 1: Backend Servers
 Backend servers are the servers placed behind the load balancer that actually generate the content. The load balancer receives incoming traffic (which can be TCP or HTTP) and forwards or distributes it to these backend servers.
 
-#### Concept 2: Backend Set
+### Concept 2: Backend Set
+
 A backend set is a logical entity — essentially a list of backend servers (e.g., Backend Server 1, Backend Server 2). It also includes:
 - The **health check policy**
 - The **load balancing policy**
 
 So a backend set = list of backend servers + health check policy + load balancing policy.
 
-#### Concept 3: Health Check Policy
+### Concept 3: Health Check Policy
+
 A health check policy is a test that confirms whether a backend server is available and healthy. If a backend server fails the test, the load balancer takes it out of rotation. There are two ways to perform a health check:
 - **TCP level** – a connection attempt
 - **HTTP level** – a request sent to a specific URI, with the response validated
 
 The primary purpose is to determine whether backend servers are available and healthy.
 
-#### Concept 4: Listener
+### Concept 4: Listener
+
 A listener checks for incoming traffic on the load balancer's IP address. To configure a listener, you provide:
 - **Protocol** – HTTP, HTTP/2, HTTPS, or TCP
 - **Port number**
@@ -73,7 +76,7 @@ If you are handling multiple traffic types, you need to configure at least one l
 
 This lesson completed the discussion of load balancer concepts by covering concepts five through nine, plus routing policies. The **load balancing policy** determines how traffic is distributed and includes three types: round robin (sequential, the default), least connection (fewest active connections), and IP hash (source IP as hashing key, routing non-sticky traffic to the same backend). The **shape** of an OCI load balancer is flexible, requiring a minimum bandwidth (for instant readiness) and a maximum bandwidth (for cost control), with a range of 10 Mbps to 8,000 Mbps. **SSL** can be configured in three ways: SSL termination (decrypted between LB and backend), point-to-point SSL (encrypted on both segments, with SSL re-initiated at the LB), and SSL tunneling (SSL passed through to the backend). **Session persistence** ensures all requests from a client go to a single backend server — useful for shopping carts and login sessions — and can be enabled via application cookie or load balancer cookie stickiness. **Certificates** are required when using HTTPS listeners so the load balancer can terminate connections and decrypt requests. Finally, **routing policies** enable path-based routing (routing by URL path such as `/app`, `/videos`, `/images`) and host-based routing (routing by hostname such as `abc.example.com` vs. `xyz.example.com`), each directing traffic to different backend pools.
 
-### 5. Load Balancing Policy
+## 1.5 Load Balancing Policy
 
 The load balancing policy tells the load balancer **how** to distribute incoming traffic among the backend servers. There are three policies:
 
@@ -87,7 +90,7 @@ The load balancing policy tells the load balancer **how** to distribute incoming
 - Sticky HTTP
 - Non-sticky HTTP
 
-### 6. Shape of the Load Balancer
+## 1.6 Shape of the Load Balancer
 
 In OCI, load balancers use a **flexible shape**. This means you must specify two values:
 
@@ -96,7 +99,7 @@ In OCI, load balancers use a **flexible shape**. This means you must specify two
 
 The "value" here refers to the load balancer's **bandwidth**. In OCI, you can specify a range from **10 Mbps to 8,000 Mbps**. For example, you could set a minimum of 10 Mbps and a maximum of 3,000 Mbps.
 
-### 7. SSL Options
+## 1.7 SSL Options
 
 SSL provides an **encrypted link** between parties. OCI supports three SSL configurations:
 
@@ -104,7 +107,7 @@ SSL provides an **encrypted link** between parties. OCI supports three SSL confi
 2. **Point-to-Point SSL** – SSL is terminated at the load balancer, but the load balancer then **re-initiates SSL** to the backend. Both segments (client-to-LB and LB-to-backend) are encrypted.
 3. **SSL Tunneling** – The load balancer **tunnels** incoming SSL traffic directly to the backend/application server without terminating it.
 
-### 8. Session Persistence
+## 1.8 Session Persistence
 
 Session persistence means that **all requests originating from a client are sent to a single backend server**. This is useful for scenarios like **shopping carts** and **login sessions**, where consistent server handling matters.
 
@@ -112,23 +115,23 @@ There are two ways to enable session persistence:
 - **Application cookie stickiness**
 - **Load balancer cookie stickiness**
 
-### 9. Certificates
+## 1.9 Certificates
 
 When creating a listener that uses **HTTPS**, you must associate an **SSL server certificate** with the load balancer. Using this certificate, the load balancer **terminates the connection** and **decrypts the request**.
 
 ---
 
-### Routing Policies
+## 1.10 Routing Policies
 
 Two additional routing capabilities can be configured using routing policies:
 
-#### Path-Based Routing
+### Path-Based Routing
 The load balancer routes traffic based on the **URL path**. For example, with incoming traffic to `www.abc.com`:
 - `abc.com/app` → Backend Pool A
 - `abc.com/videos` → Backend Pool B
 - `abc.com/images` → Backend Pool C
 
-#### Host-Based Routing
+### Host-Based Routing
 The load balancer routes traffic based on the **hostname**. For example:
 - `abc.example.com` → Backend Pool A
 - `xyz.example.com` → Backend Pool B
@@ -136,9 +139,10 @@ The load balancer routes traffic based on the **hostname**. For example:
 ---
 
 # 2. Load Balancer Policies
+
 This lesson covered OCI's three load balancing policies — **Round Robin**, **Least Connections**, and **IP Hash** — and explained how each distributes traffic to backend servers, with the option to assign weights to influence distribution. The key insight is that these policies behave differently depending on the traffic scenario: for **TCP load balancers**, the policy and weight criteria determine only the initial request, after which all subsequent packets on that connection go to the same endpoint; for **sticky HTTP requests**, the backend is chosen based on cookie session information, overriding the policy; and for **non-sticky HTTP requests**, the policy and weight criteria are applied to every single request, meaning traffic from the same client can be spread across different servers. Round Robin, the default, distributes traffic sequentially and works best when servers have similar capacity and request loads don't vary much. Least Connections directs traffic to the server with the fewest active connections and can be weighted. IP Hash uses the source IP as a hashing key, consistently routing requests from the same client to the same backend server for non-sticky traffic. Together, these policies give you flexibility in matching traffic distribution to your application's needs.
 
-### Overview
+## 2.1 Overview
 
 In OCI, there are **three types of load balancing policies**:
 
@@ -155,24 +159,24 @@ Importantly, these policies apply **differently** depending on the traffic scena
 
 ---
 
-### How Policies Apply Across Traffic Scenarios
+## 2.2 How Policies Apply Across Traffic Scenarios
 
-#### TCP Load Balancer
+### TCP Load Balancer
 The policy and weight criteria are used to direct the **initial incoming request** to a backend server. Once the first request is sent (for example, to Backend Server 1), all **subsequent packets on that connection** are sent to the **same endpoint**.
 
-#### Sticky HTTP Requests
+### Sticky HTTP Requests
 The request is forwarded to the backend server specified by the **cookie's session information**. The load balancing policy is effectively bypassed because the session determines the destination.
 
-#### Non-Sticky HTTP Requests
+### Non-Sticky HTTP Requests
 The policy and weight criteria are applied to **every incoming request**. This means:
 - Request 1 from a client could go to Backend Server 1
 - Request 2 from the same client could go to Backend Server 2
 
 ---
 
-### The Three Load Balancing Policies
+## 2.3 The Three Load Balancing Policies
 
-#### 1. Round Robin (Default)
+### 1. Round Robin (Default)
 
 - Incoming traffic is distributed **sequentially** to each server in the backend set list.
 - Example order: Server 1 → Server 2 → Server 3 → Server 4 → Server 1 → ...
@@ -185,13 +189,13 @@ The policy and weight criteria are applied to **every incoming request**. This m
 - If servers have different hardware capacities — sequential distribution would not make sense.
 - If requests vary significantly in processing time (e.g., one request takes 50 seconds while another takes 10 seconds).
 
-#### 2. Least Connections
+### 2. Least Connections
 
 - The load balancer sends traffic to the backend server with the **fewest active connections**.
 - This balances the distribution of active connections across backends.
 - You can also **assign weights** to make it a weighted distribution.
 
-#### 3. IP Hash
+### 3. IP Hash
 
 - The **incoming IP address** is used as a **hashing key**.
 - Based on the hash, the request is routed to a specific backend server.
@@ -203,7 +207,7 @@ The policy and weight criteria are applied to **every incoming request**. This m
 
 This lesson explained the purpose and configuration of load balancer health checks. Just as an unwell employee is given leave rather than assigned work, an unhealthy backend server is temporarily removed from rotation by the load balancer so it stops receiving traffic — this is what health checks accomplish. A health check continuously monitors backend servers to confirm they are healthy and available, and it can be configured in two ways: at the **TCP level** (a connection attempt) or at the **HTTP level** (a request). The chosen health check protocol should match the service or application running on the backend. Once created, a health check is configured and activated at the backend, backend set, and overall load balancer levels. Key configuration options include the **protocol** (HTTP or TCP), the **interval** (how frequently the check runs, defaulting to 10 seconds), the **timeout** (maximum time to wait for a reply — a reply within this window means success), and the **number of retries** (attempts before a server is marked unhealthy, defaulting to 3, which also applies when recovering a server back to healthy state). Together, these settings determine how quickly and reliably the load balancer detects and responds to failing backend servers, ensuring high availability for clients.
 
-### Why Health Checks Matter
+## 3.1 Why Health Checks Matter
 
 Imagine a load balancer sitting in front of multiple backend servers (Backend 1, Backend 2, Backend 3). If **Backend Server 1 fails**, the load balancer must stop sending traffic to it — otherwise, clients would experience errors or timeouts.
 
@@ -211,7 +215,7 @@ This is where **health checks** come in.
 
 A simple analogy: just as we undergo health checks ourselves, and when we are unwell we take leave from work so our manager doesn't assign us tasks, an unhealthy backend server is **temporarily taken out of rotation** by the load balancer so it stops receiving traffic.
 
-### What Is a Health Check?
+## 3.2 What Is a Health Check?
 
 A health check is a process that **confirms whether backend servers are available and healthy**. It continuously monitors the backend servers.
 
@@ -229,23 +233,23 @@ When you create a health check, it is configured and activated for:
 - The **backend set**
 - The **overall load balancer**
 
-### Health Check Configuration Options
+## 3.3 Health Check Configuration Options
 
 When creating a health check (via the OCI console screenshot shown in the lesson), you configure the following:
 
-#### Protocol
+### Protocol
 Specify **HTTP** or **TCP**.
 
-#### Interval (in milliseconds)
+### Interval (in milliseconds)
 Specifies **how frequently** the health check runs.
 - **Default:** 10,000 milliseconds (10 seconds)
 
-#### Timeout (in milliseconds)
+### Timeout (in milliseconds)
 Specifies the **maximum time to wait for a reply** to a health check.
 - The load balancer sends a request to the backend server and waits for a response.
 - If the reply returns **within the timeout period**, the health check is **successful**.
 
-#### Number of Retries
+### Number of Retries
 Specifies the **number of retries to attempt before a backend server is considered unhealthy**.
 - This number **also applies when recovering** a server to the healthy state.
 - **Default:** 3
@@ -262,7 +266,7 @@ Specifies the **number of retries to attempt before a backend server is consider
 
 This lesson explained how public load balancers work in OCI, starting with the networking foundation of availability domains, VCNs, and the two subnet types (AD-specific and regional). A public load balancer must be deployed in a **public subnet**, has a **public IP address**, is reachable from the internet, and has a **regional scope**. It requires either a **regional subnet** or **two AD-specific subnets**. To ensure high availability, OCI provisions a **primary and standby load balancer** in different availability domains — though technically both are equivalent, and you cannot choose which is which. Each load balancer requires **one private IP from its host subnet**, and the service attaches a **floating public IP** to the primary, which switches to the standby during failover. In a regional subnet architecture, OCI automatically distributes the primary and standby across availability domains; in an AD-specific subnet architecture, the service places the active load balancer in one AD and the standby in another. In both cases, traffic normally flows through the primary load balancer, and during an availability domain outage, the standby takes over — ensuring the load balancer service remains up and running even if an entire availability domain fails.
 
-### Overview
+## 4.1 Overview
 
 A **public load balancer** in OCI is deployed in a **public subnet** and has a **public IP address**, making it directly reachable from the internet. Its scope is **regional**.
 
@@ -270,18 +274,18 @@ Before diving into the details, it's important to understand the underlying OCI 
 
 ---
 
-### OCI Networking Refresher
+## 4.2 OCI Networking Refresher
 
-#### Availability Domains (ADs)
+### Availability Domains (ADs)
 In this example, we assume a **multi-AD region** with three availability domains:
 - AD1
 - AD2
 - AD3
 
-#### Virtual Cloud Network (VCN)
+### Virtual Cloud Network (VCN)
 A VCN spans across multiple availability domains.
 
-#### Subnet Types
+### Subnet Types
 When creating a subnet in OCI, you have two options:
 
 1. **AD-Specific Subnet** – Tied to a single availability domain (e.g., Subnet 1 in AD1, Subnet 2 in AD2, Subnet 3 in AD3).
@@ -289,7 +293,7 @@ When creating a subnet in OCI, you have two options:
 
 ---
 
-### Placement Requirements for Public Load Balancers
+## 4.3 Placement Requirements for Public Load Balancers
 
 Key rules for public load balancers:
 
@@ -297,7 +301,7 @@ Key rules for public load balancers:
 - Because it resides in a public subnet, it has a **public IP address** and can **directly receive traffic from the internet**.
 - The **scope is regional**.
 
-#### Subnet Requirements
+### Subnet Requirements
 
 A public load balancer requires **either**:
 
@@ -306,25 +310,25 @@ A public load balancer requires **either**:
 
 ---
 
-### Primary and Standby Load Balancers
+## 4.4 Primary and Standby Load Balancers
 
 To ensure high availability, the load balancer service provisions **two load balancers** — a **primary** and a **standby** — each in a **different availability domain**.
 
-#### Why This Matters
+### Why This Matters
 If there is an outage in one availability domain, the load balancer service remains accessible because the other availability domain hosts the standby.
 
-#### How Placement Works
+### How Placement Works
 
 - **With a regional subnet:** The service places the primary and standby load balancers in different availability domains automatically.
 - **With two AD-specific subnets:** One subnet hosts the primary, and the other hosts the standby.
 
-#### Important Notes
+### Important Notes
 - **Technically, there is no difference** between the primary and standby load balancers — from a service standpoint, they are **equivalent**.
 - **You cannot specify** which load balancer is primary and which is standby. The terms "primary" and "standby" are used only for explanation purposes.
 
 ---
 
-### IP Address Requirements
+## 4.5 IP Address Requirements
 
 Whenever you provision a load balancer, it requires:
 
@@ -333,13 +337,13 @@ Whenever you provision a load balancer, it requires:
 
 So because there are two load balancers (primary and standby), **each requires one private IP** from the host subnet, in addition to the public IP.
 
-#### Floating Public IP and Failover
+### Floating Public IP and Failover
 - The load balancer service attaches a **floating public IP** to the primary load balancer.
 - In case of **failover**, the IP **switches to the standby load balancer**.
 
 ---
 
-### Architecture: Regional Subnet
+## 4.6 Architecture: Regional Subnet
 
 In a regional subnet deployment:
 
@@ -356,7 +360,7 @@ In a regional subnet deployment:
 
 ---
 
-### Architecture: AD-Specific Subnets
+## 4.7 Architecture: AD-Specific Subnets
 
 In an AD-specific subnet deployment:
 
