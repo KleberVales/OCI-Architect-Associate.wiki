@@ -1,5 +1,15 @@
 # 1. VCN Connectivity Options
+
+## 1.1 VCN-to-VCN Connectivity
+## 1.2 VCN-to-On-Premises Connectivity
+
 # 2. Local VCN Peering 
+
+## 2.1 What Is Peering?
+## 2.2 Local vs. Remote VCN Peering
+## 2.3 Gateways as Virtual Routers
+## 2.4 Two Ways to Configure Local VCN Peering
+
 # 3. Remote VCN Peering
 # 4. BGP Basics
 # 5. Dynamic Routing Gateway 
