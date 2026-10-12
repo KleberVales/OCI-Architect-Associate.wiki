@@ -1,12 +1,65 @@
 # 1. What is DNS?
+
+## 1.1 Introduction to DNS
+## 1.2 How DNS Resolution Works: A Step-by-Step Example
+## 1.3 OCI Domain Name System Capabilities
+## 1.4 Benefits of OCI Public DNS
+
 # 2. DNS Service Components
+
+## 2.1 Overview
+## 2.2 Domain
+## 2.3 Zone
+## 2.4 Label
+## 2.5 Child Zone
+## 2.6 Resource Records
+
 # 3. Zones
+
+## 3.1 What Is a Zone?
+## 3.2 What Does a Zone Hold?
+## 3.3 Records Created Automatically
+## 3.4 Types of Zones in OCI
+
 # 4. Public DNS Zones
+
+## 4.1 What Is a Public DNS Zone?
+## 4.2 The Three Steps to Implement a Public DNS Zone
+
 # 5. Private DNS Zones
+
+## 5.1 DNS Options in a Virtual Cloud Network (VCN)
+## 5.2 Private DNS Zones
+
 # 6. Private Views
+
+## 6.1 What Is a Private View?
+## 6.2 Key Rules
+
 # 7. HTTP redirects
+
+## 7.1 What Are HTTP Redirects?
+## 7.2 Four HTTP Redirect Scenarios
+## 7.3 Required DNS Record
+## 7.4 Configuring HTTP Redirects (Console View)
+
 # 8. Traffic Management
+
+## 8.1 What Is Traffic Management?
+## 8.2 Traffic Management Components
+## 8.3 How It Flows
+## 8.4 Steering Policy Types
+
 # 9. Traffic Management-Policy Types
+
+## 9.1 The Five Traffic Management Steering Policies
+## 9.2 Failover Policy
+## 9.3 Load Balancer Policy
+## 9.4 Geolocation Steering
+## 9.5 ASN Steering
+## 9.6 IP Prefix Steering
+## 9.7 Use Cases for Traffic Management Steering Policies
+
 
 ---
 
