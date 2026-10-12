@@ -11,6 +11,7 @@
 ## 2.4 Two Ways to Configure Local VCN Peering
 
 ---
+---
 
 ## 2.5 Prerequisites for Local VCN Peering
 ## 2.6 Approach 1: Local VCN Peering Using Local Peering Gateways
