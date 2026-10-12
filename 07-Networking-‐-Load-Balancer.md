@@ -1,12 +1,68 @@
 # 1. Load Balancer 
+
+## 1.1 What Is a Load Balancer?
+## 1.2 Benefits of Load Balancing
+## 1.3 Types of Load Balancers
+## 1.4 The Nine Load Balancer Concepts (Part 1: Concepts 1–4)
+
+# part 2
+
+## 1.5 Load Balancing Policy
+## 1.6 Shape of the Load Balancer
+## 1.7 SSL Options
+## 1.8 Session Persistence
+## 1.9 Certificates
+## 1.10 Routing Policies
+
 # 2. Load Balancer Policies
+
+## 2.1 Overview
+## 2.2 How Policies Apply Across Traffic Scenarios
+## 2.3 The Three Load Balancing Policies
+
 # 3. Healthchecks
+
+## 3.1 Why Health Checks Matter
+## 3.2 What Is a Health Check?
+## 3.3 Health Check Configuration Options
+
 # 4. Public Load Balancer
+
+## 4.1 Overview
+## 4.2 OCI Networking Refresher
+## 4.3 Placement Requirements for Public Load Balancers
+## 4.4 Primary and Standby Load Balancers
+## 4.5 IP Address Requirements
+## 4.6 Architecture: Regional Subnet
+## 4.7 Architecture: AD-Specific Subnets
+
 # 5. Private Load Balancer
+
+## 5.1 When to Use a Private Load Balancer
+## 5.2 Placement and IP Addressing
+## 5.3 Subnet Requirement
+## 5.4 Accessibility
+## 5.5 Floating Private IP Address
+### 5.6 IP Address Requirements
+
 # 6. Network Load Balancer
+
+## 6.1 What Is a Network Load Balancer?
+## 6.2 Load Balancing Policies
+
 # 7. Web Application Acceleration Overview
+
+## 7.1 What Is Web Application Acceleration?
+## 7.2 How to Work with Web Application Acceleration
+## 7.3 Purpose
+## 7.4 Architecture and Anticipated Outcomes
+
 # 8. Web Application Acceleration Concepts
 
+## 8.1 Caching and Compression Explained
+## 8.2 Key Concepts
+## 8.3 Considerations for Caching and Compression
+## 8.4 Understanding the Performance Screenshot
 
 ---
 
