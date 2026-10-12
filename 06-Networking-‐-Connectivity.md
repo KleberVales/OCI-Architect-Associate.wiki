@@ -684,7 +684,8 @@ This process determines how traffic moves between DRG attachments.
 
 Site-to-Site VPN, also known as VPN Connect or IPsec VPN, provides an encrypted IPsec connection between an on-premises environment and an OCI VCN. The connection uses the public internet but keeps traffic encrypted. IPsec has two modes: transport mode, which encrypts only the payload, and tunnel mode, which encrypts and authenticates the entire packet; Oracle supports tunnel mode. Site-to-Site VPN is cost effective, quick to set up, encrypted, and provides two redundant tunnels per connection. Routing can be static, dynamic using BGP, or policy-based, and it is configured per tunnel, with Oracle recommending the same routing type for both tunnels. The main components include the on-premises CPE, the OCI VCN, a DRG, the CPE object, and the IPsec connection. Each IPsec connection has two tunnels, each with a public IP and shared secret. If the CPE is behind a NAT device, the CPE IKE identifier must be changed to the CPE private IP address, and Oracle supports both IKEv1 and IKEv2.
 
-## 1. What Is Site-to-Site VPN?
+## 6.1 What Is Site-to-Site VPN?
+
 **Site-to-Site VPN** provides an **IPsec connection** between an on-premises environment and a Virtual Cloud Network (VCN) in Oracle Cloud Infrastructure (OCI).
 
 Older names for this service include:
@@ -698,7 +699,8 @@ In a Site-to-Site VPN setup:
 
 The communication travels over the **public internet**, but the traffic is **encrypted**. IP packets are encrypted before transmission and decrypted when they arrive.
 
-## 2. IPsec Modes: Transport Mode vs. Tunnel Mode
+## 6.2 IPsec Modes: Transport Mode vs. Tunnel Mode
+
 To understand IPsec modes, first distinguish between:
 - **Header** – like an envelope or box; contains packet information such as origin IP and destination IP.
 - **Payload** – the actual data or content.
@@ -713,7 +715,8 @@ To understand IPsec modes, first distinguish between:
 
 **Important:** Oracle supports **tunnel mode**.
 
-## 3. Advantages of Site-to-Site VPN
+## 6.3 Advantages of Site-to-Site VPN
+
 Site-to-Site VPN offers several benefits:
 
 1. **Cost effective**  
@@ -728,7 +731,8 @@ Site-to-Site VPN offers several benefits:
 4. **Redundancy**  
    Each Site-to-Site VPN connection has **two tunnels**—tunnel one and tunnel two—for redundancy.
 
-## 4. Routing Types
+## 6.4 Routing Types
+
 When configuring a Site-to-Site VPN connection, you can choose different routing types:
 - **Static routing**
 - **Dynamic routing** using **BGP**
@@ -736,7 +740,8 @@ When configuring a Site-to-Site VPN connection, you can choose different routing
 
 Routing is configured **per tunnel**. Since there are two tunnels, Oracle recommends configuring the **same routing type** for both tunnels.
 
-## 5. Components of Site-to-Site VPN
+## 6.5 Components of Site-to-Site VPN
+
 A typical Site-to-Site VPN setup includes:
 
 - **On-premises environment**
@@ -747,7 +752,8 @@ A typical Site-to-Site VPN setup includes:
 - **Internet** as the transport medium
 - **Site-to-Site VPN connection** with two tunnels
 
-## 6. Customer Premises Equipment (CPE) and CPE Object
+## 6.6 Customer Premises Equipment (CPE) and CPE Object
+
 The **Customer Premises Equipment (CPE)** can be:
 - **Software-based**
 - **Hardware-based**
@@ -756,7 +762,8 @@ The CPE lies on the **on-premises side**. However, when creating a Site-to-Site 
 
 The CPE has a **public IP address**. This public IP address can have up to **eight IPsec connections**.
 
-## 7. IPsec Connection
+## 6.7 IPsec Connection
+
 An **IPsec connection** connects the **CPE object** to the **Dynamic Routing Gateway** on the OCI side. It represents the Site-to-Site VPN connection.
 
 Each IPsec connection has **two tunnels** for redundancy. Each tunnel includes configuration information such as:
@@ -765,7 +772,8 @@ Each IPsec connection has **two tunnels** for redundancy. Each tunnel includes c
 
 This configuration information is required when configuring the CPE on the on-premises side.
 
-## 8. NAT and IKE Considerations
+## 6.8 NAT and IKE Considerations
+
 Sometimes the CPE device may lie behind a **NAT device** on the on-premises side.
 
 By default, Oracle uses the CPE’s **public IP address**. However, if the CPE is behind a NAT device, you need to change the CPE **Internet Key Exchange (IKE) identifier** and point it to the CPE’s **private IP address**.
@@ -790,7 +798,8 @@ Site-to-Site VPN offers the following features:
 - Support for both **Internet Key Exchange (IKE) version 1 and version 2**.
 - Communication over the internet, with encryption protecting the traffic.
 
-## 3. Common Use Cases
+## 6.9 Common Use Cases
+
 Site-to-Site VPN can be used for:
 - **Proof of concept (POC)** — no contract or commitment is required, and setup is fast because no dedicated lines are needed.
 - Connecting **headquarters, branch locations, and private data centers** to Oracle Cloud Infrastructure so all sites can access applications.
@@ -798,7 +807,8 @@ Site-to-Site VPN can be used for:
 - Connecting multiple clouds.
 - Providing a **redundant connection** when using Oracle FastConnect.
 
-## 4. Main Components
+## 6.10 Main Components
+
 ### Customer Premises Equipment (CPE)
 The **CPE** is deployed in your on-premises environment. It can be:
 - Hardware-based
@@ -825,7 +835,8 @@ Each tunnel has:
 
 These details are needed when configuring the CPE on the on-premises side.
 
-## 5. Routing Options
+## 6.11 Routing Options
+
 Site-to-Site VPN supports:
 - **Static routing**
 - **Dynamic routing** using BGP
@@ -833,7 +844,8 @@ Site-to-Site VPN supports:
 
 Routing is configured per tunnel. Since each connection has two tunnels, Oracle recommends using the same routing type for both.
 
-## 6. IPsec Modes
+## 6.12 IPsec Modes
+
 There are two IPsec modes:
 - **Tunnel mode** — encrypts and authenticates the **entire packet**, including both the header and payload. Oracle supports tunnel mode.
 - **Transport mode** — encrypts only the **payload**, while the header stays intact.
