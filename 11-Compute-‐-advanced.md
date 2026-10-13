@@ -628,8 +628,444 @@ One important thing to note before you start is the **supported OS platforms**:
 
 
 # 8. OS Management Hub for OCI Instances
+
+Configuring OS Management Hub for OCI instances involves a structured workflow. First, **network configuration** must be verified—private subnets require a service gateway (with the All region label) or NAT gateway, public subnets require an internet gateway, and Windows instances need security rules allowing access to Windows update servers. Second, **software sources** must be set up, with at least one **vendor software source** required before registration. There are three types: **vendor** (basic vendor repository), **custom** (vendor base with package filters), and **versioned custom** (immutable, version-specific for lifecycle consistency). Third, **profiles** are configured as templates defining software sources, lifecycle stage membership, and group membership—applied only during registration and location-specific. Finally, **registration** involves three steps: creating the instance with proper network gateways, enabling the OS Management Hub agent plugin from Oracle Cloud Agent (selecting a profile during activation), and verifying the Oracle Cloud Agent version to ensure compatibility. Once complete, the instance appears as a managed instance in the OS Management Hub service within minutes.
+
+## 8.1 Introduction
+
+In this lesson, we will see how to **configure the OS Management Hub (OSMH) service for OCI instances**. We will walk through a step-by-step workflow to register an instance with the service, making it easy to understand and implement.
+
+**Scenario**: Suppose you want to manage **four compute instances** in your working compartment with the OSMH service. We will assume:
+- The service is **enabled** in your tenancy.
+- All required **IAM policies** and **dynamic groups** are already in place.
+
+---
+
+## 8.2 Key Steps Before Registration
+
+Before you create and register compute instances with the OSMH service, there are a few key steps to follow:
+
+1. **Verify the network configuration** to ensure connectivity and access.
+2. **Set up software sources and profiles** to standardize how your instances receive updates and patches.
+3. **Create and register your compute instances** with the service.
+
+---
+
+### Step 1: Network Configuration
+
+First, we need to make sure the network is set up correctly to support OS Management Hub resources for OCI instances.
+
+| Instance Location | Required Configuration |
+|-------------------|------------------------|
+| **Private Subnet** | Connect to a VCN that has a **service gateway** with the **All region** label in the Oracle Services network. Alternatively, configure a **NAT gateway** for that VCN to enable outbound internet access. |
+| **Public Subnet** | Configure an **internet gateway** to ensure your instances can communicate with the required external services. |
+| **Windows Instances** | Set up **security lists or network rules** that allow access to Windows update servers. Open the necessary **ports and IP addresses** in your security list or network security groups for Windows updates to function properly. |
+
+---
+
+### Step 2: Software Sources
+
+**Software sources** are the **first level of control** over the content available to instances managed by the OS Management Hub service.
+
+- You must add **at least one vendor software source** before registering any instances with the service.
+- A software source is a **collection of packages and modules** similar to repositories used for updates.
+- Once added to OS Management Hub, it is available across **all compartments, regions, and management stations**.
+- This helps administrators control which packages can be installed on instances **without having to set up repositories manually**.
+
+#### Three Main Types of Software Sources
+
+| Type | Description |
+|------|-------------|
+| **Vendor** | The most basic type—a repository of all software provided by the OS vendor. It serves as the foundation for all other software sources. You need at least one vendor software source added to your compartment before registering instances. |
+| **Custom** | Offers more flexibility. Start with a vendor software source as your base, then apply **filters to include or exclude specific packages**. Useful when you want to control exactly what is available to your instances. |
+| **Versioned Custom** | Works similarly to a custom software source, but is assigned a **specific version number**. Once created, you **cannot modify its contents**. Perfect for managing software across different lifecycle environments (development, testing, production). |
+
+---
+
+### Step 3: Configuring Profiles
+
+**Profiles** help simplify and standardize the process of registering your instances. Instead of manually configuring each instance, you can use a profile to **automatically apply the same settings to multiple instances at once**.
+
+Think of profiles as **templates** that define settings such as:
+
+- **Software sources** — the locations from which software updates and packages are retrieved and made available to managed instances.
+- **Lifecycle stage membership** — defines where an instance fits within a lifecycle environment (development, testing, or production).
+- **Group membership** — allows you to assign instances to specific groups, making it easier to manage and update them together.
+
+> **Important Notes**:
+> - Profiles only impact instances **during the registration process**. Once an instance is registered, the profile **no longer affects it**.
+> - Profiles are **location-specific**, meaning you **cannot** use a profile created for Oracle Cloud OCI on an instance in your own data center.
+
+---
+
+### Step 4: Registering Your Instance
+
+The registration process has **three main steps**:
+
+#### 1. Create the Instance
+- Create the instance based on your required configuration.
+- Ensure network setup is configured with the required gateways (service gateways for private subnets or internet gateways for public subnets).
+
+#### 2. Enable the OS Management Hub Agent
+- From **Oracle Cloud Agent**, activate the **OS Management Hub agent plugin**.
+- This plugin allows communication between your instance and the OS Management Hub service.
+- During activation, you will **select a profile** for your instance.
+  - This profile automatically applies all necessary configurations, including software sources, lifecycle stage membership, and group membership.
+- Once completed, your instance becomes ready for centralized management and will appear as a **managed instance** in the OS Management Hub service.
+
+#### 3. Verify the Oracle Cloud Agent Version
+- Running a specific command to install or update to the **latest version** ensures compatibility.
+- This is useful for **registering existing OCI instances** with the OS Management Hub service.
+- Once you've confirmed the agent version, you can enable the OS Management Hub agent plugin.
+- Within a few minutes, your instance will appear in the list of **Managed Instances**, ready to be managed through the OS Management Hub service.
+
+---
+
 # 9. Run Command
+
+Run command is a feature that allows you to remotely configure, manage, and troubleshoot compute instances by running scripts within the instance—even when the instance does not have SSH access or open inbound ports. It is supported on platform images including Oracle Autonomous Linux, Oracle Linux, CentOS, and Windows Server, but **not** Ubuntu. On Linux instances, scripts run in a **bash shell** by default, while on Windows instances they run as a **batch file**. There are size limits to be aware of: script files uploaded directly in plain text are limited to **4 KB** (use object storage for larger files), and plain text script output is limited to the **last 1 KB** (again, use object storage for larger responses). Common use cases include automating tasks like configuring secondary VNICs and troubleshooting SSH connectivity.
+
+## 9.1 Introduction
+
+In this lesson, we will talk about **run command**. So let's get started.
+
+---
+
+## 9.2 What Is a Run Command?
+
+Using **run command**, you can **remotely configure, manage, and troubleshoot compute instances** by running scripts within the instance.
+
+Key capability:
+- You can run commands on an instance **even when the instance does not have SSH access or open inbound ports**.
+
+---
+
+## 9.3 Supported Platforms
+
+The run command feature is supported on compute instances that use **platform images**.
+
+| Supported | Not Supported |
+|-----------|---------------|
+| Oracle Autonomous Linux | Ubuntu |
+| Oracle Linux | |
+| CentOS | |
+| Windows Server | |
+
+---
+
+## 9.4 Script Execution Details
+
+| Instance Type | Script Runs As |
+|---------------|----------------|
+| **Linux** | Bash shell (by default) |
+| **Windows** | Batch file |
+
+---
+
+## 9.5 Size Limits
+
+| Item | Limit | Workaround |
+|------|-------|------------|
+| **Script file uploaded directly in plain text** | 4 KB maximum | Save the file in an **object storage location** to provide a larger file. |
+| **Script output written as plain text** | Last **1 KB** | Save the output to an **object storage location** to save a larger response. |
+
+---
+
+## Examples of Use Cases
+
+- **Automate tasks**, such as configuring **secondary virtual network interface cards (VNICs)**.
+- **Troubleshoot SSH connectivity**.
+
+---
+
 # 10. Instance Console Connection
+
+Instance console connection provides a display of what is happening during the boot process, allowing you to remotely troubleshoot malfunctioning instances—it is a special case intended for troubleshooting, not normal operations. There are two connection options: **Cloud Shell connection** (which automatically creates the console connection and a temporary SSH key) and **local connection** (which requires generating an SSH key pair or uploading your own public key). There are two types of console connections: **serial console connection**, used mainly for Linux servers and CLI-based operating systems and accessed via SSH, and **VNC console connection**, used for servers with a graphical user interface and accessed by setting up a secure tunnel to the VNC server and connecting with a VNC client. Note that Cloud Shell can only be used for serial console connections, not VNC. Use cases include editing system configuration files, adding or resetting SSH keys for the OPC user, troubleshooting imported or customized images that fail to boot, and recovering instances that suddenly stop responding.
+
+## 10.1 Introduction
+
+In this lesson, we will look at **instance console connection**. So let's get started.
+
+---
+
+## 10.2 What Is a Console Connection?
+
+The idea of a console connection is to give you a **display of what is happening during the boot process**. This allows you to **remotely troubleshoot malfunctioning instances**.
+
+> **Important**: This is a **special case**—you do **not** use it for normal operations, but for **troubleshooting**.
+
+---
+
+## 10.3 Connection Options
+
+There are two options for creating a console connection:
+
+### 1. Cloud Shell Connection
+
+- The **Cloud Shell integration** automatically creates the instance console connection and the **temporary SSH key**.
+
+### 2. Local Connection
+
+- When you create a local connection, you need to **generate an SSH key pair**, or you can **upload your own public key**.
+
+---
+
+## 10.4 Types of Instance Console Connections
+
+### 1. Serial Console Connection
+
+- Mainly used for **Linux servers** and other **CLI-based operating systems**.
+- After you create the console connection for the instance, you can connect to the serial console using a **Secure Shell (SSH)** connection.
+
+### 2. VNC Console Connection
+
+- Commonly used for connecting to servers that have a **graphical user interface (GUI)**.
+- You need to set up a **secure tunnel** to the **VNC server** on the instance, and then you can connect with a **VNC client**.
+
+> **Note**: You **cannot** use Cloud Shell for VNC console connections. You can only use it for **serial console connections**.
+
+---
+
+## 10.5 Use Cases
+
+Once you are connected with an instance console connection, you can perform tasks such as:
+
+- **Editing system configuration files**
+- **Adding or resetting the SSH keys** for the OPC user
+
+### Troubleshooting Scenarios
+
+- An **imported or customized image** that is not booting successfully
+- An instance that was working fine but **suddenly stops responding**
+
+In these scenarios, you can make use of instance console connections for troubleshooting.
+
+---
+
 # 11. Infrastructure Maintenance
+
+Infrastructure maintenance is a necessary part of any environment, and OCI performs routine maintenance on physical infrastructure for VM instances while offering three migration options to minimize inconvenience: **live migration**, **reboot migration**, and **manual migration**. Live migration moves supported VM instances from a host needing maintenance to a healthy host with minimal disruption—it emits maintenance events at start and end, is only supported by Linux operating systems, and is restricted to specific shapes. If live migration isn't supported, OCI schedules a reboot migration due date within 14 to 16 days and sends a notification; if you don't proactively reboot before the due date, the instance is stopped, migrated, and restarted, with a short downtime you can control by rebooting proactively. Note that rebooting the operating system does not trigger migration—only rebooting the instance from the Console, CLI, or API does. Manual migration is sometimes required for instances without a reboot maintenance date, requiring termination and recreation (preserve the boot volume). When infrastructure fails, standard VMs are recovered via reboot migration to a healthy host, while dense I/O VMs are recovered by rebooting on the same host; if that's not possible, OCI notifies you to delete the instance within 14 days, after which it disables and deletes it within seven more days—though boot volumes and remote-attached data volumes are preserved.
+
+## 11.1 Introduction
+
+In this lesson, we will look at **infrastructure maintenance**. So let's get started.
+
+Maintenance is a necessary part of any environment. Oracle Cloud Infrastructure (OCI) also performs **routine maintenance on the physical infrastructure** for virtual machine instances. OCI strives to minimize this inconvenience by offering different options to relocate virtual machines:
+
+1. **Live migration**
+2. **Reboot migration**
+3. **Manual migration**
+
+---
+
+## 11.2 Live Migration
+
+During an infrastructure maintenance event, OCI **live migrates supported virtual machine instances** from the physical VM host that needs maintenance to a **healthy VM host**.
+
+Key points:
+- There is **minimal disruption** to running instances.
+- When a live migration begins and ends, an **infrastructure maintenance event is emitted**.
+- Live migration is **only supported by Linux operating systems** and **restricted to specific shapes**.
+
+---
+
+## 11.3 Reboot Migration
+
+If the virtual machine instance does **not support live migration**, OCI schedules a **due date for reboot migration within 14 to 16 days** and sends you a **notification**.
+
+Key points:
+- If you **do not proactively reboot** the instance before the due date, the instance is **stopped and migrated** to a healthy host and **restarted**.
+- There is a **short downtime** during the migration.
+- You can **control when the downtime occurs** by proactively reboot migrating the instance before the maintenance due date.
+
+> **Important Callout**: Rebooting the **operating system** is **not** the same as rebooting the **instance** from the Console, CLI, or API. The operating system reboot **does not trigger the migration**.
+
+---
+
+## 11.4 Manual Migration
+
+Despite all efforts, sometimes a **manual migration** will be required.
+
+Key points:
+- For instances **without a date** in the reboot maintenance field, you must **move the instance manually**.
+- In this scenario, the instance will need to be **terminated and recreated**.
+- When it is time to terminate, **don't forget to preserve the boot volume**.
+
+---
+
+## 11.5 Infrastructure Failure Recovery
+
+When the underlying infrastructure of a virtual machine instance **fails**, OCI automatically attempts to recover the instance.
+
+| Instance Type | Recovery Method |
+|---------------|-----------------|
+| **Standard VM Instances** | Recovered using **reboot migration**, which automatically restores the VM on a healthy host. |
+| **Dense I/O VMs** | Recovered by **rebooting the instance on the same physical host**. |
+
+### If Recovery on the Same Host Is Not Possible (Dense I/O VMs)
+
+- OCI **notifies you** to delete or terminate the instance within **14 days**.
+- If you don't delete the instance before the deadline, OCI **disables the instance on the deadline** and **deletes it within the next seven days**.
+- However, the **boot volume and remote-attached data volumes are preserved**.
+
+---
+
 # 12. Shielded Instances
+
+Shielded instances protect virtual machines and bare metal instances against low-level threats like Rootkits and Bootkits, which have kernel-level privileges, can infect firmware and the operating system, and are very difficult to detect. Enabling shielded instances follows the standard instance deployment flow—simply choose an image and shape with a shield icon, then enable Secure Boot and Measured Boot in the advanced options (enabling Measured Boot for VMs automatically enables TPM). Shielded instances combine three components: **Secure Boot** (a UEFI feature that prevents unauthorized, unsigned bootloaders and operating systems from booting), **Measured Boot** (which stores measurements of boot components like bootloaders, drivers, and operating systems, and verifies they don't change between boots), and **Trusted Platform Module** (a specialized security chip used by Measured Boot to securely store boot measurements in Platform Configuration Registers, or PCRs, which summarize all measurement results). Secure Boot and TPM are available on all supported bare metal and VM instances, while Measured Boot is only available on VM instances—and all these services are provided for the OCI platform at no charge.
+
+## 12.1 Introduction
+
+In this lesson, we will look at **shielded instances**. So let's get started.
+
+---
+
+## 12.2 The Threat: Rootkits and Bootkits
+
+Threats like **Rootkits** and **Bootkits** that have **kernel-level privileges** can:
+- Infect the **firmware** and **operating system**
+- Be **very difficult to detect**
+
+**Shielded instances** protect virtual machines and bare metal instances against these **low-level threats**.
+
+---
+
+## 12.3 Enabling Shielded Instances
+
+Enabling shielded instances is simple—you need to follow the **standard instance deployment flow**.
+
+Key points:
+- Images and shapes that support shielded instances have a **shield icon** next to the image and shape.
+- When you choose an image and shape that support shielded instances, you can enable **Secure Boot** and **Measured Boot** in the **advanced options**.
+- Enabling **Measured Boot** for virtual machines **automatically enables Trusted Platform Module (TPM)** as well.
+
+---
+
+## 12.4 The Three Components of Shielded Instances
+
+A shielded instance uses a combination of:
+
+1. **Secure Boot**
+2. **Measured Boot**
+3. **Trusted Platform Module (TPM)**
+
+### Availability
+
+| Feature | Availability |
+|---------|--------------|
+| **Secure Boot** | All supported bare metal and virtual machine instances |
+| **Trusted Platform Module** | All supported bare metal and virtual machine instances |
+| **Measured Boot** | Only VM instances |
+
+> These services are provided for the OCI platform **at no charge**.
+
+---
+
+## 12.5 Secure Boot
+
+**Secure Boot** is a **Unified Extensible Firmware Interface (UEFI)** feature that **prevents unauthorized bootloaders and operating systems from booting**.
+
+Key point:
+- Boot components that are **not properly signed** are **not allowed to run**, preventing the system from booting.
+
+---
+
+## 12.6 Measured Boot
+
+**Measured Boot** complements and enhances Secure Boot by:
+- **Storing measurements** of boot components, such as:
+  - Bootloaders
+  - Drivers
+  - Operating systems
+- **Verifying** that these measurements **don't change from one boot to the next**.
+
+---
+
+## 12.7 Trusted Platform Module (TPM)
+
+**Trusted Platform Module** is a **specialized security chip** that is used by Measured Boot to **store the boot measurements securely**.
+
+Key points:
+- Enabling Measured Boot for virtual machines **automatically enables the virtual Trusted Platform Module**.
+- Measurements taken by Measured Boot are stored in **Platform Configuration Registers (PCRs)** inside the Trusted Platform Module.
+- A **PCR** is a memory location in the TPM that is used to **hold a value that summarizes all the measurement results**.
+
+---
+
+
 # 13. Confidential Computing
+
+Confidential computing takes encryption to the next level by securing data **while it is loaded in memory**, not just at rest or in transit—previously, all data running in memory was accessible as clear text. It protects data in use at the hardware level by encrypting and isolating both the data and the application processing it, preventing unauthorized access or modification. It also minimizes the list of trusted parties (operating system, ecosystem partners, administrators), reducing the risk of data exposure. Powered by **AMD EPYC processors**, confidential computing enables **confidential virtual machines** via **Secure Encrypted Virtualization (SEV)** and **confidential bare metal servers** via **Secure Memory Encryption (SME)**—features of AMD Infinity Guard available in second and third generation AMD EPYC processors in all OCI E3 and E4 shapes. Supported VM shapes include VM.Standard.E4.Flex and VM.Standard.E3.Flex (on Oracle Linux 7.x or 8.x platform images), while supported bare metal shapes include BM.DenseIO.E4.128, BM.Standard.E4.128, and BM.Standard.E3.128 (on any platform image). The key benefits are: improved isolation using real-time encryption with a per-VM key generated at VM creation that resides solely in the AMD secure processor and is inaccessible to any application, hypervisor, or OCI; no application changes required; and little to no performance impact.
+
+## 13.1 Introduction
+
+Hello and welcome. Let's talk about **Confidential Computing**.
+
+---
+
+## 13.2 The Problem Before Confidential Computing
+
+Prior to the arrival of confidential computing, **all data running in memory was accessible as clear text**.
+
+Today, there are a range of **processor families** that enable data to be **encrypted while running in memory**.
+
+---
+
+## 13.3 What Is Confidential Computing?
+
+Confidential computing promises to take encryption to the **next level** by securing data **while it is loaded in memory**—not just **at rest** or **in transit**.
+
+Key points:
+- It **minimizes the list of trusted parties** (operating system, ecosystem partners, or administrators), thereby helping **reduce the risk of data exposure**.
+- It protects **data in use at the hardware level**.
+- Both the **data** and the **application processing the data** are **encrypted and isolated** while the application processes the data.
+- This prevents **unauthorized access or modification** of either the data or the application.
+
+---
+
+## 13.4 Powered by AMD EPYC Processors
+
+Confidential computing is powered by **AMD EPYC processors**, allowing customers to enable:
+
+| Offering | AMD Feature |
+|----------|-------------|
+| **Confidential Virtual Machines** | Secure Encrypted Virtualization (SEV) |
+| **Confidential Bare Metal Servers** | Secure Memory Encryption (SME) |
+
+These features are part of **AMD Infinity Guard** and take advantage of security components available in **second and third generation AMD EPYC processors**, available in all OCI **E3 and E4 shapes**.
+
+---
+
+## 13.5 Supported Compute Shapes
+
+### Virtual Machine Compute Shapes
+- `VM.Standard.E4.Flex`
+- `VM.Standard.E3.Flex`
+
+**Supported on**: Oracle Linux 7.x or 8.x platform images.
+
+### Bare Metal Instance Compute Shapes
+- `BM.DenseIO.E4.128`
+- `BM.Standard.E4.128`
+- `BM.Standard.E3.128`
+
+**Supported on**: Any platform image.
+
+---
+
+## 13.6 Benefits of Confidential Computing
+
+### 1. Improved Isolation Using Real-Time Encryption
+- Data and applications are encrypted using a **per-VM encryption key** generated during **VM creation**.
+- The key **resides solely in the AMD secure processor**, which is part of the CPU.
+- The key is **not accessible** from any application—whether the VM, the instance, the hypervisor, or Oracle Cloud Infrastructure.
+
+### 2. No Application Changes Required
+- If you want to enable confidential VMs, you **don't require any change in the application**.
+
+### 3. Little to No Performance Impact
+- Applications experience **little to no performance impact** with confidential computing enabled.
+
+---
+
+
