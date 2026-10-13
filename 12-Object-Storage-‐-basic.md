@@ -484,5 +484,203 @@ There are **three storage tiers**: Standard, Infrequent Access, and Archive.
 
 # 7. Auto-Tiering
 
+In this lesson, we explored **auto-tiering** in OCI Object Storage. We began with a recap of the **standard tier** (for frequently accessed data, with no retrieval charges or retention requirements) and the **infrequent access tier** (for infrequently accessed data, with lower storage costs, a 31-day minimum retention, and retrieval fees). We learned that **auto-tiering** automatically determines the appropriate storage tier based on **usage patterns**, saving you from writing complex lifecycle policies. The feature monitors access patterns at the **bucket level**, moves objects **larger than 1 MiB** from standard to infrequent access when they are accessed less often, and moves them back to standard when they are accessed more frequently. Best of all, it is **free to enable**, incurs **no retrieval charges**, and offers **pro-rated storage costs**. Finally, we covered its key use cases: **new applications with no established access patterns** and **data with changing access patterns**.
+
+## 7.1 Introduction
+
+Welcome to this lesson on **Auto-Tiering**. In this lesson, we will explore how auto-tiering works in Oracle Cloud Infrastructure (OCI) Object Storage, its benefits, how it moves data between tiers, and its common use cases. Let's get started.
+
+---
+
+## 7.2 Recap: Standard vs. Infrequent Access Tiers
+
+Just to reinforce what we learned in the previous lesson:
+
+**Standard Storage Tier:**
+
+- Optimized for data you need to access **quickly, immediately, and frequently**
+- **No retrieval charges**
+- **No retention period requirements**
+
+**Infrequent Access Storage Tier:**
+
+- Ideal for data that is **accessed infrequently**
+- **Lower storage costs** compared to standard
+- Comes with a **minimum storage retention period of 31 days**
+- **Data retrieval fees** apply
+
+---
+
+## 7.3 What Is Auto-Tiering?
+
+**Auto-tiering** determines which storage tier your data should be in based on your **usage patterns**.
+
+**Key benefit:**
+
+- Saves time from writing complex **lifecycle policy rules**
+- Eliminates deliberating over which storage tier is best for your data
+
+---
+
+## 7.4 How Auto-Tiering Works
+
+As shown in the diagram:
+
+1. Data is initially in the **frequent access (standard) tier**
+2. Based on the **access pattern**, the service moves it to the **infrequent access tier** if it is infrequently accessed
+3. Later, if the objects are **accessed more frequently**, it is moved **back to the standard tier**
+
+**Important notes:**
+
+- This feature is enabled at a **bucket level**
+- If you enable auto-tiering, **data access patterns are monitored**
+- The feature **does not cost anything**
+- Instead, it helps you **reduce costs** by automatically moving objects **larger than 1 MiB** from standard to the more cost-effective infrequent access tier
+- It performs the transition of objects **based on access patterns**
+- **No retrieval charges** apply
+- **Storage costs are pro-rated**
+
+---
+
+## 7.5 Use Cases for Auto-Tiering
+
+Auto-tiering is particularly useful in the following scenarios:
+
+1. **New application data storage** – When there are no established access patterns
+2. **Data storage with changing access patterns** – When usage patterns shift over time
+
+---
+
 # 8. Object Lifecycle Management
+
+
+In this lesson, we explored **object lifecycle management** in OCI. We learned that it enables **automated archiving and deletion** to reduce storage costs and save time, with supported actions including **moving to Infrequent Access**, **moving to Archive**, and **deleting** objects, object versions, and uncommitted or failed multipart uploads. We covered key rules: **delete rules take priority** over move rules, **auto-tiering prevents** creating move-to-Infrequent-Access rules, and you can have up to **1,000 lifecycle rules per bucket** (with only delete rules supported on archive buckets). We also learned that lifecycle policies **apply to data uploaded before policy creation**. Finally, we examined **object name filters**—prefix matching (exact left-most characters, no wildcards) and pattern matching (entire object name, supports wildcards)—along with the **precedence order** of pattern exclusions, pattern inclusions, and prefix inclusions, and reviewed the **supported options** for lifecycle policy rules with a practical example.
+
+## 8.1 Introduction
+
+Welcome to this lesson on **Object Lifecycle Management**. In this lesson, we will explore how to automate the archiving and deletion of object storage data in Oracle Cloud Infrastructure (OCI), the rules and filters available, and how precedence works during evaluation. Let's get started.
+
+---
+
+## 8.2 What Is Object Lifecycle Management?
+
+**Object lifecycle management** lets you manage the lifecycle of your object storage data through **automated archiving and deletion**, reducing storage costs and saving time.
+
+- Works by taking **automated actions** based on the **rules you define**
+
+**Supported lifecycle actions:**
+
+- Move to Infrequent Access
+- Move to Archive
+- Delete
+
+**Supported resources:**
+
+- Objects
+- Object versions
+- Uncommitted or failed multipart uploads
+
+---
+
+## 8.3 Object Name Prefix and Pattern Matching
+
+Object-related rules can have an **object name prefix** and **pattern matching condition** to narrow the scope of individual lifecycle policy rules.
+
+---
+
+## 8.4 Rule Priority
+
+- A rule that **deletes** an object **always takes priority** over a rule that would **move** that same object to another storage tier
+
+---
+
+## 8.5 Auto-Tiering and Lifecycle Rules
+
+- If **auto-tiering is enabled**, you **cannot create a rule** that moves objects to the **Infrequent Access tier**
+
+---
+
+## 8.6 Limits and Archive Bucket Rules
+
+- You can create up to **1,000 lifecycle rules per bucket**
+- You can also create lifecycle policies on an **archive storage bucket**
+  - However, **only delete rules are supported**
+
+---
+
+## 8.7 Data Uploaded Before Policy Creation
+
+**Question:** What happens to the data uploaded to the bucket before policy creation?
+
+**Answer:** Lifecycle policies **apply to data uploaded before the policy was created**.
+
+**Example:**
+
+- A lifecycle policy rule archives all objects over **30 days old**
+- The bucket contains objects that are **40 days old**
+- Those objects are identified **immediately** by the service as candidates for archiving, and the archiving process begins
+
+---
+
+## 8.8 Object Name Filters
+
+There are **two types** of object name filters:
+
+### 1. Prefix Matching
+
+- **Exact matching** of the **left-most characters** of an object name
+- **Does not support wildcard characters**
+- **Example:** `training/oci` can serve as a prefix for matching purposes in `training/oci/os.jpg`
+
+### 2. Pattern Matching
+
+- Matching happens on the **entire object name**
+- **Supports wildcard characters**
+- **Example:** `*.jpg` can match `oci.jpg` and also `training/oci/test.jpg`
+
+---
+
+## 8.9 Precedence of Rules During Evaluation
+
+Let's discuss the **precedence of rules** during evaluation of object name filters. There are **three types of filters**:
+
+1. **Include by prefix**
+2. **Include by pattern**
+3. **Exclude by pattern**
+
+**Precedence order (first to last):**
+
+1. **Pattern exclusions**
+2. **Pattern inclusions**
+3. **Prefix inclusions**
+
+---
+
+## 8.10 Supported Options in Lifecycle Policy Rules
+
+The supported options in lifecycle policy rules include:
+
+1. **Move or delete all objects in the bucket**
+2. **Move or delete objects in the bucket that match the object name filters you specify**
+   - Can use both object name prefixes and pattern matching
+3. **Delete uncommitted or failed multipart uploads**
+4. **If object versioning is enabled or suspended on a bucket:**
+   - Create lifecycle rules that **move or delete previous versions** of all objects in the bucket
+   - Also applies to the **latest version** of objects
+   - Can also specify object name filters
+
+---
+
+## Example Lifecycle Policy
+
+Consider the following example:
+
+- **Move** standard tier objects to the **archive tier** 30 days after creation or last update
+- **After 180 days**, automatically **delete** those archived objects
+- Additionally, create another lifecycle policy rule that **deletes uncommitted or failed multipart uploads after 5 days**
+
+---
+
+
+
 
