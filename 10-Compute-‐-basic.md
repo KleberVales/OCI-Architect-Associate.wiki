@@ -35,13 +35,7 @@ Welcome to this lesson on the **OCI Compute Service**. My name is Samvit Mishra,
 
 ---
 
-## 1.2 What is OCI Compute Service?
-
-The **OCI Compute Service** allows you to **provision and manage compute hosts**, which are also known as **instances**. It serves as a **foundation for other OCI services**, meaning many other cloud services build on top of the compute layer.
-
----
-
-## 1.3 Understanding Shapes
+## 1.2 Understanding Shapes
 
 OCI offers a **variety of shapes** designed to meet a wide range of compute and application requirements. But what exactly is a shape?
 
@@ -54,7 +48,7 @@ In other words, when you choose a shape, you're deciding how much compute power 
 
 ---
 
-## 1.4 Types of Compute Instances
+## 1.3 Types of Compute Instances
 
 OCI Compute Service offers two main types of instances:
 
@@ -68,7 +62,7 @@ OCI Compute Service offers two main types of instances:
 
 ---
 
-## 1.5 Important: Data Persistence
+## 1.4 Important: Data Persistence
 
 There's a critical distinction to remember when working with instances:
 
@@ -82,9 +76,6 @@ This means you should always save important data to attached volumes if you want
 ---
 
 # 2. Platform and Custom Images
-
-
-
 
 In this lesson, we covered the essentials of platform and custom images in OCI. When creating a compute instance, you must specify both a shape and an image—the image acts as a template for the virtual hard drive, determining the operating system and software. OCI offers multiple image sources: platform images (pre-built operating systems like Oracle Linux, Ubuntu, CentOS, Windows, and Oracle Autonomous Linux), Oracle images (enterprise solutions), custom images (created from existing OCI instances), partner images (third-party images from the Marketplace), and bring-your-own-image (importing your own OS versions, with a 400 GB maximum size limit). When creating a custom image from a running instance, the instance shuts down temporarily and restarts once complete, and any instances launched from that image will inherit the captured customizations. For Windows custom images, you can choose between generalized images (cleaned of instance-specific data) and specialized images (point-in-time snapshots useful for backups). Understanding these image types and their behaviors is essential for efficiently deploying and managing compute instances in OCI.
 
