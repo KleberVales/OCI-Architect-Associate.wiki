@@ -1,16 +1,114 @@
 # 1. Burstable Instances
+
+## 1.1 Introduction
+## 1.2 What Are Burstable Instances?
+## 1.3 Key Characteristics
+## 1.4 When Can Bursting Occur?
+## 1.5 Supported Shapes
+## 1.6 Use Cases
+## 1.7 Creating a Burstable Instance
+## 1.8 Pricing
+
 # 2. Compute Vertical Scaling
+
+## 2.1 Introduction
+## 2.2 What Is Vertical Scaling?
+## 2.3 Shape Selection Considerations
+## 2.4 What Stays the Same?
+## 2.5 What Changes?
+## 2.6 Automation Possibility
+## 2.7 Important Callouts
+
 # 3. Compute AutoScaling
+
+## 3.1 Introduction
+## 3.2 Key Constructs
+## 3.3 Types of Autoscaling Policies
+## 3.4 Steps to Configure Autoscaling
+## 3.5 Example Architecture
+
 # 4. Oracle Cloud Agent
+
+## 4.1 Introduction
+## 4.2 What Is Oracle Cloud Agent?
+## 4.3 What Do Plugins Do?
+## 4.4 Requirements for Using Plugins
+## 4.5 Plugin Examples
+## 4.6 Installation
+
 # 5. Oracle OS Management Hub
+
+## 5.1 Introduction
+## 5.2 Common Challenges in OS and Patch Management
+## 5.3 Introducing OCI OS Management Hub
+
 # 6. OS Management Hub - Workflow
+
+## 6.1 Introduction
+## 6.2 Scenario: Managing Instances in OCI
+## 6.3 The Role of the Management Agent
+## 6.4 Extending to On-Premises and Third-Party Clouds
+## 6.5 Monitoring from the OS Management Hub Console
+## 6.6 Four Key Benefits of OS Management Hub
+
 # 7. OS Management Hub - Components
+
+## 7.1 Introduction
+## 7.2 Core Components of OS Management Hub
+## 7.3 Configuring IAM Policies
+## 7.4 Setting Up User Groups
+## 7.5 Setting Up Dynamic Groups
+## 7.6 Required IAM Policies
+## 7.7 Supported OS Platforms
+
 # 8. OS Management Hub for OCI Instances
+
+## 8.1 Introduction
+## 8.2 Key Steps Before Registration
+
 # 9. Run Command
+
+## 9.1 Introduction
+## 9.2 What Is a Run Command?
+## 9.3 Supported Platforms
+## 9.4 Script Execution Details
+## 9.5 Size Limits
+
 # 10. Instance Console Connection
+
+## 10.1 Introduction
+## 10.2 What Is a Console Connection?
+## 10.3 Connection Options
+## 10.4 Types of Instance Console Connections
+## 10.5 Use Cases
+
 # 11. Infrastructure Maintenance
+
+## 11.1 Introduction
+## 11.2 Live Migration
+## 11.3 Reboot Migration
+## 11.4 Manual Migration
+## 11.5 Infrastructure Failure Recovery
+
 # 12. Shielded Instances
+
+## 12.1 Introduction
+## 12.2 The Threat: Rootkits and Bootkits
+## 12.3 Enabling Shielded Instances
+## 12.4 The Three Components of Shielded Instances
+## 12.5 Secure Boot
+## 12.6 Measured Boot
+## 12.7 Trusted Platform Module (TPM)
+
 # 13. Confidential Computing
+
+## 13.1 Introduction
+## 13.2 The Problem Before Confidential Computing
+## 13.3 What Is Confidential Computing?
+## 13.4 Powered by AMD EPYC Processors
+## 13.5 Supported Compute Shapes
+## 13.6 Benefits of Confidential Computing
+
 
 ---
 
