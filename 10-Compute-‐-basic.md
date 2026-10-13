@@ -1,4 +1,4 @@
-# 1. Overview of Compute Service
+# 1. Compute Service
 # 2. Platform and Custom Images
 # 3. Import Export and BYOI
 # 4. Compute Shapes
