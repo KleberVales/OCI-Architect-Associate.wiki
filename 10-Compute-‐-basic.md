@@ -232,6 +232,95 @@ The Bring Your Own Image feature provides several advantages:
 ---
 
 # 4. Compute Shapes
+
+In this lesson, we covered compute shapes in OCI. A shape is a template that defines the number of OCPUs, amount of memory, and other resources allocated to an instance, and shapes are available with AMD, Intel, and ARM-based processors. There are two categories of shapes: fixed shapes, where you cannot customize OCPUs or memory and can create either bare metal or virtual machine instances; and flexible shapes, where you can customize OCPUs and memory but can only create virtual machine instances. Flexible shapes allow you to adjust resources at launch or when resizing, with network bandwidth and vNIC count scaling proportionately with OCPUs. For example, with the VM.Standard3.Flex shape, you can select 1 to 32 OCPUs with up to 64 GB of memory per CPU—so choosing 4 OCPUs allows up to 256 GB of memory. The key benefit of flexible shapes is the ability to build VMs that match your workload, optimizing performance while minimizing cost.
+
+## 4.1 Introduction
+
+Welcome to this lesson on **compute shapes**. In this lesson, we'll explore what shapes are, the different processor types available, the two main categories of shapes (fixed and flexible), and the benefits of using flexible shapes. Let's get started.
+
+---
+
+## 4.2 What is a Shape?
+
+A **shape** is a template that determines:
+
+- The number of **OCPUs**
+- The amount of **memory**
+- Other **resources** allocated to an instance
+
+### Processor Types
+
+Compute shapes are available with three processor types:
+
+- **AMD** processors
+- **Intel** processors
+- **ARM-based** processors
+
+---
+
+## 4.3 Two Options for Shapes
+
+OCI offers two categories of shapes, each with different capabilities.
+
+### 1. Fixed Shapes
+
+- You **cannot customize** the number of OCPUs or the amount of memory
+- You can create **either** a **bare metal instance** or a **virtual machine instance** using fixed shapes
+
+### 2. Flexible Shapes
+
+- You **can customize** the number of OCPUs and the amount of memory
+- You can **only** create a **virtual machine instance** using flexible shapes
+- The maximum number of OCPUs and maximum amount of memory depend on the **processor type**
+
+---
+
+## 4.4 Understanding Flexible Shapes
+
+Flexible shapes give you control over the resources allocated to your VM at launch or when resizing.
+
+### Key Characteristics
+
+- Lets you **customize** the number of OCPUs and amount of memory when **launching or resizing** your VM
+- **Network bandwidth** and the **number of vNICs** scale proportionately with the number of OCPUs
+
+### Naming Convention
+
+Flexible shapes follow a naming pattern, for example:
+
+- `VM.Standard.E3.Flex`
+- `VM.Standard3.Flex`
+
+---
+
+### Example: VM.Standard3.Flex
+
+Let's walk through a practical example using the flexible shape **VM.Standard3.Flex**:
+
+| Parameter | Range |
+|-----------|-------|
+| **OCPUs** | 1 to 32 (customizable) |
+| **Maximum memory per CPU** | 64 GB |
+
+**Example calculation:**
+- If you select **4 OCPUs**, the maximum memory you can select is **256 GB** (4 × 64 GB)
+
+This demonstrates how flexible shapes let you scale memory in proportion to the OCPUs you choose.
+
+---
+
+## 4.5 Benefits of Flexible Shapes
+
+The primary benefit of flexible shapes is:
+
+> You can build VMs that **match your workload**, enabling you to **optimize performance** and **minimize cost**.
+
+Instead of being locked into a fixed resource configuration, you can tailor your instance to precisely fit your application's needs.
+
+---
+
+
 # 5. GPU Shapes
 # 6. Bare Metal vs Virtual Machine vs Dedicated Hosts
 # 7. Capacity Types Preemptible Instances
