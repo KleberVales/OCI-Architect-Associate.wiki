@@ -74,3 +74,167 @@ There's a critical distinction to remember when working with instances:
 This means you should always save important data to attached volumes if you want it to persist beyond the life of the instance.
 
 ---
+
+# 2. Platform and Custom Images
+
+
+
+
+In this lesson, we covered the essentials of platform and custom images in OCI. When creating a compute instance, you must specify both a shape and an image—the image acts as a template for the virtual hard drive, determining the operating system and software. OCI offers multiple image sources: platform images (pre-built operating systems like Oracle Linux, Ubuntu, CentOS, Windows, and Oracle Autonomous Linux), Oracle images (enterprise solutions), custom images (created from existing OCI instances), partner images (third-party images from the Marketplace), and bring-your-own-image (importing your own OS versions, with a 400 GB maximum size limit). When creating a custom image from a running instance, the instance shuts down temporarily and restarts once complete, and any instances launched from that image will inherit the captured customizations. For Windows custom images, you can choose between generalized images (cleaned of instance-specific data) and specialized images (point-in-time snapshots useful for backups). Understanding these image types and their behaviors is essential for efficiently deploying and managing compute instances in OCI.
+
+## 2.1 Introduction
+
+Welcome to this lesson on **platform and custom images**. In this lesson, we'll explore how images work in Oracle Cloud Infrastructure, the different sources of images available to you, and some important considerations when working with custom images. Let's get started.
+
+---
+
+## 2.2 What is an Instance Image?
+
+When you create a compute instance, you need to specify two things:
+
+1. **Shape** – defines the compute resources (OCPUs, memory, etc.)
+2. **Image** – determines the **operating system and other software** for an instance
+
+You can think of an image as a **template of a virtual hard drive**. It provides the foundational software environment that your instance will run on.
+
+---
+
+## 2.3 Image Sources
+
+OCI provides several sources for images. Let's look at each one:
+
+### 1. Platform Images
+- **Pre-built operating systems** for Oracle Cloud Infrastructure
+- Provided directly by Oracle
+
+### 2. Oracle Images
+- **Oracle Enterprise images and solutions** enabled for OCI
+
+### 3. Custom Images
+- Created from **existing instances running in OCI**
+- Capture your own configurations and software
+
+### 4. Partner Images
+- **Trusted third-party images** published in the Marketplace by Oracle partners
+
+### 5. Bring Your Own Image (BYOI)
+- Using the custom image feature, you can **import custom images** into the OCI environment
+- Allows you to bring your own versions of operating systems to the cloud
+
+---
+
+## 2.4 Platform Images: Examples
+
+Oracle provides several pre-built operating systems for OCI, including:
+
+- **Oracle Linux**
+- **Ubuntu**
+- **CentOS**
+- **Microsoft Windows**
+- **Oracle Autonomous Linux**
+
+> For a detailed list, visit the OCI documentation.
+
+---
+
+## 2.5 Custom Images: Key Details
+
+### Creating a Custom Image from a Running Instance
+- The instance **shuts down** and remains **unavailable for several minutes**
+- The instance **restarts** when the process completes
+- Instances launched from your custom image will include the **customization, configuration, and software** installed when you created the image
+
+### Bring Your Own Image (BYOI)
+- Enables you to bring your own versions of operating systems to the cloud
+- **Requirement:** The underlying hardware must support it
+- **Limitation:** The maximum image size that can be imported is **400 GB**
+
+---
+
+## 2.6 Windows Custom Images
+
+When creating a Windows custom image, there is support for two kinds of images:
+
+| Image Type | Description | Use Case |
+|------------|-------------|----------|
+| **Generalized** | Images that have been cleaned of instance-specific information | Standard deployments |
+| **Specialized** | Point-in-time snapshots of the boot disk of a running instance | Creating backups of an instance |
+
+---
+
+# 3. Import Export and BYOI
+
+In this lesson, we explored image import/export and the Bring Your Own Image feature in OCI. Image import/export allows you to share custom images across tenancies and regions, using OCI Object Storage as the mechanism for replication. When importing images, you can choose from three launch modes: emulation mode (for VMs without paravirtualized drivers created outside OCI), paravirtualized mode (for VMs with paravirtualized drivers created outside OCI), and native mode (for images exported from OCI itself). To replicate an image across regions, you export it to a bucket in the source region, copy it to a bucket in the destination region, and then import it using the object's URL path. The Bring Your Own Image feature lets you export VMs from your existing virtualization environment and import them directly into OCI as custom images in either qcow2 or VMDK format, after which you can launch instances from them. BYOI supports cloud migration projects, works with both old and new operating systems, encourages experimentation, and increases infrastructure flexibility—though you must always comply with licensing requirements.
+
+## 3.1 Introduction
+
+Welcome to this lesson on **Import/Export and Bring Your Own Image**. In this lesson, we'll cover how to share custom images across tenancies and regions, the different launch modes available for importing images, the steps to replicate an image across regions, and how the Bring Your Own Image feature works. Let's get started.
+
+---
+
+## 3.2 Image Import/Export
+
+You can **share custom images across tenancies and regions** using image import/export. This is a powerful capability that allows you to distribute your customized images wherever you need them.
+
+### Region Replication and Object Storage
+
+When you **replicate an image across a region**, you leverage **OCI Object Storage** as the transport mechanism. The image is exported to object storage, copied to the destination region's bucket, and then imported there.
+
+---
+
+## 3.3 Launch Modes for Importing Images
+
+Importing an image supports **three different launch modes**. Choosing the right mode depends on where the image came from and what drivers it supports.
+
+| Launch Mode | When to Use It |
+|-------------|----------------|
+| **Emulation Mode** | For virtual machines that **don't support paravirtualized drivers** and were created **outside of OCI** — such as older on-premises physical or virtual machines |
+| **Paravirtualized Mode** | For virtual machines that **support paravirtualized drivers** but were created **outside of the OCI environment** |
+| **Native Mode** | For images that were **exported from Oracle Cloud Infrastructure** |
+
+---
+
+## 3.4 Steps to Replicate an Image Across Regions
+
+If you want to replicate an image from one region to another, follow these three steps:
+
+1. **Export** the image to an object storage bucket in the **same region** as the image
+2. **Copy** the image to an object storage bucket in the **destination region**
+3. **Import** the image in the destination region using the **URL path** to the image object
+
+---
+
+## 3.5 Bring Your Own Image (BYOI)
+
+The **Bring Your Own Image** feature allows you to **export virtual machines from your existing virtualization environment** and **import them directly into OCI as a custom image**.
+
+### Supported Formats
+
+You can import images in either of the following formats:
+- **qcow2**
+- **VMDK**
+
+Once the image is imported, you can **create an instance from that custom image**.
+
+### Benefits of BYOI
+
+The Bring Your Own Image feature provides several advantages:
+
+- **Enables virtual machine cloud migration projects**
+- **Supports both old and new operating systems**
+- **Encourages experimentation**
+- **Increases infrastructure flexibility**
+
+### Important Note
+
+> You must comply with all **licensing requirements** when using the Bring Your Own Image feature.
+
+---
+
+# 4. Compute Shapes
+# 5. GPU Shapes
+# 6. Bare Metal vs Virtual Machine vs Dedicated Hosts
+# 7. Capacity Types Preemptible Instances
+# 8. Capacity Types Capacity Reservations
+# 9. Capacity Types Dedicated VM Host
+# 10. Dedicated VM Host
