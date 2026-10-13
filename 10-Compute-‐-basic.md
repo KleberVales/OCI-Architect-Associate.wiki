@@ -1,4 +1,10 @@
 # 1. Compute Service
+
+## 1.1 Introduction
+## 1.2 Understanding Shapes
+## 1.3 Types of Compute Instances
+## 1.4 Important: Data Persistence
+
 # 2. Platform and Custom Images
 # 3. Import Export and BYOI
 # 4. Compute Shapes
