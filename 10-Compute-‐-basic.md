@@ -6,6 +6,14 @@
 ## 1.4 Important: Data Persistence
 
 # 2. Platform and Custom Images
+
+## 2.1 Introduction
+## 2.2 What is an Instance Image?
+## 2.3 Image Sources
+## 2.4 Platform Images
+## 2.5 Custom Images: Key Details
+## 2.6 Windows Custom Images
+
 # 3. Import Export and BYOI
 # 4. Compute Shapes
 # 5. GPU Shapes
