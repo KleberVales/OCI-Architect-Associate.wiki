@@ -322,8 +322,584 @@ Instead of being locked into a fixed resource configuration, you can tailor your
 
 
 # 5. GPU Shapes
+
+In this lesson, we covered Compute GPU shapes in OCI. GPU shapes are designed for hardware-accelerated workloads—where applications offload certain tasks to specialized hardware to accelerate performance. OCI offers high-value, high-performance bare metal and virtual machine instances powered by NVIDIA GPUs, including models such as the A100, A10, V100, and P100. These shapes support use cases ranging from mainstream graphics and video to the most demanding AI training and high performance computing workloads. Oracle's ultra-low latency cluster networking, based on RDMA, delivers microsecond-level latency and allows customers to host more than 500 GPUs in a cluster without compromising performance. When choosing GPU instances, you can select from a variety of virtual machine options (featuring NVIDIA Ampere, Volta, and Pascal GPUs) or bare metal options (combining Intel or AMD CPUs with NVIDIA graphics processors, with some supporting cluster networking). Understanding GPU shapes is essential for workloads that require hardware acceleration and maximum compute performance.
+
+## 5.1 Introduction
+
+Welcome to this lesson on **Compute GPU shapes**. In this lesson, we'll explore what GPU shapes are, what hardware acceleration means, the GPU models OCI offers, common use cases, and how cluster networking enhances GPU performance. Let's get started.
+
+---
+
+## 5.2 What are GPU Shapes?
+
+Oracle Cloud Infrastructure offers a variety of shapes designed to meet a range of compute and application requirements. One such shape is the **GPU shape**.
+
+> **GPU shapes are designed for hardware-accelerated workloads.**
+
+### What is Hardware Acceleration?
+
+**Hardware acceleration** is a process where applications **offload certain tasks to hardware** in your system.
+
+**Purpose:** To **accelerate** that task, achieving better performance than software alone could provide.
+
+---
+
+## 5.3 NVIDIA GPU Support
+
+OCI offers the **highest value and performance** for **bare metal and virtual machine compute instances** that are powered by **NVIDIA GPUs**.
+
+### GPU Models Available
+
+Some of the NVIDIA GPU models offered include:
+
+- **A100**
+- **A10**
+- **V100**
+- **P100**
+
+---
+
+## 5.4 Use Cases for GPU Shapes
+
+GPU shapes are suited for a wide range of workloads, including:
+
+- **Mainstream graphics and video**
+- **The most demanding AI training**
+- **High performance compute (HPC) workloads**
+
+---
+
+## 5.5 Cluster Networking
+
+Oracle's **ultra-low latency cluster networking**, based on **RDMA**, provides significant performance benefits:
+
+- **Microsecond-level latency**
+- Customers can host **more than 500 GPUs in a cluster** — without compromising on performance
+
+---
+
+## 5.6 GPU Instance Options
+
+You can choose from a variety of **virtual machine** and **bare metal** compute instances.
+
+### Virtual Machine GPU Options
+
+For VMs, you can choose from NVIDIA GPU families:
+
+- **NVIDIA Ampere**
+- **NVIDIA Volta**
+- **NVIDIA Pascal**
+
+There are several VM GPU series available to select from.
+
+### Bare Metal GPU Options
+
+- GPU shapes include **Intel or AMD CPUs** combined with **NVIDIA graphics processors**
+- Some **bare metal GPU shapes support cluster networking**
+- Several bare metal GPU series are available to choose from
+
+---
+
 # 6. Bare Metal vs Virtual Machine vs Dedicated Hosts
+
+In this lesson, we explored three compute options in OCI: bare metal instances, virtual machines, and dedicated hosts. Bare metal instances give you direct access to the underlying hardware and provide a dedicated physical server for the highest performance and strong isolation—making them ideal for non-virtualized workloads, performance-intensive workloads, Bring Your Own License scenarios, and workloads requiring a specific hypervisor. Virtual machine instances run on top of bare metal hardware, with a hypervisor virtualizing the server into smaller VMs; they are best suited for applications that don't require the performance and resources of an entire physical machine. Dedicated hosts combine both concepts—multiple VMs run on bare metal, but the entire server is dedicated to a single host—enabling you to meet compliance and regulatory requirements for isolation that would prevent you from using shared infrastructure. Understanding the differences between these options helps you choose the right compute environment for your workload's performance, licensing, and compliance needs.
+
+## 6.1 Introduction
+
+Welcome to this lesson on **bare metal instances, virtual machines, and dedicated hosts**. In this lesson, we'll explore each of these compute options, their key characteristics, and the scenarios where each is best suited. Let's get started.
+
+---
+
+## 6.2 Bare Metal Instances
+
+### Key Characteristics
+
+- You get **direct access to the underlying hardware**
+- Provides a **dedicated physical server** for **highest performance and strong isolation**
+
+### When to Use Bare Metal Instances
+
+Bare metal instances are ideal for scenarios such as:
+
+- **Workloads that are not virtualized**
+- **Performance-intensive workloads**
+- **Workloads that require Bring Your Own License (BYOL)**
+- **Workloads that require a specific hypervisor**
+
+---
+
+## 6.3 Virtual Machine Instances
+
+### Key Characteristics
+
+- Virtual machine instances **run on top of bare metal hardware**
+- A **hypervisor** sits on top of the bare metal server to **virtualize it into smaller VMs**
+
+### When to Use Virtual Machines
+
+Virtual machines are **ideal for running applications that do not require the performance and resources of an entire physical machine**.
+
+---
+
+## 6.4 Dedicated Hosts
+
+### Key Characteristics
+
+- A **combination of bare metal and virtual machines**
+- **Multiple VMs run on bare metal**, with the **whole server dedicated to a single host**
+
+### Why Use Dedicated Hosts?
+
+This feature lets you **meet compliance and regulatory requirements for isolation** that would otherwise prevent you from using shared infrastructure.
+
+---
+
+## 6.5 Comparison at a Glance
+
+| Option | Description | Best For |
+|--------|-------------|----------|
+| **Bare Metal** | Dedicated physical server with direct hardware access | Non-virtualized, performance-intensive, BYOL, or specific hypervisor workloads |
+| **Virtual Machine** | Runs on bare metal via a hypervisor; smaller, virtualized environments | Applications that don't need an entire physical machine |
+| **Dedicated Host** | Multiple VMs on bare metal, with the whole server dedicated to one host | Compliance and regulatory isolation requirements |
+
+---
+
 # 7. Capacity Types Preemptible Instances
+
+In this lesson, we covered preemptible instances in OCI. Preemptible instances are identical to on-demand instances except that OCI can terminate them when compute capacity is needed elsewhere. They run on unused on-demand capacity, which allows OCI to offer them at a 50% discount, but this also means they can be terminated at any time—making them unsuitable for long-running workloads and best suited for short-term usage such as batch jobs like video encoding. There are several restrictions: you can only change the instance name after launch (not the shape), you cannot convert a preemptible instance to on-demand, preemptible capacity does not support bare metal instances, and preemptible instances cannot be used to create instance configurations or added to instance pools. OCI sends a termination notice through the Event Service, with the preemption action event limited to 30 seconds before termination begins. Creating a preemptible instance follows the same workflow as on-demand instances—you simply select **Preemptible Capacity** instead of **On-Demand Capacity** in the Placement section of the console. Understanding preemptible instances allows you to take advantage of significant cost savings for workloads that can tolerate interruption.
+
+## 7.1 Introduction
+
+Welcome to this lesson on **preemptible instances**. In this lesson, we'll explore what preemptible instances are, how they differ from on-demand instances, their limitations, how OCI handles termination, and some practical use cases. Let's get started.
+
+---
+
+## 7.2 What are Preemptible Instances?
+
+**Preemptible instances** are the same as **on-demand instances** with one important exception:
+
+> If compute capacity is needed elsewhere, **OCI can terminate those instances**.
+
+### Key Characteristics
+
+- Run on **unused on-demand capacity**
+- OCI offers them at a **50% discount** compared to on-demand instances
+- Can be **terminated at any time**
+- **Not suitable for long-running workloads** — designed for **short-term usage**
+
+---
+
+## 7.3 Restrictions and Limitations
+
+There are several important restrictions to keep in mind when working with preemptible instances:
+
+### Instance Editing
+- When you edit an instance that uses preemptible capacity, **only the name** of the instance can be changed
+- You **cannot change the shape** of the instance after it is launched
+
+### Conversion
+- You **cannot convert** a preemptible instance to an on-demand instance
+
+### Pricing
+- Pricing is simple: it is **always 50% cheaper** than your on-demand rates
+
+### Capacity Reclamation
+- OCI can terminate preemptible instances if **requests for on-demand instances increase**, allowing the capacity to be **reclaimed**
+
+### Feature Limitations
+- Preemptible capacity **does not support bare metal instances**
+- You **cannot use** preemptible instances to create **instance configurations**
+- Preemptible instances **cannot be used in instance pools**
+
+---
+
+## 7.4 Termination Notices
+
+OCI is transparent about when preemptible instances will be terminated:
+
+- OCI sends a **termination notice through the Event Service** before terminating a preemptible instance
+- The **instance preemption action event** is limited to **30 seconds** before the instance termination begins
+
+---
+
+## 7.5 Use Cases
+
+What are preemptible instances good for? Consider workloads that can tolerate interruption:
+
+- **Batch jobs** — for example, **video encoding**
+
+These types of workloads can make excellent use of the cost savings preemptible instances offer.
+
+---
+
+## 7.6 Creating a Preemptible Instance
+
+Preemptible instances use the **same management experience** as on-demand instances.
+
+### In the Console
+
+To create a preemptible instance:
+
+1. Navigate to the **Placement** section
+2. Under **Capacity Type**, instead of selecting **On-Demand Capacity**, select **Preemptible Capacity**
+
+That's the only change needed—everything else follows the standard instance creation workflow.
+
+> A demonstration of this process will be shown in the next lesson.
+
+---
+
 # 8. Capacity Types Capacity Reservations
+
+In this lesson, we covered preemptible instances in OCI. Preemptible instances are identical to on-demand instances except that OCI can terminate them when compute capacity is needed elsewhere. They run on unused on-demand capacity, which allows OCI to offer them at a 50% discount, but this also means they can be terminated at any time—making them unsuitable for long-running workloads and best suited for short-term usage such as batch jobs like video encoding. There are several restrictions: you can only change the instance name after launch (not the shape), you cannot convert a preemptible instance to on-demand, preemptible capacity does not support bare metal instances, and preemptible instances cannot be used to create instance configurations or added to instance pools. OCI sends a termination notice through the Event Service, with the preemption action event limited to 30 seconds before termination begins. Creating a preemptible instance follows the same workflow as on-demand instances—you simply select **Preemptible Capacity** instead of **On-Demand Capacity** in the Placement section of the console. Understanding preemptible instances allows you to take advantage of significant cost savings for workloads that can tolerate interruption.
+
+## 8.1 Introduction
+
+Welcome to this lesson on **preemptible instances**. In this lesson, we'll explore what preemptible instances are, how they differ from on-demand instances, their limitations, how OCI handles termination, and some practical use cases. Let's get started.
+
+---
+
+## 8.2 What are Preemptible Instances?
+
+**Preemptible instances** are the same as **on-demand instances** with one important exception:
+
+> If compute capacity is needed elsewhere, **OCI can terminate those instances**.
+
+### Key Characteristics
+
+- Run on **unused on-demand capacity**
+- OCI offers them at a **50% discount** compared to on-demand instances
+- Can be **terminated at any time**
+- **Not suitable for long-running workloads** — designed for **short-term usage**
+
+---
+
+## 8.3 Restrictions and Limitations
+
+There are several important restrictions to keep in mind when working with preemptible instances:
+
+### Instance Editing
+- When you edit an instance that uses preemptible capacity, **only the name** of the instance can be changed
+- You **cannot change the shape** of the instance after it is launched
+
+### Conversion
+- You **cannot convert** a preemptible instance to an on-demand instance
+
+### Pricing
+- Pricing is simple: it is **always 50% cheaper** than your on-demand rates
+
+### Capacity Reclamation
+- OCI can terminate preemptible instances if **requests for on-demand instances increase**, allowing the capacity to be **reclaimed**
+
+### Feature Limitations
+- Preemptible capacity **does not support bare metal instances**
+- You **cannot use** preemptible instances to create **instance configurations**
+- Preemptible instances **cannot be used in instance pools**
+
+---
+
+## 8.4 Termination Notices
+
+OCI is transparent about when preemptible instances will be terminated:
+
+- OCI sends a **termination notice through the Event Service** before terminating a preemptible instance
+- The **instance preemption action event** is limited to **30 seconds** before the instance termination begins
+
+---
+
+## 8.5 Use Cases
+
+What are preemptible instances good for? Consider workloads that can tolerate interruption:
+
+- **Batch jobs** — for example, **video encoding**
+
+These types of workloads can make excellent use of the cost savings preemptible instances offer.
+
+---
+
+## 8.6 Creating a Preemptible Instance
+
+Preemptible instances use the **same management experience** as on-demand instances.
+
+### In the Console
+
+To create a preemptible instance:
+
+1. Navigate to the **Placement** section
+2. Under **Capacity Type**, instead of selecting **On-Demand Capacity**, select **Preemptible Capacity**
+
+That's the only change needed—everything else follows the standard instance creation workflow.
+
+> A demonstration of this process will be shown in the next lesson.
+
+---
+
 # 9. Capacity Types Dedicated VM Host
+
+In this lesson, we covered the dedicated virtual machine host capacity type in OCI. A dedicated virtual machine host lets you run compute VM instances on a dedicated, single-tenant server that is not shared with other customers. You are billed for the host itself as soon as you create it, but not for the individual VM instances placed on it. When creating a host, you select a shape that determines the available capacity and which instance types can be launched—keeping in mind that some OCPUs are reserved for VM management, so billed OCPUs differ from available OCPUs. Dedicated VM hosts are valuable for meeting compliance and regulatory isolation requirements and host-based licensing requirements that mandate licensing an entire server. Usable OCPUs and memory vary by shape—for example, DVH.Standard3.64 provides 60 usable OCPUs and 960 GB usable memory—and each host shape supports specific VM shapes, such as DVH.Standard2.52 supporting the VM.Standard2 series. Finally, while most compute features are supported, several are not, including autoscaling, capacity reservations, instance configurations, instance pools, burstable instances, and remote migration. Understanding these characteristics helps you determine when a dedicated VM host is the right choice for your workload's isolation and licensing needs.
+
+## 9.1 Introduction
+
+Welcome to this lesson on the **dedicated virtual machine host capacity type**. In this lesson, we'll explore what a dedicated virtual machine host is, how billing works, how to choose a shape, common use cases, available shapes, and the limitations to be aware of. Let's get started.
+
+---
+
+## 9.2 What is a Dedicated Virtual Machine Host?
+
+A **dedicated virtual machine host** gives you the ability to run compute virtual machine instances on a **dedicated server** that is a **single tenant** and **not shared with other customers**.
+
+### Key Characteristics
+
+- Runs VM instances on a server dedicated to you alone
+- Provides **single-tenant isolation** — no sharing with other customers
+
+---
+
+## 9.3 Billing Model
+
+Understanding the billing model is important when using dedicated virtual machine hosts:
+
+- You are **billed for the dedicated virtual machine host** as soon as you **create it**
+- You are **not billed for the individual virtual machine instances** that you place on it
+
+In other words, you pay for the host itself, regardless of how many (or how few) VMs you run on it.
+
+---
+
+## 9.4 Choosing a Shape
+
+When you create a dedicated virtual machine host, you **select a shape for the host**. This shape determines:
+
+- **How much capacity** is available
+- **What type of instances** can be launched on the host
+
+### Reserved OCPUs
+
+> Some OCPUs are **reserved for virtual machine management**.
+
+Because of this, there will be a **difference between the number listed for billed OCPUs compared to available OCPUs**. The billed number reflects the total, while the available number is what remains after management overhead is reserved.
+
+---
+
+## 9.5 Use Cases
+
+Dedicated virtual machine hosts are useful in scenarios such as:
+
+- **Meeting compliance and regulatory isolation requirements** — since you are not using shared infrastructure
+- **Meeting host-based licensing requirements** — where you must license an entire server
+
+---
+
+## 9.6 Dedicated Virtual Machine Host Shapes
+
+The **usable OCPUs and usable memory depend on the shape you select**. Let's look at some examples:
+
+| Dedicated VM Host Shape | Usable OCPUs | Usable Memory |
+|-------------------------|--------------|---------------|
+| **DVH.Standard3.64** | 60 | 960 GB |
+
+### Supported Shapes for Hosted VMs
+
+Each dedicated VM host shape supports specific VM shapes for the instances you place on it.
+
+**Example:**
+- **DVH.Standard2.52** supports the **VM.Standard2 series**
+
+---
+
+## 9.7 Limitations
+
+Most compute features for virtual machine instances **are supported** for instances running on dedicated virtual machine hosts. However, the following features are **not supported**:
+
+- **Autoscaling**
+- **Capacity reservations**
+- **Instance configurations**
+- **Instance pools**
+- **Burstable instances**
+- **Remote migration**
+
+Keep these limitations in mind when planning to use dedicated virtual machine hosts.
+
+---
+
 # 10. Dedicated VM Host
+
+In this demonstration, we walked through the complete lifecycle of working with dedicated virtual machine hosts in OCI. We began by creating a dedicated VM host—naming it, selecting a compartment and availability domain, choosing a host shape (DVH.Standard3.64), and reviewing the compatible VM shapes it supports (VM.Standard3.Flex). After provisioning, we explored the host's details, monitoring, and hosted instances tabs. We then created an instance on the host, noting that placement is automatically tied to the dedicated host, that resources like OCPUs and memory are deducted from the host's total, and that boot and block volumes remain on the block volume infrastructure rather than the host itself. We verified resource accounting (960 GB total memory dropping to 928 GB, and 61 OCPUs dropping to 59 after allocating 32 GB and 2 OCPUs), then demonstrated editing the instance to add an OCPU, which required a reboot and further reduced the host's remaining OCPUs to 58. Finally, we showed how to move an instance off the dedicated host by terminating it (without deleting the boot volume) and recreating it using the same boot volume in the same availability domain, effectively migrating it to the regular public population. The key takeaways are that only compatible shapes can be launched on a dedicated host, and because disks live in the block volume infrastructure, instances can be moved on and off dedicated hosts as needed.
+
+## 10.1 Introduction
+
+Welcome to this demonstration on **how to use the dedicated virtual machine host**. In this lesson, we'll walk through the process of creating a dedicated virtual machine host, launching an instance on it, and then moving that instance off the host. Let's get started.
+
+> **Note:** This demonstration was created using an **admin user**. If you don't have an admin user, you will need to request the necessary permissions.
+
+---
+
+## 10.2 Why Use Dedicated Virtual Machine Hosts?
+
+There will be times when you want your VMs to have **isolation** but don't want the hassle of managing a bare metal server. Dedicated virtual machine hosts let you:
+
+- Run VM instances on **dedicated servers** that are **single tenant** and **not shared** with other customers
+- Meet **compliance and regulatory requirements** for isolation
+
+---
+
+## 10.3 Creating a Dedicated Virtual Machine Host
+
+### Step 1: Navigate to the Service
+
+1. Go to the **navigation menu**
+2. Select **Compute**
+3. Select **Dedicated Virtual Machine Hosts**
+4. Click **Create Virtual Machine Host** to start the workflow
+
+### Step 2: Configure the Host
+
+| Setting | Value Used in Demo |
+|---------|-------------------|
+| **Name** | DVH-demo |
+| **Compartment** | (Pre-selected — no change needed) |
+| **Availability Domain** | Selected as required |
+| **Shape** | DVH.Standard3.64 |
+
+### Step 3: Select the Shape
+
+Click **Edit shape** to choose the host shape.
+
+> **Important:** If you get a server based on a **fixed shape** (like DVH.Standard2.52), you will only be able to provision shapes that are **derivative from that family**.
+
+In this demo:
+- **Host shape:** DVH.Standard3.64
+- **Compatible shapes:** VM.Standard3.Flex
+
+### Step 4: Complete Placement and Create
+
+- Select a **fault domain** (e.g., FAULT-DOMAIN-1)
+- Add **tags** if needed (none in this demo)
+- Click **Create** to trigger provisioning
+
+You can follow progress in **Work requests** until the host finishes provisioning.
+
+---
+
+## 10.4 Exploring the Dedicated VM Host
+
+Once provisioning completes, click the **Details** tab to see:
+
+- **Remaining OCPUs**
+- **Total amount of memory**
+- **Location**
+- **Host shape**
+
+### Other Tabs
+
+- **Monitoring** — shows host performance (no data yet for a new host)
+- **Host Instances** — lists instances running on the host (empty initially)
+
+---
+
+## 10.5 Creating an Instance on the Host
+
+Click **Create instance** to start the workflow.
+
+### Instance Configuration
+
+| Setting | Value |
+|---------|-------|
+| **Name** | from-dvh |
+| **Compartment** | (Pre-selected) |
+| **Placement** | Availability domain pre-selected to match the host; **Dedicated virtual machine host** pre-selected automatically |
+| **Shape** | VM.Standard3.Flex (marked as compatible) |
+
+### Adjusting Resources
+
+When selecting the shape, you can choose the **amount of OCPUs and memory** you want. These resources are **deducted from the host's total**.
+
+### Networking and Storage
+
+- **Security:** No changes
+- **VCN:** demovcn01, public subnet
+- **SSH keys:** None (for demo purposes only)
+- **Boot volumes:** Still use block volume infrastructure, so size can be changed
+
+> **Key point:** No volumes—whether block or boot—are stored on the dedicated host.
+
+### Review and Create
+
+Review the information and confirm:
+- **Capacity type:** Dedicated virtual machine host
+- **Host:** Shows which host will run the instance
+
+> The options are the same as an on-demand machine — the difference is it runs on your **dedicated host**, not shared with anyone.
+
+Click **Create**.
+
+---
+
+## 10.6 Verifying the Instance and Host
+
+### Instance Details
+
+Aside from a regular VM, the **capacity type** and **host** are what differ.
+
+- **OCPU count:** 3 (after an edit)
+- **Network bandwidth:** As allocated
+- **RAM:** 32 GB allocated
+- **Block storage:** Outside the VM — not a concern for this demo
+
+### Host Details
+
+After creating the instance, check the host's **Hosted instances** tab:
+- The running instance appears here
+
+### Resource Accounting Example
+
+| Resource | Before | After (32 GB / 2 OCPU instance) |
+|----------|--------|--------------------------------|
+| **Total memory** | 960 GB | 928 GB |
+| **Remaining OCPUs** | 61 | 59 |
+
+---
+
+## 10.7 Editing and Resizing the Instance
+
+If you go to the instance's **Actions → More Actions → Edit**:
+
+- You **cannot change the default domain** because it's tied to the host machine's default domain
+- You **can add more OCPUs**
+
+After saving, you'll be prompted to **reboot**. Once rebooted:
+- Instance now has **3 OCPUs**
+- Host's remaining OCPUs drop from **59 to 58**
+
+> Placement options are limited because the instance is tied to the host.
+
+---
+
+## 10.8 Moving an Instance Off the Dedicated Host
+
+To move an instance off the dedicated host:
+
+1. **Terminate the instance** — but **do not check** "Permanently delete the attached boot volume"
+2. Click **Create instance** (e.g., named from-deleted)
+3. Keep the **same availability domain** — because the block volume is tied to that availability domain
+4. Under **Change** , select the **boot volume** from the previous instance (from the DVH)
+5. Select the **image** — the shape will automatically change to something compatible
+6. Complete the remaining settings (VCN, no SSH keys, boot volume as defined)
+7. Click **Create**
+
+Once created, the instance will be **migrated from the dedicated host to the regular public population**.
+
+---
+
+## 10.9 Key Takeaways from the Demo
+
+- You can **only create instances** based on the list of shapes allowed by the dedicated VM host's configuration and family
+- Disks are **not held with the host** — they remain with the **block volume infrastructure**
+- Because of this, you can **delete an instance from the dedicated host** and recreate it on the **regular population** if desired
+
+---
+
+
+
+
