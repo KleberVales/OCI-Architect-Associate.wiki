@@ -1,14 +1,13 @@
-# 1. Module Overview
-# 2. Overview of Compute Service
-# 3. Platform and Custom Images
-# 4. Import Export and BYOI
-# 5. Compute Shapes
-# 6. GPU Shapes
-# 7. Bare Metal vs Virtual Machine vs Dedicated Hosts
-# 8. Capacity Types Preemptible Instances
-# 9. Capacity Types Capacity Reservations
-# 10. Capacity Types Dedicated VM Host
-# 11. Dedicated VM Host
+# 1. Overview of Compute Service
+# 2. Platform and Custom Images
+# 3. Import Export and BYOI
+# 4. Compute Shapes
+# 5. GPU Shapes
+# 6. Bare Metal vs Virtual Machine vs Dedicated Hosts
+# 7. Capacity Types Preemptible Instances
+# 8. Capacity Types Capacity Reservations
+# 9. Capacity Types Dedicated VM Host
+# 10. Dedicated VM Host
 
 ---
 
