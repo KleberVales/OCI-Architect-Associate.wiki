@@ -24,7 +24,7 @@ Snapshots are **storage-efficient**: they initially consume no additional usage 
 
 ---
 
-## What Are File System Snapshots?
+## 1.1 What Are File System Snapshots?
 
 Snapshots are provided for **data protection** of your file systems.
 
@@ -38,7 +38,7 @@ Key characteristics:
 
 ---
 
-## Accessing Snapshots
+## 1.2 Accessing Snapshots
 
 ### Step 1: Create a Snapshot
 Using the OCI Console, create a snapshot with a descriptive name.
@@ -63,7 +63,7 @@ After the file system is mounted on an instance:
 
 ---
 
-## Snapshot Storage and Cost
+## 1.3 Snapshot Storage and Cost
 
 ### Initial Storage Usage
 Snapshots **initially consume no additional usage** in the file system because they **reference the original data** instead of duplicating it.
