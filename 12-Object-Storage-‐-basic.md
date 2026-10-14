@@ -1,11 +1,81 @@
 # 1. Object Storage
+
+## 1.1 Introduction
+## 1.2 OCI Storage Services at a Glance
+## 1.3 Key Characteristics of Object Storage
+## 1.4 Use Cases of Object Storage
+
 # 2. Object Storage Resources
+
+## 2.1 Introduction
+## 2.2 Namespace
+## 2.3 Objects and Metadata
+## 2.4 Buckets
+## 2.5 Object Storage Endpoint
+## 2.6 Prefixes and Simulated Directory Structure
+### 2.7 Benefits of Using Prefixes
+
 # 3. Object Storage Characteristics
+
+## 3.1 Introduction
+## 3.2 Strong Consistency
+## 3.3 High Durability
+## 3.4 Data Integrity
+## 3.5 Security
+## 3.6 Scalability and Object Size
+
 # 4. Multipart Uploads
+
+## 4.1 Introduction
+## 4.2 What Are Multipart Uploads?
+## 4.3 Recommendations and Limits
+## 4.4 Object Lifecycle Policy Rules
+## 4.5 Multipart Uploads Using the API
+## 4.6 Multipart Uploads Using the CLI
+
 # 5. Managing Buckets and Objects
+
+## 5.1 Introduction
+## 5.2 Naming and Structural Rules
+## 5.3 Object Immutability and Versioning
+## 5.4 Pre-Authenticated Requests
+## 5.5 Retention Rules
+## 5.6 Replication Policy
+## 5.7 Security Zones
+## 5.8 Object Copy
+
 # 6. Object Storage Tiers
+
+## 6.1 Introduction
+## 6.2 Purpose of Storage Tiers
+## 6.3 Bucket Creation and Storage Tiers
+## 6.4 Object-Level Storage Tier Assignment
+## 6.5 How Storage Tiers Affect Cost
+## 6.6 Standard Tier
+## 6.7 Infrequent Access Tier (Cool Tier)
+## 6.8 Archive Storage Tier
+
 # 7. Auto-Tiering
+
+## 7.1 Introduction
+## 7.2 Recap: Standard vs. Infrequent Access Tiers
+## 7.3 What Is Auto-Tiering?
+## 7.4 How Auto-Tiering Works
+## 7.5 Use Cases for Auto-Tiering
+
 # 8. Object Lifecycle Management
+
+## 8.1 Introduction
+## 8.2 What Is Object Lifecycle Management?
+## 8.3 Object Name Prefix and Pattern Matching
+## 8.4 Rule Priority
+## 8.5 Auto-Tiering and Lifecycle Rules
+## 8.6 Limits and Archive Bucket Rules
+## 8.7 Data Uploaded Before Policy Creation
+## 8.8 Object Name Filters
+## 8.9 Precedence of Rules During Evaluation
+## 8.10 Supported Options in Lifecycle Policy Rules
+
 
 ---
 
