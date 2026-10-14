@@ -5,11 +5,59 @@
 ## 1.3 Offline Resizing Options
 
 # 2. Block Volume Backups
+
+## 2.1 What Is a Block Volume Backup?
+## 2.2 Backup and Restore Architecture
+## 2.3 Additional Backup and Restore Considerations
+## 2.4 Ways to Initiate a Backup
+## 2.5 Backup Policies
+## 2.6 Volume Backup Types
+
 # 3. Block Volume Clones
+
+## 3.1 What Is a Block Volume Clone?
+## 3.2 Clone Operation and Availability
+## 3.3 Clone Scope and Location
+## 3.4 Clone Limits Based on Source Volume State
+## 3.5 What Can Be Cloned?
+## 3.6 Comparison: Clone vs. Backup and Restore
+
 # 4. Block Volume Backup vs Clone Operation
+
+## 4.1 Block Volume Backups: Key Points
+## 4.2 Block Volume Clones: Key Points
+## 4.3 Comparison Table: Backups vs. Clones
+## 4.4 When to Use Backups vs. Clones
+
 # 5. Block Volume: Cross-Region Replication
+
+## 5.1 What Is Cross-Region Replication?
+## 5.2 How Replication Works
+## 5.3 Resizing a Volume with Cross-Region Replication
+## 5.4 Encryption Limitation
+## 5.5 Creating a Volume from a Replica
+## 5.6 Cost Considerations
+## 5.7 Destination Region Selection
+## 5.8 Use Cases for Cross-Region Replication
+
 # 6. Volume Groups
+
+## 6.1 What Is a Volume Group?
+## 6.2 Volume Group Limits
+## 6.3 Volume Group Membership Rules
+## 6.4 Use Case: Enterprise Application
+
 # 7. Block Volume: Cross Availability Domain Replication
+
+## 7.1 Lesson Overview
+## 7.2 Learning Objectives
+## 7.3 What Is Cross Availability Domain Replication?
+## 7.4 Cost Considerations
+## 7.5 Resizing a Volume with Cross Availability Domain Replication
+## 7.6 Encryption Limitation
+## 7.7 Creating a Volume from a Replica
+## 7.8 How to Enable Cross Availability Domain Replication
+
 
 ---
 
