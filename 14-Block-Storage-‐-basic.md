@@ -216,7 +216,7 @@ The OCI Block Volume service supports three access types:
 
 Boot volumes in OCI provide remote boot disks for bare metal and virtual machine instances. They are encrypted by default, offer faster performance and lower launch times, and provide higher durability. Both backup and clone operations are supported. After instance creation, you can change the boot volume performance to balanced or higher performance. Default boot volume sizes are 46.6 GB for Linux and 47 GB for Windows, but you can specify any size from 50 GB to 32 TB. When terminating an instance, you can preserve the boot volume and its data. For troubleshooting, you can detach a boot volume and attach it as a block volume to another instance.
 
-## What Is a Boot Volume?
+## 4.1 What Is a Boot Volume?
 
 Boot volumes provide **remote boot disks** for your bare metal and virtual machine instances.
 
@@ -229,7 +229,7 @@ Key features:
 
 ---
 
-## Boot Volume Performance
+## 4.2 Boot Volume Performance
 Once an instance has been created, you can change the volume performance of the boot volume to either:
 
 - **Balanced**
@@ -237,7 +237,7 @@ Once an instance has been created, you can change the volume performance of the 
 
 ---
 
-## Boot Volume Size Options
+## 4.3 Boot Volume Size Options
 When you launch an instance, you can choose:
 
 - The **selected image's default boot volume size**, or
@@ -255,12 +255,12 @@ You can specify any number between **50 GB and 32 TB**.
 
 ---
 
-## Boot Volume Preservation
+## 4.4 Boot Volume Preservation
 When you **terminate the instance**, you can **preserve the boot volume and its data**. This allows you to keep the boot volume for future use or attach it to another instance.
 
 ---
 
-## Troubleshooting with Boot Volumes
+## 4.5 Troubleshooting with Boot Volumes
 From a troubleshooting standpoint, you can:
 
 1. **Detach** a boot volume from its associated instance.
@@ -270,48 +270,11 @@ This allows you to access and repair the boot volume without booting the origina
 
 ---
 
-## Knowledge Check
-
-1. What is a boot volume?  
-   **Answer:** A remote boot disk for bare metal and virtual machine instances.
-
-2. Are boot volumes encrypted by default?  
-   **Answer:** Yes.
-
-3. What are the key performance benefits of boot volumes?  
-   **Answer:** Faster performance and lower launch times.
-
-4. What durability benefit do boot volumes provide?  
-   **Answer:** Higher durability for bare metal and virtual machine instances.
-
-5. What operations are supported for boot volumes?  
-   **Answer:** Backup and clone operations.
-
-6. After an instance is created, what can you change about the boot volume?  
-   **Answer:** You can change the volume performance to either balanced or higher performance level.
-
-7. What is the default boot volume size for Linux?  
-   **Answer:** 46.6 GB.
-
-8. What is the default boot volume size for Windows?  
-   **Answer:** 47 GB.
-
-9. What is the customizable size range for boot volumes?  
-   **Answer:** 50 GB to 32 TB.
-
-10. What happens to the boot volume when you terminate the instance?  
-    **Answer:** You can preserve the boot volume and its data.
-
-11. How can you use a boot volume for troubleshooting?  
-    **Answer:** Detach the boot volume from its associated instance and attach it to an instance as a block volume.
-
----
-
 # 5. Block Volume Performance
 
 OCI Block Volume service offers four performance levels: **Lower Cost**, **Balanced**, **Higher Performance**, and **Ultra High Performance**. Balanced is the default and provides a good balance between performance and cost. Lower Cost is ideal for throughput-intensive workloads but is not available for boot volumes. Higher Performance is for high I/O workloads, while Ultra High Performance is for the most demanding workloads and is only available for block volumes. Each level has specific IOPS, throughput, and VPU cost characteristics. Choose the performance level that best matches your workload requirements.
 
-## Default Performance Configuration
+## 5.1 Default Performance Configuration
 
 When you create a volume:
 
@@ -323,7 +286,7 @@ When you create a volume:
 
 ---
 
-## Four Block Volume Performance Levels
+## 5.2 Four Block Volume Performance Levels
 There are four block volume performance levels:
 
 1. Lower Cost
@@ -333,7 +296,7 @@ There are four block volume performance levels:
 
 ---
 
-## 1. Lower Cost Performance Level
+### 1. Lower Cost Performance Level
 
 | Characteristic | Value |
 |---|---|
@@ -346,7 +309,7 @@ There are four block volume performance levels:
 
 ---
 
-## 2. Balanced Performance Level
+### 2. Balanced Performance Level
 
 | Characteristic | Value |
 |---|---|
@@ -359,7 +322,7 @@ There are four block volume performance levels:
 
 ---
 
-## 3. Higher Performance Level
+### 3. Higher Performance Level
 
 | Characteristic | Value |
 |---|---|
@@ -371,7 +334,7 @@ There are four block volume performance levels:
 
 ---
 
-## 4. Ultra High Performance Level
+### 4. Ultra High Performance Level
 
 | Characteristic | Value |
 |---|---|
@@ -383,7 +346,7 @@ There are four block volume performance levels:
 
 ---
 
-## Comparison of Performance Levels
+### Comparison of Performance Levels
 
 | Performance Level | IOPS per GB | Max IOPS | Throughput per GB | Max Throughput | VPU Cost | Block | Boot |
 |---|---|---|---|---|---|---|---|
@@ -394,7 +357,7 @@ There are four block volume performance levels:
 
 ---
 
-## Key Considerations
+### Key Considerations
 
 - **Balanced** is the default and is suitable for most workloads.
 - **Lower Cost** is ideal for throughput-intensive workloads but is not available for boot volumes.
@@ -402,64 +365,6 @@ There are four block volume performance levels:
 - **Ultra High Performance** is for the most demanding workloads and is only available for block volumes.
 - VPU (Volume Performance Unit) costs apply to Balanced, Higher Performance, and Ultra High Performance levels.
 - Lower Cost has no additional VPU cost—you only pay for storage.
-
----
-
-## Knowledge Check
-
-1. What is the default performance level for block and boot volumes?  
-   **Answer:** Balanced.
-
-2. How can you control the target volume performance?  
-   **Answer:** Using the slider or the volume performance unit control.
-
-3. What are the four block volume performance levels?  
-   **Answer:** Lower Cost, Balanced, Higher Performance, and Ultra High Performance.
-
-4. Which performance level is recommended for throughput-intensive workloads?  
-   **Answer:** Lower Cost.
-
-5. What is the maximum IOPS for the Lower Cost performance level?  
-   **Answer:** 3,000 IOPS per volume.
-
-6. Is the Lower Cost performance level available for boot volumes?  
-   **Answer:** No, only for block volumes.
-
-7. What is the default performance level's IOPS per GB?  
-   **Answer:** 60 IOPS per GB.
-
-8. What is the maximum IOPS for the Balanced performance level?  
-   **Answer:** 25,000 IOPS per volume.
-
-9. How many VPUs per GB per month does the Balanced level cost?  
-   **Answer:** 10 VPUs per GB per month.
-
-10. Which performance level is recommended for high I/O requirements that don't require ultra high performance?  
-    **Answer:** Higher Performance.
-
-11. What is the maximum IOPS for the Higher Performance level?  
-    **Answer:** 50,000 IOPS per volume.
-
-12. How many VPUs per GB per month does the Higher Performance level cost?  
-    **Answer:** 20 VPUs per GB per month.
-
-13. Which performance level is recommended for the highest I/O requirements?  
-    **Answer:** Ultra High Performance.
-
-14. What is the IOPS per GB range for Ultra High Performance?  
-    **Answer:** 90 to 225 IOPS per GB.
-
-15. What is the maximum throughput for Ultra High Performance?  
-    **Answer:** 2,680 MBPS per volume.
-
-16. How many VPUs per GB per month does Ultra High Performance cost?  
-    **Answer:** 30 to 120 VPUs per GB per month.
-
-17. Which performance level is only available for block volumes?  
-    **Answer:** Lower Cost and Ultra High Performance.
-
-18. Which performance levels are available for both block and boot volumes?  
-    **Answer:** Balanced and Higher Performance.
 
 ---
 
@@ -472,7 +377,7 @@ Block Volume dynamic performance scaling with autotuning allows OCI to automatic
 
 If both are enabled, performance-based autotuning takes over when the volume is reattached. When performance-based autotuning is turned off, the volume reverts to the default VPUs per GB setting. This feature helps optimize performance and cost based on actual workload demands and volume attachment state.
 
-## What Is Dynamic Performance Scaling with Autotuning?
+## 6.1 What Is Dynamic Performance Scaling with Autotuning?
 
 Block Volume provides **dynamic performance scaling with autotuning**. This feature enables you to configure your volumes so that the service can **adjust the performance level automatically** to optimize performance.
 
@@ -483,12 +388,12 @@ There are two types of dynamic performance scaling with autotuning:
 
 ---
 
-## 1. Performance-Based Autotuning
+### 1. Performance-Based Autotuning
 
-### How It Works
+#### How It Works
 When this option is enabled, Block Volume adjusts the volume's performance between the levels you specify, based on the **monitored performance** for the volume.
 
-### Configuration Settings
+#### Configuration Settings
 When you enable performance-based autotune, you specify:
 
 | Setting | Description |
@@ -496,12 +401,12 @@ When you enable performance-based autotune, you specify:
 | Default VPUs per GB | The lowest performance level the volume will be adjusted to when attached to an instance. |
 | Maximum VPUs per GB | The maximum performance level the volume will be adjusted to. |
 
-### Important Rules
+#### Important Rules
 - The **default VPUs per GB** cannot be set to either **zero** or **120**.
 - The **maximum VPUs per GB** must be at least **10 VPUs per GB higher** than the default VPUs per GB.
 - When you turn off performance-based autotuning, the volume's performance changes back to the **default VPUs per GB** setting.
 
-### Metrics Used for Monitoring
+#### Metrics Used for Monitoring
 Block Volume monitors the volume's performance using the following metrics:
 
 | Metric | Description |
@@ -515,31 +420,18 @@ These metrics help the service determine the load on the Block Volume and decide
 
 ---
 
-## 2. Detached-Volume Autotuning
+### 2. Detached-Volume Autotuning
 
-### How It Works
+#### How It Works
 When this option is enabled, Block Volume adjusts the volume's performance level based on whether the volume is **attached or detached** from an instance.
 
-### Behavior
+#### Behavior
 | Volume State | Performance Adjustment |
 |---|---|
 | Detached | Performance level is automatically changed to **Lower Cost**, which means **zero VPUs per GB** for both block volumes and boot volumes. |
 | Reattached | Performance is automatically adjusted back to the **previous setting** (default VPUs per GB). |
 
-### Interaction with Performance-Based Autotuning
+#### Interaction with Performance-Based Autotuning
 If performance-based dynamic scaling with autotuning is also enabled, it will take effect when the volume is reattached to further dynamically scale performance as needed by workloads using the volume.
 
----
-
-## Comparison of Autotuning Types
-
-| Feature | Performance-Based Autotuning | Detached-Volume Autotuning |
-|---|---|---|
-| Trigger | Monitored performance metrics | Volume attachment state (attached/detached) |
-| Configuration | Default VPUs per GB and Maximum VPUs per GB | No additional configuration |
-| Behavior When Detached | Not applicable | Performance changes to Lower Cost (0 VPUs per GB) |
-| Behavior When Reattached | Adjusts between default and maximum based on load | Returns to previous setting (default VPUs per GB) |
-| Key Rules | Default cannot be 0 or 120; maximum must be at least 10 VPUs higher than default | None |
-
----
 
