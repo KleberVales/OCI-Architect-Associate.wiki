@@ -1,10 +1,59 @@
 # 1. Object Storage Replication
+
+## 1.1 Introduction
+## 1.2 What Is Object Storage Replication?
+## 1.3 Benefits of Object Storage Replication
+## 1.4 Creating a Replication Policy
+## 1.5 Limitations and Other Considerations
+
 # 2. Object Versioning
+
+## 2.1 Introduction
+## 2.2 What Is Object Storage Replication?
+## 2.3 Benefits of Object Storage Replication
+## 2.4 Creating a Replication Policy
+## 2.5 Limitations and Other Considerations
+
 # 3. Retention Rules
+
+## 3.1 Introduction
+## 3.2 What Is Object Storage Replication?
+## 3.3 Benefits of Object Storage Replication
+## 3.4 Creating a Replication Policy
+## 3.5 Limitations and Other Considerations
+
 # 4. Object Copy
+
+## 4.1 Introduction
+## 4.2 What Is Object Storage Replication?
+## 4.3 Benefits of Object Storage Replication
+## 4.4 Creating a Replication Policy
+## 4.5 Limitations and Other Considerations
+
 # 5. Object Storage Logging
+
+## 5.1 Introduction
+## 5.2 What Is Object Storage Replication?
+## 5.3 Benefits of Object Storage Replication
+## 5.4 Creating a Replication Policy
+## 5.5 Limitations and Other Considerations
+
 # 6. Securing Object Storage
+
+## 6.1 Introduction
+## 6.2 What Is Object Storage Replication?
+## 6.3 Benefits of Object Storage Replication
+## 6.4 Creating a Replication Policy
+## 6.5 Limitations and Other Considerations
+
 # 7. Pre-Authenticated Requests
+
+## 7.1 Introduction
+## 7.2 What Is Object Storage Replication?
+## 7.3 Benefits of Object Storage Replication
+## 7.4 Creating a Replication Policy
+## 7.5 Limitations and Other Considerations
+
 
 ---
 
