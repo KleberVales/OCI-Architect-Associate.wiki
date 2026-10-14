@@ -436,11 +436,11 @@ To use plugins on an instance, the following conditions must be met:
 
 # 5. Oracle OS Management Hub
 
-The OCI OS Management Hub is a fully managed, centralized management-as-a-service solution that addresses the growing complexity of OS and patch management. IT administrators face significant challenges even with a few instances—such as coordinating different patch cycles (quarterly Oracle updates vs. unpredictable Linux security patches), maintaining compliance, and monitoring performance. These challenges become overwhelming at scale, especially when infrastructure spans on-premises data centers and multiple cloud providers, increasing risk and consuming team resources with repetitive tasks. The OS Management Hub solves these problems by providing centralized control over updates, a consolidated dashboard for security and compliance monitoring, zero-downtime updates through Ksplice integration for Oracle Linux, and unified management across OCI, third-party clouds (like Azure and AWS), and on-premises environments. By automating and simplifying OS management, the service helps organizations stay secure, compliant, and efficient at scale.
-
 ## 5.1 Introduction
 
-In this lesson, we explore the **OCI OS Management Hub**—a fully managed service designed to simplify OS and patch management across your organization. We'll examine the common challenges IT administrators face, how those challenges grow as organizations scale, and how the OS Management Hub addresses them.
+Oracle OS Management Hub is a centralized cloud solution from Oracle for managing, updating, and monitoring operating systems (such as Oracle Linux) in a unified way.
+
+It solves a major problem for IT administrators: managing security patches, update cycles, and compliance not only on servers running within the OCI itself, but also in hybrid and multi-cloud environments—that is, servers spread across on-premises data centers and even other clouds, such as AWS and Microsoft Azure.
 
 ---
 
