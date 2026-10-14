@@ -15,13 +15,76 @@
 ## 2.6 Windows Custom Images
 
 # 3. Import Export and BYOI
+
+## 3.1 Introduction
+## 3.2 Image Import/Export
+## 3.3 Launch Modes for Importing Images
+## 3.4 Steps to Replicate an Image Across Regions
+## 3.5 Bring Your Own Image (BYOI)
+
 # 4. Compute Shapes
+
+## 4.1 Introduction
+## 4.2 What is a Shape?
+## 4.3 Two Options for Shapes
+## 4.4 Understanding Flexible Shapes
+## 4.5 Benefits of Flexible Shapes
+
 # 5. GPU Shapes
+
+## 5.1 Introduction
+## 5.2 What are GPU Shapes?
+## 5.3 NVIDIA GPU Support
+## 5.4 Use Cases for GPU Shapes
+## 5.5 Cluster Networking
+## 5.6 GPU Instance Options
+
 # 6. Bare Metal vs Virtual Machine vs Dedicated Hosts
+
+## 6.1 Introduction
+## 6.2 Bare Metal Instances
+## 6.3 Virtual Machine Instances
+## 6.4 Dedicated Hosts
+## 6.5 Comparison at a Glance
+
 # 7. Capacity Types Preemptible Instances
+
+## 7.1 Introduction
+## 7.2 What are Preemptible Instances?
+## 7.3 Restrictions and Limitations
+## 7.4 Termination Notices
+## 7.5 Use Cases
+## 7.6 Creating a Preemptible Instance
+
 # 8. Capacity Types Capacity Reservations
+
+## 8.1 Introduction
+## 8.2 What are Preemptible Instances?
+## 8.3 Restrictions and Limitations
+## 8.4 Termination Notices
+## 8.5 Use Cases
+## 8.6 Creating a Preemptible Instance
+
 # 9. Capacity Types Dedicated VM Host
+
+## 9.1 Introduction
+## 9.2 What is a Dedicated Virtual Machine Host?
+## 9.3 Billing Model
+## 9.4 Choosing a Shape
+## 9.5 Use Cases
+## 9.6 Dedicated Virtual Machine Host Shapes
+## 9.7 Limitations
+
 # 10. Dedicated VM Host
+
+## 10.1 Introduction
+## 10.2 Why Use Dedicated Virtual Machine Hosts?
+## 10.3 Creating a Dedicated Virtual Machine Host
+## 10.4 Exploring the Dedicated VM Host
+## 10.5 Creating an Instance on the Host
+## 10.6 Verifying the Instance and Host
+## 10.7 Editing and Resizing the Instance
+## 10.8 Moving an Instance Off the Dedicated Host
 
 ---
 
