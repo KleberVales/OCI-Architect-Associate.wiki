@@ -27,7 +27,7 @@ Resizing a block volume in OCI allows you to increase storage capacity, but you 
 
 ---
 
-## Key Rule: Volume Size Can Only Increase
+## 1.1 Key Rule: Volume Size Can Only Increase
 The most important rule to remember:
 
 - You can **only increase** the size of a volume.
@@ -37,7 +37,7 @@ The most important rule to remember:
 
 ---
 
-## Online Resizing
+## 1.2 Online Resizing
 
 ### What Is Online Resizing?
 Online resizing allows you to **expand an existing volume in place** without detaching the volume from an instance.
@@ -66,7 +66,7 @@ After the resize operation:
 
 ---
 
-## Offline Resizing Options
+## 1.3 Offline Resizing Options
 
 There are three offline options to increase volume size:
 
@@ -110,7 +110,7 @@ There are three offline options to increase volume size:
 
 Block Volume Backups provide point-in-time snapshots of volume data. Backups are encrypted and stored in OCI Object Storage, and they can be restored as new volumes to any availability domain within the same region. You can copy backups between regions for broader disaster recovery. Backups can be initiated manually or through policies. Oracle-defined policies include Bronze, Silver, and Gold, while user-defined policies let you customize schedules and retention. Backup types are incremental and full, with the first incremental backup effectively acting as a full backup. You can back up volumes whether they are attached or detached, and after a resize, the first backup is always a full backup.
 
-## What Is a Block Volume Backup?
+## 2.1 What Is a Block Volume Backup?
 Using Block Volume Backups, you can make a **point-in-time snapshot** of the data on a Block Volume.
 
 Key characteristics:
@@ -123,7 +123,7 @@ Key characteristics:
 
 ---
 
-## Backup and Restore Architecture
+## 2.2 Backup and Restore Architecture
 Example scenario:
 
 1. A Block Volume is created in **Availability Domain 1**.
@@ -134,7 +134,7 @@ Example scenario:
 
 ---
 
-## Additional Backup and Restore Considerations
+## 2.3 Additional Backup and Restore Considerations
 
 | Consideration | Description |
 |---|---|
@@ -144,7 +144,7 @@ Example scenario:
 
 ---
 
-## Ways to Initiate a Backup
+## 2.4 Ways to Initiate a Backup
 
 ### 1. Manual Backup
 - Think of it as an **on-demand, one-off backup**.
@@ -158,7 +158,7 @@ Example scenario:
 
 ---
 
-## Backup Policies
+## 2.5 Backup Policies
 
 ### Oracle-Defined Policies
 Oracle-defined policies are predefined backup policies with a set backup frequency and retention period. You **cannot modify** these policies.
@@ -189,7 +189,7 @@ You can also enable **scheduled cross-region automated backups** using user-defi
 
 ---
 
-## Volume Backup Types
+## 2.6 Volume Backup Types
 
 | Backup Type | Description |
 |---|---|
@@ -204,7 +204,7 @@ Important note:
 
 Block Volume Clones provide a fast way to create a copy of an existing block volume without using the backup and restore process. A clone is a point-in-time, direct disk-to-disk deep copy of the source volume. The clone operation occurs immediately, and the volume becomes available quickly, though data is copied in the background and can take up to 30 minutes. Clones must be created within the same region, Availability Domain, and tenant. If the source volume is attached, you can only create one clone at a time; if detached, you can create up to 10 clones simultaneously. You can clone both volumes and volume groups. Remember that subsequent changes to the source volume are not copied to the clone.
 
-## What Is a Block Volume Clone?
+## 3.1 What Is a Block Volume Clone?
 
 Cloning enables you to make a **copy of an existing block volume** without needing to go through the backup and restore process.
 
@@ -216,7 +216,7 @@ Key characteristics:
 
 ---
 
-## Clone Operation and Availability
+## 3.2 Clone Operation and Availability
 
 | Aspect | Description |
 |---|---|
@@ -227,7 +227,7 @@ Key characteristics:
 
 ---
 
-## Clone Scope and Location
+## 3.3 Clone Scope and Location
 You can only create a clone for a volume within the:
 
 - **Same region**
@@ -240,7 +240,7 @@ The clone is created in the **same Availability Domain** as the original volume.
 
 ---
 
-## Clone Limits Based on Source Volume State
+## 3.4 Clone Limits Based on Source Volume State
 
 | Source Volume State | Clone Limit |
 |---|---|
@@ -249,7 +249,7 @@ The clone is created in the **same Availability Domain** as the original volume.
 
 ---
 
-## What Can Be Cloned?
+## 3.5 What Can Be Cloned?
 You can create clones of:
 
 - **Volumes**
@@ -257,7 +257,7 @@ You can create clones of:
 
 ---
 
-## Comparison: Clone vs. Backup and Restore
+## 3.6 Comparison: Clone vs. Backup and Restore
 
 | Feature | Clone | Backup and Restore |
 |---|---|---|
@@ -273,7 +273,7 @@ Block Volume Backups and Clones both provide point-in-time copies, but they serv
 
 ---
 
-## Block Volume Backups: Key Points
+## 4.1 Block Volume Backups: Key Points
 
 - Creates a **point-in-time backup** of data on a volume.
 - Can **restore multiple new volumes** from that backup.
@@ -289,7 +289,7 @@ Block Volume Backups and Clones both provide point-in-time copies, but they serv
 
 ---
 
-## Block Volume Clones: Key Points
+## 4.2 Block Volume Clones: Key Points
 - Creates a **single point-in-time copy** of a volume.
 - Does **not** require the backup and restore process.
 - Takes **seconds** to complete.
@@ -302,7 +302,7 @@ Block Volume Backups and Clones both provide point-in-time copies, but they serv
 
 ---
 
-## Comparison Table: Backups vs. Clones
+## 4.3 Comparison Table: Backups vs. Clones
 
 | Feature | Block Volume Backup | Block Volume Clone |
 |---|---|---|
@@ -316,7 +316,7 @@ Block Volume Backups and Clones both provide point-in-time copies, but they serv
 
 ---
 
-## When to Use Backups vs. Clones
+## 4.4 When to Use Backups vs. Clones
 
 ### Use Backups When:
 - You need to retain data for compliance or regulatory purposes.
@@ -334,7 +334,7 @@ Block Volume Backups and Clones both provide point-in-time copies, but they serv
 
 Cross-region replication provides ongoing asynchronous replication of boot and block volumes to other regions. It is complementary to backup, not a replacement. Replication starts with an initial sync, then continues continuously without downtime. You cannot resize a volume while replication is enabled, and replication is not supported for volumes using customer-managed vault encryption keys. You can create a new volume by activating a replica. Costs include replica storage in the destination region and network costs, with the replica billed at the lower cost block storage price. Use cases include disaster recovery, migration, and business expansion. To enable replication, ensure you are subscribed to the target region, then edit the volume and select the destination region, availability domain, and replica name.
 
-## What Is Cross-Region Replication?
+## 5.1 What Is Cross-Region Replication?
 Using cross-region replication, you can perform **ongoing automatic asynchronous replication** of block volumes to other regions.
 
 Key points:
@@ -348,7 +348,7 @@ Key points:
 
 ---
 
-## How Replication Works
+## 5.2 How Replication Works
 When you enable replication for a volume:
 
 1. An **initial sync** of data occurs from the source to the replica.
@@ -357,7 +357,7 @@ When you enable replication for a volume:
 
 ---
 
-## Resizing a Volume with Cross-Region Replication
+## 5.3 Resizing a Volume with Cross-Region Replication
 You **cannot resize** a volume while cross-region replication is enabled.
 
 To resize a volume:
@@ -370,19 +370,19 @@ To resize a volume:
 
 ---
 
-## Encryption Limitation
+## 5.4 Encryption Limitation
 Cross-region replication is **not supported** for volumes encrypted using **customer-managed vault encryption keys**.
 
 ---
 
-## Creating a Volume from a Replica
+## 5.5 Creating a Volume from a Replica
 To create a new volume from a volume replica, you must **activate the replica**.
 
 - The activation process creates a new volume by **cloning the replica**.
 
 ---
 
-## Cost Considerations
+## 5.6 Cost Considerations
 From a cost standpoint, your bill includes:
 
 - **Storage costs** for the volume replica in the destination region.
@@ -391,7 +391,7 @@ From a cost standpoint, your bill includes:
 
 ---
 
-## Destination Region Selection
+## 5.7 Destination Region Selection
 When you enable replication for a volume, you select a destination region.
 
 - The **source region** determines which target regions are available as destination regions.
@@ -405,7 +405,7 @@ Examples:
 
 ---
 
-## Use Cases for Cross-Region Replication
+## 5.8 Use Cases for Cross-Region Replication
 Cross-region replication can help with:
 
 - **Disaster recovery** if the primary region is unavailable.
@@ -414,7 +414,7 @@ Cross-region replication can help with:
 
 ---
 
-## How to Enable Cross-Region Replication
+## 5.9 How to Enable Cross-Region Replication
 Steps to enable:
 
 1. Ensure you are **subscribed** to the target region available as a possible destination region.
@@ -428,7 +428,7 @@ Steps to enable:
 Volume groups in OCI allow you to group multiple volumes—both boot and block volumes—into a single logical unit. You can create point-in-time, crash-consistent backups and clones of the entire group. A volume group can contain up to 32 volumes with a maximum combined size of 128 TB. Each volume can only belong to one volume group. Deleting a volume group does not delete its volumes, and you must remove a volume from a group before deleting it. Volume groups simplify backing up multi-tier enterprise applications and support scheduled, policy-based backups with full group restore capability. Best of all, volume groups are available at no additional charge.
 
 
-## What Is a Volume Group?
+## 6.1 What Is a Volume Group?
 
 OCI Block Volume service provides the capability to group together multiple volumes in a **volume group**.
 
@@ -441,7 +441,7 @@ You can use volume groups to create **volume group backups** and **clones** that
 
 ---
 
-## Volume Group Limits
+## 6.2 Volume Group Limits
 
 | Limit | Value |
 |---|---|
@@ -452,7 +452,7 @@ You can use volume groups to create **volume group backups** and **clones** that
 
 ---
 
-## Volume Group Membership Rules
+## 6.3 Volume Group Membership Rules
 Important rules to remember:
 
 - Each volume may only be in **one volume group**.
@@ -464,7 +464,7 @@ Important rules to remember:
 
 ---
 
-## Use Case: Enterprise Application
+## 6.4 Use Case: Enterprise Application
 Consider an enterprise application that spans multiple storage volumes across multiple instances:
 
 | Tier | Storage |
@@ -485,19 +485,6 @@ Volume groups are available at **no additional charge**.
 
 ---
 
-## Benefits of Volume Groups
-
-| Benefit | Description |
-|---|---|
-| Simplified Backup | Create time-consistent backups of running enterprise applications. |
-| Scheduled Backups | Automate volume group backups on a schedule. |
-| Policy-Based Retention | Retain backups based on a backup policy. |
-| Full Group Restore | Restore an entire group of volumes from a volume group backup. |
-| No Additional Cost | Volume groups are available at no additional charge. |
-| Crash Consistency | Backups and clones are point-in-time and crash-consistent. |
-
-
-
 # 7. Block Volume: Cross Availability Domain Replication
 
 
@@ -515,10 +502,11 @@ Cross availability domain replication allows you to replicate block volumes, boo
 
 This feature is ideal for disaster recovery and high availability within a single region without incurring network costs.
 
-## Lesson Overview
+## 7.1 Lesson Overview
+
 This lesson introduces **Cross Availability Domain Replication** in Oracle Cloud Infrastructure (OCI). Using this feature, you can replicate block volumes, boot volumes, and volume groups to another availability domain within the same region. This lesson covers how it works, cost considerations, limitations, and how to enable it.
 
-## Learning Objectives
+## 7.2 Learning Objectives
 By the end of this lesson, you should be able to:
 
 - Explain what cross availability domain replication is.
@@ -530,7 +518,7 @@ By the end of this lesson, you should be able to:
 
 ---
 
-## What Is Cross Availability Domain Replication?
+## 7.3 What Is Cross Availability Domain Replication?
 Using cross availability domain replication, you can perform replication of:
 
 - **Block volumes**
@@ -546,7 +534,7 @@ Key characteristics:
 
 ---
 
-## Cost Considerations
+## 7.4 Cost Considerations
 
 | Cost Component | Cross Availability Domain Replication | Cross Region Replication |
 |---|---|---|
@@ -558,7 +546,7 @@ Key characteristics:
 
 ---
 
-## Resizing a Volume with Cross Availability Domain Replication
+## 7.5 Resizing a Volume with Cross Availability Domain Replication
 You **cannot resize** a volume while cross availability domain replication is enabled.
 
 To resize a volume:
@@ -571,19 +559,19 @@ To resize a volume:
 
 ---
 
-## Encryption Limitation
+## 7.6 Encryption Limitation
 Cross availability domain replication is **not supported** for volumes encrypted using **customer-managed vault encryption keys**.
 
 ---
 
-## Creating a Volume from a Replica
+## 7.7 Creating a Volume from a Replica
 To create a new volume from a volume replica, you must **activate the replica**.
 
 - The activation process creates a new volume by **cloning the replica**.
 
 ---
 
-## How to Enable Cross Availability Domain Replication
+## 7.8 How to Enable Cross Availability Domain Replication
 
 ### Steps
 1. Edit the volume properties.
@@ -605,7 +593,7 @@ In the screenshot example:
 
 ---
 
-## Comparison: Cross Availability Domain vs. Cross Region Replication
+## 7.9 Comparison: Cross Availability Domain vs. Cross Region Replication
 
 | Feature | Cross Availability Domain Replication | Cross Region Replication |
 |---|---|---|
