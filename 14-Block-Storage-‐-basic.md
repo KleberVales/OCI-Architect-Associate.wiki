@@ -38,7 +38,8 @@
 
 OCI offers two block storage options: **Block Volume** and **Local NVMe**. Block Volume provides persistent, durable (99.99% annual durability), and high-performance storage with automatic replication and encryption. It is ideal for persistent storage, expanding instance storage, and scaling. Local NVMe provides extremely low latency and high performance but is non-persistent and not protected by OCI—customers are responsible for data durability. Block Volumes range from 50 GB to 32 TB, with up to 32 volumes per instance, and are always encrypted at rest with AES 256-bit encryption. Local NVMe devices are found on certain instance shapes like BM.DenseIO2.52 and are best for high-performance workloads such as big data and OLTP.
 
-## OCI Storage Services Overview
+## 1.1 OCI Storage Services Overview
+
 OCI provides two flavors of block storage:
 
 | Storage Type | Persistent? | Durability | Best For |
@@ -48,7 +49,7 @@ OCI provides two flavors of block storage:
 
 ---
 
-## Block Volume: Features and Use Cases
+## 1.2 Block Volume: Features and Use Cases
 
 ### What Is Block Volume?
 
@@ -64,7 +65,7 @@ Oracle Block Volumes provide **persistent, durable, and high-performance storage
 
 ---
 
-## Block Volume Specifications
+## 1.3 Block Volume Specifications
 
 | Feature | Specification |
 |---|---|
@@ -78,7 +79,7 @@ Oracle Block Volumes provide **persistent, durable, and high-performance storage
 
 ---
 
-## Local NVMe SSD Devices
+## 1.4 Local NVMe SSD Devices
 
 ### What Are Local NVMe Devices?
 
@@ -106,76 +107,11 @@ You can use the command `lsblk` to display details about block devices. Dependin
 
 ---
 
-## Comparison: Block Volume vs. Local NVMe
-
-| Feature | Block Volume | Local NVMe |
-|---|---|---|
-| Persistence | Persistent | Non-persistent (survives reboots) |
-| Durability | 99.99% (4 nines) annual durability | Customer-managed |
-| Replication | Automatic | Not provided by OCI |
-| Encryption at Rest | Always (AES 256-bit) | Not specified |
-| In-Transit Encryption | Optional | Not specified |
-| Max Size | 32 TB | Depends on instance shape |
-| Use Case | Persistent storage, scaling | High-performance workloads (big data, OLTP) |
-| Data Protection Responsibility | OCI | Customer |
-
----
-
-## Knowledge Check
-
-1. What are the two flavors of block storage in OCI?  
-   **Answer:** Local NVMe and Block Volume.
-
-2. Are Local NVMe devices persistent?  
-   **Answer:** No, they are non-persistent but survive reboots.
-
-3. What is the annual durability of Block Volume?  
-   **Answer:** 99.99% (4 nines).
-
-4. What is the default Block Volume size?  
-   **Answer:** 1 TB.
-
-5. What is the size range for Block Volumes?  
-   **Answer:** 50 GB to 32 TB in 1 GB increments.
-
-6. How many volumes can be attached per instance?  
-   **Answer:** Up to 32 volumes.
-
-7. Are Block Volumes automatically replicated?  
-   **Answer:** Yes.
-
-8. What encryption algorithm is used for Block Volumes at rest?  
-   **Answer:** AES with 256-bit encryption.
-
-9. Is in-transit encryption available for Block Volumes?  
-   **Answer:** Yes, it is optional for virtualized volume attachments on VM instances.
-
-10. What is a typical use case for Block Volume?  
-    **Answer:** Persistent storage, expanding compute instance storage, or extend scaling.
-
-11. What is a typical use case for Local NVMe?  
-    **Answer:** Big data, OLTP, and any workload benefiting from high-performance block storage.
-
-12. Who is responsible for protecting data on Local NVMe devices?  
-    **Answer:** The customer.
-
-13. What command can you use to display details about block devices?  
-    **Answer:** `lsblk`.
-
-14. In the example, how many NVMe drives does the BM.DenseIO2.52 shape have?  
-    **Answer:** Eight drives (NVMe0 to NVMe7).
-
-15. Does OCI take images or backups of Local NVMe devices?  
-    **Answer:** No.
-
-16. What is the key difference between Block Volume and Local NVMe in terms of data protection?  
-    **Answer:** Block Volume is automatically replicated and protected by OCI, while Local NVMe data protection is the customer's responsibility.
-
 # 2. Volume Attachment Types
 
 When attaching a block volume to a VM instance, you can choose between **iSCSI** and **paravirtualized** attachment types. iSCSI uses the guest OS storage stack and network hardware virtualization without hypervisor involvement, making it the better choice for high IOPS workloads. Paravirtualized attachment uses hypervisor APIs for direct access, simplifying configuration but reducing maximum IOPS for larger block volumes due to virtualization overhead. Choose iSCSI when performance is critical, and paravirtualized when simpler configuration is more important.
 
-## Block Volume Attachment Types
+## 2.1 Block Volume Attachment Types
 
 When you attach a block volume to a VM instance, you have two options for attachment type:
 
@@ -184,7 +120,7 @@ When you attach a block volume to a VM instance, you have two options for attach
 
 ---
 
-## iSCSI Attachment
+## 2.2 iSCSI Attachment
 
 ### How It Works
 
