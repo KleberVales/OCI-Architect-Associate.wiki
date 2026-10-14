@@ -136,7 +136,7 @@ When you attach a block volume to a VM instance, you have two options for attach
 
 ---
 
-## Paravirtualized Attachment
+## 2.3 Paravirtualized Attachment
 
 ### How It Works
 
@@ -152,62 +152,11 @@ When you attach a block volume to a VM instance, you have two options for attach
 
 ---
 
-## Comparison: iSCSI vs. Paravirtualized
-
-| Feature | iSCSI | Paravirtualized |
-|---|---|---|
-| Access Method | Guest OS internal storage stack and network hardware virtualization | Hypervisor APIs |
-| Hypervisor Involvement | Not involved | Involved via APIs |
-| Configuration | Requires extra commands before accessing a volume | Simplifies configuration by removing extra commands |
-| Performance | Better for high IOPS workloads | Reduced maximum IOPS for larger block volumes due to virtualization overhead |
-| Best For | Workloads where storage IOPS performance is paramount | Simpler configuration and efficient access |
-
----
-
-## Choosing the Right Attachment Type
-
-- Choose **iSCSI** if storage **IOPS performance** is critical for your workloads.
-- Choose **paravirtualized** if you want a simpler configuration and can accept the performance trade-off for larger block volumes.
-
----
-
-## Knowledge Check
-
-1. What are the two block volume attachment types for VM instances?  
-   **Answer:** iSCSI and paravirtualized.
-
-2. What does iSCSI attachment utilize to access block volumes?  
-   **Answer:** The internal storage stack in the guest operating system and network hardware virtualization.
-
-3. Is the hypervisor involved in the iSCSI attachment process?  
-   **Answer:** No.
-
-4. What is paravirtualization?  
-   **Answer:** A light virtualization technique where the VM or guest operating system uses hypervisor APIs to access remote storage directly as if it were a local device.
-
-5. Is paravirtualization more efficient than full virtualization?  
-   **Answer:** Yes.
-
-6. What is a benefit of paravirtualized attachment?  
-   **Answer:** It simplifies the process of configuring block storage by removing extra commands needed before accessing a volume.
-
-7. What is a drawback of paravirtualized attachment?  
-   **Answer:** Due to virtualization overhead, it reduces maximum IOPS performance for larger block volumes compared to iSCSI attachments.
-
-8. When should you use iSCSI attachments?  
-   **Answer:** When storage IOPS performance is of paramount importance for your workloads.
-
-9. Which attachment type is better for high IOPS workloads?  
-   **Answer:** iSCSI.
-
-10. Which attachment type is simpler to configure?  
-    **Answer:** Paravirtualized.
-
 # 3. Volume Access Types
 
 OCI Block Volume service offers three access types: **Read/Write**, **Read/Write Shareable**, and **Read-Only Shareable**. Read/Write is the default and attaches to a single instance. Read/Write Shareable and Read-Only Shareable can attach to up to eight instances. When using Read/Write Shareable, you must configure a clustered file system, such as OCFS2, because OCI does not coordinate concurrent write operations to a shared volume. Choose the access type that matches your workload’s sharing and performance requirements.
 
-## Volume Access Types
+## 3.1 Volume Access Types
 
 The OCI Block Volume service supports three access types:
 
@@ -217,7 +166,8 @@ The OCI Block Volume service supports three access types:
 
 ---
 
-## 1. Read/Write Access Type
+### Read/Write Access Type
+
 - Configures the volume attachment as **read/write**.
 - **Not shareable** with other instances.
 - Enables attachment to a **single instance**.
@@ -225,7 +175,7 @@ The OCI Block Volume service supports three access types:
 
 ---
 
-## 2. Read/Write Shareable Access Type
+### Read/Write Shareable Access Type
 - Configures the volume attachment as **read/write** that is **shareable** with other instances.
 - Enables read/write attachments to **multiple instances**.
 - To prevent data corruption, you must configure a **clustered file system** on the volume.
@@ -233,18 +183,18 @@ The OCI Block Volume service supports three access types:
 
 ---
 
-## 3. Read-Only Shareable Access Type
+### Read-Only Shareable Access Type
 - Configures the volume attachment as **read-only**.
 - Enables attachment to **multiple instances**.
 
 ---
 
-## Maximum Attachments
+### Maximum Attachments
 - You can attach a block volume as **read/write shareable** or **read-only shareable** up to a maximum of **eight instances**.
 
 ---
 
-## Comparison of Access Types
+### Comparison of Access Types
 
 | Access Type | Read/Write? | Shareable? | Max Instances | Requires Clustered File System? |
 |---|---|---|---|---|
@@ -254,53 +204,12 @@ The OCI Block Volume service supports three access types:
 
 ---
 
-## Important Considerations
+### Important Considerations
 - The default access type is **Read/Write** and is limited to a single instance.
 - For **Read/Write Shareable**, you must install and configure a clustered file system before using the volume.
 - OCI Block Volume service does **not** coordinate concurrent write operations to a shared volume.
 - **OCFS2** is an example of a clustered file system that can be used; a demonstration on installing and configuring OCFS2 is mentioned in the course.
 - Shareable access types (read/write shareable and read-only shareable) support up to **eight instances**.
-
----
-
-## Knowledge Check
-
-1. What are the three block volume access types?  
-   **Answer:** Read/Write, Read/Write Shareable, and Read-Only Shareable.
-
-2. Which access type is the default?  
-   **Answer:** Read/Write.
-
-3. Can a Read/Write volume be shared with other instances?  
-   **Answer:** No. It is not shareable and attaches to a single instance.
-
-4. What does Read/Write Shareable allow?  
-   **Answer:** Read/write attachments to multiple instances.
-
-5. What must you configure to prevent data corruption when using Read/Write Shareable?  
-   **Answer:** A clustered file system on the volume.
-
-6. Does the Block Volume service coordinate concurrent write operations to a shared volume?  
-   **Answer:** No.
-
-7. What does Read-Only Shareable allow?  
-   **Answer:** Read-only attachment to multiple instances.
-
-8. What is the maximum number of instances for shareable access types?  
-   **Answer:** Eight.
-
-9. Which access types are shareable?  
-   **Answer:** Read/Write Shareable and Read-Only Shareable.
-
-10. Which access type is limited to a single instance?  
-    **Answer:** Read/Write.
-
-11. What is an example of a clustered file system mentioned in the lesson?  
-    **Answer:** OCFS2.
-
-12. Why is a clustered file system required for Read/Write Shareable?  
-    **Answer:** To prevent data corruption because the Block Volume service does not provide coordination for concurrent write operations.
-
 ---
 
 # 4. Boot Volumes
@@ -634,49 +543,3 @@ If performance-based dynamic scaling with autotuning is also enabled, it will ta
 
 ---
 
-## Knowledge Check
-
-1. What is dynamic performance scaling with autotuning?  
-   **Answer:** A feature that enables Block Volume to automatically adjust the performance level of a volume to optimize performance.
-
-2. What are the two types of dynamic performance scaling with autotuning?  
-   **Answer:** Performance-based autotuning and detached-volume autotuning.
-
-3. How does performance-based autotuning work?  
-   **Answer:** It adjusts the volume's performance between specified levels based on monitored performance for the volume.
-
-4. What two settings do you specify when enabling performance-based autotune?  
-   **Answer:** Default VPUs per GB and maximum VPUs per GB.
-
-5. What is the default VPUs per GB setting?  
-   **Answer:** The lowest performance level the volume will be adjusted to when attached to an instance.
-
-6. What is the maximum VPUs per GB setting?  
-   **Answer:** The maximum performance level the volume will be adjusted to.
-
-7. What are the rules for setting default VPUs per GB?  
-   **Answer:** It cannot be set to zero or 120.
-
-8. What is the rule for setting maximum VPUs per GB?  
-   **Answer:** It must be at least 10 VPUs per GB higher than the default VPUs per GB.
-
-9. What happens when you turn off performance-based autotuning?  
-   **Answer:** The volume's performance changes back to the default VPUs per GB setting.
-
-10. What metrics does Block Volume use to monitor volume performance?  
-    **Answer:** Volume throttled operations, volume guaranteed VPUs per GB, volume guaranteed IOPS, and volume guaranteed throughput.
-
-11. How does detached-volume autotuning work?  
-    **Answer:** It adjusts the volume's performance level based on whether the volume is attached or detached from an instance.
-
-12. What happens when a volume is detached with detached-volume autotuning enabled?  
-    **Answer:** The performance level is automatically changed to Lower Cost (zero VPUs per GB) for both block volumes and boot volumes.
-
-13. What happens when a detached volume is reattached?  
-    **Answer:** Performance is adjusted back to the performance level specified by the default VPUs per GB setting.
-
-14. What happens if performance-based autotuning is also enabled when the volume is reattached?  
-    **Answer:** It takes effect to further dynamically scale performance as needed by workloads.
-
-15. Which autotuning type requires no additional configuration?  
-    **Answer:** Detached-volume autotuning.
