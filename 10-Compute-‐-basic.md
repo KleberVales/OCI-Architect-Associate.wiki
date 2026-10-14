@@ -59,11 +59,10 @@
 # 8. Capacity Types Capacity Reservations
 
 ## 8.1 Introduction
-## 8.2 What are Preemptible Instances?
-## 8.3 Restrictions and Limitations
-## 8.4 Termination Notices
-## 8.5 Use Cases
-## 8.6 Creating a Preemptible Instance
+## 8.2 What Is a Capacity Reservation?
+## 8.3 Creating a Capacity Reservation
+## 8.4 Example Scenarios Where Capacity Reservations Help
+## 8.5 Support and Limitations
 
 # 9. Capacity Types Dedicated VM Host
 
