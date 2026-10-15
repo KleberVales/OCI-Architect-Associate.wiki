@@ -67,11 +67,9 @@
 
 # 1. Object Storage Replication
 
-In this lesson, we explored **object storage replication** in OCI. We learned that replication policies allow you to replicate objects from one bucket to another in the **same or different region**, with the destination bucket becoming **read-only** and updated only through replication from the source. Objects uploaded **after** policy creation are asynchronously replicated, while objects uploaded **before** policy creation are **not replicated**, and deletions from the source are **automatically propagated** to the destination. We covered the key benefits—**disaster recovery, data residency and compliance, protection from regional outages, and reduced latency**—and the steps to create a replication policy, including naming it, selecting a destination region, and specifying a destination bucket (which must be created beforehand). Finally, we examined important limitations: **one policy per source bucket**, **one source per destination**, **one destination per source**, **no chain replication**, the **read-only** nature of destination buckets, and the requirement to **stop replication** before deleting a destination bucket, either by deleting the policy from the source or by making the destination writable.
-
 ## 1.1 Introduction
 
-Welcome to this lesson on **Object Storage Replication**. In this lesson, we will explore how replication policies work in Oracle Cloud Infrastructure (OCI), the benefits they provide, and the key limitations and considerations to keep in mind. Let's get started.
+This lesson covers Object Storage Replication in Oracle Cloud Infrastructure (OCI). Replication allows you to automatically copy objects from one bucket (source) to another bucket (destination), which can be in the same region or a different region.
 
 ---
 
