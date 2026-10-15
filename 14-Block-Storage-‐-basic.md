@@ -53,7 +53,7 @@ OCI provides two flavors of block storage:
 
 ### What Is Block Volume?
 
-Oracle Block Volumes provide **persistent, durable, and high-performance storage** for your data. They let you store data independently and beyond the lifespan of a compute instance. You can create, attach, connect, and move volumes as needed. Once attached and connected to an instance, you can use a volume like a regular hard drive.
+A “virtual disk” that exists separately from the compute instance. You can create it, attach it, connect it, and move it between instances. Once attached and connected, it behaves like a regular hard drive.
 
 ### Typical Use Cases
 
