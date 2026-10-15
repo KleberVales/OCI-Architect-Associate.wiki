@@ -309,11 +309,13 @@ Object storage offers virtually limitless scalability:
 
 # 4. Multipart Uploads
 
-In this lesson, we explored multipart uploads in OCI. We learned that multipart uploads **upload data in parallel**, making them faster and more efficient, and that failed uploads only require retrying the failed part rather than the entire object. The recommendation is to use multipart uploads for objects **greater than 100 MiB**, with a maximum of **10,000 parts**, each at least **10 MiB** and up to **50 GiB**. We also covered how **object lifecycle policy rules** can automatically delete uncommitted or failed uploads. Using the **Multipart Upload API**, the process involves four steps: creating parts, initiating the upload, uploading object parts, and committing the upload. Using the **CLI**, the process is simplified—no manual splitting or commit is required; you just specify the **part size** (mandatory, in MiB) and optionally the **parallel upload count**.
-
 ## 4.1 Introduction
 
-Welcome to this lesson on **Multipart Uploads**. In this lesson, we will explore how multipart uploads work in Oracle Cloud Infrastructure (OCI), why they are beneficial, and how to perform them using both the Multipart Upload API and the CLI. Let's get started.
+Instead of sending a large file all at once (which can easily fail if the connection drops), Multipart Upload splits the file into smaller pieces and sends them in parallel.
+
+- Main advantage: If sending a piece fails, you only need to resend the part that failed, not the entire file.
+
+- Flexibility: It's possible to pause the sending of specific parts and resume it later.
 
 ---
 
