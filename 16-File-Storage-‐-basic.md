@@ -19,7 +19,7 @@
 
 ### 1.2 What Is OCI File Storage?
 
-O OCI File Storage é um sistema de arquivos compartilhado, totalmente gerenciado e elástico, compatível com NFS v3.0. Ele foi projetado para armazenar arquivos que precisam ser acessados ​​simultaneamente por várias instâncias.
+OCI File Storage is a fully managed, elastic, shared file system compatible with NFS v3.0. It is designed to store files that need to be accessed simultaneously by multiple instances.
 
 Key features:
 - Supports **Network File System version 3.0 (NFS v3.0)**.
