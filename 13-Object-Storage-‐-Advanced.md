@@ -8,51 +8,25 @@
 
 # 2. Object Versioning
 
-## 2.1 Introduction
-## 2.2 What Is Object Storage Replication?
-## 2.3 Benefits of Object Storage Replication
-## 2.4 Creating a Replication Policy
-## 2.5 Limitations and Other Considerations
+
 
 # 3. Retention Rules
 
-## 3.1 Introduction
-## 3.2 What Is Object Storage Replication?
-## 3.3 Benefits of Object Storage Replication
-## 3.4 Creating a Replication Policy
-## 3.5 Limitations and Other Considerations
+
 
 # 4. Object Copy
 
-## 4.1 Introduction
-## 4.2 What Is Object Storage Replication?
-## 4.3 Benefits of Object Storage Replication
-## 4.4 Creating a Replication Policy
-## 4.5 Limitations and Other Considerations
+
 
 # 5. Object Storage Logging
 
-## 5.1 Introduction
-## 5.2 What Is Object Storage Replication?
-## 5.3 Benefits of Object Storage Replication
-## 5.4 Creating a Replication Policy
-## 5.5 Limitations and Other Considerations
 
 # 6. Securing Object Storage
 
-## 6.1 Introduction
-## 6.2 What Is Object Storage Replication?
-## 6.3 Benefits of Object Storage Replication
-## 6.4 Creating a Replication Policy
-## 6.5 Limitations and Other Considerations
+
 
 # 7. Pre-Authenticated Requests
 
-## 7.1 Introduction
-## 7.2 What Is Object Storage Replication?
-## 7.3 Benefits of Object Storage Replication
-## 7.4 Creating a Replication Policy
-## 7.5 Limitations and Other Considerations
 
 
 ---
@@ -138,440 +112,146 @@ Let's talk about some limitations and other considerations:
 
 # 2. Object Versioning
 
-In this lesson, we explored **object storage replication** in OCI. We learned that replication policies allow you to replicate objects from one bucket to another in the **same or different region**, with the destination bucket becoming **read-only** and updated only through replication from the source. Objects uploaded **after** policy creation are asynchronously replicated, while objects uploaded **before** policy creation are **not replicated**, and deletions from the source are **automatically propagated** to the destination. We covered the key benefits—**disaster recovery, data residency and compliance, protection from regional outages, and reduced latency**—and the steps to create a replication policy, including naming it, selecting a destination region, and specifying a destination bucket (which must be created beforehand). Finally, we examined important limitations: **one policy per source bucket**, **one source per destination**, **one destination per source**, **no chain replication**, the **read-only** nature of destination buckets, and the requirement to **stop replication** before deleting a destination bucket, either by deleting the policy from the source or by making the destination writable.
 
-## 2.1 Introduction
 
-Welcome to this lesson on **Object Storage Replication**. In this lesson, we will explore how replication policies work in Oracle Cloud Infrastructure (OCI), the benefits they provide, how to create them, and the key limitations and considerations to keep in mind. Let's get started.
+# Lesson: Object Versioning in Object Storage
 
----
-
-## 2.2 What Is Object Storage Replication?
-
-Using a **replication policy**, you can replicate objects in one bucket to another bucket in the **same or different region**.
-
-**Key behaviors:**
-
-- After the replication policy is created, the **destination bucket becomes read-only** and is updated **only by replication** from the source bucket
-- Objects uploaded to the **source bucket after policy creation** are **asynchronously replicated** to the destination bucket
-- Objects uploaded to the source bucket **before policy creation** are **not replicated**
-- Objects **deleted from the source bucket** after policy creation are **automatically deleted** from the destination bucket
-
-**Example:** As shown in the slide, on the left-hand side we have the OCI **Mumbai** region, and on the right, we have the **Hyderabad** region. There are two buckets in the Mumbai region. Using a replication policy, you can replicate the objects in these buckets to either another bucket in the **same region** or to a target bucket in a **different region**.
+## 1. Introduction
+**Welcome!** In this lesson, we will explore **Object Versioning**. This feature allows object storage systems to automatically create a new version of an object every time a change occurs (upload, overwrite, or deletion).
 
 ---
 
-## 2.3 Benefits of Object Storage Replication
+## 2. Core Concepts
 
-Let's talk about the benefits of performing object storage replication:
+### What is Object Versioning?
+Versioning directs object storage to automatically create an object version whenever:
+- A new object is uploaded.
+- An existing object is overwritten.
+- An object is deleted.
 
-1. **Disaster recovery** – Aids in disaster recovery efforts
-2. **Data residency and compliance** – Addresses data residency and compliance requirements
-3. **Protection from regional outages** – Your data is copied to another region
-4. **Reduced latency** – Maintaining multiple copies of the data in regional locations closer to user access can help reduce latency
+### Key Rules
+- **Bucket Level:** Versioning is enabled at the bucket level.
+- **Timing:** You can enable it at bucket creation or later.
+- **Cannot Disable:** You cannot disable versioning once enabled; you can only **suspend** it.
 
----
-
-## 2.4 Creating a Replication Policy
-
-To create a replication policy, you need to provide:
-
-- A **name**
-- Select a **destination region**
-- Specify a **destination bucket**
-
-**Important notes:**
-
-- This replication policy does **not automatically create** the destination bucket
-- There is a small note that says replication is going to **overwrite any objects in the destination bucket** that have the **same name** as an object in the source bucket
-- Another key thing to remember: **objects uploaded to the source bucket before policy creation are not replicated**
+### Data Protection & Costs
+- **Purpose:** Protects against accidental or malicious updates, overwrites, or deletions.
+- **Version States:** There is always **one latest version** and **zero or more previous versions**.
+- **Billing:** You are charged for **all** versions (latest and previous).
+- **Retention:** Previous versions are retained until you explicitly delete them.
 
 ---
 
-## 2.5 Limitations and Other Considerations
+## 3. Object Versioning Statuses
 
-Let's talk about some limitations and other considerations:
+There are three distinct states of versioning:
 
-- **Destination bucket must be created first** – Replication policy creation does not automatically create a destination bucket; you must create the destination bucket **before** creating the replication policy on the source bucket
-- **Storage tier support** – A source or destination bucket can be in the **Standard** or the **Archive** storage tier
-- **Policy limits:**
-  - Maximum of **one replication policy per source bucket**
-  - Maximum of **one source for each replication destination bucket**
-  - Maximum of **one destination for each replication source bucket**
-- **No chain replication** – A destination bucket cannot also be the replication source; **chain replication is not supported**
-- **Destination bucket becomes read-only** – After you create the replication policy, the destination bucket becomes **read-only**, meaning you cannot upload objects to that bucket directly. The only option is to upload objects to the **source bucket**, which then get replicated
-- **Cannot delete destination bucket directly** – You cannot delete a replication destination bucket unless you **stop replication** and make the bucket **writable again**
+### A. Disabled
+- **Overwrite Behavior:** Uploading an object with the same name overwrites the existing object. The old object is not retained or recoverable.
+- **Delete Behavior:** Deletion is permanent. Objects cannot be recovered.
 
-**Two ways to stop replication:**
+### B. Enabled
+- **Overwrite Behavior:** Uploading an object with the same name creates a new **latest version**. The existing object becomes a **previous version**.
+- **Delete Behavior:** When you delete an object, object storage retains a version of the deleted object.
+- **Identifiers:** Each uploaded object is assigned a unique version identifier.
 
-1. **Delete the replication policy** from the source
-2. **Make the destination bucket writable** by stopping the replication in the destination
+### C. Suspended
+- **Upload/Delete Behavior:** Same as a bucket with versioning **Disabled**.
+- **Retention:** Object versions created *before* suspension are retained (unless explicitly deleted).
+- **Re-enabling:** You can re-enable object versioning at any time.
 
 ---
+
 
 # 3. Retention Rules
 
-In this lesson, we explored **object storage replication** in OCI. We learned that replication policies allow you to replicate objects from one bucket to another in the **same or different region**, with the destination bucket becoming **read-only** and updated only through replication from the source. Objects uploaded **after** policy creation are asynchronously replicated, while objects uploaded **before** policy creation are **not replicated**, and deletions from the source are **automatically propagated** to the destination. We covered the key benefits—**disaster recovery, data residency and compliance, protection from regional outages, and reduced latency**—and the steps to create a replication policy, including naming it, selecting a destination region, and specifying a destination bucket (which must be created beforehand). Finally, we examined important limitations: **one policy per source bucket**, **one source per destination**, **one destination per source**, **no chain replication**, the **read-only** nature of destination buckets, and the requirement to **stop replication** before deleting a destination bucket, either by deleting the policy from the source or by making the destination writable.
 
-## 3.1 Introduction
 
-Welcome to this lesson on **Object Storage Replication**. In this lesson, we will explore how replication policies work in Oracle Cloud Infrastructure (OCI), the benefits they provide, how to create them, and the key limitations and considerations to keep in mind. Let's get started.
-
----
-
-## 3.2 What Is Object Storage Replication?
-
-Using a **replication policy**, you can replicate objects in one bucket to another bucket in the **same or different region**.
-
-**Key behaviors:**
-
-- After the replication policy is created, the **destination bucket becomes read-only** and is updated **only by replication** from the source bucket
-- Objects uploaded to the **source bucket after policy creation** are **asynchronously replicated** to the destination bucket
-- Objects uploaded to the source bucket **before policy creation** are **not replicated**
-- Objects **deleted from the source bucket** after policy creation are **automatically deleted** from the destination bucket
-
-**Example:** As shown in the slide, on the left-hand side we have the OCI **Mumbai** region, and on the right, we have the **Hyderabad** region. There are two buckets in the Mumbai region. Using a replication policy, you can replicate the objects in these buckets to either another bucket in the **same region** or to a target bucket in a **different region**.
+## 1. Introduction
+**Welcome!** In this lesson, we will discuss **Retention Rules**. These rules are designed to protect your data and provide immutable, WORM-compliant (Write Once, Read Many) storage options.
 
 ---
 
-## 3.3 Benefits of Object Storage Replication
+## 2. Core Concepts
 
-Let's talk about the benefits of performing object storage replication:
+### What are Retention Rules?
+Retention rules protect data from accidental or malicious update, overwrite, or deletion. They provide immutable WORM-compliant storage options for data returned to object storage and archive storage.
 
-1. **Disaster recovery** – Aids in disaster recovery efforts
-2. **Data residency and compliance** – Addresses data residency and compliance requirements
-3. **Protection from regional outages** – Your data is copied to another region
-4. **Reduced latency** – Maintaining multiple copies of the data in regional locations closer to user access can help reduce latency
+### Key Rules
+- **Locking:** Retention rules can be **locked** to prevent rule modification and data deletion/modification, even by administrators.
+- **Configuration Level:** Retention rules are configured at the **bucket level**.
 
----
+### Two Types of Retention Rules
 
-## 3.4 Creating a Replication Policy
-
-To create a replication policy, you need to provide:
-
-- A **name**
-- Select a **destination region**
-- Specify a **destination bucket**
-
-**Important notes:**
-
-- This replication policy does **not automatically create** the destination bucket
-- Replication is going to **overwrite any objects in the destination bucket** that have the **same name** as an object in the source bucket
-- **Objects uploaded to the source bucket before policy creation are not replicated**
+| Type | Description |
+| :--- | :--- |
+| **Time-Bound** | You specify a duration during rule creation. Object modification and deletion are prevented for that duration. |
+| **Indefinite** | Object modification and deletion are prevented **until you delete the rule**. No duration is specified. |
 
 ---
 
-## 3.5 Limitations and Other Considerations
+## 3. Configuring Retention Rules
 
-Let's talk about some limitations and other considerations:
+### Time-Bound Configuration
+When selecting **Time-Bound**, you must specify:
+- **Retention Time Amount**
+- **Retention Time Unit**
 
-- **Destination bucket must be created first** – Replication policy creation does not automatically create a destination bucket; you must create the destination bucket **before** creating the replication policy on the source bucket
-- **Storage tier support** – A source or destination bucket can be in the **Standard** or the **Archive** storage tier
-- **Policy limits:**
-  - Maximum of **one replication policy per source bucket**
-  - Maximum of **one source for each replication destination bucket**
-  - Maximum of **one destination for each replication source bucket**
-- **No chain replication** – A destination bucket cannot also be the replication source; **chain replication is not supported**
-- **Destination bucket becomes read-only** – After you create the replication policy, the destination bucket becomes **read-only**, meaning you cannot upload objects to that bucket directly. The only option is to upload objects to the **source bucket**, which then get replicated
-- **Cannot delete destination bucket directly** – You cannot delete a replication destination bucket unless you **stop replication** and make the bucket **writable again**
+You can optionally enable **Retention Rule Lock**.
 
-**Two ways to stop replication:**
+### Indefinite Configuration
+When selecting **Indefinite**, you do **not** specify a Retention Time Amount.
 
-1. **Delete the replication policy** from the source
-2. **Make the destination bucket writable** by stopping the replication in the destination
+### Retention Rule Lock
+- **Irreversible Operation:** Not even a tenancy administrator can delete a locked rule.
+- **14-Day Delay:** There is a mandatory 14-day delay before a rule is locked. This allows you to test, modify, or delete the rule or rule lock before permanent locking.
+- **Deletion:** Once locked, the rule can only be deleted by deleting the bucket.
 
 ---
+
+## 4. Retention Duration for Time-Bound Rules
+
+Even though retention rules are created at the bucket level, the duration is applied to **each object individually** based on the object's **last modified timestamp**.
+
+### Example Scenario
+
+**Bucket:** OCI
+**Objects:**
+- `OCI test` — Last modified 14 months ago
+- `OCI demo` — Last modified 3 months ago
+
+**Retention Rule:** Time-bound, duration of 1 year
+
+| Object | Last Modified | Retention Duration | Outcome |
+| :--- | :--- | :--- | :--- |
+| `OCI test` | 14 months ago | 1 year (12 months) | **Allowed** for modification/deletion (14 months > 12 months) |
+| `OCI demo` | 3 months ago | 1 year (12 months) | **Prevented** for next 9 months (12 - 3 = 9 months remaining) |
+
+### Important Notes
+- You can create **multiple retention rules** for a bucket.
+- **Indefinite retention rules** are applied **before** any time-bound rule is considered.
+
+---
+
+## 5. Use Cases
+
+| Use Case | Description | Rule Type | Locking? |
+| :--- | :--- | :--- | :--- |
+| **Regulatory Compliance** | Industry requires retaining certain data for a defined length of time. | Time-Bound | Yes |
+| **Data Governance** | Protect data sets as part of internal business processes. Retention period may change. | Time-Bound | No (not locked) |
+| **Legal Hold** | Preserve data in response to potential or ongoing lawsuits. No defined retention period. | Indefinite | N/A |
+
+---
+
 
 # 4. Object Copy
 
-In this lesson, we explored **object storage replication** in OCI. We learned that replication policies allow you to replicate objects from one bucket to another in the **same or different region**, with the destination bucket becoming **read-only** and updated only through replication from the source. Objects uploaded **after** policy creation are asynchronously replicated, while objects uploaded **before** policy creation are **not replicated**, and deletions from the source are **automatically propagated** to the destination. We covered the key benefits—**disaster recovery, data residency and compliance, protection from regional outages, and reduced latency**—and the steps to create a replication policy, including naming it, selecting a destination region, and specifying a destination bucket (which must be created beforehand). Finally, we examined important limitations: **one policy per source bucket**, **one source per destination**, **one destination per source**, **no chain replication**, the **read-only** nature of destination buckets, and the requirement to **stop replication** before deleting a destination bucket, either by deleting the policy from the source or by making the destination writable.
-
-## 4.1 Introduction
-
-Welcome to this lesson on **Object Storage Replication**. In this lesson, we will explore how replication policies work in Oracle Cloud Infrastructure (OCI), the benefits they provide, how to create them, and the key limitations and considerations to keep in mind. Let's get started.
-
----
-
-## 4.2 What Is Object Storage Replication?
-
-Using a **replication policy**, you can replicate objects in one bucket to another bucket in the **same or different region**.
-
-**Key behaviors:**
-
-- After the replication policy is created, the **destination bucket becomes read-only** and is updated **only by replication** from the source bucket
-- Objects uploaded to the **source bucket after policy creation** are **asynchronously replicated** to the destination bucket
-- Objects uploaded to the source bucket **before policy creation** are **not replicated**
-- Objects **deleted from the source bucket** after policy creation are **automatically deleted** from the destination bucket
-
-**Example:** As shown in the slide, on the left-hand side we have the OCI **Mumbai** region, and on the right, we have the **Hyderabad** region. There are two buckets in the Mumbai region. Using a replication policy, you can replicate the objects in these buckets to either another bucket in the **same region** or to a target bucket in a **different region**.
-
----
-
-## 4.3 Benefits of Object Storage Replication
-
-Let's talk about the benefits of performing object storage replication:
-
-1. **Disaster recovery** – Aids in disaster recovery efforts
-2. **Data residency and compliance** – Addresses data residency and compliance requirements
-3. **Protection from regional outages** – Your data is copied to another region
-4. **Reduced latency** – Maintaining multiple copies of the data in regional locations closer to user access can help reduce latency
-
----
-
-## 4.4 Creating a Replication Policy
-
-To create a replication policy, you need to provide:
-
-- A **name**
-- Select a **destination region**
-- Specify a **destination bucket**
-
-**Important notes:**
-
-- This replication policy does **not automatically create** the destination bucket
-- Replication is going to **overwrite any objects in the destination bucket** that have the **same name** as an object in the source bucket
-- **Objects uploaded to the source bucket before policy creation are not replicated**
-
----
-
-## 4.5 Limitations and Other Considerations
-
-Let's talk about some limitations and other considerations:
-
-- **Destination bucket must be created first** – Replication policy creation does not automatically create a destination bucket; you must create the destination bucket **before** creating the replication policy on the source bucket
-- **Storage tier support** – A source or destination bucket can be in the **Standard** or the **Archive** storage tier
-- **Policy limits:**
-  - Maximum of **one replication policy per source bucket**
-  - Maximum of **one source for each replication destination bucket**
-  - Maximum of **one destination for each replication source bucket**
-- **No chain replication** – A destination bucket cannot also be the replication source; **chain replication is not supported**
-- **Destination bucket becomes read-only** – After you create the replication policy, the destination bucket becomes **read-only**, meaning you cannot upload objects to that bucket directly. The only option is to upload objects to the **source bucket**, which then get replicated
-- **Cannot delete destination bucket directly** – You cannot delete a replication destination bucket unless you **stop replication** and make the bucket **writable again**
-
-**Two ways to stop replication:**
-
-1. **Delete the replication policy** from the source
-2. **Make the destination bucket writable** by stopping the replication in the destination
-
----
 
 # 5. Object Storage Logging
 
-In this lesson, we explored **object storage replication** in OCI. We learned that replication policies allow you to replicate objects from one bucket to another in the **same or different region**, with the destination bucket becoming **read-only** and updated only through replication from the source. Objects uploaded **after** policy creation are asynchronously replicated, while objects uploaded **before** policy creation are **not replicated**, and deletions from the source are **automatically propagated** to the destination. We covered the key benefits—**disaster recovery, data residency and compliance, protection from regional outages, and reduced latency**—and the steps to create a replication policy, including naming it, selecting a destination region, and specifying a destination bucket (which must be created beforehand). Finally, we examined important limitations: **one policy per source bucket**, **one source per destination**, **one destination per source**, **no chain replication**, the **read-only** nature of destination buckets, and the requirement to **stop replication** before deleting a destination bucket, either by deleting the policy from the source or by making the destination writable.
-
-## 5.1 Introduction
-
-Welcome to this lesson on **Object Storage Replication**. In this lesson, we will explore how replication policies work in Oracle Cloud Infrastructure (OCI), the benefits they provide, how to create them, and the key limitations and considerations to keep in mind. Let's get started.
-
----
-
-## 5.2 What Is Object Storage Replication?
-
-Using a **replication policy**, you can replicate objects in one bucket to another bucket in the **same or different region**.
-
-**Key behaviors:**
-
-- After the replication policy is created, the **destination bucket becomes read-only** and is updated **only by replication** from the source bucket
-- Objects uploaded to the **source bucket after policy creation** are **asynchronously replicated** to the destination bucket
-- Objects uploaded to the source bucket **before policy creation** are **not replicated**
-- Objects **deleted from the source bucket** after policy creation are **automatically deleted** from the destination bucket
-
-**Example:** As shown in the slide, on the left-hand side we have the OCI **Mumbai** region, and on the right, we have the **Hyderabad** region. There are two buckets in the Mumbai region. Using a replication policy, you can replicate the objects in these buckets to either another bucket in the **same region** or to a target bucket in a **different region**.
-
----
-
-## 5.3 Benefits of Object Storage Replication
-
-Let's talk about the benefits of performing object storage replication:
-
-1. **Disaster recovery** – Aids in disaster recovery efforts
-2. **Data residency and compliance** – Addresses data residency and compliance requirements
-3. **Protection from regional outages** – Your data is copied to another region
-4. **Reduced latency** – Maintaining multiple copies of the data in regional locations closer to user access can help reduce latency
-
----
-
-## 5.4 Creating a Replication Policy
-
-To create a replication policy, you need to provide:
-
-- A **name**
-- Select a **destination region**
-- Specify a **destination bucket**
-
-**Important notes:**
-
-- This replication policy does **not automatically create** the destination bucket
-- Replication is going to **overwrite any objects in the destination bucket** that have the **same name** as an object in the source bucket
-- **Objects uploaded to the source bucket before policy creation are not replicated**
-
----
-
-## 5.5 Limitations and Other Considerations
-
-Let's talk about some limitations and other considerations:
-
-- **Destination bucket must be created first** – Replication policy creation does not automatically create a destination bucket; you must create the destination bucket **before** creating the replication policy on the source bucket
-- **Storage tier support** – A source or destination bucket can be in the **Standard** or the **Archive** storage tier
-- **Policy limits:**
-  - Maximum of **one replication policy per source bucket**
-  - Maximum of **one source for each replication destination bucket**
-  - Maximum of **one destination for each replication source bucket**
-- **No chain replication** – A destination bucket cannot also be the replication source; **chain replication is not supported**
-- **Destination bucket becomes read-only** – After you create the replication policy, the destination bucket becomes **read-only**, meaning you cannot upload objects to that bucket directly. The only option is to upload objects to the **source bucket**, which then get replicated
-- **Cannot delete destination bucket directly** – You cannot delete a replication destination bucket unless you **stop replication** and make the bucket **writable again**
-
-**Two ways to stop replication:**
-
-1. **Delete the replication policy** from the source
-2. **Make the destination bucket writable** by stopping the replication in the destination
-
----
 
 # 6. Securing Object Storage
 
-In this lesson, we explored **object storage replication** in OCI. We learned that replication policies allow you to replicate objects from one bucket to another in the **same or different region**, with the destination bucket becoming **read-only** and updated only through replication from the source. Objects uploaded **after** policy creation are asynchronously replicated, while objects uploaded **before** policy creation are **not replicated**, and deletions from the source are **automatically propagated** to the destination. We covered the key benefits—**disaster recovery, data residency and compliance, protection from regional outages, and reduced latency**—and the steps to create a replication policy, including naming it, selecting a destination region, and specifying a destination bucket (which must be created beforehand). Finally, we examined important limitations: **one policy per source bucket**, **one source per destination**, **one destination per source**, **no chain replication**, the **read-only** nature of destination buckets, and the requirement to **stop replication** before deleting a destination bucket, either by deleting the policy from the source or by making the destination writable.
-
-## 6.1 Introduction
-
-Welcome to this lesson on **Object Storage Replication**. In this lesson, we will explore how replication policies work in Oracle Cloud Infrastructure (OCI), the benefits they provide, how to create them, and the key limitations and considerations to keep in mind. Let's get started.
-
----
-
-## 6.2 What Is Object Storage Replication?
-
-Using a **replication policy**, you can replicate objects in one bucket to another bucket in the **same or different region**.
-
-**Key behaviors:**
-
-- After the replication policy is created, the **destination bucket becomes read-only** and is updated **only by replication** from the source bucket
-- Objects uploaded to the **source bucket after policy creation** are **asynchronously replicated** to the destination bucket
-- Objects uploaded to the source bucket **before policy creation** are **not replicated**
-- Objects **deleted from the source bucket** after policy creation are **automatically deleted** from the destination bucket
-
-**Example:** As shown in the slide, on the left-hand side we have the OCI **Mumbai** region, and on the right, we have the **Hyderabad** region. There are two buckets in the Mumbai region. Using a replication policy, you can replicate the objects in these buckets to either another bucket in the **same region** or to a target bucket in a **different region**.
-
----
-
-## 6.3 Benefits of Object Storage Replication
-
-Let's talk about the benefits of performing object storage replication:
-
-1. **Disaster recovery** – Aids in disaster recovery efforts
-2. **Data residency and compliance** – Addresses data residency and compliance requirements
-3. **Protection from regional outages** – Your data is copied to another region
-4. **Reduced latency** – Maintaining multiple copies of the data in regional locations closer to user access can help reduce latency
-
----
-
-## 6.4 Creating a Replication Policy
-
-To create a replication policy, you need to provide:
-
-- A **name**
-- Select a **destination region**
-- Specify a **destination bucket**
-
-**Important notes:**
-
-- This replication policy does **not automatically create** the destination bucket
-- Replication is going to **overwrite any objects in the destination bucket** that have the **same name** as an object in the source bucket
-- **Objects uploaded to the source bucket before policy creation are not replicated**
-
----
-
-## 6.5 Limitations and Other Considerations
-
-Let's talk about some limitations and other considerations:
-
-- **Destination bucket must be created first** – Replication policy creation does not automatically create a destination bucket; you must create the destination bucket **before** creating the replication policy on the source bucket
-- **Storage tier support** – A source or destination bucket can be in the **Standard** or the **Archive** storage tier
-- **Policy limits:**
-  - Maximum of **one replication policy per source bucket**
-  - Maximum of **one source for each replication destination bucket**
-  - Maximum of **one destination for each replication source bucket**
-- **No chain replication** – A destination bucket cannot also be the replication source; **chain replication is not supported**
-- **Destination bucket becomes read-only** – After you create the replication policy, the destination bucket becomes **read-only**, meaning you cannot upload objects to that bucket directly. The only option is to upload objects to the **source bucket**, which then get replicated
-- **Cannot delete destination bucket directly** – You cannot delete a replication destination bucket unless you **stop replication** and make the bucket **writable again**
-
-**Two ways to stop replication:**
-
-1. **Delete the replication policy** from the source
-2. **Make the destination bucket writable** by stopping the replication in the destination
-
----
 
 # 7. Pre-Authenticated Requests
-
-In this lesson, we explored **object storage replication** in OCI. We learned that replication policies allow you to replicate objects from one bucket to another in the **same or different region**, with the destination bucket becoming **read-only** and updated only through replication from the source. Objects uploaded **after** policy creation are asynchronously replicated, while objects uploaded **before** policy creation are **not replicated**, and deletions from the source are **automatically propagated** to the destination. We covered the key benefits—**disaster recovery, data residency and compliance, protection from regional outages, and reduced latency**—and the steps to create a replication policy, including naming it, selecting a destination region, and specifying a destination bucket (which must be created beforehand). Finally, we examined important limitations: **one policy per source bucket**, **one source per destination**, **one destination per source**, **no chain replication**, the **read-only** nature of destination buckets, and the requirement to **stop replication** before deleting a destination bucket, either by deleting the policy from the source or by making the destination writable.
-
-## 7.1 Introduction
-
-Welcome to this lesson on **Object Storage Replication**. In this lesson, we will explore how replication policies work in Oracle Cloud Infrastructure (OCI), the benefits they provide, how to create them, and the key limitations and considerations to keep in mind. Let's get started.
-
----
-
-## 7.2 What Is Object Storage Replication?
-
-Using a **replication policy**, you can replicate objects in one bucket to another bucket in the **same or different region**.
-
-**Key behaviors:**
-
-- After the replication policy is created, the **destination bucket becomes read-only** and is updated **only by replication** from the source bucket
-- Objects uploaded to the **source bucket after policy creation** are **asynchronously replicated** to the destination bucket
-- Objects uploaded to the source bucket **before policy creation** are **not replicated**
-- Objects **deleted from the source bucket** after policy creation are **automatically deleted** from the destination bucket
-
-**Example:** As shown in the slide, on the left-hand side we have the OCI **Mumbai** region, and on the right, we have the **Hyderabad** region. There are two buckets in the Mumbai region. Using a replication policy, you can replicate the objects in these buckets to either another bucket in the **same region** or to a target bucket in a **different region**.
-
----
-
-## 7.3 Benefits of Object Storage Replication
-
-Let's talk about the benefits of performing object storage replication:
-
-1. **Disaster recovery** – Aids in disaster recovery efforts
-2. **Data residency and compliance** – Addresses data residency and compliance requirements
-3. **Protection from regional outages** – Your data is copied to another region
-4. **Reduced latency** – Maintaining multiple copies of the data in regional locations closer to user access can help reduce latency
-
----
-
-## 7.4 Creating a Replication Policy
-
-To create a replication policy, you need to provide:
-
-- A **name**
-- Select a **destination region**
-- Specify a **destination bucket**
-
-**Important notes:**
-
-- This replication policy does **not automatically create** the destination bucket
-- Replication is going to **overwrite any objects in the destination bucket** that have the **same name** as an object in the source bucket
-- **Objects uploaded to the source bucket before policy creation are not replicated**
-
----
-
-## 7.5 Limitations and Other Considerations
-
-Let's talk about some limitations and other considerations:
-
-- **Destination bucket must be created first** – Replication policy creation does not automatically create a destination bucket; you must create the destination bucket **before** creating the replication policy on the source bucket
-- **Storage tier support** – A source or destination bucket can be in the **Standard** or the **Archive** storage tier
-- **Policy limits:**
-  - Maximum of **one replication policy per source bucket**
-  - Maximum of **one source for each replication destination bucket**
-  - Maximum of **one destination for each replication source bucket**
-- **No chain replication** – A destination bucket cannot also be the replication source; **chain replication is not supported**
-- **Destination bucket becomes read-only** – After you create the replication policy, the destination bucket becomes **read-only**, meaning you cannot upload objects to that bucket directly. The only option is to upload objects to the **source bucket**, which then get replicated
-- **Cannot delete destination bucket directly** – You cannot delete a replication destination bucket unless you **stop replication** and make the bucket **writable again**
-
-**Two ways to stop replication:**
-
-1. **Delete the replication policy** from the source
-2. **Make the destination bucket writable** by stopping the replication in the destination
-
----
-
 
