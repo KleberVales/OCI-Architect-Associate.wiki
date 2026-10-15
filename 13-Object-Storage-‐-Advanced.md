@@ -112,10 +112,6 @@ Let's talk about some limitations and other considerations:
 
 # 2. Object Versioning
 
-
-
-# Lesson: Object Versioning in Object Storage
-
 ## 1. Introduction
 **Welcome!** In this lesson, we will explore **Object Versioning**. This feature allows object storage systems to automatically create a new version of an object every time a change occurs (upload, overwrite, or deletion).
 
@@ -247,7 +243,106 @@ Even though retention rules are created at the bucket level, the duration is app
 # 4. Object Copy
 
 
+
+## 1. Introduction
+**Welcome!** In this lesson, we will discuss **Object Copy**. This feature allows you to copy objects between buckets and regions, with flexible rules to control overwriting behavior.
+
+---
+
+## 2. Core Concepts
+
+### What is Object Copy?
+Object copy allows you to copy objects to other buckets in the same region or to buckets in other regions.
+
+### Key Characteristics
+- **Asynchronous Handling:** The object storage service handles copy requests asynchronously.
+- **Archive Storage Limitation:** Objects **cannot** be copied directly from archive storage.
+- **Bucket Creation:** The copy operation does **not** automatically create buckets.
+- **New ETag:** When an object is copied, the destination object receives a **new ETag value**.
+
+---
+
+## 3. Overwrite Rules
+
+There are **four** different overwrite rules available for copy operations:
+
+| # | Overwrite Rule | Description | When to Use |
+| :--- | :--- | :--- | :--- |
+| **1** | **Override Destination Object** | Default option. Can be used for any copy operation. | When you do **not** want to limit the copy operation by ETag value. |
+| **2** | **Do Not Overwrite Any Destination Object** | Prevents overwriting of an existing copy of an object in the destination location, regardless of the destination object's ETag value. | To **prevent overwriting** of an existing object in the destination. |
+| **3** | **Override Destination Object Only If It Matches the Specified ETag** | Copy succeeds only if the ETag you supply matches the ETag of the **destination object**. | To **prevent accidental overwriting** of a destination object that does not have the specified ETag. |
+| **4** | **Copy Object Only If the Source Matches the Specified ETag** | Copy succeeds only if the ETag you supply matches the ETag of the **source object**. | To ensure that **only the specified version** of the object is copied. |
+
+---
+
+## 4. Copy Operation Parameters
+
+When performing a copy operation, you need to provide the following:
+
+### Required Parameters
+- **Destination Namespace**
+- **Destination Region**
+- **Destination Bucket**
+
+### Optional Parameters
+- **Destination Object Name**
+- **Destination Storage Tier**
+
+### Overwrite Rule Selection
+You can select any one of the **four overwrite rules** based on your requirement before performing the copy operation.
+
 # 5. Object Storage Logging
+
+
+## 1. Introduction
+**Welcome!** In this lesson, we will discuss **Object Storage Logging**. This feature allows you to capture and monitor access events on your object storage buckets.
+
+---
+
+## 2. Core Concepts
+
+### What is Object Storage Logging?
+You can configure object storage to send **read access** and **write access** events to the **OCI Logging service**.
+
+### Key Characteristics
+- **Service Logs:** Logs emitted by OCI services, such as object storage.
+- **Format:** Based on open source **Fluentd** format.
+- **Integration:** The logging service integrates with **OCI Logging Analytics Service**, which can help you enrich and visualize the log data.
+- **Configuration Level:** Logging is enabled at the **bucket level**.
+
+---
+
+## 3. Log Categories
+
+There are **two log categories** available:
+
+| Log Category | Request Action Values |
+| :--- | :--- |
+| **Read Access Events** | GET, LIST, HEAD |
+| **Write Access Events** | PUT, POST, DELETE |
+
+> **Note:** The `request action` property will contain the corresponding values based on which log category is enabled.
+
+---
+
+## 4. Enabling Object Storage Logging
+
+There are **two ways** to enable service logs:
+
+### Option 1: Via Bucket Resources
+- Go to the **Logs** section under **Resources** within the bucket.
+- Enable both **read** and **write** access events.
+
+### Option 2: Via Observability and Management
+- Navigate to the **Observability and Management** section.
+- Enable the service log from there.
+
+### Required Configuration
+When enabling logs, you must specify:
+- **Log Group**
+- **Log Name**
+
+---
 
 
 # 6. Securing Object Storage
