@@ -140,11 +140,35 @@ Object storage provides a highly available and durable content repository for da
 
 # 2. Object Storage Resources
 
-In this lesson, we explored the core resources of object storage in OCI. We learned that a **namespace** is a top-level container assigned to each OCI tenant at account creation, and that data is stored as **objects** along with their metadata. **Buckets** serve as logical containers for objects, with names that must be unique within a region per tenancy, and both buckets and objects exist in a **flat hierarchy**. We examined how an **object storage endpoint** is constructed using the object name, bucket name, and namespace name, along with the service and region. Finally, we discussed how **prefixes** can simulate a directory structure and provide benefits such as bulk deletes, bulk downloads, and a hierarchical view in the console.
-
 ## 2.1 Introduction
 
-Welcome to this lesson on **Object Storage Resources**. In this lesson, we will explore the key constructs that make up object storage in Oracle Cloud Infrastructure (OCI), including namespaces, buckets, objects, endpoints, and prefixes. Let's get started.
+Object Storage is a cloud storage service designed to store large amounts of unstructured data (such as text files, images, videos, backups, system logs, and audio files).
+
+Unlike a traditional hard drive (which organizes files into folders and subfolders hierarchically), Object Storage treats each file as an autonomous "object".
+
+---
+
+### How does it work internally?
+
+Each stored object consists of three main elements:
+
+1. The Data: The file itself (e.g., a photo, a PDF document, or a compressed backup).
+
+2. Metadata: A set of information that describes the object (such as creation date, size, file type, and custom tags).
+
+3. A Unique Identifier (Key): A unique address or name that allows you to find and retrieve that file instantly.
+
+---
+
+### Main Features
+
+* **Flat Structure:** Files are not saved in actual physical folders, but rather loosely stored within a large container called a **Bucket**. (As we saw in the previous lesson, the idea of ​​"folders" that we see in the panel is just a visual simulation created using **prefixes** in the `/` slashes).
+
+* **Virtually Infinite Scalability:** You can start by storing a few megabytes and grow to petabytes of data without needing to resize disks or worry about running out of physical space.
+
+* **High Durability:** Data is automatically replicated across multiple locations to ensure you never lose information.
+
+* **API/HTTP Access:** Files are accessed and managed primarily through web requests, APIs, command line interface (CLI), or SDKs, rather than being mapped as a traditional network drive (like a hard drive connected to the computer).
 
 ---
 
