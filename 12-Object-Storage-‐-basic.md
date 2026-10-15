@@ -576,11 +576,13 @@ There are **three storage tiers**: Standard, Infrequent Access, and Archive.
 
 # 7. Auto-Tiering
 
-In this lesson, we explored **auto-tiering** in OCI Object Storage. We began with a recap of the **standard tier** (for frequently accessed data, with no retrieval charges or retention requirements) and the **infrequent access tier** (for infrequently accessed data, with lower storage costs, a 31-day minimum retention, and retrieval fees). We learned that **auto-tiering** automatically determines the appropriate storage tier based on **usage patterns**, saving you from writing complex lifecycle policies. The feature monitors access patterns at the **bucket level**, moves objects **larger than 1 MiB** from standard to infrequent access when they are accessed less often, and moves them back to standard when they are accessed more frequently. Best of all, it is **free to enable**, incurs **no retrieval charges**, and offers **pro-rated storage costs**. Finally, we covered its key use cases: **new applications with no established access patterns** and **data with changing access patterns**.
-
 ## 7.1 Introduction
 
-Welcome to this lesson on **Auto-Tiering**. In this lesson, we will explore how auto-tiering works in Oracle Cloud Infrastructure (OCI) Object Storage, its benefits, how it moves data between tiers, and its common use cases. Let's get started.
+This lesson covers the Auto-Tiering feature in OCI Object Storage, which is used to dynamically manage the movement of files between tiers without manual effort.
+
+**1. What is Auto-Tiering?**
+
+It's a bucket-level enabled feature that monitors data access patterns and automatically moves files between the Standard (frequent) and Infrequent Access tiers, saving you time you would spend writing complex lifecycle policies.
 
 ---
 
@@ -647,11 +649,7 @@ Auto-tiering is particularly useful in the following scenarios:
 
 ## 8.1 Introduction
 
-This lesson covers the Auto-Tiering feature in OCI Object Storage, which is used to dynamically manage the movement of files between tiers without manual effort.
 
-**1. What is Auto-Tiering?**
-
-It's a bucket-level enabled feature that monitors data access patterns and automatically moves files between the Standard (frequent) and Infrequent Access tiers, saving you time you would spend writing complex lifecycle policies.
 
 ---
 
