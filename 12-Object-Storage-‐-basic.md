@@ -402,11 +402,9 @@ Now let's look at how to perform multipart uploads using the **CLI**. There are 
 
 # 5. Managing Buckets and Objects
 
-In this lesson, we discussed how to manage buckets and objects in OCI Object Storage. We learned that bucket and object names are **case sensitive**, buckets **cannot be nested**, and objects can be up to **10 TiB**. Objects cannot be edited or appended, but they can be **replaced entirely**, and **object versioning** can retain previous versions. We also covered **pre-authenticated requests** for credential-free access, **retention rules** at the bucket level for immutable storage (used for governance, compliance, and legal requirements), and **replication policies** for automatic cross-region or same-region replication. Additionally, we explored **security zones** (requiring private buckets), the **object copy** feature for copying between buckets and regions, and **object lifecycle policies** for automated archiving and deletion. In upcoming lessons, we will focus on some of these features in more detail.
-
 ## 5.1 Introduction
 
-Welcome to this lesson on **Managing Buckets and Objects**. In this lesson, we will discuss the key rules, features, and options available for managing buckets and objects in Oracle Cloud Infrastructure (OCI) Object Storage. Let's get started.
+Rules, resources, and advanced features for managing Buckets and Objects in OCI Object Storage.
 
 ---
 
@@ -478,11 +476,9 @@ Using **object lifecycle policies**, you can **automatically manage the archivin
 
 # 6. Object Storage Tiers
 
-In this lesson, we explored the object storage tiers in OCI. We learned that storage tiers help **maximize access performance** and **minimize storage costs**, with two bucket-level options: **Standard** (which can mix object tiers) and **Archive** (which only contains archive-tier objects). The default storage tier is set at bucket creation and **cannot be changed**. For standard buckets, you can assign or change object-level tiers. We then examined the three tiers in detail: the **Standard tier** for frequently accessed data with higher storage cost but auto-tiering support; the **Infrequent Access (Cool) tier** for infrequently accessed data with lower storage cost, a 31-day minimum retention, and per GB retrieval fees; and the **Archive tier** for rarely accessed, long-term data with the lowest storage cost, a 90-day minimum retention, and a restore time of approximately one hour before objects become accessible.
-
 ## 6.1 Introduction
 
-Welcome to this lesson on **Object Storage Tiers**. In this lesson, we will explore the different storage tiers available in Oracle Cloud Infrastructure (OCI) Object Storage, how they help optimize performance and cost, and their specific use cases. Let's get started.
+This lesson covers the Storage Tiers of OCI Object Storage, which serve to balance access performance and storage cost according to the frequency of data usage.
 
 ---
 
@@ -649,12 +645,13 @@ Auto-tiering is particularly useful in the following scenarios:
 
 # 8. Object Lifecycle Management
 
-
-In this lesson, we explored **object lifecycle management** in OCI. We learned that it enables **automated archiving and deletion** to reduce storage costs and save time, with supported actions including **moving to Infrequent Access**, **moving to Archive**, and **deleting** objects, object versions, and uncommitted or failed multipart uploads. We covered key rules: **delete rules take priority** over move rules, **auto-tiering prevents** creating move-to-Infrequent-Access rules, and you can have up to **1,000 lifecycle rules per bucket** (with only delete rules supported on archive buckets). We also learned that lifecycle policies **apply to data uploaded before policy creation**. Finally, we examined **object name filters**—prefix matching (exact left-most characters, no wildcards) and pattern matching (entire object name, supports wildcards)—along with the **precedence order** of pattern exclusions, pattern inclusions, and prefix inclusions, and reviewed the **supported options** for lifecycle policy rules with a practical example.
-
 ## 8.1 Introduction
 
-Welcome to this lesson on **Object Lifecycle Management**. In this lesson, we will explore how to automate the archiving and deletion of object storage data in Oracle Cloud Infrastructure (OCI), the rules and filters available, and how precedence works during evaluation. Let's get started.
+This lesson covers the Auto-Tiering feature in OCI Object Storage, which is used to dynamically manage the movement of files between tiers without manual effort.
+
+**1. What is Auto-Tiering?**
+
+It's a bucket-level enabled feature that monitors data access patterns and automatically moves files between the Standard (frequent) and Infrequent Access tiers, saving you time you would spend writing complex lifecycle policies.
 
 ---
 
