@@ -15,16 +15,11 @@
 
 # 1. File Storage
 
-OCI File Storage is a fully managed, elastic, NFS v3.0-compatible shared file system. It replicates data within an availability domain for durability, scales automatically up to 8 exabytes, and requires no upfront provisioning. It can be accessed from bare metal, virtual machine, and container instances inside a VCN, or externally through VCN peering, FastConnect, or IPsec VPN. Common use cases include enterprise application migration, analytics, scale-out apps, test/dev workloads, containers, and high-performance computing. Security features include snapshots, AES-256 encryption at rest, Oracle-managed or customer-managed keys via OCI Vault, and TLS in-transit encryption.
-## Lesson Content
-
 ## 1.1 Introduction
-
-OCI provides several storage services. This lesson focuses on **File Storage**.
 
 ### 1.2 What Is OCI File Storage?
 
-OCI File Storage is a **fully managed, elastic file system** designed for shared file storage.
+O OCI File Storage é um sistema de arquivos compartilhado, totalmente gerenciado e elástico, compatível com NFS v3.0. Ele foi projetado para armazenar arquivos que precisam ser acessados ​​simultaneamente por várias instâncias.
 
 Key features:
 - Supports **Network File System version 3.0 (NFS v3.0)**.
