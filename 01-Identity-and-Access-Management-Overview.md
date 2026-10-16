@@ -5,7 +5,7 @@
 ## 1.3 OCI IAM: Authorization(AuthZ)
 ## 1.4 OCI IAM Components
 
-# 2. Overview of Identity Domains 
+# 2. Identity Domains 
 
 ## 2.1 What are OCI IAM identity domains?
 ## 2.2 Identity Domains
@@ -74,7 +74,7 @@ It provides authorization through IAM policies, with granular or role-based acce
 
 <img width="1072" height="445" alt="Captura de tela 2026-09-23 210715" src="https://github.com/user-attachments/assets/fca5d114-a89c-4818-9fe5-fb4b29c421e8" />
 
-# 2. Overview of Identity Domains 
+# 2. Identity Domains 
 
 Identity Domain in OCI IAM is a logical container that represents a population of users in OCI, along with their associated configurations and security definitions. It can be understood as a self-contained identity and access management service used to address various IAM use cases.
 
