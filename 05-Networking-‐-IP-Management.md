@@ -1,4 +1,8 @@
 # 1. IP Management 
+
+## 1.1 Private IP Addresses
+## 1.2 Primary and Secondary VNICs
+
 # 2. Reserved Public IP
 # 3. BYOIP
 # 4. Public IP Pools
