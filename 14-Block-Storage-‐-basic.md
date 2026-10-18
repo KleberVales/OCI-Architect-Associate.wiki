@@ -168,7 +168,15 @@ When you attach a block volume to a VM instance, you have two options for attach
 
 # 3. Volume Access Types
 
-OCI Block Volume service offers three access types: **Read/Write**, **Read/Write Shareable**, and **Read-Only Shareable**. Read/Write is the default and attaches to a single instance. Read/Write Shareable and Read-Only Shareable can attach to up to eight instances. When using Read/Write Shareable, you must configure a clustered file system, such as OCFS2, because OCI does not coordinate concurrent write operations to a shared volume. Choose the access type that matches your workload’s sharing and performance requirements.
+OCI Block Volume service offers three access types: **Read/Write**, **Read/Write Shareable**, and **Read-Only Shareable**. 
+
+Read/Write is the default and attaches to a single instance. 
+
+Read/Write Shareable and Read-Only Shareable can attach to up to eight instances. 
+
+When using Read/Write Shareable, you must configure a clustered file system, such as OCFS2, because OCI does not coordinate concurrent write operations to a shared volume. 
+
+Choose the access type that matches your workload’s sharing and performance requirements.
 
 ## 3.1 Volume Access Types
 
@@ -228,7 +236,19 @@ The OCI Block Volume service supports three access types:
 
 # 4. Boot Volumes
 
-Boot volumes in OCI provide remote boot disks for bare metal and virtual machine instances. They are encrypted by default, offer faster performance and lower launch times, and provide higher durability. Both backup and clone operations are supported. After instance creation, you can change the boot volume performance to balanced or higher performance. Default boot volume sizes are 46.6 GB for Linux and 47 GB for Windows, but you can specify any size from 50 GB to 32 TB. When terminating an instance, you can preserve the boot volume and its data. For troubleshooting, you can detach a boot volume and attach it as a block volume to another instance.
+Boot volumes in OCI provide remote boot disks for bare metal and virtual machine instances. 
+
+They are encrypted by default, offer faster performance and lower launch times, and provide higher durability. 
+
+Both backup and clone operations are supported. 
+
+After instance creation, you can change the boot volume performance to balanced or higher performance. 
+
+Default boot volume sizes are 46.6 GB for Linux and 47 GB for Windows, but you can specify any size from 50 GB to 32 TB. 
+
+When terminating an instance, you can preserve the boot volume and its data. 
+
+For troubleshooting, you can detach a boot volume and attach it as a block volume to another instance.
 
 ## 4.1 What Is a Boot Volume?
 
@@ -286,7 +306,15 @@ This allows you to access and repair the boot volume without booting the origina
 
 # 5. Block Volume Performance
 
-OCI Block Volume service offers four performance levels: **Lower Cost**, **Balanced**, **Higher Performance**, and **Ultra High Performance**. Balanced is the default and provides a good balance between performance and cost. Lower Cost is ideal for throughput-intensive workloads but is not available for boot volumes. Higher Performance is for high I/O workloads, while Ultra High Performance is for the most demanding workloads and is only available for block volumes. Each level has specific IOPS, throughput, and VPU cost characteristics. Choose the performance level that best matches your workload requirements.
+OCI Block Volume service offers four performance levels: **Lower Cost**, **Balanced**, **Higher Performance**, and **Ultra High Performance**. 
+
+Balanced is the default and provides a good balance between performance and cost. 
+
+Lower Cost is ideal for throughput-intensive workloads but is not available for boot volumes. 
+
+Higher Performance is for high I/O workloads, while Ultra High Performance is for the most demanding workloads and is only available for block volumes. 
+
+Each level has specific IOPS, throughput, and VPU cost characteristics. Choose the performance level that best matches your workload requirements.
 
 ## 5.1 Default Performance Configuration
 
@@ -384,8 +412,9 @@ There are four block volume performance levels:
 
 # 6. Dynamic performance scaling
 
-Block Volume dynamic performance scaling with autotuning allows OCI to automatically adjust volume performance. There are two types:
+Block Volume dynamic performance scaling with autotuning allows OCI to automatically adjust volume performance. 
 
+There are two types:
 - **Performance-Based Autotuning**: Adjusts performance between default and maximum VPU levels based on monitored metrics such as throttled operations, guaranteed VPUs, IOPS, and throughput. Default VPUs cannot be 0 or 120, and maximum must be at least 10 VPUs higher than default.
 - **Detached-Volume Autotuning**: Adjusts performance to Lower Cost (0 VPUs per GB) when the volume is detached and returns to the previous setting when reattached.
 
