@@ -413,7 +413,8 @@ Beyond initial setup, these ongoing tasks help maintain security:
 
 
 ## 1. Introduction
-**Welcome!** In this lesson, we will discuss **Pre-Authenticated Requests (PARs)**. This feature allows you to grant temporary access to Object Storage resources without requiring users to have their own credentials.
+
+Pre-Authenticated Requests is a feature of Object Storage that allows granting temporary access to resources without the user needing their own credentials.
 
 ---
 
