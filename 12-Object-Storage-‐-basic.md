@@ -89,11 +89,17 @@
 
 # 1. Object Storage
 
-In this lesson, we explored the overview of object storage within OCI. We learned that object storage and archive storage provide unlimited capacity with high durability, supporting objects up to 10 TiB. Object storage is a highly durable, scalable, secure, cost-efficient, internet-scale, and high-performance platform designed for 99.9% availability. It is ideal for unstructured data like images, videos, and analytic data, and supports private access through a Service Gateway. With multiple storage tiers—Standard, Infrequent Access, and Archive—it offers cost and performance flexibility. Finally, we reviewed key use cases, including storing application logs, serving as a primary data repository for big data, and preserving data for extended periods.
-
 ## 1.1 Introduction
 
-Welcome to this lesson on the **Overview of Object Storage**. In this lesson, we will explore Oracle Cloud Infrastructure (OCI) storage services, with a particular focus on object storage and archive storage. Let's get started.
+It stores objects in an unstructured way. Within the bucket, the objects have no hierarchy.
+
+object storage and archive storage provide unlimited capacity with high durability, supporting objects up to 10 TiB. Object storage is a highly durable, scalable, secure, cost-efficient, internet-scale, and high-performance platform designed for 99.9% availability. 
+
+It is ideal for unstructured data like images, videos, and analytic data, and supports private access through a Service Gateway. 
+
+With multiple storage tiers—Standard, Infrequent Access, and Archive—it offers cost and performance flexibility. 
+
+Finally, we reviewed key use cases, including storing application logs, serving as a primary data repository for big data, and preserving data for extended periods.
 
 ---
 
