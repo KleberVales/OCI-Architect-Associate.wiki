@@ -17,9 +17,15 @@
 
 # 1. File System Snapshots
 
-File system snapshots in OCI File Storage provide **data protection** by capturing a **consistent, point-in-time view** of a file system. Snapshots are accessible under the file system’s root directory at `.snapshot/<snapshot_name>`. For example, a snapshot named `22AprilSnapshot` can be accessed from the mount point inside the `.snapshot` directory.
+File system snapshots in OCI File Storage provide **data protection** by capturing a **consistent, point-in-time view** of a file system. 
 
-Snapshots are **storage-efficient**: they initially consume no additional usage because they reference the original data rather than duplicating it. This limits usage cost, and data usage is metered only against the **differentiated snapshot data**. If nothing has changed since the last snapshot, the new snapshot does not consume more storage.
+Snapshots are accessible under the file system’s root directory at `.snapshot/<snapshot_name>`. For example, a snapshot named `22AprilSnapshot` can be accessed from the mount point inside the `.snapshot` directory.
+
+Snapshots are **storage-efficient**: they initially consume no additional usage because they reference the original data rather than duplicating it. 
+
+This limits usage cost, and data usage is metered only against the **differentiated snapshot data**. 
+
+If nothing has changed since the last snapshot, the new snapshot does not consume more storage.
 
 
 ---
@@ -95,7 +101,13 @@ If **nothing has changed** within the file system since the last snapshot was ta
 
 # 2. File System Cloning
 
-File system cloning in OCI File Storage creates a **new file system from a snapshot** of an existing file system. At creation, the clone’s data is identical to the snapshot. After creation, the clone and the original file system evolve independently: changes in one are not reflected in the other. Cloning does **not** replicate or move data; instead, the clone **references the parent file system** for shared data.
+File system cloning in OCI File Storage creates a **new file system from a snapshot** of an existing file system. 
+
+At creation, the clone’s data is identical to the snapshot. 
+
+After creation, the clone and the original file system evolve independently: changes in one are not reflected in the other. 
+
+Cloning does **not** replicate or move data; instead, the clone **references the parent file system** for shared data.
 
 Key concepts include:
 - **Source snapshot** — the blueprint for the clone.
@@ -104,8 +116,6 @@ Key concepts include:
 - **Clone tree** — a group of clones descending from the same root file system.
 
 In the example, a snapshot named `22AprilSnapshot` was cloned to create `clonedfilesystem`, with hydration in progress and both **Clone Root** and **Descendants** set to false.
-
-
 
 ---
 
@@ -216,7 +226,11 @@ A **clone tree** is a group of clones that descend from the same root file syste
 
 # 3. In-transit Encryption
 
-In-transit encryption for OCI File Storage secures data between instances and mounted file systems using **TLS**. It provides **end-to-end security** and requires **TCP port 2051** to be open for encrypted access. To enforce encrypted access only, you can disable the standard access ports.
+In-transit encryption for OCI File Storage secures data between instances and mounted file systems using **TLS**. 
+
+It provides **end-to-end security** and requires **TCP port 2051** to be open for encrypted access. 
+
+To enforce encrypted access only, you can disable the standard access ports.
 
 To enable it, install the **`oci-fss-utils`** package on your instance. This package creates a **network namespace**, a **virtual network interface**, and a **local NFS endpoint**, and it runs the **OCI FSS forwarder** in the background. The file system is mounted using a special command that initiates encryption. After mounting, the OCI FSS forwarder receives NFS client requests, encrypts them, and sends them to the Mount Target through a **TLS tunnel**.
 
@@ -316,7 +330,11 @@ File System
 
 # 4. File System Replication
 
-File system replication in OCI File Storage asynchronously copies data updates from a **source file system** to a **target file system**. The source and target have active and passive roles, and the source remains usable during replication. Replication can occur across availability domains within a region or across regions, and a source can replicate to multiple target regions simultaneously.
+File system replication in OCI File Storage asynchronously copies data updates from a **source file system** to a **target file system**. 
+
+The source and target have active and passive roles, and the source remains usable during replication. 
+
+Replication can occur across availability domains within a region or across regions, and a source can replicate to multiple target regions simultaneously.
 
 Key constructs include:
 - **Source file system**
@@ -450,8 +468,9 @@ This functionality is critical for customers who need disaster recovery solution
 
 # 5. File System Security
 
+Oracle Cloud Infrastructure (OCI) File Storage use **four layers of access control**
 
-This lesson explains the **four layers of access control** used by Oracle Cloud Infrastructure (OCI) File Storage. Each layer protects file storage at a different level, from OCI-wide permissions to network access, file system exports, and operating system permissions.
+Each layer protects file storage at a different level, from OCI-wide permissions to network access, file system exports, and operating system permissions.
 
 OCI File Storage uses **four layers of access control**:
 
