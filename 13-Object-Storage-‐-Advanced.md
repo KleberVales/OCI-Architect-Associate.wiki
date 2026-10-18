@@ -293,9 +293,11 @@ You can select any one of the **four overwrite rules** based on your requirement
 
 # 5. Object Storage Logging
 
-
 ## 1. Introduction
-**Welcome!** In this lesson, we will discuss **Object Storage Logging**. This feature allows you to capture and monitor access events on your object storage buckets.
+
+Object Storage Logging is a feature for capturing and monitoring access events to object storage buckets.
+
+Object Storage Logging allows you to record read (GET, LIST, HEAD) and write (PUT, POST, DELETE) events in buckets, with logs in Fluentd format, integration with Logging Analytics, and bucket-level enablement.
 
 ---
 
