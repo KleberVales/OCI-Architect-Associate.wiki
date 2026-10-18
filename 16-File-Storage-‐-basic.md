@@ -79,7 +79,15 @@ OCI File Storage includes several protection features:
 
 # 2. File Storage Concepts
 
-OCI File Storage uses three main constructs: the **file system**, the **Mount Target**, and **exports**. The file system stores files. The Mount Target is the highly available NFS endpoint in a subnet that clients connect to. Exports control client access, and each Mount Target maintains an export set containing one or more exports. Export paths uniquely identify file systems within a Mount Target, and export options define client access levels. To mount a file system, you open ports, launch and SSH into an instance, install the NFS client, create a mount point, check Mount Targets in the OCI Console, and run the mount command.
+OCI File Storage uses three main constructs: the **file system**, the **Mount Target**, and **exports**. 
+
+The file system stores files. The Mount Target is the highly available NFS endpoint in a subnet that clients connect to. 
+
+Exports control client access, and each Mount Target maintains an export set containing one or more exports. 
+
+Export paths uniquely identify file systems within a Mount Target, and export options define client access levels. 
+
+To mount a file system, you open ports, launch and SSH into an instance, install the NFS client, create a mount point, check Mount Targets in the OCI Console, and run the mount command.
 
 ---
 
@@ -129,7 +137,17 @@ Export options are a set of parameters within the export. They specify the level
 
 # 3. NFS Export Options
 
-NFS Export Options provide granular access control for OCI File Storage. They let you specify access levels for IP addresses or CIDR blocks through exports in a Mount Target. The four parameters are **source**, **ports**, **access**, and **squash**. You can allow read-only or read-write access, restrict clients so they cannot see each other’s file systems, and remap user and group IDs using squash settings. OCI applies the **first matching export option** and ignores the rest, so order matters. To deny access completely, the client’s source IP or CIDR must not appear in any export associated with the file system.
+NFS Export Options provide granular access control for OCI File Storage. 
+
+They let you specify access levels for IP addresses or CIDR blocks through exports in a Mount Target. 
+
+The four parameters are **source**, **ports**, **access**, and **squash**. 
+
+You can allow read-only or read-write access, restrict clients so they cannot see each other’s file systems, and remap user and group IDs using squash settings. 
+
+OCI applies the **first matching export option** and ignores the rest, so order matters. 
+
+To deny access completely, the client’s source IP or CIDR must not appear in any export associated with the file system.
 
 ---
 
