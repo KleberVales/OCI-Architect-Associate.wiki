@@ -71,7 +71,15 @@
 
 # 1. Resizing a Volume
 
-Resizing a block volume in OCI allows you to increase storage capacity, but you cannot decrease it. **Online resizing** is the preferred method, allowing you to expand a volume without detaching it from an instance. If cross-region replication is enabled, you must disable it before resizing and re-enable it afterward. After resizing, you must extend the partition, and if the volume is attached, you must also run rescan commands. **Offline options** include expanding a detached volume, restoring from a backup to a larger volume, or cloning to a new, larger volume. Remember that the first backup after a resize is a full backup, and the key rule is that volume size can only increase.
+Resizing a block volume in OCI allows you to increase storage capacity, but you cannot decrease it. 
+
+**Online resizing** is the preferred method, allowing you to expand a volume without detaching it from an instance. 
+
+If cross-region replication is enabled, you must disable it before resizing and re-enable it afterward. 
+
+After resizing, you must extend the partition, and if the volume is attached, you must also run rescan commands. 
+
+**Offline options** include expanding a detached volume, restoring from a backup to a larger volume, or cloning to a new, larger volume. Remember that the first backup after a resize is a full backup, and the key rule is that volume size can only increase.
 
 ---
 
@@ -156,9 +164,22 @@ There are three offline options to increase volume size:
 
 # 2. Block Volume Backups
 
-Block Volume Backups provide point-in-time snapshots of volume data. Backups are encrypted and stored in OCI Object Storage, and they can be restored as new volumes to any availability domain within the same region. You can copy backups between regions for broader disaster recovery. Backups can be initiated manually or through policies. Oracle-defined policies include Bronze, Silver, and Gold, while user-defined policies let you customize schedules and retention. Backup types are incremental and full, with the first incremental backup effectively acting as a full backup. You can back up volumes whether they are attached or detached, and after a resize, the first backup is always a full backup.
+Block Volume Backups provide point-in-time snapshots of volume data. 
+
+Backups are encrypted and stored in OCI Object Storage, and they can be restored as new volumes to any availability domain within the same region. 
+
+You can copy backups between regions for broader disaster recovery. 
+
+Backups can be initiated manually or through policies. 
+
+Oracle-defined policies include Bronze, Silver, and Gold, while user-defined policies let you customize schedules and retention. 
+
+Backup types are incremental and full, with the first incremental backup effectively acting as a full backup. 
+
+You can back up volumes whether they are attached or detached, and after a resize, the first backup is always a full backup.
 
 ## 2.1 What Is a Block Volume Backup?
+
 Using Block Volume Backups, you can make a **point-in-time snapshot** of the data on a Block Volume.
 
 Key characteristics:
@@ -172,6 +193,7 @@ Key characteristics:
 ---
 
 ## 2.2 Backup and Restore Architecture
+
 Example scenario:
 
 1. A Block Volume is created in **Availability Domain 1**.
@@ -209,6 +231,7 @@ Example scenario:
 ## 2.5 Backup Policies
 
 ### Oracle-Defined Policies
+
 Oracle-defined policies are predefined backup policies with a set backup frequency and retention period. You **cannot modify** these policies.
 
 There are three Oracle-defined backup policies:
@@ -221,6 +244,7 @@ There are three Oracle-defined backup policies:
 | Gold | In addition to Silver and Bronze: daily incremental backups. | 7 days, plus weekly, monthly, and yearly backups |
 
 ### User-Defined Policies
+
 User-defined policies are **custom backup policies** that you can create.
 
 A user-defined backup policy has two parts:
@@ -250,7 +274,17 @@ Important note:
 
 # 3. Block Volume Clones
 
-Block Volume Clones provide a fast way to create a copy of an existing block volume without using the backup and restore process. A clone is a point-in-time, direct disk-to-disk deep copy of the source volume. The clone operation occurs immediately, and the volume becomes available quickly, though data is copied in the background and can take up to 30 minutes. Clones must be created within the same region, Availability Domain, and tenant. If the source volume is attached, you can only create one clone at a time; if detached, you can create up to 10 clones simultaneously. You can clone both volumes and volume groups. Remember that subsequent changes to the source volume are not copied to the clone.
+Block Volume Clones provide a fast way to create a copy of an existing block volume without using the backup and restore process. 
+
+A clone is a point-in-time, direct disk-to-disk deep copy of the source volume. 
+
+The clone operation occurs immediately, and the volume becomes available quickly, though data is copied in the background and can take up to 30 minutes. 
+
+Clones must be created within the same region, Availability Domain, and tenant. 
+
+If the source volume is attached, you can only create one clone at a time; if detached, you can create up to 10 clones simultaneously. 
+
+You can clone both volumes and volume groups. Remember that subsequent changes to the source volume are not copied to the clone.
 
 ## 3.1 What Is a Block Volume Clone?
 
@@ -317,7 +351,13 @@ You can create clones of:
 
 # 4. Block Volume Backup vs Clone Operation
 
-Block Volume Backups and Clones both provide point-in-time copies, but they serve different needs. Backups are slower, stored in Object Storage, can restore multiple volumes, and support retention policies—making them ideal for business continuity and compliance. Clones are faster, stored as Block Volumes, create a single copy with no expiration, and are best for rapidly duplicating environments for testing. Both can be applied to volume groups. Choose the method that matches your speed, cost, retention, and use-case requirements.
+Block Volume Backups and Clones both provide point-in-time copies, but they serve different needs. 
+
+Backups are slower, stored in Object Storage, can restore multiple volumes, and support retention policies—making them ideal for business continuity and compliance. 
+
+Clones are faster, stored as Block Volumes, create a single copy with no expiration, and are best for rapidly duplicating environments for testing. 
+
+Both can be applied to volume groups. Choose the method that matches your speed, cost, retention, and use-case requirements.
 
 ---
 
@@ -380,9 +420,24 @@ Block Volume Backups and Clones both provide point-in-time copies, but they serv
 
 # 5. Block Volume: Cross-Region Replication
 
-Cross-region replication provides ongoing asynchronous replication of boot and block volumes to other regions. It is complementary to backup, not a replacement. Replication starts with an initial sync, then continues continuously without downtime. You cannot resize a volume while replication is enabled, and replication is not supported for volumes using customer-managed vault encryption keys. You can create a new volume by activating a replica. Costs include replica storage in the destination region and network costs, with the replica billed at the lower cost block storage price. Use cases include disaster recovery, migration, and business expansion. To enable replication, ensure you are subscribed to the target region, then edit the volume and select the destination region, availability domain, and replica name.
+Cross-region replication provides ongoing asynchronous replication of boot and block volumes to other regions. 
+
+It is complementary to backup, not a replacement. 
+
+Replication starts with an initial sync, then continues continuously without downtime. 
+
+You cannot resize a volume while replication is enabled, and replication is not supported for volumes using customer-managed vault encryption keys. 
+
+You can create a new volume by activating a replica. 
+
+Costs include replica storage in the destination region and network costs, with the replica billed at the lower cost block storage price. 
+
+Use cases include disaster recovery, migration, and business expansion. 
+
+To enable replication, ensure you are subscribed to the target region, then edit the volume and select the destination region, availability domain, and replica name.
 
 ## 5.1 What Is Cross-Region Replication?
+
 Using cross-region replication, you can perform **ongoing automatic asynchronous replication** of block volumes to other regions.
 
 Key points:
@@ -397,6 +452,7 @@ Key points:
 ---
 
 ## 5.2 How Replication Works
+
 When you enable replication for a volume:
 
 1. An **initial sync** of data occurs from the source to the replica.
@@ -406,6 +462,7 @@ When you enable replication for a volume:
 ---
 
 ## 5.3 Resizing a Volume with Cross-Region Replication
+
 You **cannot resize** a volume while cross-region replication is enabled.
 
 To resize a volume:
@@ -419,11 +476,13 @@ To resize a volume:
 ---
 
 ## 5.4 Encryption Limitation
+
 Cross-region replication is **not supported** for volumes encrypted using **customer-managed vault encryption keys**.
 
 ---
 
 ## 5.5 Creating a Volume from a Replica
+
 To create a new volume from a volume replica, you must **activate the replica**.
 
 - The activation process creates a new volume by **cloning the replica**.
@@ -431,6 +490,7 @@ To create a new volume from a volume replica, you must **activate the replica**.
 ---
 
 ## 5.6 Cost Considerations
+
 From a cost standpoint, your bill includes:
 
 - **Storage costs** for the volume replica in the destination region.
@@ -440,6 +500,7 @@ From a cost standpoint, your bill includes:
 ---
 
 ## 5.7 Destination Region Selection
+
 When you enable replication for a volume, you select a destination region.
 
 - The **source region** determines which target regions are available as destination regions.
@@ -454,6 +515,7 @@ Examples:
 ---
 
 ## 5.8 Use Cases for Cross-Region Replication
+
 Cross-region replication can help with:
 
 - **Disaster recovery** if the primary region is unavailable.
@@ -463,6 +525,7 @@ Cross-region replication can help with:
 ---
 
 ## 5.9 How to Enable Cross-Region Replication
+
 Steps to enable:
 
 1. Ensure you are **subscribed** to the target region available as a possible destination region.
@@ -473,7 +536,19 @@ Steps to enable:
 
 # 6. Volume Groups
 
-Volume groups in OCI allow you to group multiple volumes—both boot and block volumes—into a single logical unit. You can create point-in-time, crash-consistent backups and clones of the entire group. A volume group can contain up to 32 volumes with a maximum combined size of 128 TB. Each volume can only belong to one volume group. Deleting a volume group does not delete its volumes, and you must remove a volume from a group before deleting it. Volume groups simplify backing up multi-tier enterprise applications and support scheduled, policy-based backups with full group restore capability. Best of all, volume groups are available at no additional charge.
+Volume groups in OCI allow you to group multiple volumes—both boot and block volumes—into a single logical unit. 
+
+You can create point-in-time, crash-consistent backups and clones of the entire group. 
+
+A volume group can contain up to 32 volumes with a maximum combined size of 128 TB. 
+
+Each volume can only belong to one volume group. 
+
+Deleting a volume group does not delete its volumes, and you must remove a volume from a group before deleting it. 
+
+Volume groups simplify backing up multi-tier enterprise applications and support scheduled, policy-based backups with full group restore capability. 
+
+Best of all, volume groups are available at no additional charge.
 
 
 ## 6.1 What Is a Volume Group?
