@@ -21,6 +21,10 @@
 
 OCI File Storage is a fully managed, elastic, shared file system compatible with NFS v3.0. It is designed to store files that need to be accessed simultaneously by multiple instances.
 
+You can connect to OCI File Storage from: Bare metal instances, Virtual machine instances, Container instances and Resources inside your Virtual Cloud Network (VCN)
+
+You can also access the file system from outside the VCN using: VCN peering, OCI FastConnect and IPsec VPN connection
+
 Key features:
 - Supports **Network File System version 3.0 (NFS v3.0)**.
 - Data is replicated for durability **within each availability domain**.
