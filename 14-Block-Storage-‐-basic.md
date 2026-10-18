@@ -38,7 +38,17 @@
 
 A “virtual disk” that exists separately from the compute instance. You can create it, attach it, connect it, and move it between instances. Once attached and connected, it behaves like a regular hard drive.
 
-OCI offers two block storage options: **Block Volume** and **Local NVMe**. Block Volume provides persistent, durable (99.99% annual durability), and high-performance storage with automatic replication and encryption. It is ideal for persistent storage, expanding instance storage, and scaling. Local NVMe provides extremely low latency and high performance but is non-persistent and not protected by OCI—customers are responsible for data durability. Block Volumes range from 50 GB to 32 TB, with up to 32 volumes per instance, and are always encrypted at rest with AES 256-bit encryption. Local NVMe devices are found on certain instance shapes like BM.DenseIO2.52 and are best for high-performance workloads such as big data and OLTP.
+OCI offers two block storage options: **Block Volume** and **Local NVMe**. 
+
+Block Volume provides persistent, durable (99.99% annual durability), and high-performance storage with automatic replication and encryption. 
+
+It is ideal for persistent storage, expanding instance storage, and scaling. 
+
+Local NVMe provides extremely low latency and high performance but is non-persistent and not protected by OCI—customers are responsible for data durability. 
+
+Block Volumes range from 50 GB to 32 TB, with up to 32 volumes per instance, and are always encrypted at rest with AES 256-bit encryption. 
+
+Local NVMe devices are found on certain instance shapes like BM.DenseIO2.52 and are best for high-performance workloads such as big data and OLTP.
 
 ## 1.1 OCI Storage Services Overview
 
