@@ -352,7 +352,8 @@ When enabling logs, you must specify:
 
 
 ## 1. Introduction
-**Welcome!** In this lesson, we will discuss how to **secure Object Storage**. We will cover initial security tasks you should perform when setting up your environment and routine security tasks to maintain ongoing protection.
+
+Object Storage security is divided into initial tasks (performed during environment setup) and routine tasks (to maintain ongoing protection).
 
 ---
 
