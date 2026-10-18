@@ -117,7 +117,13 @@ You can use the command `lsblk` to display details about block devices. Dependin
 
 # 2. Volume Attachment Types
 
-When attaching a block volume to a VM instance, you can choose between **iSCSI** and **paravirtualized** attachment types. iSCSI uses the guest OS storage stack and network hardware virtualization without hypervisor involvement, making it the better choice for high IOPS workloads. Paravirtualized attachment uses hypervisor APIs for direct access, simplifying configuration but reducing maximum IOPS for larger block volumes due to virtualization overhead. Choose iSCSI when performance is critical, and paravirtualized when simpler configuration is more important.
+When attaching a block volume to a VM instance, you can choose between **iSCSI** and **paravirtualized** attachment types. 
+
+iSCSI uses the guest OS storage stack and network hardware virtualization without hypervisor involvement, making it the better choice for high IOPS workloads. 
+
+Paravirtualized attachment uses hypervisor APIs for direct access, simplifying configuration but reducing maximum IOPS for larger block volumes due to virtualization overhead. 
+
+Choose iSCSI when performance is critical, and paravirtualized when simpler configuration is more important.
 
 ## 2.1 Block Volume Attachment Types
 
