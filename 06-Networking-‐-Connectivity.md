@@ -74,10 +74,13 @@
 
 # 1. VCN Connectivity Options
 
+VCN Connectivity Options in Oracle Cloud Infrastructure provide multiple ways to connect your Virtual Cloud Network to other VCNs or to on-premises networks. 
 
+When connecting VCNs within the same region, you use local peering, which can be configured using either Local Peering Gateways (LPG) or Dynamic Routing Gateway (DRG). 
 
-**VCN Connectivity Options** in Oracle Cloud Infrastructure provide multiple ways to connect your Virtual Cloud Network to other VCNs or to on-premises networks. When connecting VCNs within the same region, you use **local peering**, which can be configured using either Local Peering Gateways (LPG) or Dynamic Routing Gateway (DRG). When connecting VCNs in different regions, you use **remote peering**, which is configured using Dynamic Routing Gateway (DRG). For connecting your VCN to an on-premises network, there are three options: **public internet** (via Internet Gateway or NAT Gateway), **site-to-site VPN** (encrypted connection over the internet), and **FastConnect** (dedicated, high-bandwidth, low-latency connectivity). Each option has different characteristics, use cases, and trade-offs in terms of security, performance, and cost.
+When connecting VCNs in different regions, you use remote peering, which is configured using Dynamic Routing Gateway (DRG). 
 
+For connecting your VCN to an on-premises network, there are three options: public internet (via Internet Gateway or NAT Gateway), site-to-site VPN (encrypted connection over the internet), and FastConnect (dedicated, high-bandwidth, low-latency connectivity). Each option has different characteristics, use cases, and trade-offs in terms of security, performance, and cost.
 
 ---
 
@@ -163,7 +166,15 @@ There are three options for connecting your VCN to an on-premises network:
 
 # 2. Local VCN Peering 
 
-Local VCN peering privately connects two VCNs in the same region. Instead of communicating over the public internet using public IP addresses, peered instances communicate through private IP addresses. There are two ways to configure local VCN peering: using a local peering gateway (LPG) or using an upgraded dynamic routing gateway (DRG). The LPG approach provides extremely high bandwidth and super low latency, while the upgraded DRG approach provides flexibility in routing and can support up to 300 VCN attachments. A VCN can have up to 10 local peering gateways and can be attached to one dynamic routing gateway. Overall, local VCN peering enables private, efficient connectivity between VCNs within the same region.
+Local VCN peering privately connects two VCNs in the same region. Instead of communicating over the public internet using public IP addresses, peered instances communicate through private IP addresses. 
+
+There are two ways to configure local VCN peering: using a local peering gateway (LPG) or using an upgraded dynamic routing gateway (DRG). 
+
+The LPG approach provides extremely high bandwidth and super low latency, while the upgraded DRG approach provides flexibility in routing and can support up to 300 VCN attachments. 
+
+A VCN can have up to 10 local peering gateways and can be attached to one dynamic routing gateway. 
+
+Overall, local VCN peering enables private, efficient connectivity between VCNs within the same region.
 
 ## 2.1 What Is Peering?
 
@@ -217,7 +228,15 @@ The two types exist because of the evolution from DRG version 1 to the upgraded 
 
 # Local VCN Peering - part 2
 
-Local VCN peering connects two VCNs in the same region so their resources can communicate privately. To configure it using local peering gateways, you need non-overlapping CIDRs, one LPG on each VCN, a connection between the two LPGs, route rules on both sides, and supporting security rules. To configure it using an upgraded dynamic routing gateway, you still need non-overlapping CIDRs, but instead of two LPGs, you create one DRG and attach it to both VCNs. In both approaches, route tables must point traffic to the correct gateway, and security rules must allow the desired traffic. Finally, if VCNs are peered, one VCN cannot use the other VCN’s internet gateway for outbound internet traffic, although it can receive traffic in the reverse direction.
+Local VCN peering connects two VCNs in the same region so their resources can communicate privately. 
+
+To configure it using local peering gateways, you need non-overlapping CIDRs, one LPG on each VCN, a connection between the two LPGs, route rules on both sides, and supporting security rules. 
+
+To configure it using an upgraded dynamic routing gateway, you still need non-overlapping CIDRs, but instead of two LPGs, you create one DRG and attach it to both VCNs. 
+
+In both approaches, route tables must point traffic to the correct gateway, and security rules must allow the desired traffic. 
+
+Finally, if VCNs are peered, one VCN cannot use the other VCN’s internet gateway for outbound internet traffic, although it can receive traffic in the reverse direction.
 
 ## 1. Scope of This Lesson
 In Part 1, we introduced local VCN peering. In Part 2, we focus on **how to configure local VCN peering** in two ways:
@@ -316,7 +335,13 @@ In other words, a peered VCN’s internet gateway cannot be used by the other VC
 
 # 3. Remote VCN Peering
 
-Remote VCN peering connects two VCNs located in different regions so that their resources can communicate privately using private IP addresses without sending traffic over the internet. To set it up, you need two VCNs with non-overlapping CIDRs, a dynamic routing gateway attached to each VCN, a remote peering connection on each DRG, and a connection between the two RPCs. You must also configure route tables and security lists. Remote peering connections are typically used across different regions but can technically be used within the same region. Finally, legacy DRGs only support remote peering within the same tenancy, while upgraded DRGs support both same-tenancy and cross-tenancy connections.
+Remote VCN peering connects two VCNs located in different regions so that their resources can communicate privately using private IP addresses without sending traffic over the internet. 
+
+To set it up, you need two VCNs with non-overlapping CIDRs, a dynamic routing gateway attached to each VCN, a remote peering connection on each DRG, and a connection between the two RPCs. 
+
+You must also configure route tables and security lists. Remote peering connections are typically used across different regions but can technically be used within the same region. 
+
+Finally, legacy DRGs only support remote peering within the same tenancy, while upgraded DRGs support both same-tenancy and cross-tenancy connections.
 
 ## 3.1 What Is Remote VCN Peering?
 
@@ -384,7 +409,17 @@ There are two ways to use remote peering connections depending on the DRG type:
 
 # 4. BGP Basics
 
-Border Gateway Protocol (BGP) is the routing protocol of the internet. It determines the best network routes for data traveling across multiple networks. An autonomous system is a network controlled by a single administrative entity, and each autonomous system has an autonomous system number. BGP peers sit at the edge of autonomous systems and exchange routing information with neighboring peers. BGP performs route discovery and path selection, choosing the best path based on available routes—such as selecting the path with fewer hops in the example from AS 1 to AS 3. In OCI, BGP is especially important because Site-to-Site VPN can use BGP, static routing, or both, while FastConnect always uses BGP for route advertisements. Therefore, BGP knowledge is essential for configuring OCI connectivity to on-premises networks.
+Border Gateway Protocol (BGP) is the routing protocol of the internet. It determines the best network routes for data traveling across multiple networks. 
+
+An autonomous system is a network controlled by a single administrative entity, and each autonomous system has an autonomous system number. 
+
+BGP peers sit at the edge of autonomous systems and exchange routing information with neighboring peers. 
+
+BGP performs route discovery and path selection, choosing the best path based on available routes—such as selecting the path with fewer hops in the example from AS 1 to AS 3. 
+
+In OCI, BGP is especially important because Site-to-Site VPN can use BGP, static routing, or both, while FastConnect always uses BGP for route advertisements. 
+
+Therefore, BGP knowledge is essential for configuring OCI connectivity to on-premises networks.
 
 ## 4.1 What Is Border Gateway Protocol?
 
@@ -413,7 +448,17 @@ When data moves from source to destination, it may travel through several networ
 
 # 5. Dynamic Routing Gateway 
 
-A Dynamic Routing Gateway (DRG) is a virtual router that can be attached to VCNs, remote peering connections, IPsec tunnels, virtual circuits, and loopback attachments. Routing in a DRG is controlled by DRG route tables and DRG route distributions. When a DRG is created, two route tables are automatically created: one for RPC, virtual circuit, and IPsec attachments, and one for VCN attachments. Two import route distributions and one export route distribution are also automatically created. The route table for RPC, virtual circuit, and IPsec attachments uses the import route distribution for VCN routes, while the route table for VCN attachments uses the import route distribution for all routes. In a simple example with a VCN attachment and a remote peering connection, the first route table learns only the VCN route, while the second route table learns both the VCN route and the remote peering connection route. This lesson marks the first part of the DRG discussion, with more details to follow in the next part.
+A Dynamic Routing Gateway (DRG) is a virtual router that can be attached to VCNs, remote peering connections, IPsec tunnels, virtual circuits, and loopback attachments. 
+
+Routing in a DRG is controlled by DRG route tables and DRG route distributions. 
+
+When a DRG is created, two route tables are automatically created: one for RPC, virtual circuit, and IPsec attachments, and one for VCN attachments. 
+
+Two import route distributions and one export route distribution are also automatically created. The route table for RPC, virtual circuit, and IPsec attachments uses the import route distribution for VCN routes, while the route table for VCN attachments uses the import route distribution for all routes. 
+
+In a simple example with a VCN attachment and a remote peering connection, the first route table learns only the VCN route, while the second route table learns both the VCN route and the remote peering connection route. 
+
+This lesson marks the first part of the DRG discussion, with more details to follow in the next part.
 
 ## 5.1 What Is a Dynamic Routing Gateway?
 
@@ -492,7 +537,17 @@ So this route table will contain:
 
 # Dynamic Routing Gateway part 2
 
-In this lesson, we continued our discussion of the Dynamic Routing Gateway by focusing on how traffic is routed between DRG attachments. Routing policies are defined using DRG route tables and DRG route distributions. A DRG can have static routes, which are created manually, and dynamic routes, which are imported automatically through import route distributions. Each DRG attachment is associated with a route table, and that route table determines the next hop for packets entering the DRG. By default, two DRG route tables are created: one for VCN attachments and one for all other attachment types. However, you can also create dedicated route tables for individual attachments or share a route table across multiple attachments. Finally, it is important to distinguish between a VCN route table, which routes packets entering the VCN, and a DRG route table, which routes packets entering the DRG. Understanding this difference is essential for correctly configuring routing in Oracle Cloud Infrastructure.
+In this lesson, we continued our discussion of the Dynamic Routing Gateway by focusing on how traffic is routed between DRG attachments. 
+
+Routing policies are defined using DRG route tables and DRG route distributions. A DRG can have static routes, which are created manually, and dynamic routes, which are imported automatically through import route distributions. 
+
+Each DRG attachment is associated with a route table, and that route table determines the next hop for packets entering the DRG. By default, two DRG route tables are created: one for VCN attachments and one for all other attachment types. 
+
+However, you can also create dedicated route tables for individual attachments or share a route table across multiple attachments. 
+
+Finally, it is important to distinguish between a VCN route table, which routes packets entering the VCN, and a DRG route table, which routes packets entering the DRG. 
+
+Understanding this difference is essential for correctly configuring routing in Oracle Cloud Infrastructure.
 
 ## 5.8 Routing Between DRG Attachments
 A Dynamic Routing Gateway (DRG) can have different types of attachments, such as:
@@ -541,7 +596,17 @@ However, you can also:
 
 # Dynamic Routing Gateway part 3
 
-In this lesson, we covered dynamic route import and export distribution in a Dynamic Routing Gateway. Import distribution controls how route advertisements from attachments are inserted into DRG route tables using statements and match criteria, with lower statement numbers having higher priority. Export distribution controls how routes are advertised from route tables to attachments, with the exception that routes imported from an IPsec tunnel are never exported to other IPsec tunnel or virtual circuit attachments. ECMP is off by default, can be enabled on a route table, and supports load balancing over multiple FastConnect virtual circuits or IPsec tunnels using BGP. Route conflicts are resolved with static routes taking highest priority, followed by VCN, virtual circuit, IPsec tunnel, and remote peering connection. Finally, in the default DRG behavior, the VCN attachment route table learns all routes from all attachment types, while the route table for other attachments learns only VCN routes.
+In this lesson, we covered dynamic route import and export distribution in a Dynamic Routing Gateway. 
+
+Import distribution controls how route advertisements from attachments are inserted into DRG route tables using statements and match criteria, with lower statement numbers having higher priority. 
+
+Export distribution controls how routes are advertised from route tables to attachments, with the exception that routes imported from an IPsec tunnel are never exported to other IPsec tunnel or virtual circuit attachments. 
+
+ECMP is off by default, can be enabled on a route table, and supports load balancing over multiple FastConnect virtual circuits or IPsec tunnels using BGP. 
+
+Route conflicts are resolved with static routes taking highest priority, followed by VCN, virtual circuit, IPsec tunnel, and remote peering connection. 
+
+Finally, in the default DRG behavior, the VCN attachment route table learns all routes from all attachment types, while the route table for other attachments learns only VCN routes.
 
 ## 5.11 Dynamic Route Import Distribution
 
@@ -620,7 +685,19 @@ If the VCN has two subnets, there will be two VCN entries.
 
 # Dynamic Routing Gateway part 4
 
-A Dynamic Routing Gateway is a virtual router that connects on-premises networks and VCNs in Oracle Cloud Infrastructure. It supports many attachment types, including VCNs, remote peering connections, IPsec tunnels, virtual circuits, cross-tenancy attachments, and loopback attachments. Each attachment has an associated route table, and by default a DRG creates two route tables: one for VCN attachments and one for all other attachments. DRG route tables can contain static routes and dynamic routes imported through route distributions. DRGs provide simplified configuration, high availability, increased scale—up to 300 VCNs per DRG—and support for transit routing, hub-and-spoke topologies, and complex routing with network virtual appliances. When a packet enters a DRG, the routing engine performs a route lookup in the route table associated with the ingress attachment and forwards the packet based on the next-hop parameters. This lesson revisits the core DRG concepts and prepares for the upcoming demonstration.
+A Dynamic Routing Gateway is a virtual router that connects on-premises networks and VCNs in Oracle Cloud Infrastructure. 
+
+It supports many attachment types, including VCNs, remote peering connections, IPsec tunnels, virtual circuits, cross-tenancy attachments, and loopback attachments. 
+
+Each attachment has an associated route table, and by default a DRG creates two route tables: one for VCN attachments and one for all other attachments. 
+
+DRG route tables can contain static routes and dynamic routes imported through route distributions. 
+
+DRGs provide simplified configuration, high availability, increased scale—up to 300 VCNs per DRG—and support for transit routing, hub-and-spoke topologies, and complex routing with network virtual appliances. 
+
+When a packet enters a DRG, the routing engine performs a route lookup in the route table associated with the ingress attachment and forwards the packet based on the next-hop parameters. 
+
+This lesson revisits the core DRG concepts and prepares for the upcoming demonstration.
 
 ## 1. What Is a Dynamic Routing Gateway?
 A **Dynamic Routing Gateway (DRG)** is a virtual router that facilitates communication between an on-premises network and Virtual Cloud Networks (VCNs). It acts as a central routing hub in Oracle Cloud Infrastructure.
