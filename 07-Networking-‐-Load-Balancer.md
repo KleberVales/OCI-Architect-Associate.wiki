@@ -136,7 +136,19 @@ If you are handling multiple traffic types, you need to configure at least one l
 
 # Load Balancer - part 2
 
-This lesson completed the discussion of load balancer concepts by covering concepts five through nine, plus routing policies. The **load balancing policy** determines how traffic is distributed and includes three types: round robin (sequential, the default), least connection (fewest active connections), and IP hash (source IP as hashing key, routing non-sticky traffic to the same backend). The **shape** of an OCI load balancer is flexible, requiring a minimum bandwidth (for instant readiness) and a maximum bandwidth (for cost control), with a range of 10 Mbps to 8,000 Mbps. **SSL** can be configured in three ways: SSL termination (decrypted between LB and backend), point-to-point SSL (encrypted on both segments, with SSL re-initiated at the LB), and SSL tunneling (SSL passed through to the backend). **Session persistence** ensures all requests from a client go to a single backend server — useful for shopping carts and login sessions — and can be enabled via application cookie or load balancer cookie stickiness. **Certificates** are required when using HTTPS listeners so the load balancer can terminate connections and decrypt requests. Finally, **routing policies** enable path-based routing (routing by URL path such as `/app`, `/videos`, `/images`) and host-based routing (routing by hostname such as `abc.example.com` vs. `xyz.example.com`), each directing traffic to different backend pools.
+Continuation of the concepts of load balancers, from 5 to 9.
+
+The **load balancing policy** determines how traffic is distributed and includes three types: round robin (sequential, the default), least connection (fewest active connections), and IP hash (source IP as hashing key, routing non-sticky traffic to the same backend). 
+
+The **shape** of an OCI load balancer is flexible, requiring a minimum bandwidth (for instant readiness) and a maximum bandwidth (for cost control), with a range of 10 Mbps to 8,000 Mbps. 
+
+**SSL** can be configured in three ways: SSL termination (decrypted between LB and backend), point-to-point SSL (encrypted on both segments, with SSL re-initiated at the LB), and SSL tunneling (SSL passed through to the backend). 
+
+**Session persistence** ensures all requests from a client go to a single backend server — useful for shopping carts and login sessions — and can be enabled via application cookie or load balancer cookie stickiness. 
+
+**Certificates** are required when using HTTPS listeners so the load balancer can terminate connections and decrypt requests. 
+
+Finally, **routing policies** enable path-based routing (routing by URL path such as `/app`, `/videos`, `/images`) and host-based routing (routing by hostname such as `abc.example.com` vs. `xyz.example.com`), each directing traffic to different backend pools.
 
 ## 1.5 Load Balancing Policy
 
@@ -202,7 +214,25 @@ The load balancer routes traffic based on the **hostname**. For example:
 
 # 2. Load Balancer Policies
 
-This lesson covered OCI's three load balancing policies — **Round Robin**, **Least Connections**, and **IP Hash** — and explained how each distributes traffic to backend servers, with the option to assign weights to influence distribution. The key insight is that these policies behave differently depending on the traffic scenario: for **TCP load balancers**, the policy and weight criteria determine only the initial request, after which all subsequent packets on that connection go to the same endpoint; for **sticky HTTP requests**, the backend is chosen based on cookie session information, overriding the policy; and for **non-sticky HTTP requests**, the policy and weight criteria are applied to every single request, meaning traffic from the same client can be spread across different servers. Round Robin, the default, distributes traffic sequentially and works best when servers have similar capacity and request loads don't vary much. Least Connections directs traffic to the server with the fewest active connections and can be weighted. IP Hash uses the source IP as a hashing key, consistently routing requests from the same client to the same backend server for non-sticky traffic. Together, these policies give you flexibility in matching traffic distribution to your application's needs.
+three load balancing policies : **Round Robin**, **Least Connections**, and **IP Hash** .
+
+how each distributes traffic to backend servers, with the option to assign weights to influence distribution. 
+
+The key insight is that these policies behave differently depending on the traffic scenario: 
+
+for **TCP load balancers**, the policy and weight criteria determine only the initial request, after which all subsequent packets on that connection go to the same endpoint; 
+
+for **sticky HTTP requests**, the backend is chosen based on cookie session information, overriding the policy; 
+
+and for **non-sticky HTTP requests**, the policy and weight criteria are applied to every single request, meaning traffic from the same client can be spread across different servers. 
+
+Round Robin, the default, distributes traffic sequentially and works best when servers have similar capacity and request loads don't vary much. 
+
+Least Connections directs traffic to the server with the fewest active connections and can be weighted. 
+
+IP Hash uses the source IP as a hashing key, consistently routing requests from the same client to the same backend server for non-sticky traffic. 
+
+Together, these policies give you flexibility in matching traffic distribution to your application's needs.
 
 ## 2.1 Overview
 
@@ -267,7 +297,15 @@ The policy and weight criteria are applied to **every incoming request**. This m
 
 # 3. Healthchecks
 
-This lesson explained the purpose and configuration of load balancer health checks. Just as an unwell employee is given leave rather than assigned work, an unhealthy backend server is temporarily removed from rotation by the load balancer so it stops receiving traffic — this is what health checks accomplish. A health check continuously monitors backend servers to confirm they are healthy and available, and it can be configured in two ways: at the **TCP level** (a connection attempt) or at the **HTTP level** (a request). The chosen health check protocol should match the service or application running on the backend. Once created, a health check is configured and activated at the backend, backend set, and overall load balancer levels. Key configuration options include the **protocol** (HTTP or TCP), the **interval** (how frequently the check runs, defaulting to 10 seconds), the **timeout** (maximum time to wait for a reply — a reply within this window means success), and the **number of retries** (attempts before a server is marked unhealthy, defaulting to 3, which also applies when recovering a server back to healthy state). Together, these settings determine how quickly and reliably the load balancer detects and responds to failing backend servers, ensuring high availability for clients.
+An unhealthy backend server is temporarily removed from rotation by the load balancer so it stops receiving traffic — this is what health checks accomplish. 
+
+A health check continuously monitors backend servers to confirm they are healthy and available, and it can be configured in two ways: at the **TCP level** (a connection attempt) or at the **HTTP level** (a request). 
+
+The chosen health check protocol should match the service or application running on the backend. Once created, a health check is configured and activated at the backend, backend set, and overall load balancer levels. 
+
+Key configuration options include the **protocol** (HTTP or TCP), the **interval** (how frequently the check runs, defaulting to 10 seconds), the **timeout** (maximum time to wait for a reply — a reply within this window means success), and the **number of retries** (attempts before a server is marked unhealthy, defaulting to 3, which also applies when recovering a server back to healthy state). 
+
+Together, these settings determine how quickly and reliably the load balancer detects and responds to failing backend servers, ensuring high availability for clients.
 
 ## 3.1 Why Health Checks Matter
 
@@ -326,7 +364,17 @@ Specifies the **number of retries to attempt before a backend server is consider
 
 # 4. Public Load Balancer
 
-This lesson explained how public load balancers work in OCI, starting with the networking foundation of availability domains, VCNs, and the two subnet types (AD-specific and regional). A public load balancer must be deployed in a **public subnet**, has a **public IP address**, is reachable from the internet, and has a **regional scope**. It requires either a **regional subnet** or **two AD-specific subnets**. To ensure high availability, OCI provisions a **primary and standby load balancer** in different availability domains — though technically both are equivalent, and you cannot choose which is which. Each load balancer requires **one private IP from its host subnet**, and the service attaches a **floating public IP** to the primary, which switches to the standby during failover. In a regional subnet architecture, OCI automatically distributes the primary and standby across availability domains; in an AD-specific subnet architecture, the service places the active load balancer in one AD and the standby in another. In both cases, traffic normally flows through the primary load balancer, and during an availability domain outage, the standby takes over — ensuring the load balancer service remains up and running even if an entire availability domain fails.
+This lesson explained how public load balancers work in OCI, starting with the networking foundation of availability domains, VCNs, and the two subnet types (AD-specific and regional). 
+
+A public load balancer must be deployed in a **public subnet**, has a **public IP address**, is reachable from the internet, and has a **regional scope**. 
+
+It requires either a **regional subnet** or **two AD-specific subnets**. To ensure high availability, OCI provisions a **primary and standby load balancer** in different availability domains — though technically both are equivalent, and you cannot choose which is which. 
+
+Each load balancer requires **one private IP from its host subnet**, and the service attaches a **floating public IP** to the primary, which switches to the standby during failover. 
+
+In a regional subnet architecture, OCI automatically distributes the primary and standby across availability domains; in an AD-specific subnet architecture, the service places the active load balancer in one AD and the standby in another. 
+
+In both cases, traffic normally flows through the primary load balancer, and during an availability domain outage, the standby takes over — ensuring the load balancer service remains up and running even if an entire availability domain fails.
 
 ## 4.1 Overview
 
@@ -437,7 +485,17 @@ This forms a **load balancer pair**, with the same behavior:
 
 # 5. Private Load Balancer
 
-This lesson introduced private load balancers in OCI, which are used when you want to isolate your load balancer from the internet to strengthen your security posture. Because a private load balancer is created in a **private subnet**, it is assigned a **private IP address** that acts as the entry point for incoming traffic. Unlike a public load balancer, which requires either a regional subnet or two AD-specific subnets, a private load balancer requires only **one subnet** to host both the **primary** and **standby** load balancers. Being isolated from the internet, it is accessible **only from within the VCN** that contains the host subnet. In terms of IP addressing, a private load balancer consumes **three private IP addresses** from its host subnet: one for the primary, one for the standby, and one for the **floating private IP address** — the private equivalent of the floating public IP used by public load balancers. This floating IP enables failover between the primary and standby load balancers while keeping all traffic internal to the VCN.
+This lesson introduced private load balancers in OCI, which are used when you want to isolate your load balancer from the internet to strengthen your security posture. 
+
+Because a private load balancer is created in a **private subnet**, it is assigned a **private IP address** that acts as the entry point for incoming traffic. 
+
+Unlike a public load balancer, which requires either a regional subnet or two AD-specific subnets, a private load balancer requires only **one subnet** to host both the **primary** and **standby** load balancers. 
+
+Being isolated from the internet, it is accessible **only from within the VCN** that contains the host subnet. 
+
+In terms of IP addressing, a private load balancer consumes **three private IP addresses** from its host subnet: one for the primary, one for the standby, and one for the **floating private IP address** — the private equivalent of the floating public IP used by public load balancers. 
+
+This floating IP enables failover between the primary and standby load balancers while keeping all traffic internal to the VCN.
 
 ## 5.1 When to Use a Private Load Balancer
 
@@ -473,7 +531,15 @@ The primary and standby load balancers require an **extra private IP address** t
 
 # 6. Network Load Balancer
 
-This lesson introduced the OCI **network load balancer**, a load balancing solution that operates at the **connection level** (Layer 3 and Layer 4). Its key characteristics include preserving the **source and destination IP addresses and port**, providing **high throughput with ultra-low latency**, and handling **volatile traffic patterns** — making it ideal for **latency-sensitive workloads**. A major advantage is that it requires **no bandwidth configuration** because it is **elastically scalable by design**, automatically adjusting to client traffic demands. The network load balancer supports **three load balancing policies**: the default **5-tuple hash** (based on source IP, source port, destination IP, destination port, and protocol), the **3-tuple hash** (source IP, destination IP, and protocol), and the **2-tuple hash** (source IP and destination IP). These policies determine how incoming connections are distributed to backend servers while maintaining the high-performance, low-latency behavior that distinguishes the network load balancer from other load balancing options.
+This lesson introduced the OCI **network load balancer**, a load balancing solution that operates at the **connection level** (Layer 3 and Layer 4). 
+
+Its key characteristics include preserving the **source and destination IP addresses and port**, providing **high throughput with ultra-low latency**, and handling **volatile traffic patterns** — making it ideal for **latency-sensitive workloads**. 
+
+A major advantage is that it requires **no bandwidth configuration** because it is **elastically scalable by design**, automatically adjusting to client traffic demands. 
+
+The network load balancer supports **three load balancing policies**: the default **5-tuple hash** (based on source IP, source port, destination IP, destination port, and protocol), the **3-tuple hash** (source IP, destination IP, and protocol), and the **2-tuple hash** (source IP and destination IP). 
+
+These policies determine how incoming connections are distributed to backend servers while maintaining the high-performance, low-latency behavior that distinguishes the network load balancer from other load balancing options.
 
 ## 6.1 What Is a Network Load Balancer?
 
@@ -512,7 +578,17 @@ A network load balancer supports **three load balancing policies**:
 
 # 7. Web Application Acceleration 
 
-This lesson introduced **web application acceleration**, an OCI service that speeds up traffic on a **Layer 7 load balancer** using **caching** and **compression**. To use it, you first create a **web application acceleration policy**, choosing either caching alone or caching combined with compression. Creating the policy alone is not sufficient — you must also create an **acceleration resource** to bind the policy to a specific load balancer. A single policy can be bound to multiple load balancers, but each binding requires its own acceleration resource. In a typical architecture, remote users (from on-premise or the internet) access an application through a Layer 7 load balancer with web application acceleration enabled on top. The anticipated outcomes are faster traffic, improved customer experience, reduced application latency, and reduced load on backend application servers. **Caching** improves application performance and decreases server load, while **compression** decreases network load and reduces latency — and together, they deliver the acceleration benefits that make web application acceleration a valuable enhancement for Layer 7 HTTP load balancers.
+This lesson introduced **web application acceleration**, an OCI service that speeds up traffic on a **Layer 7 load balancer** using **caching** and **compression**. 
+
+To use it, you first create a **web application acceleration policy**, choosing either caching alone or caching combined with compression. 
+
+Creating the policy alone is not sufficient — you must also create an **acceleration resource** to bind the policy to a specific load balancer. 
+
+A single policy can be bound to multiple load balancers, but each binding requires its own acceleration resource. In a typical architecture, remote users (from on-premise or the internet) access an application through a Layer 7 load balancer with web application acceleration enabled on top. 
+
+The anticipated outcomes are faster traffic, improved customer experience, reduced application latency, and reduced load on backend application servers. 
+
+**Caching** improves application performance and decreases server load, while **compression** decreases network load and reduces latency — and together, they deliver the acceleration benefits that make web application acceleration a valuable enhancement for Layer 7 HTTP load balancers.
 
 ## 7.1 What Is Web Application Acceleration?
 
@@ -587,7 +663,17 @@ As discussed, when you create a web application acceleration policy, you can cho
 
 # 8. Web Application Acceleration Concepts
 
-This lesson explained the core concepts behind **web application acceleration**, which works only with **Layer 7 load balancers**. **Caching** stores backend response data at the load balancer, reducing backend load and latency by serving future requests directly from the cache. **Compression** (only **gzip** is supported) shrinks backend responses before sending them to the client, reducing bandwidth usage and speeding up network transmission. To use the service, you create a **policy** (caching, or caching plus compression) and bind it to a load balancer via an **acceleration**. **Cache purge** removes cached data — an **irreversible** action — causing requests to be served from backends again. Key considerations include: only **HTTP 200 responses to GET and HEAD requests** are cached; the maximum cache size is **100 MB**, with least-accessed resources purged first; the default cache duration is **10 minutes**, with longer or shorter times recommended based on whether content is static or changes often; responses with the **Set-Cookie header** are not cached; and dynamic pages should not be cached due to potential leakage of secrets like OAuth state parameters. The lesson concluded with a performance comparison showing that **compression** reduces client-received and load-balancer-sent bytes, while **caching** dramatically reduces backend bytes sent — together delivering faster, more efficient application delivery.
+This lesson explained the core concepts behind **web application acceleration**, which works only with **Layer 7 load balancers**. 
+
+**Caching** stores backend response data at the load balancer, reducing backend load and latency by serving future requests directly from the cache. 
+
+**Compression** (only **gzip** is supported) shrinks backend responses before sending them to the client, reducing bandwidth usage and speeding up network transmission. 
+
+To use the service, you create a **policy** (caching, or caching plus compression) and bind it to a load balancer via an **acceleration**. **Cache purge** removes cached data — an **irreversible** action — causing requests to be served from backends again. 
+
+Key considerations include: only **HTTP 200 responses to GET and HEAD requests** are cached; the maximum cache size is **100 MB**, with least-accessed resources purged first; the default cache duration is **10 minutes**, with longer or shorter times recommended based on whether content is static or changes often; responses with the **Set-Cookie header** are not cached; and dynamic pages should not be cached due to potential leakage of secrets like OAuth state parameters. 
+
+The lesson concluded with a performance comparison showing that **compression** reduces client-received and load-balancer-sent bytes, while **caching** dramatically reduces backend bytes sent — together delivering faster, more efficient application delivery.
 
 ## 8.1 Caching and Compression Explained
 
