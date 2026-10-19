@@ -54,7 +54,23 @@
 
 # 1. Network Command Center Overview
 
-This lesson provided a high-level overview of **Network Command Center**, an OCI service that delivers a **unified experience for all virtual network monitoring needs** — giving you access to every tool from a single place for **visualizing, monitoring, and troubleshooting** your network. The tools covered include: **Network Visualizer** (interactive visualization of virtual network topology, showing resource interconnections and dependencies), **Network Path Analyzer** (identifies virtual network configuration issues by analyzing configured connectivity), **Flow Logs** (captures network traffic information for monitoring and security), the **Inter-Region Latency Dashboard** (provides a view of network health and metrics across all regions), **Virtual Test Access Points (VTAP)** (mirrors traffic from a designated source to a selected target for troubleshooting, security analysis, and data monitoring), and **Capture Filter** (a set of rules governing what traffic is captured by a VTAP or flow log). This was a 10,000-foot overview, with subsequent lessons diving into some of these services in greater detail.
+**Network Command Center**, an OCI service that delivers a **unified experience for all virtual network monitoring needs** — giving you access to every tool from a single place for **visualizing, monitoring, and troubleshooting** your network. 
+
+The tools covered include: 
+
+**Network Visualizer** (interactive visualization of virtual network topology, showing resource interconnections and dependencies), 
+
+**Network Path Analyzer** (identifies virtual network configuration issues by analyzing configured connectivity), 
+
+**Flow Logs** (captures network traffic information for monitoring and security), 
+
+the **Inter-Region Latency Dashboard** (provides a view of network health and metrics across all regions), 
+
+**Virtual Test Access Points (VTAP)** (mirrors traffic from a designated source to a selected target for troubleshooting, security analysis, and data monitoring), 
+
+and **Capture Filter** (a set of rules governing what traffic is captured by a VTAP or flow log). 
+
+This was a 10,000-foot overview, with subsequent lessons diving into some of these services in greater detail.
 
 ## 1.1 What Is Network Command Center?
 
@@ -94,7 +110,19 @@ Contains a **set of rules** governing **what traffic is captured** by a **Virtua
 
 # 2. Inter-Region Latency
 
-This lesson explained the **Inter-Region Latency Dashboard** in OCI, a tool that reflects traffic flowing through the **OCI backbone network** — the global private IP network used for communication between regions. The dashboard displays the **average inter-region round-trip latency** for all pairs of regions in an OCI realm, helping customers make **intelligent region selections** for business expansion. It is **not available in single-region realms**, and the latency data is **not specific to your tenancy's workloads** — it provides general visibility to help plan **data transfer and backups**. The dashboard presents **two charts**: the **Current Inter-Region Round-Trip Time** (a real-time snapshot in milliseconds, averaged over the last five minutes and updated every minute — for example, Frankfurt to Ashburn at approximately 97.24 ms), and the **Inter-Region Round-Trip Time** historical view (covering the last 30 days, with selectable source and destination regions for validating network performance). The primary use cases include **network planning** (evaluating the performance impact of different regional selections, alongside factors like disaster recovery, compliance, and data residency), **troubleshooting performance issues** (validating real-time and historic performance), and **monitoring integration** (accessing latency data via the Monitoring API and integrating metrics into on-prem monitoring platforms to receive alerts when latency thresholds are exceeded).
+**Inter-Region Latency Dashboard** in OCI, a tool that reflects traffic flowing through the **OCI backbone network** — the global private IP network used for communication between regions. 
+
+The dashboard displays the **average inter-region round-trip latency** for all pairs of regions in an OCI realm, helping customers make **intelligent region selections** for business expansion. 
+
+It is **not available in single-region realms**, and the latency data is **not specific to your tenancy's workloads** — it provides general visibility to help plan **data transfer and backups**. 
+
+The dashboard presents **two charts**: the **Current Inter-Region Round-Trip Time** (a real-time snapshot in milliseconds, averaged over the last five minutes and updated every minute — for example, Frankfurt to Ashburn at approximately 97.24 ms), and the **Inter-Region Round-Trip Time** historical view (covering the last 30 days, with selectable source and destination regions for validating network performance). 
+
+The primary use cases include **network planning** (evaluating the performance impact of different regional selections, alongside factors like disaster recovery, compliance, and data residency), 
+
+**troubleshooting performance issues** (validating real-time and historic performance), 
+
+and **monitoring integration** (accessing latency data via the Monitoring API and integrating metrics into on-prem monitoring platforms to receive alerts when latency thresholds are exceeded).
 
 ## 2.1 The OCI Backbone Network
 
@@ -164,7 +192,17 @@ You can validate network performance — both **real-time** and **historic** —
 
 # 3. Network Path Analyzer
 
-This lesson introduced **Network Path Analyzer**, an OCI Command Center tool that identifies **connectivity problems** using **automated configuration analysis** of routing and security rules, along with queries to networking constructs to check reachability. It offers **hop-by-hop path visualization** and supports both **bi-directional** (forward and return path) and **uni-directional** analysis. Key features include precisely pinpointing routing and security configuration issues, supporting connectivity to the **Oracle Services Network** via service gateway or private endpoint, examining configuration instead of sending actual traffic to confirm reachability, and being completely **free** regardless of how many analyses you run. It supports scenarios spanning **within OCI, OCI to on-premises, and OCI to internet**. Two example scenarios illustrated its value: an OCI-to-OCI cross-VCN connection failing due to a **misconfigured security list** (status: unreachable), and an OCI-to-internet connection failing due to **no route and a restrictive egress rule** blocking access to Google Public DNS — both fixable by adjusting the relevant route and security rules. The primary use cases are **troubleshooting routing and security misconfigurations** (reducing MTTR for connectivity outages), **on-demand validation of logical network paths** (verifying connectivity works as intended before onboarding production applications, avoiding deployment delays), and **proactive verification** of routing and security policy configurations.
+**Network Path Analyzer**, an OCI Command Center tool that identifies **connectivity problems** using **automated configuration analysis** of routing and security rules, along with queries to networking constructs to check reachability. 
+
+It offers **hop-by-hop path visualization** and supports both **bi-directional** (forward and return path) and **uni-directional** analysis. 
+
+Key features include precisely pinpointing routing and security configuration issues, supporting connectivity to the **Oracle Services Network** via service gateway or private endpoint, examining configuration instead of sending actual traffic to confirm reachability, and being completely **free** regardless of how many analyses you run. 
+
+It supports scenarios spanning **within OCI, OCI to on-premises, and OCI to internet**. 
+
+Two example scenarios illustrated its value: an OCI-to-OCI cross-VCN connection failing due to a **misconfigured security list** (status: unreachable), and an OCI-to-internet connection failing due to **no route and a restrictive egress rule** blocking access to Google Public DNS — both fixable by adjusting the relevant route and security rules. 
+
+The primary use cases are **troubleshooting routing and security misconfigurations** (reducing MTTR for connectivity outages), **on-demand validation of logical network paths** (verifying connectivity works as intended before onboarding production applications, avoiding deployment delays), and **proactive verification** of routing and security policy configurations.
 
 ## 3.1 What Is Network Path Analyzer?
 
@@ -231,7 +269,13 @@ Users can **proactively verify and validate** network routing and security polic
 
 # 4. Network Visualizer
 
-This lesson introduced **Network Visualizer**, an OCI service that solves the challenge of understanding increasingly complex network architectures — where multiple VCNs, subnets, and gateways make manual visualization difficult. Network Visualizer provides a **diagram of the implemented topology** of all VCNs in a selected **region and tenancy**, allowing you to navigate quickly between core components such as hub and spoke VCNs, Dynamic Routing Gateways, remote peering connections, and on-premises connections. The service offers **three levels of topology views**: the **Regional Topology Map** (a high-level layout of the entire virtual network, including DRGs, VCNs, CPEs, and gateways), the **VCN Topology Map** (the organization of a single VCN, including its subnets and routing configuration), and the **Subnet Topology** (resources within a subnet such as instances, load balancers, and OKE clusters). Its primary use cases include **visualizing and troubleshooting network security configuration issues** (by showing relationships between security lists, NSGs, and other resources), **understanding resource relationships and the impact of architectural changes**, and getting an **enhanced view of DRG attachments** to troubleshoot transit routing configuration issues — making Network Visualizer a valuable tool for both design clarity and operational troubleshooting.
+**Network Visualizer**, an OCI service that solves the challenge of understanding increasingly complex network architectures — where multiple VCNs, subnets, and gateways make manual visualization difficult. 
+
+Network Visualizer provides a **diagram of the implemented topology** of all VCNs in a selected **region and tenancy**, allowing you to navigate quickly between core components such as hub and spoke VCNs, Dynamic Routing Gateways, remote peering connections, and on-premises connections. 
+
+The service offers **three levels of topology views**: the **Regional Topology Map** (a high-level layout of the entire virtual network, including DRGs, VCNs, CPEs, and gateways), the **VCN Topology Map** (the organization of a single VCN, including its subnets and routing configuration), and the **Subnet Topology** (resources within a subnet such as instances, load balancers, and OKE clusters). 
+
+Its primary use cases include **visualizing and troubleshooting network security configuration issues** (by showing relationships between security lists, NSGs, and other resources), **understanding resource relationships and the impact of architectural changes**, and getting an **enhanced view of DRG attachments** to troubleshoot transit routing configuration issues — making Network Visualizer a valuable tool for both design clarity and operational troubleshooting.
 
 ## 4.1 The Challenge: Visualizing Complex Networks
 
@@ -309,7 +353,19 @@ Shows information about resources in the subnet, such as:
 
 # 5. Capture filters
 
-This lesson explained **capture filters**, which are used with **Flow Logs** and **VTAPs (Virtual Test Access Points)** in Network Command Center Services to **select which traffic to capture**. Since capturing all network traffic can cause **performance degradation**, capture filters let you include only the required traffic. A capture filter is **associated with a VTAP configuration** (and a VTAP must have one), defines what traffic to capture, and must have **at least one rule, up to a maximum of 10**. Rules are **examined in order and executed when matched** — once a match is found, **remaining rules are skipped for that packet**, which makes the **ordering of rules critically important**, as reordering changes the filter's behavior. Rules can include or exclude traffic based on **source/destination CIDR, protocol, source/destination port, and traffic direction (ingress/egress)**; if a rule omits a CIDR or protocol, all IPs/protocols are accepted for that rule. An example showed a VTAP with a load balancer source and network load balancer target, using a capture filter to identify anomalous web traffic by filtering **ingress HTTP traffic** (source CIDR `0.0.0.0`, destination Subnet A, TCP, port 80). A detailed example demonstrated the importance of rule ordering: to capture all traffic from `10.1.0.0/16` except `10.1.1.1`, the **Exclude rule for `10.1.1.1/32` must come first** — if it's moved later, the packet matches an earlier Include rule, gets mirrored, and the Exclude rule is never evaluated, defeating the purpose. Understanding rule sequence is therefore essential for correct capture filter behavior.
+**capture filters**, which are used with **Flow Logs** and **VTAPs (Virtual Test Access Points)** in Network Command Center Services to **select which traffic to capture**. 
+
+Since capturing all network traffic can cause **performance degradation**, capture filters let you include only the required traffic. 
+
+A capture filter is **associated with a VTAP configuration** (and a VTAP must have one), defines what traffic to capture, and must have **at least one rule, up to a maximum of 10**. 
+
+Rules are **examined in order and executed when matched** — once a match is found, **remaining rules are skipped for that packet**, which makes the **ordering of rules critically important**, as reordering changes the filter's behavior. Rules can include or exclude traffic based on **source/destination CIDR, protocol, source/destination port, and traffic direction (ingress/egress)**; if a rule omits a CIDR or protocol, all IPs/protocols are accepted for that rule. 
+
+An example showed a VTAP with a load balancer source and network load balancer target, using a capture filter to identify anomalous web traffic by filtering **ingress HTTP traffic** (source CIDR `0.0.0.0`, destination Subnet A, TCP, port 80). 
+
+A detailed example demonstrated the importance of rule ordering: to capture all traffic from `10.1.0.0/16` except `10.1.1.1`, the **Exclude rule for `10.1.1.1/32` must come first** — if it's moved later, the packet matches an earlier Include rule, gets mirrored, and the Exclude rule is never evaluated, defeating the purpose. 
+
+Understanding rule sequence is therefore essential for correct capture filter behavior.
 
 ## 5.1 What Are Capture Filters?
 
@@ -424,7 +480,17 @@ This means: **ingress HTTP traffic**.
 
 # 6. Virtual Test Access Points
 
-This lesson introduced **Virtual Test Access Points (VTAP)** in OCI, which mirror traffic from a **designated source** to a **selected target** to enable **troubleshooting, security analysis, and data monitoring**. When multiple VTAPs have overlapping source configurations, the traffic from the VTAP with the **more specific source** is mirrored. A VTAP consists of **three components**: the **VTAP source** (the monitored resource), the **VTAP target** (where mirrored traffic is sent), and **capture filter rules** (which select what traffic is mirrored). The source and target **must reside in the same VCN**. In a typical scenario, a VM in one subnet sends traffic, a VTAP monitors traffic leaving that VM, and the traffic matching the capture filter is mirrored to a Network Load Balancer in another subnet, where the backend set performs analysis. The mirrored traffic is **encapsulated in VxLAN** and delivered to the target via **UDP port 4789**. VTAP sources can include compute instance VNICs, load balancers, database systems, Exadata VM clusters, and Autonomous Databases, while the target must be a **Network Load Balancer with a UDP listener on port 4789** in the same VCN. Key use cases include **deep packet inspection** for detecting anomalous behavior, **compliance** logging and monitoring, and **troubleshooting** application performance issues.
+**Virtual Test Access Points (VTAP)** in OCI, which mirror traffic from a **designated source** to a **selected target** to enable **troubleshooting, security analysis, and data monitoring**. 
+
+When multiple VTAPs have overlapping source configurations, the traffic from the VTAP with the **more specific source** is mirrored. 
+
+A VTAP consists of **three components**: the **VTAP source** (the monitored resource), the **VTAP target** (where mirrored traffic is sent), and **capture filter rules** (which select what traffic is mirrored). 
+
+The source and target **must reside in the same VCN**. In a typical scenario, a VM in one subnet sends traffic, a VTAP monitors traffic leaving that VM, and the traffic matching the capture filter is mirrored to a Network Load Balancer in another subnet, where the backend set performs analysis. The mirrored traffic is **encapsulated in VxLAN** and delivered to the target via **UDP port 4789**. 
+
+VTAP sources can include compute instance VNICs, load balancers, database systems, Exadata VM clusters, and Autonomous Databases, while the target must be a **Network Load Balancer with a UDP listener on port 4789** in the same VCN. 
+
+Key use cases include **deep packet inspection** for detecting anomalous behavior, **compliance** logging and monitoring, and **troubleshooting** application performance issues.
 
 ## 6.1 What Is a VTAP?
 
