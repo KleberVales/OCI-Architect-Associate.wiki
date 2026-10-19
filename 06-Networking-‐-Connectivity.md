@@ -759,7 +759,17 @@ This process determines how traffic moves between DRG attachments.
 
 # 6. Site-to-Site VPN 
 
-Site-to-Site VPN, also known as VPN Connect or IPsec VPN, provides an encrypted IPsec connection between an on-premises environment and an OCI VCN. The connection uses the public internet but keeps traffic encrypted. IPsec has two modes: transport mode, which encrypts only the payload, and tunnel mode, which encrypts and authenticates the entire packet; Oracle supports tunnel mode. Site-to-Site VPN is cost effective, quick to set up, encrypted, and provides two redundant tunnels per connection. Routing can be static, dynamic using BGP, or policy-based, and it is configured per tunnel, with Oracle recommending the same routing type for both tunnels. The main components include the on-premises CPE, the OCI VCN, a DRG, the CPE object, and the IPsec connection. Each IPsec connection has two tunnels, each with a public IP and shared secret. If the CPE is behind a NAT device, the CPE IKE identifier must be changed to the CPE private IP address, and Oracle supports both IKEv1 and IKEv2.
+Site-to-Site VPN, also known as VPN Connect or IPsec VPN, provides an encrypted IPsec connection between an on-premises environment and an OCI VCN. 
+
+The connection uses the public internet but keeps traffic encrypted. IPsec has two modes: transport mode, which encrypts only the payload, and tunnel mode, which encrypts and authenticates the entire packet; Oracle supports tunnel mode. 
+
+Site-to-Site VPN is cost effective, quick to set up, encrypted, and provides two redundant tunnels per connection. 
+
+Routing can be static, dynamic using BGP, or policy-based, and it is configured per tunnel, with Oracle recommending the same routing type for both tunnels. 
+
+The main components include the on-premises CPE, the OCI VCN, a DRG, the CPE object, and the IPsec connection. Each IPsec connection has two tunnels, each with a public IP and shared secret. 
+
+If the CPE is behind a NAT device, the CPE IKE identifier must be changed to the CPE private IP address, and Oracle supports both IKEv1 and IKEv2.
 
 ## 6.1 What Is Site-to-Site VPN?
 
@@ -861,7 +871,19 @@ Oracle supports both:
 
 # Site-to-Site VPN - part 2
 
-Site-to-Site VPN provides an encrypted IPsec connection between an on-premises environment and a VCN in Oracle Cloud Infrastructure. It uses the internet for transport but keeps traffic secure through encryption. Each IPsec connection creates two redundant tunnels for high availability, and Oracle supports both IKE version 1 and version 2. Common use cases include proof-of-concept deployments, connecting branch locations and data centers, securely connecting existing infrastructure, connecting multiple clouds, and providing redundancy for FastConnect. The main components are the CPE on-premises, the CPE object in OCI, the Dynamic Routing Gateway attached to the VCN, and the IPsec connection that links the CPE object to the DRG. Each tunnel has a public IP address and a pre-shared key, and a single CPE public IP can support up to eight IPsec connections. Routing can be static, dynamic using BGP, or policy-based. Oracle supports tunnel mode, which encrypts and authenticates the entire packet. If the CPE is behind NAT, the IKE identifier must be changed to the CPE private IP address.
+Site-to-Site VPN provides an encrypted IPsec connection between an on-premises environment and a VCN in Oracle Cloud Infrastructure. It uses the internet for transport but keeps traffic secure through encryption. 
+
+Each IPsec connection creates two redundant tunnels for high availability, and Oracle supports both IKE version 1 and version 2. 
+
+Common use cases include proof-of-concept deployments, connecting branch locations and data centers, securely connecting existing infrastructure, connecting multiple clouds, and providing redundancy for FastConnect. 
+
+The main components are the CPE on-premises, the CPE object in OCI, the Dynamic Routing Gateway attached to the VCN, and the IPsec connection that links the CPE object to the DRG. 
+
+Each tunnel has a public IP address and a pre-shared key, and a single CPE public IP can support up to eight IPsec connections. 
+
+Routing can be static, dynamic using BGP, or policy-based. Oracle supports tunnel mode, which encrypts and authenticates the entire packet. 
+
+If the CPE is behind NAT, the IKE identifier must be changed to the CPE private IP address.
 
 ## 1. Overview of Site-to-Site VPN
 A **Site-to-Site VPN connection** provides a site-to-site IPsec connection between an on-premises environment and a Virtual Cloud Network (VCN) in Oracle Cloud Infrastructure.
@@ -934,7 +956,19 @@ Oracle supports both IKE version 1 and version 2.
 
 # 7. Fast Connect 
 
-Oracle FastConnect is a dedicated, private connection between an on-premises environment and Oracle Cloud Infrastructure, offering higher bandwidth, greater reliability, and more consistent network performance. Key concepts include FastConnect locations, metro areas, Oracle partners, third-party providers, co-location, cross-connects, cross-connect groups, dynamic routing gateways, virtual circuits, BGP sessions, BFD, Oracle edge devices, and letters of authorization. FastConnect has both a physical side, represented by the cross-connect, and a logical side, represented by the virtual circuit. Virtual circuits can be public, for connecting to public OCI services, or private, for connecting to a VCN, with a DRG required for private peering. BGP sessions exchange routing information between autonomous systems, while BFD verifies connectivity and detects failures without exchanging routing information. The Oracle edge includes a physical device that terminates the cross-connect and a logical device that terminates the virtual circuit. Finally, an LOA is not needed for Oracle partners but is used for third-party providers and co-location to authorize the provisioning of the physical connection in a FastConnect location.
+Oracle FastConnect is a dedicated, private connection between an on-premises environment and Oracle Cloud Infrastructure, offering higher bandwidth, greater reliability, and more consistent network performance. 
+
+Key concepts include FastConnect locations, metro areas, Oracle partners, third-party providers, co-location, cross-connects, cross-connect groups, dynamic routing gateways, virtual circuits, BGP sessions, BFD, Oracle edge devices, and letters of authorization. 
+
+FastConnect has both a physical side, represented by the cross-connect, and a logical side, represented by the virtual circuit. 
+
+Virtual circuits can be public, for connecting to public OCI services, or private, for connecting to a VCN, with a DRG required for private peering. 
+
+BGP sessions exchange routing information between autonomous systems, while BFD verifies connectivity and detects failures without exchanging routing information. 
+
+The Oracle edge includes a physical device that terminates the cross-connect and a logical device that terminates the virtual circuit. 
+
+Finally, an LOA is not needed for Oracle partners but is used for third-party providers and co-location to authorize the provisioning of the physical connection in a FastConnect location.
 
 ## 7.1 What Is FastConnect?
 
@@ -1013,7 +1047,17 @@ The virtual circuit runs over the physical network as an isolated network path.
 
 # Fast Connect - part 2
 
-OCI FastConnect offers three connectivity models: with an Oracle partner, with a third-party provider, and co-location with Oracle. In the OCI Console, you choose between Oracle Partner and FastConnect Direct, where FastConnect Direct covers third-party provider and co-location options. With an Oracle partner, the partner already has an established connection to the FastConnect location, so no Letter of Authorization is needed; you simply work with the partner to provision the physical connection from your data center to the partner edge. With a third-party provider, you choose a network carrier that is not an Oracle partner, and the carrier is responsible for the physical connection between your on-premises environment and the Oracle FastConnect edge. This model requires an LOA from Oracle, which you forward to the third-party provider so they can perform the cross-connect. In co-location with Oracle, you already have a cage and edge devices in the FastConnect location. Oracle provides an LOA that you give to the data center provider, and a direct fiber cross-connect is established between your cage and the Oracle cage. In short, LOA is not needed for Oracle partners but is required for third-party providers and co-location.
+OCI FastConnect offers three connectivity models: with an Oracle partner, with a third-party provider, and co-location with Oracle. 
+
+In the OCI Console, you choose between Oracle Partner and FastConnect Direct, where FastConnect Direct covers third-party provider and co-location options. 
+
+With an Oracle partner, the partner already has an established connection to the FastConnect location, so no Letter of Authorization is needed; you simply work with the partner to provision the physical connection from your data center to the partner edge. 
+
+With a third-party provider, you choose a network carrier that is not an Oracle partner, and the carrier is responsible for the physical connection between your on-premises environment and the Oracle FastConnect edge. 
+
+This model requires an LOA from Oracle, which you forward to the third-party provider so they can perform the cross-connect. In co-location with Oracle, you already have a cage and edge devices in the FastConnect location. 
+
+Oracle provides an LOA that you give to the data center provider, and a direct fiber cross-connect is established between your cage and the Oracle cage. In short, LOA is not needed for Oracle partners but is required for third-party providers and co-location.
 
 ## 7.4 Overview of the Three Connectivity Models
 There are three connectivity models for OCI FastConnect:
@@ -1095,7 +1139,15 @@ The physical connection is a **direct fiber cross-connect** between your cage an
 
 # Fast Connect - part 3
 
-Oracle FastConnect is a dedicated, private connection between an on-premises network and OCI, offering high bandwidth, low latency, no egress data transfer charges, and private communication that does not traverse the internet. There are three connectivity models: FastConnect with an Oracle partner, which is the least expensive and most flexible; FastConnect Direct co-location, which is ideal if you already have a presence in a FastConnect location; and FastConnect Direct with a third-party provider, which is suitable if you already work with a network carrier or your data center is not served by an Oracle partner. On the logical side, FastConnect supports two types of peering: private peering, which extends your on-premises infrastructure into a VCN and requires a Dynamic Routing Gateway, and public peering, which connects to OCI public services without using the internet. Key concepts include FastConnect locations, metro areas, Oracle partners, third-party providers, co-location, cross-connects, virtual circuits, physical and logical devices, and letters of authorization. The LOA is issued by Oracle and is required for third-party providers and co-location, but not for Oracle partners. This overview consolidates the essential FastConnect concepts and connectivity models covered in the lessons.
+Oracle FastConnect is a dedicated, private connection between an on-premises network and OCI, offering high bandwidth, low latency, no egress data transfer charges, and private communication that does not traverse the internet. 
+
+There are three connectivity models: FastConnect with an Oracle partner, which is the least expensive and most flexible; FastConnect Direct co-location, which is ideal if you already have a presence in a FastConnect location; and FastConnect Direct with a third-party provider, which is suitable if you already work with a network carrier or your data center is not served by an Oracle partner. 
+
+On the logical side, FastConnect supports two types of peering: private peering, which extends your on-premises infrastructure into a VCN and requires a Dynamic Routing Gateway, and public peering, which connects to OCI public services without using the internet. 
+
+Key concepts include FastConnect locations, metro areas, Oracle partners, third-party providers, co-location, cross-connects, virtual circuits, physical and logical devices, and letters of authorization. 
+
+The LOA is issued by Oracle and is required for third-party providers and co-location, but not for Oracle partners. This overview consolidates the essential FastConnect concepts and connectivity models covered in the lessons.
 
 ## 1. What Is FastConnect?
 FastConnect is a **dedicated and private connection** between an on-premises network and Oracle Cloud Infrastructure (OCI).
@@ -1148,7 +1200,13 @@ On the logical side of FastConnect (virtual circuits), there are two types of pe
 
 # 8. Fast Connect With an Oracle Partner
 
-FastConnect with an Oracle partner uses the partner’s pre-established redundant cross-connects to the FastConnect edge devices, so no Letter of Authorization is needed. You work with the partner to provision physical connectivity from your data center to the partner edge. The configuration process involves ordering the connection from the partner, setting up a Dynamic Routing Gateway if you are using a private virtual circuit or private peering, creating one or more virtual circuits, providing each virtual circuit’s OCID to the partner, configuring your edge for BGP peering, and verifying that light levels are good and interfaces are up. The BGP session can terminate either at Oracle or at the partner edge, and validation steps differ accordingly: if the session goes to Oracle, ping the Oracle BGP IP and confirm the session; if it goes to the partner, ping the partner edge, confirm the BGP session to the partner, then ping the Oracle BGP IP. Finally, test the connection to confirm successful connectivity.
+FastConnect with an Oracle partner uses the partner’s pre-established redundant cross-connects to the FastConnect edge devices, so no Letter of Authorization is needed. 
+
+You work with the partner to provision physical connectivity from your data center to the partner edge. The configuration process involves ordering the connection from the partner, setting up a Dynamic Routing Gateway if you are using a private virtual circuit or private peering, creating one or more virtual circuits, providing each virtual circuit’s OCID to the partner, configuring your edge for BGP peering, and verifying that light levels are good and interfaces are up. 
+
+The BGP session can terminate either at Oracle or at the partner edge, and validation steps differ accordingly: if the session goes to Oracle, ping the Oracle BGP IP and confirm the session; if it goes to the partner, ping the partner edge, confirm the BGP session to the partner, then ping the Oracle BGP IP. 
+
+Finally, test the connection to confirm successful connectivity.
 
 ## 8.1 Architecture Overview
 In this connectivity model:
@@ -1205,7 +1263,15 @@ After the BGP session is validated, **test the connection**.
 
 # 9. Fast Connect With a Third-Party Provider
 
-FastConnect with a third-party provider uses a network carrier that is not an Oracle partner to establish the physical connection between your on-premises environment and the Oracle FastConnect edge devices. In this model, the third-party provider is responsible for the physical connection from your data center to the provider and for setting up the physical fiber cross-connect in the FastConnect location on your behalf. Oracle provides a Letter of Authorization, which you forward to the third-party provider so they can provision the circuit. This model is suitable if you already have a relationship with a third-party provider or if Oracle partners do not serve your data center. The configuration process involves setting up a Dynamic Routing Gateway if using a private virtual circuit, creating a cross-connect group and cross-connect, receiving and forwarding the LOA, having the third-party provider request cabling, verifying light levels and interface status, activating each cross-connect, creating virtual circuits, configuring edge routers for BGP, pinging the Oracle BGP address to confirm the BGP session, and testing the connection. This model provides flexibility for customers who are not served by Oracle partners or who prefer to work with their existing network carrier.
+FastConnect with a third-party provider uses a network carrier that is not an Oracle partner to establish the physical connection between your on-premises environment and the Oracle FastConnect edge devices. 
+
+In this model, the third-party provider is responsible for the physical connection from your data center to the provider and for setting up the physical fiber cross-connect in the FastConnect location on your behalf. 
+
+Oracle provides a Letter of Authorization, which you forward to the third-party provider so they can provision the circuit. This model is suitable if you already have a relationship with a third-party provider or if Oracle partners do not serve your data center. 
+
+The configuration process involves setting up a Dynamic Routing Gateway if using a private virtual circuit, creating a cross-connect group and cross-connect, receiving and forwarding the LOA, having the third-party provider request cabling, verifying light levels and interface status, activating each cross-connect, creating virtual circuits, configuring edge routers for BGP, pinging the Oracle BGP address to confirm the BGP session, and testing the connection. 
+
+This model provides flexibility for customers who are not served by Oracle partners or who prefer to work with their existing network carrier.
 
 ## 9.1 Architecture Overview
 
@@ -1269,7 +1335,15 @@ After confirming the BGP session, **test the connection**.
 
 # 10. Fast Connect Colocation with Oracle
 
-FastConnect co-location with Oracle is a connectivity model where the customer already has a presence in the FastConnect data center location, with their own cage and Customer Premises Equipment deployed there. This model is suitable when you already have equipment in an Oracle FastConnect location. To establish the connection, you create a direct cross-connect between your edge and the FastConnect edge device in the Oracle cage. Oracle provides a Letter of Authorization, which you hand over to the data center provider to configure the direct cross-connect. The configuration process involves setting up a Dynamic Routing Gateway if using private peering or a private virtual circuit, creating a cross-connect group and cross-connect, submitting the LOA and requesting cabling, verifying light levels and interface status, activating each cross-connect, creating virtual circuits, configuring edge routers for BGP, pinging the Oracle BGP address to confirm the BGP session, and testing the connection. This model offers a direct, high-bandwidth, private connection for customers who already have infrastructure in an Oracle FastConnect location.
+FastConnect co-location with Oracle is a connectivity model where the customer already has a presence in the FastConnect data center location, with their own cage and Customer Premises Equipment deployed there. 
+
+This model is suitable when you already have equipment in an Oracle FastConnect location. To establish the connection, you create a direct cross-connect between your edge and the FastConnect edge device in the Oracle cage. 
+
+Oracle provides a Letter of Authorization, which you hand over to the data center provider to configure the direct cross-connect. 
+
+The configuration process involves setting up a Dynamic Routing Gateway if using private peering or a private virtual circuit, creating a cross-connect group and cross-connect, submitting the LOA and requesting cabling, verifying light levels and interface status, activating each cross-connect, creating virtual circuits, configuring edge routers for BGP, pinging the Oracle BGP address to confirm the BGP session, and testing the connection. 
+
+This model offers a direct, high-bandwidth, private connection for customers who already have infrastructure in an Oracle FastConnect location.
 
 ## 10.1 What Is FastConnect Co-Location with Oracle?
 
@@ -1338,7 +1412,17 @@ After confirming the BGP session, **test the connection**.
 
 # 11. FastConnect Redundancy Best Practices
 
-FastConnect redundancy best practices focus on eliminating single points of failure. Oracle provides multiple partners per region, multiple physical connections between each partner and Oracle, at least one FastConnect location per region, and a minimum of two FastConnect routers per location. For Oracle partner connections, Oracle handles redundancy between the partner and Oracle and router redundancy in FastConnect locations, while the customer must ensure redundancy between their network and the partner network. Layer 2 partner connections use direct BGP between the customer edge and Oracle, with each virtual circuit on a different physical router, while Layer 3 connections use a single automatically redundant virtual circuit with BGP between the customer edge and the Oracle Partner. For third-party provider and co-location models, Oracle handles router redundancy, but the customer is responsible for redundant physical connections, typically using two virtual circuits on two physical connections. Finally, Site-to-Site VPN can back up FastConnect, with at least one IPsec tunnel and optional ECMP across multiple tunnels for extra bandwidth; FastConnect is preferred over VPN when the same route and routing attributes are advertised.
+FastConnect redundancy best practices focus on eliminating single points of failure. 
+
+Oracle provides multiple partners per region, multiple physical connections between each partner and Oracle, at least one FastConnect location per region, and a minimum of two FastConnect routers per location. 
+
+For Oracle partner connections, Oracle handles redundancy between the partner and Oracle and router redundancy in FastConnect locations, while the customer must ensure redundancy between their network and the partner network. 
+
+Layer 2 partner connections use direct BGP between the customer edge and Oracle, with each virtual circuit on a different physical router, while Layer 3 connections use a single automatically redundant virtual circuit with BGP between the customer edge and the Oracle Partner. 
+
+For third-party provider and co-location models, Oracle handles router redundancy, but the customer is responsible for redundant physical connections, typically using two virtual circuits on two physical connections. 
+
+Finally, Site-to-Site VPN can back up FastConnect, with at least one IPsec tunnel and optional ECMP across multiple tunnels for extra bandwidth; FastConnect is preferred over VPN when the same route and routing attributes are advertised.
 
 ## 11.1 Oracle-Provided Redundancy
 
@@ -1402,7 +1486,21 @@ When the same route and routing attributes are advertised over both connections,
 
 # 12. Transit Routing Scenarios
 
-Transit routing enables an on-premises network to communicate with multiple VCNs through a single connection to a hub VCN, avoiding the cost and overhead of multiple Site-to-Site VPN or FastConnect connections. The hub-and-spoke topology uses a centralized hub VCN that connects to the on-premises network via Site-to-Site VPN or FastConnect, while spoke VCNs connect to the hub via local peering gateways. All hub and spoke VCNs must be in the same region, though they can be in different tenancies. To implement transit routing, you must configure route tables for each subnet, the DRG, and each local peering gateway. In the example, six route tables are required: one for Subnet 1, one for Subnet 2, one for the DRG, one for Subnet H, and one for each LPG in the hub VCN. The route table for subnets in spoke VCNs points to the LPG as the next hop for on-premises and hub traffic. The route table for the DRG points to the LPGs for spoke VCN traffic. The route table for Subnet H points to the DRG for on-premises traffic and to the LPGs for spoke VCN traffic. The route tables for the LPGs in the hub VCN point to the DRG for on-premises traffic. In the console, you can associate a VCN route table with a DRG through the VCN attachment's advanced options, and you can associate a route table with a local peering gateway through its advanced options. The route table rules for LPGs must use a DRG as the target. This configuration enables private, efficient communication between the on-premises network and all spoke VCNs through the hub VCN.
+Transit routing enables an on-premises network to communicate with multiple VCNs through a single connection to a hub VCN, avoiding the cost and overhead of multiple Site-to-Site VPN or FastConnect connections. 
+
+The hub-and-spoke topology uses a centralized hub VCN that connects to the on-premises network via Site-to-Site VPN or FastConnect, while spoke VCNs connect to the hub via local peering gateways. 
+
+All hub and spoke VCNs must be in the same region, though they can be in different tenancies. To implement transit routing, you must configure route tables for each subnet, the DRG, and each local peering gateway. 
+
+In the example, six route tables are required: one for Subnet 1, one for Subnet 2, one for the DRG, one for Subnet H, and one for each LPG in the hub VCN. 
+
+The route table for subnets in spoke VCNs points to the LPG as the next hop for on-premises and hub traffic. 
+
+The route table for the DRG points to the LPGs for spoke VCN traffic. The route table for Subnet H points to the DRG for on-premises traffic and to the LPGs for spoke VCN traffic. 
+
+The route tables for the LPGs in the hub VCN point to the DRG for on-premises traffic. In the console, you can associate a VCN route table with a DRG through the VCN attachment's advanced options, and you can associate a route table with a local peering gateway through its advanced options. 
+
+The route table rules for LPGs must use a DRG as the target. This configuration enables private, efficient communication between the on-premises network and all spoke VCNs through the hub VCN.
 
 ## 12.1 What Is Transit Routing and Why Do We Need It?
 
