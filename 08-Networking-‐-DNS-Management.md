@@ -73,7 +73,13 @@
 
 # 1. What is DNS?
 
-This lesson introduced the **Domain Name System (DNS)**, explaining that its primary function is to translate easy-to-remember domain names into IP addresses — much like how we save contacts by name on our phones instead of memorizing numbers. Using the example of visiting `www.example.com`, the lesson walked through the full DNS resolution flow: the browser queries a **recursive (non-authoritative) DNS server**, which then asks the **root servers**, followed by the **TLD servers**, and finally the **authoritative customer DNS servers** that hold the actual records — with the resulting IP address eventually returned to the browser. The lesson distinguished between **authoritative** servers (which hold records) and **recursive** servers (which query on your behalf). It then covered **OCI DNS capabilities**, including creating and managing public zones, adding records (such as NS and SOA records), letting OCI's edge network handle DNS queries, and importing zone files in **standard BIND format**. Finally, the benefits of **OCI Public DNS** were highlighted: lowest query latency via **anycast** across OCI's global regions, built-in **DoS protection** for resilience against outages and attacks, and **industry-leading propagation time** for fast responses to DNS changes.
+**Domain Name System (DNS)**,  primary function is to translate easy-to-remember domain names into IP addresses — much like how we save contacts by name on our phones instead of memorizing numbers. 
+
+Using the example of visiting `www.example.com`, the lesson walked through the full DNS resolution flow: the browser queries a **recursive (non-authoritative) DNS server**, which then asks the **root servers**, followed by the **TLD servers**, and finally the **authoritative customer DNS servers** that hold the actual records — with the resulting IP address eventually returned to the browser. 
+
+The lesson distinguished between **authoritative** servers (which hold records) and **recursive** servers (which query on your behalf). It then covered **OCI DNS capabilities**, including creating and managing public zones, adding records (such as NS and SOA records), letting OCI's edge network handle DNS queries, and importing zone files in **standard BIND format**. 
+
+Finally, the benefits of **OCI Public DNS** were highlighted: lowest query latency via **anycast** across OCI's global regions, built-in **DoS protection** for resilience against outages and attacks, and **industry-leading propagation time** for fast responses to DNS changes.
 
 ## 1.1 Introduction to DNS
 
@@ -144,7 +150,17 @@ In the screenshot shown, a **Public Zone** was created with:
 
 # 2. DNS Service Components
 
-This lesson explained the five core components used to build a DNS zone and make it accessible from the internet. A **domain** is a specific location or group of locations on the internet — a complete part of the DNS tree delegated to a user's control, such as `oracle.com`. A **zone** is a part of the DNS namespace that always includes a **Start of Authority (SOA)** record and a **Name Server (NS)** record. A **label** is prepended to the zone name (or separated by a period) to form a subdomain — for example, `www` in `www.oracle.com`. A **child zone** is an independent subdomain with its own SOA and NS records; the parent zone must contain an NS record that refers DNS queries to the child zone's nameservers. Finally, **resource records** contain specific domain information for a zone — such as **A records** (mapping a domain name to an IP address), **AAAA records** (IPv6 addresses), and **MX records** (mail server information). Together, these components form the structure that makes DNS zones functional and accessible on the internet.
+Five core components used to build a DNS zone and make it accessible from the internet. 
+
+A **domain** is a specific location or group of locations on the internet — a complete part of the DNS tree delegated to a user's control, such as `oracle.com`. 
+
+A **zone** is a part of the DNS namespace that always includes a **Start of Authority (SOA)** record and a **Name Server (NS)** record. 
+
+A **label** is prepended to the zone name (or separated by a period) to form a subdomain — for example, `www` in `www.oracle.com`. 
+
+A **child zone** is an independent subdomain with its own SOA and NS records; the parent zone must contain an NS record that refers DNS queries to the child zone's nameservers. 
+
+Finally, **resource records** contain specific domain information for a zone — such as **A records** (mapping a domain name to an IP address), **AAAA records** (IPv6 addresses), and **MX records** (mail server information). Together, these components form the structure that makes DNS zones functional and accessible on the internet.
 
 ## 2.1 Overview
 
@@ -204,7 +220,13 @@ A **child zone** is fundamentally an **independent subdomain**.
 
 # 3. Zones
 
-This lesson introduced the concept of a **DNS zone**, which is the portion of the DNS namespace managed by a specific organization or administrator — essentially an **administrative space** that enables granular control over DNS components like authoritative nameservers. A zone holds **trusted DNS records** (such as A, AAAA, MX, and CNAME records) that reside on **OCI nameservers**. When you create a zone, two records are generated automatically: a **Nameserver (NS) record** and a **Start of Authority (SOA) record**. OCI offers **two types of zones**: a **Public Zone**, which holds trusted DNS records on OCI nameservers for public resolution, and a **Private Zone**, which contains domain names that resolve DNS queries for **private addresses within the Virtual Cloud Network (VCN)**. This distinction allows organizations to manage both internet-facing and internal DNS resolution within OCI.
+ **DNS zone**, is the portion of the DNS namespace managed by a specific organization or administrator — essentially an **administrative space** that enables granular control over DNS components like authoritative nameservers. 
+
+A zone holds **trusted DNS records** (such as A, AAAA, MX, and CNAME records) that reside on **OCI nameservers**. When you create a zone, two records are generated automatically: a **Nameserver (NS) record** and a **Start of Authority (SOA) record**. 
+
+OCI offers **two types of zones**: a **Public Zone**, which holds trusted DNS records on OCI nameservers for public resolution, and a **Private Zone**, which contains domain names that resolve DNS queries for **private addresses within the Virtual Cloud Network (VCN)**. 
+
+This distinction allows organizations to manage both internet-facing and internal DNS resolution within OCI.
 
 ## 3.1 What Is a Zone?
 
@@ -243,7 +265,15 @@ OCI supports **two types of zones**:
 
 # 4. Public DNS Zones
 
-This lesson explained **public DNS zones**, which are used to **resolve host names on the internet** and hold **trusted DNS records** residing on **OCI nameservers**. Implementing a public DNS zone involves **three steps**: first, **create the public DNS zone**, which automatically generates **Name Server (NS)** and **Start of Authority (SOA)** records; second, **delegate the zone** to make it accessible from the internet — this involves copying the NS records created in OCI and updating them in your **domain registrar's DNS panel** (such as GoDaddy), replacing the registrar's default nameservers; and third, **add records to the zone**, where each record type contains **RDATA** (record data), such as an IP address for an A record. The zone must be created with the **same name as your purchased domain** (e.g., create a public DNS zone for `abc.com` after purchasing that domain). Until the zone is delegated, it remains inaccessible from the internet — making delegation the critical step that connects your OCI-hosted zone to the global DNS system.
+**public DNS zones** are used to **resolve host names on the internet** and hold **trusted DNS records** residing on **OCI nameservers**.
+
+Implementing a public DNS zone involves **three steps**: first, **create the public DNS zone**, which automatically generates **Name Server (NS)** and **Start of Authority (SOA)** records; 
+
+second, **delegate the zone** to make it accessible from the internet — this involves copying the NS records created in OCI and updating them in your **domain registrar's DNS panel** (such as GoDaddy), replacing the registrar's default nameservers; 
+
+and third,  **add records to the zone**, where each record type contains **RDATA** (record data), such as an IP address for an A record. 
+
+The zone must be created with the **same name as your purchased domain** (e.g., create a public DNS zone for `abc.com` after purchasing that domain). Until the zone is delegated, it remains inaccessible from the internet — making delegation the critical step that connects your OCI-hosted zone to the global DNS system.
 
 ## 4.1 What Is a Public DNS Zone?
 
@@ -292,7 +322,15 @@ Once the zone is delegated, you can **add records to the zone**.
 
 # 5. Private DNS Zones
 
-This lesson covered **private DNS zones** in OCI, starting with the three DNS name resolution options available in a VCN: the **default Internet and VCN Resolver** (which resolves public hostnames and hostnames of instances within the same VCN), a **custom resolver** (allowing you to choose a DNS server over the internet, in your VCN, or on-prem), and the newer **Private DNS** service. Private DNS extends hostname resolution **within VCNs, across VCNs, and between VCNs and on-premises or other private networks** — a capability that previously required custom solutions. The lesson then detailed the resources associated with private DNS zones: the **zone** (which holds DNS data), the **view** (a collection of zones, each belonging to a single view), the **resolver** (which holds the configuration serving DNS responses within the VCN), **private DNS records** (supporting A, AAAA, and PTR records, among others), and the **resolver endpoint** (which sets up ingress and egress, consumes private IPs, and comes in two types — **listening** for queries from outside the VCN/OCI, and **forwarding** to redirect queries to other DNS servers). The most important takeaway is the hierarchy: **Resolver → Views → Zones → Records**, which determines how DNS queries are answered within a VCN. A practical on-prem-to-OCI example illustrated how the **listener** handles inbound queries from outside OCI, while the **forwarder** redirects outbound queries to external DNS servers.
+**private DNS zones** in OCI, starting with the three DNS name resolution options available in a VCN: the **default Internet and VCN Resolver** (which resolves public hostnames and hostnames of instances within the same VCN), a **custom resolver** (allowing you to choose a DNS server over the internet, in your VCN, or on-prem), and the newer **Private DNS** service. 
+
+Private DNS extends hostname resolution **within VCNs, across VCNs, and between VCNs and on-premises or other private networks** — a capability that previously required custom solutions. 
+
+resources associated with private DNS zones: the **zone** (which holds DNS data), the **view** (a collection of zones, each belonging to a single view), the **resolver** (which holds the configuration serving DNS responses within the VCN), **private DNS records** (supporting A, AAAA, and PTR records, among others), and the **resolver endpoint** (which sets up ingress and egress, consumes private IPs, and comes in two types — **listening** for queries from outside the VCN/OCI, and **forwarding** to redirect queries to other DNS servers). 
+
+The most important takeaway is the hierarchy: **Resolver → Views → Zones → Records**, which determines how DNS queries are answered within a VCN. 
+
+A practical on-prem-to-OCI example illustrated how the **listener** handles inbound queries from outside OCI, while the **forwarder** redirects outbound queries to external DNS servers.
 
 ## 5.1 DNS Options in a Virtual Cloud Network (VCN)
 
@@ -389,7 +427,17 @@ Imagine an OCI VCN with a subnet containing a **listener** and a **forwarder**. 
 
 # 6. Private Views
 
-This lesson explained **private views** in OCI, which are essentially **collections of private DNS zones** used to logically group zones together. The key constraint is that a zone can belong to **only a single view** — if a zone like `samvit.com` is part of one private view, it cannot be part of another. Every VCN has a **resolver** with a **default view** that is always present, and you can add zones to it. In addition to the default view, you can **create and attach additional views** to the resolver, with the goal of making the zones in those views **resolvable within the VCN**. While a zone can belong to only one view, a **single view can be used by multiple resolvers**. The overarching purpose of private views is to enable **sharing of private DNS data across VCNs** and to control which DNS zones are resolvable within a given VCN, providing flexibility and granularity in private DNS management.
+**private views** in OCI are essentially **collections of private DNS zones** used to logically group zones together. 
+
+The key constraint is that a zone can belong to **only a single view** — if a zone like `samvit.com` is part of one private view, it cannot be part of another. 
+
+Every VCN has a **resolver** with a **default view** that is always present, and you can add zones to it. 
+
+In addition to the default view, you can **create and attach additional views** to the resolver, with the goal of making the zones in those views **resolvable within the VCN**. 
+
+While a zone can belong to only one view, a **single view can be used by multiple resolvers**. 
+
+The overarching purpose of private views is to enable **sharing of private DNS data across VCNs** and to control which DNS zones are resolvable within a given VCN, providing flexibility and granularity in private DNS management.
 
 ## 6.1 What Is a Private View?
 
@@ -436,7 +484,21 @@ The purpose is that the **zones that are part of a view should be resolvable in 
 
 # 7. HTTP redirects
 
-This lesson introduced **HTTP redirects**, a supporting service in DNS management that lets you redirect HTTP traffic to another URL. Four scenarios were covered: redirecting **all HTTP traffic** for an entire zone to another zone (e.g., `test.net` → `test.com`), redirecting a **specific subdomain** to an HTTP URL, redirecting a **subdomain to a URL with a port number** (e.g., `http://sample.test.net:8080`), and **permanently redirecting a domain name** using a **301 response code** — which is especially useful when a domain has been deprecated, as it informs search engines and browsers how to handle the change. For any redirect to work, you must also create the relevant **CNAME record** in the DNS zone. When configuring a redirect in the console, you select a zone and specify the domain/subdomain plus target details including protocol, host, port, and optionally path and query — along with the response code (**301 for permanent**, **302 for temporary**). The console also offers an option to automatically create the required DNS record, simplifying the setup of HTTP redirects within OCI DNS.
+This lesson introduced **HTTP redirects**, a supporting service in DNS management that lets you redirect HTTP traffic to another URL. 
+
+Four scenarios were covered: redirecting **all HTTP traffic** for an entire zone to another zone (e.g., `test.net` → `test.com`), 
+
+redirecting a **specific subdomain** to an HTTP URL, 
+
+redirecting a **subdomain to a URL with a port number** (e.g., `http://sample.test.net:8080`), 
+
+and **permanently redirecting a domain name** using a **301 response code** — which is especially useful when a domain has been deprecated, as it informs search engines and browsers how to handle the change. 
+
+For any redirect to work, you must also create the relevant **CNAME record** in the DNS zone. 
+
+When configuring a redirect in the console, you select a zone and specify the domain/subdomain plus target details including protocol, host, port, and optionally path and query — along with the response code (**301 for permanent**, **302 for temporary**). 
+
+The console also offers an option to automatically create the required DNS record, simplifying the setup of HTTP redirects within OCI DNS.
 
 ## 7.1 What Are HTTP Redirects?
 
@@ -500,7 +562,21 @@ When configuring an HTTP redirect, you provide:
 
 # 8. Traffic Management
 
-This lesson introduced **traffic management**, a key component of the OCI DNS service that sits between users making DNS queries and the endpoints that serve them, providing **intelligent responses** based on conditions rather than simply returning static records. Unlike a regular public DNS zone (which holds records like A, AAAA, and MX), traffic management defines **conditions** — such as the user's **geographical location** or the **health of endpoints** — and routes traffic accordingly to different answer pools. The lesson covered four components: **steering policies** (which contain rules/logic for intelligently serving DNS answers), **attachment** (linking a steering policy to a public DNS zone, after which DNS responses are constructed from the steering policy rather than the zone's records), **rules** (guidelines that filter answers based on DNS request properties like geolocation or endpoint health), and **answers** (answer pools containing the records provided as responses — the actual endpoints). OCI supports multiple steering policy types — **failover**, **load balancer**, **geolocation**, **ASN**, and **IP prefix** — each defining different logic for how queries are answered. In the flow, a user's query goes through a recursive server to OCI DNS, where the steering policy is applied, and the appropriate endpoint is returned based on the defined logic.
+**traffic management**, a key component of the OCI DNS service that sits between users making DNS queries and the endpoints that serve them, providing **intelligent responses** based on conditions rather than simply returning static records. 
+
+Unlike a regular public DNS zone (which holds records like A, AAAA, and MX), traffic management defines **conditions** — such as the user's **geographical location** or the **health of endpoints** — and routes traffic accordingly to different answer pools. 
+
+The lesson covered four components: **steering policies** (which contain rules/logic for intelligently serving DNS answers), 
+
+**attachment** (linking a steering policy to a public DNS zone, after which DNS responses are constructed from the steering policy rather than the zone's records), 
+
+**rules** (guidelines that filter answers based on DNS request properties like geolocation or endpoint health), 
+
+and **answers** (answer pools containing the records provided as responses — the actual endpoints). 
+
+OCI supports multiple steering policy types — **failover**, **load balancer**, **geolocation**, **ASN**, and **IP prefix** — each defining different logic for how queries are answered. 
+
+In the flow, a user's query goes through a recursive server to OCI DNS, where the steering policy is applied, and the appropriate endpoint is returned based on the defined logic.
 
 ## 8.1 What Is Traffic Management?
 
@@ -590,7 +666,33 @@ The **logic you define in the steering policy** determines which endpoint is ser
 # 9. Traffic Management-Policy Types
 
 
-This lesson covered the **five traffic management steering policy types** in OCI — **Failover**, **Load Balancer**, **Geolocation**, **ASN Steering**, and **IP Prefix** — each defining different logic for how DNS queries are answered. **Failover** prioritizes a primary endpoint, with health checks automatically redirecting traffic to a secondary when the primary becomes unhealthy. **Load Balancer** distributes DNS traffic across endpoints using configurable weights (e.g., 50/50 or custom ratios like 10/90), falling back to healthy endpoints when needed. **Geolocation** steers traffic based on the end user's physical location, **ASN Steering** routes based on Autonomous System Numbers, and **IP Prefix Steering** routes based on the IP prefix of the originating query. The lesson then explored practical use cases: **automated failover** between primary and secondary servers; **cloud migration** using weighted load balancing to gradually shift traffic (e.g., starting at 10% and increasing); **load balancing and scaling** across many servers; **multi-environment steering** — since traffic management is agnostic, it can direct traffic to OCI resources, other clouds, on-premises data centers, or any publicly exposed resource; **worldwide geolocation steering** for dividing global users into geographic regions (e.g., by country); **canary testing** using IP Prefix steering to serve different responses to internal vs. external users; and **zero-rating services** using ASN steering to direct preferred ASNs to free resources while sending other traffic to paid resources. Together, these policies enable intelligent, condition-based DNS traffic management tailored to a wide range of business and technical needs.
+**five traffic management steering policy types** in OCI — **Failover**, **Load Balancer**, **Geolocation**, **ASN Steering**, and **IP Prefix** — each defining different logic for how DNS queries are answered. 
+
+**Failover** prioritizes a primary endpoint, with health checks automatically redirecting traffic to a secondary when the primary becomes unhealthy. 
+
+**Load Balancer** distributes DNS traffic across endpoints using configurable weights (e.g., 50/50 or custom ratios like 10/90), falling back to healthy endpoints when needed. 
+
+**Geolocation** steers traffic based on the end user's physical location, 
+
+**ASN Steering** routes based on Autonomous System Numbers, 
+
+and **IP Prefix Steering** routes based on the IP prefix of the originating query. 
+
+explored practical use cases: **automated failover** between primary and secondary servers; 
+
+**cloud migration** using weighted load balancing to gradually shift traffic (e.g., starting at 10% and increasing); 
+
+**load balancing and scaling** across many servers; 
+
+**multi-environment steering** — since traffic management is agnostic, it can direct traffic to OCI resources, other clouds, on-premises data centers, or any publicly exposed resource; 
+
+**worldwide geolocation steering** for dividing global users into geographic regions (e.g., by country); 
+
+**canary testing** using IP Prefix steering to serve different responses to internal vs. external users; 
+
+and **zero-rating services** using ASN steering to direct preferred ASNs to free resources while sending other traffic to paid resources. 
+
+Together, these policies enable intelligent, condition-based DNS traffic management tailored to a wide range of business and technical needs.
 
 ## 9.1 The Five Traffic Management Steering Policies
 
