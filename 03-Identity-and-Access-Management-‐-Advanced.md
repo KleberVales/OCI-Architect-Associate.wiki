@@ -43,14 +43,6 @@ Example taught:
 
 Important point: The policy can be attached at any level of the hierarchy, but the full path must be provided when the policy is written at a higher level that does not directly "see" the target compartment.
 
-<img width="1518" height="766" alt="Screenshot from 2026-09-24 11-32-53" src="https://github.com/user-attachments/assets/f4dbb8b2-2e5f-46a7-a9b8-5c741b03cd63" />
-
-<img width="1518" height="766" alt="Screenshot from 2026-09-24 11-33-23" src="https://github.com/user-attachments/assets/c8e21fda-6df1-4077-ab08-9a7fd2efebcd" />
-
-<img width="1557" height="773" alt="Screenshot from 2026-09-24 11-33-55" src="https://github.com/user-attachments/assets/6a2694cf-dee4-4162-99c2-55a833135500" />
-
-<img width="1558" height="794" alt="Screenshot from 2026-09-24 11-34-46" src="https://github.com/user-attachments/assets/9417e9a5-3ad3-44bb-b404-f176902b162c" />
-
 # 2. Conditional Policies
 
 This section explains how to create conditional policies in Oracle Cloud Infrastructure (OCI) using the `where` clause to add conditions that make access control more advanced, refined, and granular. The complete content definition follows.
@@ -108,16 +100,6 @@ Example with any:
 ```text
 where any { request.region = 'Phoenix', request.region = 'Ashburn' }
 ```
-
-<img width="1558" height="794" alt="Screenshot from 2026-09-24 11-38-53" src="https://github.com/user-attachments/assets/7afce8ba-5fe9-48d1-8bc6-8b58f7d0cf87" />
-
-<img width="1569" height="799" alt="Screenshot from 2026-09-24 11-39-49" src="https://github.com/user-attachments/assets/9a351fe2-2b9c-4d80-a0ac-e3ab9bd86a0c" />
-
-<img width="1597" height="731" alt="Screenshot from 2026-09-24 11-40-38" src="https://github.com/user-attachments/assets/593ea8c6-26a9-4d82-8168-cdf31bd00ad7" />
-
-<img width="1597" height="731" alt="Screenshot from 2026-09-24 11-41-08" src="https://github.com/user-attachments/assets/ef45d7f8-a105-4cea-8a3c-775ae2bb3814" />
-
-<img width="1613" height="785" alt="Screenshot from 2026-09-24 11-41-42" src="https://github.com/user-attachments/assets/a6d85670-566d-4742-a740-3f9d94030313" />
 
 # 3. Advanced Polices
 
@@ -200,14 +182,6 @@ where request.time >= '2024-01-01T00:00:00Z'
 It uses time-based variables to restrict access to specific time intervals.
 
 
-<img width="1610" height="826" alt="Screenshot from 2026-09-24 11-46-10" src="https://github.com/user-attachments/assets/c61c9598-93d3-4211-b788-33be187a1b92" />
-
-<img width="1598" height="768" alt="Screenshot from 2026-09-24 11-46-42" src="https://github.com/user-attachments/assets/0d5f5e11-b193-4dbf-8a99-73fc78df8ac6" />
-
-<img width="1606" height="848" alt="Screenshot from 2026-09-24 11-47-11" src="https://github.com/user-attachments/assets/68deee0e-1586-4779-b4af-fdfbef635287" />
-
-<img width="1606" height="848" alt="Screenshot from 2026-09-24 11-47-35" src="https://github.com/user-attachments/assets/afc56d40-dc4a-4479-b745-606a55ed17fd" />
-
 # 4. Tag Based Access Control
 
 How to use tags in Oracle Cloud Infrastructure (OCI) to simplify and make access control more flexible, allowing you to write policies that cover multiple compartments, groups, and resources without having to create repeated policies for each one.
@@ -287,18 +261,6 @@ Allow any-user to manage all-resources in compartment Test
 where request.principal.group.tag.EmployeeGroup.Role = 'Admin'
 ```
 
-<img width="1606" height="848" alt="Screenshot from 2026-09-24 11-48-14" src="https://github.com/user-attachments/assets/25baa0de-c0e5-480a-a132-c75ec0212ec7" />
-
-<img width="1606" height="848" alt="Screenshot from 2026-09-24 11-48-37" src="https://github.com/user-attachments/assets/565e4b6a-9c98-4415-bddb-84d57bf82d54" />
-
-<img width="1598" height="843" alt="Screenshot from 2026-09-24 11-49-15" src="https://github.com/user-attachments/assets/de326e3b-7d7f-46e5-a24e-50bac496a648" />
-
-<img width="1598" height="843" alt="Screenshot from 2026-09-24 11-49-39" src="https://github.com/user-attachments/assets/09363e88-6a19-4c67-aa64-976f2f3dced6" />
-
-<img width="1598" height="843" alt="Screenshot from 2026-09-24 11-50-05" src="https://github.com/user-attachments/assets/5fa4b30e-fbdd-4323-b96c-22d9a5dc90c4" />
-
-<img width="1601" height="754" alt="Screenshot from 2026-09-24 11-50-31" src="https://github.com/user-attachments/assets/9d5c0f41-e3ae-4b7d-92db-9cf444f2fcb9" />
-
 # 5. Network Sources
 
 How to use Network Sources in Oracle Cloud Infrastructure (OCI) to control access to resources based on the source IP addresses of requests. It's a mechanism that adds an extra layer of security, allowing only requests from trusted IPs to access specific resources.
@@ -355,12 +317,6 @@ Scenario: You want a group of users to only be able to manage resources if they 
 Allow group Developers to manage all-resources in tenancy
 where request.networkSource.name = 'OfficeNetwork'
 ```
-
-<img width="1601" height="754" alt="Screenshot from 2026-09-24 11-51-50" src="https://github.com/user-attachments/assets/b055e532-ba0a-41d4-bd61-f8d563f76947" />
-
-<img width="1598" height="849" alt="Screenshot from 2026-09-24 11-52-36" src="https://github.com/user-attachments/assets/00597f69-3324-474e-9326-97f63acda8b3" />
-
-<img width="1598" height="849" alt="Screenshot from 2026-09-24 11-53-16" src="https://github.com/user-attachments/assets/30cc64e7-5407-41ee-84b4-c18567270d41" />
 
 # 6. Dynamic Groups
 
@@ -444,22 +400,6 @@ Allow dynamic-group <domain>/<group-name> to <ação> <recurso> in <compartiment
 where <condições adicionais>
 ```
 
-<img width="1560" height="570" alt="Screenshot from 2026-09-24 12-10-36" src="https://github.com/user-attachments/assets/0607c1dc-8123-41bc-ad5d-0eff08c2c9e7" />
-
-<img width="1544" height="684" alt="Screenshot from 2026-09-24 12-11-15" src="https://github.com/user-attachments/assets/da47acbf-ea49-4288-aac9-59bc55b68be5" />
-
-<img width="1530" height="766" alt="Screenshot from 2026-09-24 12-12-29" src="https://github.com/user-attachments/assets/abfc98e1-9607-4e26-b50c-538c3d0aa121" />
-
-<img width="1530" height="766" alt="Screenshot from 2026-09-24 12-12-58" src="https://github.com/user-attachments/assets/e9c2af7f-79fa-4d56-9697-e2f73d38dc18" />
-
-<img width="1530" height="766" alt="Screenshot from 2026-09-24 12-13-19" src="https://github.com/user-attachments/assets/a8def5e5-38f7-40c7-acfa-72ac3a6115a7" />
-
-<img width="1596" height="783" alt="Screenshot from 2026-09-24 12-14-04" src="https://github.com/user-attachments/assets/1b4ef611-da88-4d57-85f1-813909096ff6" />
-
-<img width="1535" height="773" alt="Screenshot from 2026-09-24 12-14-31" src="https://github.com/user-attachments/assets/01a8c88b-6b78-4f7c-9b0b-8c00f839c787" />
-
-<img width="1535" height="773" alt="Screenshot from 2026-09-24 12-14-56" src="https://github.com/user-attachments/assets/7639869d-da10-4949-956c-73bd247f31bf" />
-
 # 7. IAM Policy Optimization 
 
 This video tutorial teaches practical ways to simplify and optimize IAM policies in Oracle Cloud Infrastructure (OCI) by removing redundancies and duplicates, grouping policies, and applying appropriate conditions. The goal is to stay within policy boundaries, facilitate management, and simplify security audits.
@@ -505,26 +445,6 @@ Compartment B (child): same group can use virtual-network-family.
 Problem: The policy in B is redundant because B inherits manage from A — and manage already includes use and all lower levels.
 
 Solution: Remove the redundant policy from B.
-
-<img width="1535" height="773" alt="Screenshot from 2026-09-24 12-16-09" src="https://github.com/user-attachments/assets/e8f5a979-26ea-40e5-b5ed-be3c47f77a0c" />
-
-<img width="1576" height="725" alt="Screenshot from 2026-09-24 12-16-37" src="https://github.com/user-attachments/assets/1509acc7-e473-4ce5-b54d-3998b98df1f5" />
-
-<img width="1600" height="723" alt="Screenshot from 2026-09-24 12-17-04" src="https://github.com/user-attachments/assets/f2036326-7c91-4bf1-b2e1-24eb2d1280ad" />
-
-<img width="1600" height="723" alt="Screenshot from 2026-09-24 12-17-27" src="https://github.com/user-attachments/assets/d3e2b751-1c59-49a0-9f36-85130327368b" />
-
-<img width="1595" height="808" alt="Screenshot from 2026-09-24 12-17-56" src="https://github.com/user-attachments/assets/621fec68-552b-436d-86a9-ce1f7f00d57b" />
-
-<img width="1596" height="772" alt="Screenshot from 2026-09-24 12-18-30" src="https://github.com/user-attachments/assets/5a95bc2a-3cd6-4f92-9ac6-e739204c477f" />
-
-<img width="1595" height="767" alt="Screenshot from 2026-09-24 12-18-54" src="https://github.com/user-attachments/assets/87d91843-e047-4ab0-97c7-baa2fbe64696" />
-
-<img width="1581" height="698" alt="Screenshot from 2026-09-24 12-19-22" src="https://github.com/user-attachments/assets/bf33c94c-1310-4c6b-b9c1-0c678881eb85" />
-
-<img width="1582" height="762" alt="Screenshot from 2026-09-24 12-19-55" src="https://github.com/user-attachments/assets/44e9b978-43ac-4f39-b641-87d750aea642" />
-
-<img width="1582" height="762" alt="Screenshot from 2026-09-24 12-20-24" src="https://github.com/user-attachments/assets/a3650dae-8381-407f-bfe8-4929fcc46bb3" />
 
 # IAM Policy Optimization - Part 2
 
@@ -657,25 +577,6 @@ or request.permission = 'INSTANCE_INSPECT'
 
 - Simplifies policy updates in multi-compartment environments.
 
-<img width="1477" height="785" alt="Screenshot from 2026-09-24 12-21-31" src="https://github.com/user-attachments/assets/637df4d9-df70-4ffa-b853-0b53b96cc02d" />
-
-<img width="1566" height="723" alt="Screenshot from 2026-09-24 12-22-33" src="https://github.com/user-attachments/assets/591a97ed-9f65-42f7-8eb5-196da259c21d" />
-
-<img width="1566" height="723" alt="Screenshot from 2026-09-24 12-22-53" src="https://github.com/user-attachments/assets/6498642c-bba1-41f4-a30d-c67ee39501b0" />
-
-<img width="1566" height="723" alt="Screenshot from 2026-09-24 12-23-28" src="https://github.com/user-attachments/assets/1552ebf3-7651-4380-9e79-ac3515562fbf" />
-
-<img width="1566" height="774" alt="Screenshot from 2026-09-24 12-24-09" src="https://github.com/user-attachments/assets/34223b55-3ef2-4864-90f4-bc1f631e0418" />
-
-<img width="1626" height="778" alt="Screenshot from 2026-09-24 12-24-43" src="https://github.com/user-attachments/assets/6a01b016-cc76-449d-a413-2a4bd683d3db" />
-
-<img width="1626" height="778" alt="Screenshot from 2026-09-24 12-25-08" src="https://github.com/user-attachments/assets/13d2cf4f-3a15-444e-aed7-c94da83c0b64" />
-
-<img width="1626" height="789" alt="Screenshot from 2026-09-24 12-25-28" src="https://github.com/user-attachments/assets/1ded0e3d-5073-485f-8f46-9d0de9c32f01" />
-
-<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-25-50" src="https://github.com/user-attachments/assets/5caadff4-4086-4c95-b701-172169b096a3" />
-
-
 # 8. Use-Case: Object Level IAM
 
 This video lesson teaches how to use OCI's IAM (Identity and Access Management) to define **granular access control policies at the object level** within OCI Object Storage. This level of control is essential for workloads such as **data lakes, big data, and IoT applications**, where it is necessary to manage secure and flexible access to **millions of objects**.
@@ -791,16 +692,4 @@ and target.object.name = '*.pdf'
 | **File Type-Specific Permissions** | Grant access to files with a specific extension (e.g., `*.pdf`). |
 | **User-Specific Access** | Combine `target.object.name` with the user's OCID|
 
-<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-31-05" src="https://github.com/user-attachments/assets/d84b1319-6eb0-431a-92c0-3eb4139c14d6" />
 
-<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-31-59" src="https://github.com/user-attachments/assets/ce2117ea-33e0-4e55-8a77-17d5c9cf7da2" />
-
-<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-32-20" src="https://github.com/user-attachments/assets/fc10f39a-7c3a-429d-a276-3b399e61e9cb" />
-
-<img width="1625" height="809" alt="Screenshot from 2026-09-24 12-32-52" src="https://github.com/user-attachments/assets/8accffd7-00b6-4263-bb76-c1b5ea4ec8e2" />
-
-<img width="1626" height="757" alt="Screenshot from 2026-09-24 12-33-18" src="https://github.com/user-attachments/assets/f2fbf0b2-bd95-4951-95b5-c48f33104fb1" />
-
-<img width="1626" height="757" alt="Screenshot from 2026-09-24 12-33-43" src="https://github.com/user-attachments/assets/11d17a02-4270-4f3c-bc1d-f8fbfbcc5642" />
-
-<img width="1626" height="757" alt="Screenshot from 2026-09-24 12-34-03" src="https://github.com/user-attachments/assets/907239e3-4bfc-4b5a-8330-a7af488c24fb" />
