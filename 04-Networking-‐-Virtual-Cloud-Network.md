@@ -56,7 +56,19 @@
 
 ### What is CIDR?
 
-<p align="justify">CIDR, or Classless Inter-Domain Routing, is a compact notation used to represent a range of IP addresses. It is written as an IP address followed by a slash and a prefix length, such as 10.0.0.0/16. The prefix length tells how many leading bits are fixed, while the remaining bits can vary to create the address range. Since IPv4 addresses have 32 bits and each octet has 8 bits, the total number of addresses in a CIDR block is calculated with 2^(32 − prefix length). For example, 10.0.0.0/16 covers 10.0.0.0 through 10.0.255.255 and contains 2^16 = 65,536 total addresses. Understanding binary helps explain how CIDR works behind the scenes: each decimal octet is converted into 8 bits using place values such as 128, 64, 32, 16, 8, 4, 2, and 1. By mastering CIDR prefixes, you can quickly describe IP ranges, calculate network sizes, and understand how IPv4 addressing is organized.</p>
+CIDR, or Classless Inter-Domain Routing, is a compact notation used to represent a range of IP addresses. 
+
+It is written as an IP address followed by a slash and a prefix length, such as 10.0.0.0/16. 
+
+The prefix length tells how many leading bits are fixed, while the remaining bits can vary to create the address range. 
+
+Since IPv4 addresses have 32 bits and each octet has 8 bits, the total number of addresses in a CIDR block is calculated with 2^(32 − prefix length). 
+
+For example, 10.0.0.0/16 covers 10.0.0.0 through 10.0.255.255 and contains 2^16 = 65,536 total addresses. 
+
+Understanding binary helps explain how CIDR works behind the scenes: each decimal octet is converted into 8 bits using place values such as 128, 64, 32, 16, 8, 4, 2, and 1. 
+
+By mastering CIDR prefixes, you can quickly describe IP ranges, calculate network sizes, and understand how IPv4 addressing is organized.
 
 
 ### CIDR Notation
@@ -123,7 +135,17 @@ CIDR allows networks to be described efficiently without being tied to tradition
 
 # CIDR Blocks/Prefixes - part 2
 
-CIDR blocks provide a compact way to represent IP address ranges using notation such as **A.B.C.D/x**. The prefix length indicates how many bits are used for the network portion, while the remaining bits are used for hosts. Subnetting allows larger networks to be divided into smaller ones, and a key rule is that a smaller prefix number represents a larger network—so **/16** is bigger than **/24**. For example, **/16** gives **2^16 = 65,536** addresses, while **/24** gives **2^8 = 256** addresses. In a **/24** network, the first 24 bits are the network address and the last 8 bits are the host address. Using the example **192.168.1.2/24**, the subnet mask is **255.255.255.0**, and a logical AND operation between the IP address and the subnet mask produces the network address **192.168.1.0**. Understanding these concepts helps you read CIDR notation, calculate network sizes, identify network addresses, and prepare for more advanced topics such as subnetting and virtual cloud networks.
+CIDR blocks provide a compact way to represent IP address ranges using notation such as **A.B.C.D/x**. 
+
+The prefix length indicates how many bits are used for the network portion, while the remaining bits are used for hosts. 
+
+Subnetting allows larger networks to be divided into smaller ones, and a key rule is that a smaller prefix number represents a larger network—so **/16** is bigger than **/24**. For example, **/16** gives **2^16 = 65,536** addresses, while **/24** gives **2^8 = 256** addresses. 
+
+In a **/24** network, the first 24 bits are the network address and the last 8 bits are the host address. 
+
+Using the example **192.168.1.2/24**, the subnet mask is **255.255.255.0**, and a logical AND operation between the IP address and the subnet mask produces the network address **192.168.1.0**. 
+
+Understanding these concepts helps you read CIDR notation, calculate network sizes, identify network addresses, and prepare for more advanced topics such as subnetting and virtual cloud networks.
 
 
 ### 1. CIDR Notation Recap
