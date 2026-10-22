@@ -473,95 +473,108 @@ This lesson presents an architecture with:
 
 # 5. Subnets
 
-This video lesson teaches the concept of **subnets** in OCI (Oracle Cloud Infrastructure), a fundamental component of a VCN (Virtual Cloud Network). Subnets are **sub-networks** created by dividing a VCN, with their own IP ranges, types, and configuration rules.
+Subnets is a fundamental building block of a Virtual Cloud Network. 
 
-### 1. What is a Subnet?
+We learned that a VCN can be divided into subnets, each represented in CIDR notation, and that a larger CIDR number means a smaller network. 
 
-**Definition:** A subnet is a **sub-network** — a division of the VCN into smaller networks. It is represented in **CIDR notation**.
+Subnet IP address ranges within a VCN must not overlap—if one CIDR is part of another, they overlap and cannot both be used. 
 
-**Example taught:**
-- VCN: `10.0.0.0/16`
-- Subnet A: `10.0.1.0/24`
-- Subnet B: `10.0.2.0/24`
+Subnet CIDRs can be changed even after creation. 
 
-**Important rule:**
-> The **larger** prefix number, the **smaller** the network.
+Subnets come in two types: AD-specific subnets, which reside in a single Availability Domain, and regional subnets, which can span all Availability Domains in a multi-AD region and are the recommended best practice. 
 
-> - `/16` = larger network
-> - `/24` = smaller network
+When creating a subnet, you specify its route table, security list, and DHCP options, and all instances in that subnet inherit this configuration. 
 
-### 2. Non-Overlapping Rule
+Finally, subnets can be public (VMs get both public and private IPs) or private (VMs get only private IPs), and this choice must be made at creation time since it cannot be changed later—databases typically belong in private subnets, while web servers typically belong in public subnets.
 
-If a VCN has multiple subnets (A, B, C, D), each has its own **IP address range**, and these ranges **cannot overlap**.
+---
+
+## 1. Dividing a VCN into Subnets
+
+The first thing to understand is that a VCN can be divided into subnets. For example, if you have a VCN with the CIDR block `10.0.0.0/16`, you can divide it into multiple subnets. In our example, we create two subnets:
+
+- **Subnet A:** `10.0.1.0/24`
+- **Subnet B:** `10.0.2.0/24`
+
+Like the VCN itself, each subnet is represented in CIDR notation.
+
+### Key Rule: Larger Number = Smaller Network
+
+Out of `/16` and `/24`, the `/16` is the bigger network, and the `/24` is the smaller network compared to `/16`. Keep this relationship in mind: **the larger the number after the slash, the smaller the network.**
+
+---
+
+## 2. Subnet IP Address Ranges Cannot Overlap
+
+If a VCN contains multiple subnets (A, B, C, and D), each subnet has its own IP address range—and **those ranges cannot overlap**.
 
 **Example 1 — Overlapping:**
-- CIDR 1: `10.0.0.0/16`
-- CIDR 2: `10.0.0.0/24`
-- **Result:** There is overlap, because `/24` is part of `/16`.
+Consider two CIDR blocks where one CIDR is a part of the other. In that case, they **do** overlap, and you cannot use both as subnet ranges.
 
-**Example 2 — No overlap:**
-- CIDR 1: `10.0.1.0/24`
-- CIDR 2: `10.0.2.0/24`
-- **Result:** There is no overlap — they can be used as subnet ranges. **Flexibility:** Just like the VCN, the subnet's CIDR can be **changed after creation**.
+**Example 2 — Not Overlapping:**
+In this case, the two CIDR blocks are distinct and do not contain one another, so they do **not** overlap. This means we can safely use these IP addresses as the IP address range for our subnets.
 
-### 3. Subnet Types Regarding Availability
+> **Quick Check:** When presented with two CIDR blocks, pause and ask yourself: "Is one CIDR a part of the other?" If yes, they overlap.
 
-#### 3.1 AD-Specific Subnet
+---
 
-- Created in a **specific Availability Domain**.
+## 3. Changing a Subnet's CIDR
 
-- Example:
+Just like a VCN, you can also **change the CIDR of a subnet even after the subnet has been created**.
 
-- Subnet A → AD1
+---
 
-- Subnet B → AD2
+## 4. Types of Subnets: AD-Specific vs. Regional
 
-- Subnet C → AD3
+A VCN always resides in a region. Some OCI regions have multiple Availability Domains (ADs)—for example, AD 1, AD 2, and AD 3—and a VCN can span multiple Availability Domains.
 
-#### 3.2 Regional Subnet
+Subnets come in two types:
 
-- **Recommended as best practice.**
+### AD-Specific Subnet
+A subnet created in a **specific Availability Domain**. For example:
+- Subnet A created inside Availability Domain 1
+- Subnet B created inside Availability Domain 2
+- Subnet C created inside Availability Domain 3
 
-- Can **cover all Availability Domains** in a region.
+### Regional Subnet (Recommended)
+A **regional subnet** can span **all three Availability Domains** in a region. This is typically the choice when creating a subnet and is considered the **best practice / recommended option**.
 
-- Valid only in **multi-AD regions**.
+**Important caveat:** This multi-AD spanning only applies in a **multi-AD region**. If your region has a single Availability Domain, AD-specific and regional subnets are one and the same.
 
-- In regions with **a single AD**, creating an AD-specific or regional subnet is the same thing.
+---
 
-### 4. Subnet-Level Configurations
+## 5. Subnet-Level Configuration
 
-When creating a subnet, you specify:
+When you create a subnet, you typically specify information such as:
 
-- Associated **Route Table**.
+- Which **route table** should be associated with the subnet
+- What **security list** should be associated with the subnet
+- What **DHCP options** are associated with the subnet
 
-- Associated **Security List**.
+### How Instances Inherit Configuration
 
-- Associated **DHCP Options**.
+All instances that are part of a subnet (Instance A, Instance B, Instance C, etc.) **draw their configuration from the subnet**. For example, if the Default Route Table is associated with the subnet, then all routing information in that Default Route Table is drawn by the instances—because instances are ultimately placed in subnets. This is a key learning objective.
 
-**Importance:** All instances within the subnet **inherit the configuration** defined at the subnet level.
+---
 
-**Example:** If the Default Route Table is associated with the subnet, all instances in that subnet will use the routing information from that table.
+## 6. Public Subnets vs. Private Subnets
 
-**Key Concept:** The subnet is the **configuration unit** of the VCN.
+Because we have different types of workloads, we have different subnet types:
 
-### 5. Subnet Types Regarding Access
+### Public Subnet
+A subnet inside which the virtual machine has **both a public IP and a private IP address** assigned to the vNIC.
 
-#### 5.1 Public Subnet
+### Private Subnet
+A subnet inside which the VM has **only a private IP address**—no public IP is assigned to the vNIC.
 
-- VMs within it receive a **public IP** and a **private IP** on the vNIC.
+### Which Workloads Go Where?
 
-- **Typical Use:** Web servers.
+- **Database servers** → typically deployed in a **private subnet**
+- **Web servers** → typically deployed in a **public subnet**
 
-5.2 Private Subnet
+### A Critical Decision Point
 
-- VMs within it receive **only private IPs**.
-
-- They **do not** receive a public IP on the vNIC.
-
-- **Typical use:** Database servers.
-
-**Important decision:**
-> When creating the subnet, you must decide whether it will be **public or private**. This choice **cannot be changed later**.
+When you create a subnet, you must decide **at that moment** whether the subnet will be public or private—**you cannot change it later**. So, while creating a subnet, decide whether you require public or private.
 
 # 6. Route Tables 
 
@@ -714,30 +727,108 @@ Private instances may need to download patches from the internet or access Oracl
 - Internet-bound traffic uses the **NAT Gateway**.
 - Object Storage traffic uses the **Service Gateway** because it is more specific.
 
-### Public Subnet Route Table
-Public instances may need direct internet access.
+# Subnet part 2
 
-| Destination | Target |
-|---|---|
-| `0.0.0.0/0` | Internet Gateway |
+A VCN can be divided into subnets, each represented in CIDR notation, and a larger CIDR number means a smaller network. 
 
-- Internet-bound traffic uses the **Internet Gateway**.
+Subnet IP address ranges within a VCN must not overlap—if one CIDR is part of another, they overlap and cannot both be used. 
 
-If Object Storage is also required from the public subnet, a more specific Service Gateway rule can be added.
+Subnet CIDRs can be changed even after creation. 
+
+Subnets come in two types: AD-specific subnets, which reside in a single Availability Domain, and regional subnets, which can span all Availability Domains in a multi-AD region and are the recommended best practice (though in a single-AD region the distinction is moot). 
+
+When creating a subnet, you specify its route table, security list, and DHCP options, and all instances in that subnet inherit this configuration. 
+
+Finally, subnets can be public (VMs receive both public and private IPs) or private (VMs receive only private IPs), and this choice must be made at creation time because it cannot be changed later—database servers typically belong in private subnets, while web servers typically belong in public subnets.
 
 ---
 
-## 6. Supported Route Target Types
-The following target types are valid for a route rule:
+## 1. Dividing a VCN into Subnets
 
-| Target Type | Typical Use Case |
-|---|---|
-| **Internet Gateway** | Public subnets that need direct internet access. |
-| **NAT Gateway** | Private subnets that need to download from the internet. This is unidirectional, not bidirectional. |
-| **Service Gateway** | Private access to Oracle services such as Object Storage. |
-| **Local Peering Gateway** | Access to another VCN in the same region after peering. |
-| **Dynamic Routing Gateway** | Communication between an on-premises network and your VCN. |
-| **Private IP** | Route traffic to a specific instance in the VCN. |
+The first thing to understand is that **a VCN can be divided into subnets**. For example, if you have a VCN with the CIDR block `10.0.0.0/16`, you can divide it into subnets. In our example, we create two subnets:
+
+- **Subnet A:** `10.0.1.0/24`
+- **Subnet B:** `10.0.2.0/24`
+
+Subnets are also represented in **CIDR notation**, because a subnet is itself a subnetwork.
+
+### Key Rule: Larger Number = Smaller Network
+
+Out of `/16` and `/24`, the `/16` is the bigger network, and the `/24` is the smaller network. Keep this in mind: **the larger the number after the slash, the smaller the network.**
+
+---
+
+## 2. Subnet IP Ranges Cannot Overlap
+
+If a VCN has multiple subnets (A, B, C, and D), each subnet has its own IP address range—and **those ranges cannot overlap**.
+
+**Example 1 — Overlapping:**
+Ask yourself: do these two IP addresses overlap? The answer is **yes**—because one CIDR is a part of the other CIDR, they overlap.
+
+**Example 2 — Not Overlapping:**
+Does this second pair overlap? In this case, **no**—this is not a case of overlap. Therefore, we can use these IP addresses as the IP address range for our subnet.
+
+> **Quick Check:** When you see two CIDR blocks, pause and ask: "Is one CIDR a part of the other?" If yes, they overlap and cannot both be subnet ranges.
+
+---
+
+## 3. Changing a Subnet's CIDR
+
+Just like a VCN, **you can change the CIDR of a subnet even after the subnet has been created**.
+
+---
+
+## 4. Types of Subnets: AD-Specific vs. Regional
+
+A VCN always resides in a region, and some OCI regions have multiple Availability Domains (ADs)—for example, AD 1, AD 2, and AD 3. We previously saw that a VCN can span multiple Availability Domains. But what about the subnet?
+
+There are **two types of subnets**:
+
+### AD-Specific Subnet
+A subnet created in a **specific Availability Domain**. For example:
+- Subnet A created inside Availability Domain 1
+- Subnet B created inside Availability Domain 2
+- Subnet C created inside Availability Domain 3
+
+### Regional Subnet (Recommended)
+A **regional subnet** can **span all three Availability Domains** in a region. This is typically the choice when creating a subnet and is considered the **best practice**—the recommended option.
+
+**Important caveat:** This spanning behavior only applies in a **multi-AD region**. If your region has a single Availability Domain, it's one and the same whether you create an AD-specific or a regional subnet.
+
+---
+
+## 5. Subnet-Level Configuration
+
+When you create a subnet, you typically specify information such as:
+
+- Which **route table** should be associated with the subnet
+- What **security list** should be associated with the subnet
+- What **DHCP options** are associated with the subnet
+
+### How Instances Inherit Configuration
+
+Depending on the options you specify at the subnet level, **all instances that are part of the subnet** (Instance A, Instance B, Instance C, etc.) **draw their configuration from the subnet**. For example, if the Default Route Table is associated with the subnet, then all the routing information in that Default Route Table will be drawn by the instances—because instances are ultimately placed in subnets. This is a key learning objective.
+
+---
+
+## 6. Public Subnets vs. Private Subnets
+
+Because we have different types of workloads, we have different subnet types:
+
+### Public Subnet
+A subnet inside which the virtual machine has **both a public IP and a private IP address** assigned to the vNIC.
+
+### Private Subnet
+A subnet inside which the VM has **only a private IP address**—no public IP is assigned to the vNIC.
+
+### Which Workloads Go Where?
+
+- **Database servers** → typically deployed in a **private subnet**
+- **Web servers** → typically deployed in a **public subnet**
+
+### A Critical Decision Point
+
+When you create a subnet, you must decide **at that point in time** whether it will be public or private—**you cannot change it later**. So while creating a subnet, just decide whether you require public or private.
 
 ---
 
