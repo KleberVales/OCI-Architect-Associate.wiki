@@ -578,154 +578,187 @@ When you create a subnet, you must decide **at that moment** whether the subnet 
 
 # 6. Route Tables 
 
-## Introduction
+A route table determines how traffic flows inside the VCN and how it flows outward when originating from the VCN, effectively defining the path to a destination. 
 
-In this lesson, we will explore the concept of **Route Tables** within a Virtual Cloud Network (VCN). We will cover what they are, the different types available, and how they function to direct traffic flow within and outside your network.
+There are two types of route tables: the default route table, which is automatically created with every VCN, and custom route tables, which you create yourself. 
+
+Both types contain an implicit local route—invisible in the console, making the default route table appear empty when it isn't—that enables subnets and their instances to communicate with each other without any additional rules. 
+
+Custom route tables are useful because public and private subnets typically cannot share a single route table when you need to influence their routing differently. 
+
+A route table consists of two columns: the destination CIDR block (such as `0.0.0.0/0` for the internet) and the target or next hop (such as an internet gateway). 
+
+Beyond internet gateways, allowed targets include service gateways, NAT gateways, dynamic routing gateways, local peering gateways, and private IPs.
 
 ---
 
-## What is a Route Table?
+## 1. What Does a Route Table Do?
 
-A route table is a set of rules that determines how traffic flows inside a VCN and how traffic originating from the VCN flows to external destinations. Essentially, it defines the path for data packets to reach their destination.
+A route table is going to determine:
 
-## Types of Route Tables
+- **How traffic flows inside the VCN**
+- **How traffic flows when it originates from the VCN** and heads outward
+- **The path for a destination**—in a way, the route table defines the path traffic takes
 
-There are two primary types of route tables in a VCN:
+---
 
-### 1. Default Route Table
-- **Creation:** This is automatically created when you create a VCN.
-- **Implicit Rules:** The default route table contains an **implicit local route**.
-    - *What this means:* All subnets within the VCN are associated with this table by default.
-    - *Function:* This rule allows all subnets and instances within the VCN to communicate with each other without requiring any additional configuration.
-    - *Note:* While the table may appear empty in the interface, this local route exists behind the scenes to facilitate internal communication.
+## 2. Two Types of Route Tables
 
-### 2. Custom Route Table
-- **Creation:** This is a user-created route table.
-- **Implicit Rules:** Like the default table, a custom route table also includes the implicit local route for internal VCN communication.
-- **Purpose:** Custom route tables are used to influence the routing of specific subnets.
-    - *Example:* If you have both **Public** and **Private** subnets in your VCN, they likely require different routing rules. A single route table cannot handle both scenarios efficiently, so you create custom tables to associate with specific subnets (e.g., a custom table for the public subnet).
+### Default Route Table
 
-## Anatomy of a Route Rule
-A route table consists of two main columns that define a route rule:
+The **default route table** is **automatically created**. Whenever you create a VCN, a default route table is created for you.
 
-1.  **Destination CIDR Block:** This defines the IP range of the traffic's destination.
-2.  **Target (Next Hop):** This defines where the traffic should be sent to reach that destination.
+**The Implicit Local Rule:**
+The default route table has a rule that is **implicit**. Consider a VCN with three subnets—Subnet A, Subnet B, and Subnet C. When you create the VCN, you get the default route table, and all these subnets are associated with it. This means **they can communicate with each other**, and there is **no requirement to add any rule** to establish communication between subnets inside the VCN.
 
-### Example Scenario
-Imagine an instance in a subnet that wants to communicate with the Internet.
+**Why is this so?** Because the default route table contains a **local route**—which is why it's called implicit. If you go to the route table, you will not be able to see this local route. It will feel like the default route table is empty—**but it is not empty**. It has a local route that facilitates communication between the subnets (and the instances within them). That is the significance of the local route and the default route table.
 
-- **Destination:** The Internet is the destination. In CIDR notation, this is represented as `0.0.0.0/0`.
-- **Target:** The traffic needs to pass through an **Internet Gateway**.
-- **The Rule:** To enable this, you create a rule where the Destination is `0.0.0.0/0` and the Target is the Internet Gateway.
+### Custom Route Table
 
-## Types of Targets (Next Hops)
-While the Internet Gateway is a common target, route tables can direct traffic to various other targets, including:
+The second type is the **custom route table**—one that you create yourself. When creating it, you give it a name and click Create.
 
-- **Service Gateway:** For accessing Oracle services without going over the internet.
-- **NAT Gateway:** For allowing private subnets to access the internet for updates without being exposed.
-- **Dynamic Routing Gateway (DRG):** For connecting to on-premises networks or other VCNs.
-- **Local Peering Gateway (LPG):** For connecting to another VCN in the same region.
-- **Private IP:** For routing traffic to a specific private IP address (e.g., a firewall appliance).
+**Key point:** Whether it is a default route table or a custom route table, it is **going to have the local route**.
 
-## Summary
-- **Route Tables** determine traffic flow.
-- **Default Route Tables** are created automatically with a VCN.
-- **Custom Route Tables** are created by users for specific routing needs.
-- Both table types include an **implicit local route** for internal communication.
-- Route rules consist of a **Destination CIDR** and a **Target (Next Hop)**.
+**Why create a custom route table?** Because your VCN can have two types of subnets—**public and private**. To influence the routing of each of these subnets differently, they typically cannot be associated with a single route table. Hence, we create custom route tables and associate them with, for example, our public subnet.
+
+---
+
+## 3. Anatomy of a Route Table
+
+A route table has **two columns**:
+
+| Destination CIDR Block | Target (Next Hop) |
+|---|---|
+| The CIDR range of the destination | Where to send the traffic |
+
+### Example: Routing Traffic to the Internet
+
+Imagine a VCN containing Subnet A, with an instance that wants to talk to the internet. Between the VCN and the internet sits an **internet gateway**.
+
+- **Destination CIDR block:** The destination is the internet, so we specify the internet's CIDR range: `0.0.0.0/0`
+- **Target (next hop):** We want to send the traffic to the **internet gateway**, so we specify the internet gateway as the target
+
+This is just one example to show how a route table looks.
+
+---
+
+## 4. Other Allowed Target Types
+
+An internet gateway is just one example of a target. Other allowed target types for a route rule include:
+
+- **Service gateway**
+- **NAT gateway**
+- **Dynamic routing gateway**
+- **Local peering gateway**
+- **A private IP**
+
+(These will be covered in more detail in the slide deck.)
+
+---
 
 # Route Table part 2
 
-## 1. Route Table Basics
-A **route table** defines the path for a destination. It determines how traffic flows, especially when traffic is leaving the VCN. Traffic **inside** the VCN is handled by the **local route**, so internal communication does not require additional route rules.
 
-A route table is always associated with a **subnet**. The association rules are important:
+A route table is always associated with a subnet, and the association is one-to-many: one subnet can be associated with only one route table, but one route table can be associated with multiple subnets (as with the default route table). 
+
+The VCN local route enables communication between instances in different subnets. 
+
+When rules overlap, the most specific rule wins—for example, traffic to Object Storage goes through the service gateway rather than the internet gateway because the Object Storage CIDR is more specific than `0.0.0.0/0`—and if no rule matches, traffic is dropped. 
+
+The default route table shows zero rules despite containing an implicit local route, and each rule specifies a destination CIDR and route target. 
+
+Supported targets include internet gateways (public internet access), NAT gateways (unidirectional internet access for private subnets), service gateways (private access to Oracle services), local peering gateways (same-region VCN peering), dynamic routing gateways (on-premises connectivity), and private IPs (routing to an instance in the VCN).
+
+---
+
+## 1. Route Table Basics
+
+As mentioned earlier, **a route table defines the path for the destination**. It determines how traffic is going to flow—specifically, **when you are sending traffic out of the VCN**. Local traffic inside the VCN is already taken care of by the **local route**.
+
+### Route Tables Are Associated with Subnets
+
+Inside the VCN, we can have different subnets—Subnet 1, Subnet 2, and so on. **A route table is always associated with a subnet.**
+
+---
+
+## 2. Key Rule: One-to-Many Association
+
+This is a key learning objective:
 
 - **One subnet can be associated with only one route table.**
-- **One route table can be associated with multiple subnets.**
+- **The same route table can be associated with multiple subnets.**
 
-For example:
-- The **default route table** can be associated with multiple subnets (e.g., Subnet A, Subnet B, Subnet C).
-- You cannot associate a single subnet with two different route tables at the same time.
+For example, the default route table can be associated with three subnets if there are three subnets.
 
-This means:
-- ✅ One route table → many subnets
-- ❌ One subnet → many route tables
+Now consider two route tables—a default route table and a custom route table—and two subnets, Subnet A and Subnet B. **It cannot be the case where one subnet is associated with both route tables.** That configuration is not possible.
+
+**What is possible:** One subnet is associated with only one route table. But the reverse is possible—**each route table can be associated with multiple subnets**. That is exactly the case with the default route table.
 
 ---
 
-## 2. Local Routing Inside the VCN
-Inside a VCN, instances in different subnets can communicate with each other because of the **VCN local route**. This local route is implicit and enables internal communication without any extra configuration.
+## 3. Local Routing
 
-Key point:
-- Local traffic is automatically handled by the local route.
-- Route tables mainly influence traffic leaving the VCN or going to specific external destinations.
+The **VCN local route** enables communication between instances in different subnets inside the VCN. This is another key point.
 
 ---
 
-## 3. Rule Priority: Most Specific Rule Wins
-When multiple route rules overlap, the **most specific rule wins**.
+## 4. The Most Specific Rule Wins
 
-### Example 1: Specific vs. Generic
-Compare these two CIDR blocks:
+When rules overlap, **the most specific rule wins**. What does "most specific" mean? Let's look at two examples:
 
-- `0.0.0.0/0` — generic, matches all internet traffic.
-- A specific IP range — more specific.
+- Compare a generic CIDR with a narrower one—the narrower one is the **most specific**.
+- Consider this setup: a VCN, a Subnet, the Internet, and the Oracle Services Network (for example, Object Storage). The subnet's route table has two entries:
+  - `0.0.0.0/0` → **Internet Gateway**
+  - The Object Storage CIDR range → **Service Gateway**
 
-The specific range is considered the **most specific** and will be chosen.
+Because `0.0.0.0/0` denotes everything on the internet, the Object Storage public IP address is obviously a subset of it. So when traffic originates from the subnet and wants to reach Object Storage, which gateway does it choose—the internet gateway or the service gateway?
 
-### Example 2: Internet Gateway vs. Service Gateway
-Imagine a VCN with a subnet and two possible destinations:
+**It chooses the service gateway**, because that rule is **most specific**. This concept is very critical, which is why we took extra time to explain it. **The most specific rule wins in case of overlapping rules.**
 
-| Destination CIDR | Target |
-|---|---|
-| `0.0.0.0/0` | Internet Gateway |
-| Object Storage CIDR | Service Gateway |
+### No Match = Drop
 
-Object Storage is part of the Oracle Services Network and has its own IP range. Because `0.0.0.0/0` also matches Object Storage traffic, both rules could apply. However, the Object Storage CIDR is **more specific**, so traffic to Object Storage goes through the **Service Gateway**, not the Internet Gateway.
-
-> **Critical rule:** Most specific route wins in case of overlapping rules.
-
-### What if no rule matches?
-If traffic does not match any route in the route table, the traffic is **dropped**.
+**If there is no matching rule, the traffic is going to be dropped.** This is also a key learning objective.
 
 ---
 
-## 4. Default vs. Custom Route Tables
-There are two types of route tables:
+## 5. The Two Types of Route Tables
 
-### Default Route Table
-- Automatically created when you create a VCN.
-- Contains an **implicit local route**.
-- In the console, the number of rules may show **0**, but the local route still exists behind the scenes.
-- Can be associated with multiple subnets.
+As mentioned at the start:
 
-### Custom Route Table
-- Created by you whenever needed.
-- Also contains the implicit local route.
-- Used to influence routing for specific subnets, such as separating public and private subnet behavior.
+1. **Default route table** — created automatically when you create a VCN
+2. **Custom route table** — created by you whenever you need it
 
-Each rule in a route table has:
-1. **Destination CIDR block**
-2. **Route target** (next hop)
+**Interesting detail:** In the default route table, the number of rules shows **zero**—even though there is one implicit rule, the local route. It does not say one; it says zero. Make a note of that. Each rule specifies the **destination CIDR** and the **route target**.
 
 ---
 
-## 5. Example: Public and Private Subnets
-Consider a VCN with:
-- A **public subnet**
-- A **private subnet**
+## 6. Key Diagram: Public and Private Subnets
+
+Consider a VCN with a **public subnet** and a **private subnet**, each with its own route table:
 
 ### Private Subnet Route Table
-Private instances may need to download patches from the internet or access Oracle services.
+- **Database systems downloading patches from the internet** → `0.0.0.0/0` → **NAT Gateway**
+- **Interacting with Object Storage** (part of the Oracle Services Network) → Object Storage CIDR → **Service Gateway**
 
-| Destination | Target |
+Traffic from the private subnet destined for Object Storage could also match `0.0.0.0/0`, but the Object Storage rule is **most specific**, so traffic goes via the **service gateway**.
+
+### Public Subnet Route Table
+- **Instances interacting with the internet** → `0.0.0.0/0` → **Internet Gateway**
+
+---
+
+## 7. Supported Target Types
+
+The following are all valid targets for a route rule:
+
+| Target Type | Typical Use Case |
 |---|---|
-| `0.0.0.0/0` | NAT Gateway |
-| Object Storage CIDR | Service Gateway |
-
-- Internet-bound traffic uses the **NAT Gateway**.
-- Object Storage traffic uses the **Service Gateway** because it is more specific.
+| **Internet Gateway** | Public subnets needing direct access to the internet |
+| **NAT Gateway** | Private subnets whose instances need to download from the internet—**unidirectional, not bidirectional** |
+| **Service Gateway** | Private access to Oracle services like Object Storage |
+| **Local Peering Gateway** | Talking to another VCN in the same region that you've peered with (local/remote peering covered in upcoming lessons) |
+| **Dynamic Routing Gateway** | Communication between your on-premises network and your VCN |
+| **Private IP** | Routing traffic to an instance in the VCN |
 
 ---
 
