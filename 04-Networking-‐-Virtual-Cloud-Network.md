@@ -1231,95 +1231,85 @@ This setup allows private instances to:
 
 ---
 
-# 11. VCN Security
+VCN security in OCI relies on layering several strategies: private subnets, IAM policies, instance firewalls, route tables and gateways, security zones, and two virtual firewall constructs, security lists and network security groups. 
 
-The Oracle Services Network is reserved for Oracle services that have public IP addresses, which are typically reached over the internet—but that is not the best practice, because it exposes data. 
+Security zones are tied to a compartment and prohibit public IP addresses, permitting only private subnets. 
 
-The service gateway enables cloud resources with only private IPs to privately access Oracle services, with traffic traveling over the Oracle network fabric and never traversing the internet—providing a secure and private path. 
+The housing society analogy clarifies the two firewall constructs: a security list works like the main gate guard, protecting an entire subnet, while an NSG works like the guard at each house, protecting individual instances through their VNICs.
 
-Hosts in the VCN need no public IPs, and neither an internet gateway nor a NAT gateway is required—the service gateway alone suffices. 
+ You can use either construct alone or both together, with limits of up to five security lists per subnet and five NSGs per VNIC. 
 
-A key concept is the **services CIDR label**, a string representing all regional public IP address ranges; using it instead of manually entered ranges means you don't have to adjust routing, security rules, or route tables if the service's public IPs change (for example, `OCI PHX Object Storage`). 
+Every new VCN also comes with a default route table and a default security list. 
 
-In the architecture example, a private subnet's route table sends internet-bound traffic to the NAT gateway and object-storage-bound traffic to the service gateway, with the services CIDR label used as the destination. 
+Later lessons will cover security lists and NSGs in more depth.
 
-Finally, the service gateway is a **regional** service, enabling access to supported Oracle services in the same region.
+## 1. Strategies for Securing a VCN
 
----
+OCI offers several complementary ways to control security for a VCN:
 
-## 1. Understanding the Oracle Services Network (OSN)
+1. **Public and private subnets:** A subnet can be designated as private so its resources are not directly reachable from the internet.
+2. **Security rules:** Two constructs control traffic in a VCN: **security lists** and **network security groups (NSGs)**.
+3. **Instance-level firewall rules:** Firewall rules can be configured directly on the instance.
+4. **IAM policies:** Identity and Access Management policies control who can create or configure the VCN, subnets, security lists, and NSGs.
+5. **Route tables and gateways:** Route tables and different gateway types shape how traffic flows in and out of the network.
+6. **Security zones:** These ensure networking resources comply with Oracle's security principles and best practices.
 
-The **Oracle Services Network** is basically **reserved for Oracle services**. These services have **public IP addresses**. So, typically, when you try to access these Oracle services, you reach them **over the internet**.
+### Security Zones
 
-**However**—if we use or leverage a service gateway, then cloud resources that **don't have public IPs**—that is, cloud resources with only **private IP addresses**—can reach out to these Oracle services, and that communication is going to be **private**. Basically, this enables **private access**.
+- A security zone is always associated with a **compartment**.
+- It does **not permit public IP addresses**.
+- As a result, it allows only **private subnets**.
 
-**The best part:** your hosts in the VCN can **privately access the Oracle Services Network**. And when I say private access, **the traffic is never going to traverse over the internet**—the traffic always travels over the **Oracle network fabric**.
+## 2. The Housing Society Analogy
 
----
+The two security constructs are easiest to understand through an analogy.
 
-## 2. Why Does Private Access Matter?
+Imagine a **housing society** with several row houses (House A, B, C, D). The society has a **main gate with a main guard**, and **each house has its own dedicated guard**.
 
-You may wonder: why are we so concerned about privately accessing the Oracle Services Network? Because **it all boils down to not exposing data when traffic goes over the internet.**
+For a visitor to reach House A:
 
-The best practice is to access those services **privately without exposing the data**—and that is where the service gateway comes into action.
+1. The visitor must first be allowed through the **main gate** by the main guard.
+2. The visitor must then be allowed in by **House A's own guard**.
 
----
+### Mapping the Analogy to OCI
 
-## 3. Services CIDR Label
+| Analogy | OCI Equivalent |
+|---|---|
+| Housing society | Subnet |
+| Individual houses | Virtual machine instances |
+| Main gate guard | Security list |
+| Guard at each house | Network security group (NSG) |
+| Visitor / person | Network traffic |
 
-Let me now introduce a concept known as the **services CIDR label**.
+## 3. Security Lists vs. Network Security Groups
 
-A services CIDR label is **a string which represents all regional public IP address ranges**.
+Both are **virtual firewall** features. The key difference is where they are applied:
 
-### The Problem with Manual Ranges
+- **Security list:** Associated with a **subnet**. It protects everything in the subnet, like the main gate guard.
+- **Network security group (NSG):** Associated with the **VNIC (virtual network interface card)** of an instance. It protects individual resources, like the guard at each house.
 
-I mentioned that all the Oracle services in the Oracle Services Network have public IP addresses—and that is a **range**, not a single public IP address. One way to use those ranges is to **manually enter the public IP address ranges**.
+You may use **security lists alone**, **NSGs alone**, or **both together**.
 
-**The problem with this approach:** if the service's public IP addresses change, you might have to adjust different things—routing, security rules, route tables—everywhere you have to **manually adjust**.
+## 4. Key Limits
 
-### The Benefit of Services CIDR Labels
+| Resource | Limit |
+|---|---|
+| Security lists per subnet | Up to **5** |
+| NSGs per VNIC | Up to **5** |
 
-If you use a **string that corresponds to the public IP address ranges**, then you **don't have to make those adjustments**. That is the benefit of using the services CIDR label.
+## 5. Defaults to Remember
 
-**Example:** `OCI PHX Object Storage` — the services CIDR label for Phoenix Object Storage looks like a string representing those ranges.
+- When you create a VCN, a **default route table** is created automatically.
+- Similarly, a **default security list** is created automatically with the VCN.
 
----
+## Key Terms
 
-## 4. Service Gateway on the Deck
-
-As mentioned, the Oracle Services Network is reserved for Oracle services. Typically, we reach those services **over the internet** because these services have public IP addresses. **But is this the best practice? No.** The best practice is to access those services **privately without exposing the data**—and that is where the **service gateway** comes into action.
-
-### Key Characteristics
-
-Using the service gateway, you can access Oracle services **privately**, wherein:
-
-- The traffic travels over the **Oracle network fabric**
-- It **never traverses the internet**
-- It provides a **secure and private path** for your network traffic
-
-**The best part:** hosts in the VCN **don't need public IP addresses**. They can have only private IP addresses and still access Oracle services in the Oracle Services Network. What this means is: **you don't need an internet gateway, and you don't need a NAT gateway**. Just by using a service gateway, you can access those services privately.
-
----
-
-## 5. Architecture Example
-
-In this architecture, we're concerned with the **private subnet**, because there are servers deployed there. These servers have **no public IP—only a private IP**. They want to access the **object storage service**, which is part of the Oracle Services Network.
-
-So we deploy a **service gateway** and make the corresponding changes in the **route table**.
-
-In the route table:
-- If the servers want to talk to the **internet**, the route target (next hop) is the **NAT gateway**
-- If the servers want to communicate with **object storage services privately**, the route target is the **service gateway**
-
-### Using the Services CIDR Label in the Route Table
-
-Remember, the destination CIDR is usually the range of IP addresses—in previous lessons, we put `0.0.0.0/0`. But in the case of Oracle services in the Oracle Services Network, **we use the services CIDR label**, such as `OCI PHX Object Storage`. So rather than manually entering IP addresses in the destination, **just use the services CIDR label** and define the route target.
-
----
-
-## 6. Regional Scope
-
-One last point: the service gateway is **regional**. That means it enables access to supported Oracle services **in the same region**, because it is a regional service.
+- **VCN (Virtual Cloud Network):** A private network you set up in OCI.
+- **Security list:** A subnet-level virtual firewall.
+- **Network security group (NSG):** A VNIC-level virtual firewall.
+- **VNIC:** The virtual network interface card attached to an instance.
+- **Security zone:** A compartment-level policy that enforces security best practices, including private-only subnets.
+- **IAM policy:** A rule controlling who can manage network resources.
 
 ---
 
