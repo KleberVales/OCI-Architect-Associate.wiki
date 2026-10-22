@@ -764,294 +764,273 @@ The following are all valid targets for a route rule:
 
 # 7. Internet Gateway
 
-## 1. What Is an Internet Gateway?
-An **Internet Gateway (IGW)** is a VCN component that enables direct connectivity between a VCN and the internet. It is a **managed service**, meaning Oracle Cloud Infrastructure handles scaling, high availability, and fault tolerance automatically.
+An internet gateway is the gateway you add to a VCN to enable direct connectivity to the internet, and it supports both **ingress** traffic (internet → VCN) and **egress** traffic (VCN → internet)—making it a **bidirectional** communication path where even internet instances can reach instances within the VCN. 
 
-Key characteristics:
-- Supports **bidirectional communication** (ingress and egress).
-- Enables instances in a VCN to communicate with the internet.
-- Allows internet hosts to initiate communication with instances in the VCN.
-- Only **one Internet Gateway per VCN** is required — and you cannot create multiple IGWs for a single VCN.
+To use it, three conditions must be met: the instance must be in a **public subnet**, the instance must have a **public IP**, and the subnet's **route table must contain a valid entry pointing to the internet gateway** (destination `0.0.0.0/0`, target: internet gateway). 
 
----
+Only **one internet gateway is needed per VCN**—in fact, you cannot create multiple—and as a managed service, OCI handles its scaling, high availability, and fault tolerance. 
 
-## 2. Ingress vs. Egress Traffic
-An Internet Gateway supports both directions of traffic:
-
-| Direction | Description | Example |
-|---|---|---|
-| **Ingress** | Traffic entering the VCN from the internet. | An external user connects to a web server in your VCN. |
-| **Egress** | Traffic leaving the VCN to the internet. | A VM in your VCN downloads updates from the internet. |
-
-Because it supports both, the IGW enables full bidirectional communication.
+Finally, remember that routing alone isn't enough: you must also ensure the appropriate **ports are opened** via security lists or network security groups, which are covered in dedicated upcoming lessons.
 
 ---
 
-## 3. Conditions for Internet Access
-For an instance to send traffic to the internet through an Internet Gateway, **three conditions must be met**:
+## 1. Ingress and Egress Traffic
+
+Picture a VCN and the internet. Now, consider the **direction of the arrow**:
+
+- If the arrow points **towards the VCN**—traffic flowing from the internet to the VCN—we call it **ingress** traffic. This is ingress **to** the VCN.
+- If the arrow points **outward from the VCN to the internet**—traffic flowing out of the VCN—we call it **egress** traffic.
+
+Why draw both diagrams? To illustrate a key fact: **an internet gateway supports both configurations—it supports ingress as well as egress traffic.**
+
+---
+
+## 2. What Is an Internet Gateway?
+
+A VCN is a construct. If you would like to enable **direct connectivity to the internet**, the gateway you add to the VCN is the **internet gateway**.
+
+---
+
+## 3. Conditions for Using the Internet Gateway
+
+To use the gateway, some conditions must be met. Who can send traffic to the internet? For that to occur:
 
 1. **The instance must be in a public subnet.**
-2. **The instance must have a public IP address.**
-3. **The subnet’s route table must have a valid route entry pointing to the Internet Gateway.**
+2. **The instance must have a public IP.**
+3. **The subnet in which the instance resides must have a valid route table entry pointing to the internet gateway.**
 
-> **Note:** Only one Internet Gateway is needed per VCN. It is associated at the VCN level and used by subnets via route tables.
+### One Gateway per VCN
+
+For a VCN, **you just need one internet gateway**—only one internet gateway is needed for each VCN. It's a **managed service**: you don't need to worry about scaling, high availability, or fault tolerance. Oracle Cloud Infrastructure takes care of these things.
 
 ---
 
-## 4. Route Table Configuration Example
-Consider a public subnet with a VM that needs to access the internet.
+## 4. Key Characteristics (from the Deck)
 
-| Destination CIDR | Target |
+- Using an internet gateway, you can **talk to the internet**.
+- It enables **bidirectional communication**—even instances on the internet will be able to talk to instances within the VCN.
+- It enables **direct connectivity to the internet**.
+- It supports both **egress** (traffic originating from the VCN toward the internet) and **ingress** (traffic originating from the internet to your VCN).
+- It's a managed offering, so you don't need to create multiple internet gateways. In fact, **you cannot create multiple internet gateways for a VCN**. Only **one internet gateway per VCN** is what you need.
+
+---
+
+## 5. Internet Gateway as a Route Target
+
+Here's how the internet gateway appears as a route target in a route table. **Focus on the public subnet**—when we talk about the private subnet, the internet gateway is not relevant (we'll cover the NAT gateway in an upcoming lesson).
+
+Consider a virtual machine inside a public subnet that wants to talk to the internet. Note the **bidirectional** nature of the traffic.
+
+For this to work, the VM has:
+
+- A **public IP address** associated with it (not represented in the diagram, but present)
+- Deployment in a **public subnet**
+- A **route table associated with the public subnet** that contains a route out to the internet through the internet gateway
+
+The route entry looks like this:
+
+| Destination CIDR | Route Target |
 |---|---|
 | `0.0.0.0/0` | Internet Gateway |
 
-- **Destination:** `0.0.0.0/0` represents all internet traffic.
-- **Target:** The Internet Gateway.
-
-This route entry allows the VM in the public subnet to send traffic to the internet. The IGW then handles both outbound (egress) and inbound (ingress) traffic.
-
 ---
 
-## 5. Important Reminder: Security Rules
-Routing alone is not enough. Even if:
-- The VM has a public IP,
-- The VM is in a public subnet,
-- The route table points to the Internet Gateway,
+## 6. A Word of Caution: Security Rules
 
-you still need to **open the required ports** using **Security Lists** or **Network Security Groups (NSGs)**. These security rules control which traffic is allowed to reach or leave the instance. Without them, communication will fail.
-
-> **Key takeaway:** Routing determines the path; security rules determine whether traffic is permitted.
+Apart from the routing conditions, you also need to take care of **opening the ports**. We're not covering that here, but there are dedicated lessons on **security lists** and **network security groups** coming up—that is also important. The routing may be fine, the VM may have a public IP, and the VM may be in a public subnet—but **you also need the ports opened** for communication to be successful. Keep a note of that: we're talking about the **security rules**.
 
 ---
-
-## 6. Summary
-- An **Internet Gateway** provides direct internet connectivity for a VCN.
-- It supports both **ingress** and **egress** traffic.
-- It is a **managed service** with built-in high availability.
-- **One IGW per VCN** is sufficient and is the maximum allowed.
-- To use an IGW, an instance must be in a **public subnet**, have a **public IP**, and be associated with a **route table** that points to the IGW.
-- **Security rules** (Security Lists or NSGs) must also allow the traffic.
 
 # 8. NAT Gateway
 
+Whose purpose is to give instances in a private subnet—which have only private IPs—access to the internet (a key use case being database servers downloading patches). 
 
-A **NAT Gateway (Network Address Translation Gateway)** is a managed VCN component that allows instances in a **private subnet** to initiate outbound connections to the internet and receive responses, while blocking inbound connections initiated from the internet. It translates the private source IP addresses of those instances to the NAT Gateway’s own public IP address.
+The NAT gateway is **unidirectional**: private instances can initiate outbound connections and receive responses, but inbound connections initiated from the internet are denied—unlike the bidirectional internet gateway. 
 
----
+Outbound traffic carries the NAT gateway's **public IP** as its source IP, and when you create a NAT gateway you can choose either an **ephemeral** or **reserved** public IP. 
 
-## Learning Objectives
-By the end of this lesson, you will be able to:
-- Explain why a NAT Gateway is needed for private subnets.
-- Describe how NAT Gateway handles outbound and inbound traffic.
-- Identify the supported traffic types.
-- Understand source IP translation and public IP options.
-- Configure routing for a NAT Gateway.
-- Recognize the scope and limitations of a NAT Gateway.
+It supports **TCP, UDP, and ICMP ping** traffic, supports **20,000 concurrent connections**, and as a managed, highly available solution it replaces the older NAT instance approach. 
 
----
+A notable feature is the ability to **block all traffic through the gateway** regardless of route or security rules. 
 
-## 1. Why NAT Gateway Is Needed
-Instances deployed in a **private subnet** only have **private IP addresses**. They do not have public IP addresses. Therefore, they cannot directly communicate with the internet.
+For routing, the private subnet must be associated with a route table containing a route to the internet via the NAT gateway—and critically, a NAT gateway **can only be used by resources in its own VCN**, not by peered VCNs or connected on-premises networks. 
 
-A **NAT Gateway** solves this problem by providing instances in a private subnet with **outbound internet access**.
-
-**Common use case:** Database servers in a private subnet that need to download patches or updates from the internet.
+This is why the architecture places database servers in the private subnet: they can reach out to the internet when needed, but nothing on the internet can initiate a connection back to them.
 
 ---
 
-## 2. How NAT Gateway Works
-NAT stands for **Network Address Translation**.
+## 1. The Problem NAT Solves
 
-### Outbound Connections
-- Private instances can **initiate connections to the internet**.
-- They can also **receive responses** to those connections.
-- This is allowed.
+Picture a VCN containing a **private subnet**, with an instance inside it, and the internet outside. Instances deployed in a private subnet have **only a private IP address—no public IP**. Therefore, they **cannot communicate directly with the internet** because they lack a public IP.
 
-### Inbound Connections
-- Connections **initiated from the internet** to private instances are **not allowed**.
-- They are denied or rejected.
+The NAT gateway provides those instances with **access to the internet**.
 
-Because of this behavior, NAT Gateway is often described as **unidirectional** in nature, unlike an Internet Gateway, which supports bidirectional communication.
-
-### Source IP Translation
-Since private instances do not have public IP addresses:
-- The **source IP** of outbound traffic becomes the **NAT Gateway’s public IP address**.
-- The NAT Gateway must therefore have a public IP assigned to it.
+**A key use case:** database servers deployed in a private subnet that need to **download patches from the internet** can use the NAT gateway.
 
 ---
 
-## 3. Supported Traffic Types
-NAT Gateway supports:
-- **TCP**
-- **UDP**
-- **ICMP ping**
+## 2. Outbound Only: NAT Is Unidirectional
+
+There are two or three important things to know:
+
+- **Instances in the private subnet can initiate connections to the internet.** Along with that, they can also **receive responses**—responses to the connections they have initiated. That is allowed.
+- **Inbound connection requests are not allowed.** If these instances receive inbound connections initiated from the internet, that is **denied**.
+
+So: they can initiate connections to the internet and receive responses, but inbound connections initiated from the internet are denied. **Unlike the internet gateway, the NAT gateway is unidirectional in nature.**
 
 ---
 
-## 4. Blocking Traffic Through NAT Gateway
-NAT Gateway includes a feature that allows you to **block traffic flowing through the NAT Gateway**.
+## 3. The Source IP for Outbound Traffic
 
-When enabled:
-- All traffic through the NAT Gateway is blocked.
-- This happens **regardless of route rules or security rules** in the VCN.
+For outbound traffic, since these instances don't have a public IP address, what is the source IP of the outbound request? **It is the NAT device's public IP—in our case, the NAT gateway's public IP.**
 
-This is a useful feature for quickly cutting off outbound internet access from private subnets.
+This also means that **whenever you create a NAT gateway, a public IP address is assigned to the NAT gateway**.
 
 ---
 
-## 5. NAT Gateway Characteristics
-- **Managed service:** Oracle Cloud Infrastructure handles high availability and scaling.
-- **Highly available:** No need to manage redundancy yourself.
-- **Concurrent connections:** Supports up to **20,000 concurrent connections**.
-- **Public IP options:**
-  - **Ephemeral IP:** Assigned by Oracle; not permanent.
-  - **Reserved IP:** You can assign a reserved public IP to the NAT Gateway.
+## 4. Supported Traffic Types
 
-The public IP assigned to the NAT Gateway is used as the source IP for outbound traffic from private instances.
+The NAT gateway supports:
+
+- **TCP traffic**
+- **ICMP ping traffic**
+- **UDP traffic**
 
 ---
 
-## 6. Routing and Scope
+## 5. Blocking Traffic Through the NAT Gateway
+
+One interesting feature: let's say you created the NAT gateway and would like to **block traffic flowing through it**. There is functionality for that—after creating the NAT gateway, you can go ahead and block the traffic.
+
+**What happens then?** Regardless of any route rules or security rules you have in the VCN, **all traffic that flows through the NAT gateway is going to be blocked.**
+
+---
+
+## 6. Key Data Points (from the Deck)
+
+### Concurrent Connections
+The number of concurrent connections supported is **20,000**. Good to know.
+
+### Public IP Options
+When you create a NAT gateway, you have **two options**:
+
+1. **Ephemeral IP address** — Oracle assigns an IP address to the NAT gateway. As the name suggests, it is **not permanent**.
+2. **Reserved IP address** — if you have reserved an IP address, you can assign it to the NAT gateway.
+
+Either way, this is a **public IP address**—unlike the instances in the private subnet, which have only a private IP.
 
 ### Routing
-For a private subnet to use a NAT Gateway, the subnet must be associated with a route table that has a route to the internet through the NAT Gateway.
+For instances in a private subnet to talk to the internet, **the subnet must be associated with a route table that has a route out to the internet through the NAT gateway**.
 
-Typical route table entry:
+### Scope Limitation: Own VCN Only
+A NAT gateway **can be used only by resources in the gateway's own VCN**. Why is this important?
 
-| Destination CIDR | Target |
-|---|---|
-| `0.0.0.0/0` | NAT Gateway |
+- If your VCN is **peered with another VCN** (peering is covered in upcoming lessons), and your VCN has a NAT gateway, resources in the *other* VCN **cannot** access the internet through your NAT gateway.
+- Similarly, if your VCN is **connected to your on-premises network**, resources in the on-prem network **cannot** use the NAT gateway.
 
-### Scope Limitation
-A NAT Gateway can be used **only by resources in its own VCN**.
-
-It **cannot** be used by:
-- Resources in a peered VCN.
-- Resources in an on-premises network connected to the VCN.
-
-Even if another VCN is peered with the VCN containing the NAT Gateway, resources in that other VCN cannot use the NAT Gateway to access the internet.
+**The conclusion is simple: a NAT gateway can be used only by resources that exist in the VCN to which the NAT gateway is attached.**
 
 ---
 
-## 7. Example Architecture
-- **VCN**
-  - **Private Subnet**
-    - Database system
-    - No public IP
-    - Route table: `0.0.0.0/0` → NAT Gateway
-  - **NAT Gateway**
-    - Has a public IP
-    - Allows outbound internet access
-    - Blocks inbound connections initiated from the internet
+## 7. Architecture Example
 
-The database server can initiate connections to the internet and receive responses, but internet hosts cannot initiate connections to the database server.
+Consider a private subnet containing a database system. The database servers want to communicate with the internet. Note the **direction of the arrow—it's unidirectional**. They can do this through the NAT gateway. But instances on the internet **cannot** initiate a connection and reach the database system.
 
----
-
-## 8. Summary
-- NAT Gateway provides **outbound internet access** for private subnet instances.
-- It supports **TCP, UDP, and ICMP ping**.
-- It allows responses to outbound-initiated connections but blocks inbound-initiated connections.
-- Source IP is translated to the NAT Gateway’s public IP.
-- It is a **managed, highly available** service.
-- It supports **20,000 concurrent connections**.
-- Public IP can be **ephemeral** or **reserved**.
-- It can only be used by resources in the **same VCN**.
-- A route table entry is required: `0.0.0.0/0` → NAT Gateway.
+And that is exactly what we need—which is precisely why we put the database servers in the private subnet.
 
 ---
 
 # 9. Service Gateway
 
+The Oracle Services Network is reserved for Oracle services that have public IP addresses, which are typically reached over the internet—but that is not the best practice, because it exposes data. 
 
-A **Service Gateway** is a VCN component that enables resources in a VCN — including resources with only private IP addresses — to privately access services in the **Oracle Services Network (OSN)** without traversing the internet. Traffic travels over the **Oracle network fabric**, providing secure and private connectivity to supported Oracle services in the same region.
+The service gateway enables cloud resources with only private IPs to privately access Oracle services, with traffic traveling over the Oracle network fabric and never traversing the internet—providing a secure and private path. 
 
----
+Hosts in the VCN need no public IPs, and neither an internet gateway nor a NAT gateway is required—the service gateway alone suffices. 
 
-## Learning Objectives
-By the end of this lesson, you will be able to:
-- Define the Oracle Services Network (OSN).
-- Explain the purpose and benefits of a Service Gateway.
-- Describe how Service Gateway enables private access to Oracle services.
-- Understand what a Services CIDR Label is and why it is used.
-- Configure a route table entry for Service Gateway.
-- Recognize that Service Gateway is a regional service.
+A key concept is the **services CIDR label**, a string representing all regional public IP address ranges; using it instead of manually entered ranges means you don't have to adjust routing, security rules, or route tables if the service's public IPs change (for example, `OCI PHX Object Storage`). 
+
+In the architecture example, a private subnet's route table sends internet-bound traffic to the NAT gateway and object-storage-bound traffic to the service gateway, with the services CIDR label used as the destination. 
+
+Finally, the service gateway is a **regional** service, enabling access to supported Oracle services in the same region.
 
 ---
 
-## 1. Oracle Services Network (OSN)
-The **Oracle Services Network (OSN)** is a construct reserved for Oracle services. These services have **public IP addresses**, and traditionally, they are reached over the internet.
+## 1. Understanding the Oracle Services Network (OSN)
 
-However, accessing them over the internet is not the best practice because it can expose data. The better approach is to access these services **privately**.
+The **Oracle Services Network** is basically **reserved for Oracle services**. These services have **public IP addresses**. So, typically, when you try to access these Oracle services, you reach them **over the internet**.
 
----
+**However**—if we use or leverage a service gateway, then cloud resources that **don't have public IPs**—that is, cloud resources with only **private IP addresses**—can reach out to these Oracle services, and that communication is going to be **private**. Basically, this enables **private access**.
 
-## 2. What Is a Service Gateway?
-A **Service Gateway** allows cloud resources that do not have public IP addresses — meaning resources with only private IP addresses — to reach Oracle services in the OSN.
-
-Key benefits:
-- Enables **private access** to Oracle services.
-- Traffic **never traverses the internet**.
-- Traffic travels over the **Oracle network fabric**.
-- Provides a secure and private path for network traffic.
-- Hosts in a VCN do not need public IP addresses.
-- You do **not** need an Internet Gateway or NAT Gateway for this access.
+**The best part:** your hosts in the VCN can **privately access the Oracle Services Network**. And when I say private access, **the traffic is never going to traverse over the internet**—the traffic always travels over the **Oracle network fabric**.
 
 ---
 
-## 3. Why Private Access Matters
-The main concern is **not exposing data** when traffic goes over the internet. By using a Service Gateway, communication with Oracle services remains on Oracle’s private network, reducing exposure and improving security.
+## 2. Why Does Private Access Matter?
+
+You may wonder: why are we so concerned about privately accessing the Oracle Services Network? Because **it all boils down to not exposing data when traffic goes over the internet.**
+
+The best practice is to access those services **privately without exposing the data**—and that is where the service gateway comes into action.
 
 ---
 
-## 4. Services CIDR Label
-Oracle services have **public IP address ranges**, not just single IP addresses. You could manually enter these ranges, but that creates problems:
-- If the service’s public IP addresses change, you may need to update routing, security rules, and route tables manually.
+## 3. Services CIDR Label
 
-To avoid this, use a **Services CIDR Label**.
+Let me now introduce a concept known as the **services CIDR label**.
 
-- A Services CIDR Label is a **string** that represents all regional public IP address ranges for Oracle services.
-- Example: `OCI PHX Object Storage` represents the Object Storage service in the Phoenix region.
-- Using the label means you do not have to manually adjust IP ranges if they change.
+A services CIDR label is **a string which represents all regional public IP address ranges**.
+
+### The Problem with Manual Ranges
+
+I mentioned that all the Oracle services in the Oracle Services Network have public IP addresses—and that is a **range**, not a single public IP address. One way to use those ranges is to **manually enter the public IP address ranges**.
+
+**The problem with this approach:** if the service's public IP addresses change, you might have to adjust different things—routing, security rules, route tables—everywhere you have to **manually adjust**.
+
+### The Benefit of Services CIDR Labels
+
+If you use a **string that corresponds to the public IP address ranges**, then you **don't have to make those adjustments**. That is the benefit of using the services CIDR label.
+
+**Example:** `OCI PHX Object Storage` — the services CIDR label for Phoenix Object Storage looks like a string representing those ranges.
+
+---
+
+## 4. Service Gateway on the Deck
+
+As mentioned, the Oracle Services Network is reserved for Oracle services. Typically, we reach those services **over the internet** because these services have public IP addresses. **But is this the best practice? No.** The best practice is to access those services **privately without exposing the data**—and that is where the **service gateway** comes into action.
+
+### Key Characteristics
+
+Using the service gateway, you can access Oracle services **privately**, wherein:
+
+- The traffic travels over the **Oracle network fabric**
+- It **never traverses the internet**
+- It provides a **secure and private path** for your network traffic
+
+**The best part:** hosts in the VCN **don't need public IP addresses**. They can have only private IP addresses and still access Oracle services in the Oracle Services Network. What this means is: **you don't need an internet gateway, and you don't need a NAT gateway**. Just by using a service gateway, you can access those services privately.
 
 ---
 
 ## 5. Architecture Example
-Consider a VCN with a **private subnet** containing servers that:
-- Do not have public IP addresses.
-- Have only private IP addresses.
-- Need to access **Object Storage**, which is part of the Oracle Services Network.
 
-A Service Gateway is deployed, and the route table is updated.
+In this architecture, we're concerned with the **private subnet**, because there are servers deployed there. These servers have **no public IP—only a private IP**. They want to access the **object storage service**, which is part of the Oracle Services Network.
 
-### Route Table for the Private Subnet
-| Destination | Target |
-|---|---|
-| `0.0.0.0/0` | NAT Gateway |
-| Services CIDR Label for Object Storage | Service Gateway |
+So we deploy a **service gateway** and make the corresponding changes in the **route table**. (The route table shown is for the private subnet.)
 
-- Internet-bound traffic uses the **NAT Gateway**.
-- Object Storage traffic uses the **Service Gateway**.
-- The destination for Oracle services uses the **Services CIDR Label** instead of manually entered IP addresses.
+In the route table:
+- If the servers want to talk to the **internet**, the route target (next hop) is the **NAT gateway**
+- If the servers want to communicate with **object storage services privately**, the route target is the **service gateway**
 
-This allows the private servers to communicate with Object Storage privately.
+### Using the Services CIDR Label in the Route Table
+
+Remember, the destination CIDR is usually the range of IP addresses—in previous lessons, we put `0.0.0.0/0`. But in the case of Oracle services in the Oracle Services Network, **we use the services CIDR label**, such as `OCI PHX Object Storage`. So rather than manually entering IP addresses in the destination, **just use the services CIDR label** and define the route target.
 
 ---
 
 ## 6. Regional Scope
-Service Gateway is a **regional service**. It enables access to supported Oracle services in the **same region**. It does not provide access to services in other regions.
+
+One last point: the service gateway is **regional**. That means it enables access to supported Oracle services **in the same region**, because it is a regional service.
 
 ---
-
-## 7. Summary
-- **Oracle Services Network (OSN)** is reserved for Oracle services with public IP addresses.
-- **Service Gateway** enables private access to OSN services without internet traversal.
-- Traffic stays on the **Oracle network fabric**.
-- Resources only need **private IP addresses**.
-- No Internet Gateway or NAT Gateway is required for this private access.
-- Use a **Services CIDR Label** instead of manually entering IP ranges.
-- Service Gateway is **regional** and provides access to supported services in the same region.
-- Route table entry example: Services CIDR Label → Service Gateway.
 
 # 9. Public Subnet
 
