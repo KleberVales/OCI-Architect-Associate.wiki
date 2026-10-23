@@ -10,6 +10,8 @@
 ## Public Internet
 ## Site-to-Site VPN
 ## FastConnect
+## BGP 
+## Dynamic Routing Gateway 
 ## Transit Routing Scenarios
 
 
@@ -303,9 +305,7 @@ The FastConnect BGP session is between the customer edge and the Oracle Partner.
 Separate redundant BGP sessions already exist between Oracle and the Oracle Partner.  
 The customer must ensure that the connection between the customer edge and the provider is redundant and diverse.
 
-
-
-### C. BGP 
+## BGP 
 
 Border Gateway Protocol (BGP) is the routing protocol of the internet. It determines the best network routes for data traveling across multiple networks.
 
@@ -334,7 +334,7 @@ b. Path selection – It chooses the best route for traffic.
 
 When data moves from source to destination, it may travel through several networks. BGP evaluates the possible paths and determines the best network route.
 
-### D. Dynamic Routing Gateway 
+## Dynamic Routing Gateway 
 
 Um Gateway de Roteamento Dinâmico (DRG) é um roteador virtual que pode ser conectado a VCNs, conexões de peering remotas, túneis IPsec, circuitos virtuais e conexões de loopback.
 
