@@ -10,7 +10,7 @@
 ## Public Internet
 ## Site-to-Site VPN
 ## FastConnect
-## BGP 
+## Border Gateway Protocol
 ## Dynamic Routing Gateway 
 ## Transit Routing Scenarios
 
