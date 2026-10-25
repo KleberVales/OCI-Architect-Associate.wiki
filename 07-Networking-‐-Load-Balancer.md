@@ -1,4 +1,50 @@
-# Networking ‐ Load Balancer
+# 1. Load Balancer
+
+# 2. Fundamental concepts
+
+## 1. backend servers 
+## 2. backend sets
+## 3. health check policies 
+## 4. listeners
+## 5. load balancing policy
+## 6. Shape of the Load Balancer
+## 7. SSL
+## 8. Session Persistence
+## 9. Certificates
+
+# 3. Public Load Balancer
+
+## Placement Requirements
+## Primary and Standby
+## IP Address Requirements
+## Architecture: Regional Subnet
+## Architecture: AD-Specific Subnets
+
+# 4. Private Load Balancer
+
+## Subnet Requirement
+## Accessibility
+## Floating Private IP Address
+
+# 5. Network Load Balancer
+
+## Load Balancing Policies
+
+# 6. Web Application Acceleration 
+
+## What Is Web Application Acceleration?
+## How to Work with Web Application Acceleration
+## Caching and Compression Explained
+
+---
+
+.\
+.\
+.\
+.\
+.
+
+---
 
 # 1. Load Balancer
 
