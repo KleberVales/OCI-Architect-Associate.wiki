@@ -1,4 +1,40 @@
-# Networking ‐ DNS Management
+# 1. What is DNS?
+
+# 2. Zones
+
+## Public DNS Zones
+## Private DNS Zones
+
+# 3. Private Views
+
+## What Is a Private View?
+## Key Rules
+## Why Attach Additional Views?
+
+# 4. HTTP redirects
+
+## What Are HTTP Redirects?
+## Four HTTP Redirect Scenarios
+## Required DNS Record
+## Configuring HTTP Redirects (Console View)
+
+# 5. Traffic Management
+
+## Traffic Management Components
+
+# 6. Traffic Management-Policy Types
+
+## The Five Traffic Management Steering Policies
+
+---
+
+.\
+.\
+.\
+.\
+.
+
+---
 
 # 1. What is DNS?
 
