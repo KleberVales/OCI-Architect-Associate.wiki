@@ -1,11 +1,11 @@
 # 1. IP Management 
 
-## 1.1 Private IP Addresses
-## 1.2 Primary and Secondary VNICs
+## VNIC
+## Public IP Address
+## Private IP address
 
-# 2. Reserved Public IP
-# 3. BYOIP
-# 4. Public IP Pools
+# 2. BYOIP
+## Public IP Pools
 
 
 ---
@@ -20,265 +20,178 @@
 
 # 1. IP Management 
 
-IP management in OCI involves private IP addresses and public IP addresses. 
+## VNIC
 
-Private IP addresses are used for internal communication within a VCN, between peered VCNs, and with on-premises networks through Site-to-Site VPN or FastConnect. 
+A VNIC is the virtual network interface card attached to a compute instance. It is the object that actually holds IP addresses and receives NSG associations — making it a central piece of OCI networking.
 
-A VNIC can have one primary private IP address and up to 32 secondary private IP addresses, for a maximum of 33 private IPv4 addresses per VNIC. 
+---
 
-Any of these private IPs can also have a public IP assigned to it. Public IP addresses are reachable from the internet, and OCI offers two types: ephemeral and reserved. 
+**1. What a VNIC Is**
 
-Ephemeral public IPs are temporary, last only for the lifetime of the instance, and can only be assigned to a VNIC’s primary private IP. 
+- Every instance has a VNIC, and the VNIC is what gets assigned private IP addresses.
+- When you associate an NSG, you associate it with the VNIC (not the instance directly). As the earlier lesson stated: an NSG consists of "the set of VNICs to which this can be associated with" plus the security rules.
+- Public IPs are also tied to the VNIC — a public IP "is always assigned to a private IP object on the resource," and those private IP objects live on the VNIC.
 
-Reserved public IPs are persistent, survive instance termination, can be reassigned to another instance, and can be assigned to either a primary or secondary private IP. 
+---
 
-Understanding these differences is essential for designing and managing network connectivity in OCI.
+**2. Primary vs. Secondary VNIC**
 
-## 1. Private IP Addresses
-
-### What Are Private IP Addresses?
-A private IP address is used for internal communication within a VCN, between peered VCNs, or between a VCN and an on-premises network. It is not directly reachable from the internet.
-
-### Use Cases for Private IP Addresses
-Private IP addresses are used in three main scenarios:
-
-1. **Communication within the same VCN**  
-   An instance can communicate with other instances in the same VCN using private IP addresses. The instances may be in different subnets, as long as they are in the same VCN.
-
-2. **Peering**  
-   When two VCNs are peered, instances in those VCNs communicate using private IP addresses. The peered VCNs can be in the same region or in different regions.
-
-3. **Communication with on-premises networks**  
-   An instance can communicate with hosts in an on-premises network using private IP addresses. This typically happens through:
-   - Site-to-Site VPN
-   - FastConnect
-
-## 2. Private IP Addresses and VNICs
-
-### Primary and Secondary VNICs
 An instance can have:
-- A **primary VNIC**
-- One or more **secondary VNICs**
 
-### Primary Private IP Addresses
-- A **primary VNIC** has **one primary private IP address**.
-- A **secondary VNIC** also has **one primary private IP address**.
+| VNIC Type | What It Has |
+|---|---|
+| Primary VNIC | 1 primary private IP + up to 32 secondary private IPs |
+| Secondary VNIC | 1 primary private IP + up to 32 secondary private IPs |
 
-So each VNIC has exactly one primary private IP address.
-
-### Secondary Private IP Addresses
-- A VNIC can also have **secondary private IP addresses**.
-- The maximum number of secondary private IP addresses per VNIC is **32**.
-
-### Maximum Private IPv4 Addresses per VNIC
-A single VNIC can have a maximum of **33 private IPv4 addresses**:
-- 1 primary private IP address
-- 32 secondary private IP addresses
-
-All these private IP addresses can have a public IP address assigned to them at your discretion.
-
-## 3. Public IP Addresses
-
-### What Are Public IP Addresses?
-A public IP address is reachable from the internet. In OCI, some resources, such as a **NAT gateway**, are designed to be directly reachable from the internet and therefore come with a public IP address.
-
-### Types of Public IP Addresses
-OCI has two types of public IP addresses:
-
-1. **Ephemeral public IP**
-2. **Reserved public IP**
-
-## 4. Ephemeral vs. Reserved Public IP Addresses
-
-| Feature | Ephemeral Public IP | Reserved Public IP |
-|---|---|---|
-| **Persistence** | Temporary | Persistent |
-| **Lifetime** | Exists for the lifetime of the instance | Exists beyond the lifetime of the instance |
-| **Behavior on instance termination** | The public IP goes away | The public IP remains and can be reassigned |
-| **Assignment** | Can only be assigned to a VNIC’s primary private IP | Can be assigned to either a primary or secondary private IP |
-
-### Ephemeral Public IP
-The word “ephemeral” means temporary. An ephemeral public IP:
-- Is associated with an instance.
-- Exists only for the lifetime of that instance.
-- Is released when the instance is terminated or deleted.
-- Can only be assigned to a VNIC’s **primary private IP**.
-
-### Reserved Public IP
-A reserved public IP:
-- Is persistent.
-- Exists even after the instance it was associated with is terminated.
-- Can be reassigned to another instance whenever you want.
-- Can be assigned to either a **primary private IP** or a **secondary private IP**.
-
-# IP Management - part 2
-
-In OCI, every instance has at least one primary private IP address, and each VNIC can have one primary private IP plus up to 32 secondary private IPs. 
-
-If an instance has multiple VNICs, each VNIC follows the same pattern, allowing a resource to have many private IPs. 
-
-A public IP address is reachable from the internet and is always assigned to a private IP object. 
-
-For a public IP to be reachable, the VCN must have an Internet Gateway, the subnet must have a route to that gateway, and security lists must permit the traffic. Because each private IP can have a public IP, a resource can have multiple public IPs. 
-
-There are two types of public IPs: ephemeral, which is temporary and disappears when the instance is terminated, and reserved, which persists beyond the instance lifetime and can be reassigned. 
-
-Public IP addresses, including unassociated reserved ones, are provided at no charge. 
-
-This overview reinforces the fundamentals of IP management in OCI and prepares you for more advanced topics such as Bring Your Own IP and IP pools.
-
-## 1. Private IP Addresses
-Every instance in OCI has at least one **primary private IP address**. This private IP can optionally have a public IP assigned to it. For example, an instance in a public subnet will have both a private IP and a public IP.
-
-### VNIC IP Structure
-Each VNIC can have:
-- **One primary private IP address**
-- **Up to 32 secondary private IP addresses**
-
-If an instance has multiple VNICs (a primary VNIC and one or more secondary VNICs), each VNIC follows the same structure: one primary private IP and up to 32 secondary private IPs. Therefore, a single instance can have many private IP addresses across its VNICs.
-
-## 2. Public IP Addresses
-A **public IP address** is an IP address that is reachable from the internet. In OCI, a public IP is always assigned to a **private IP object** on a resource.
-
-### Conditions for Public IP Reachability
-For a public IP to be reachable over the internet, the following conditions must be met:
-1. An **Internet Gateway** must be created in the VCN.
-2. The public subnet must have **route tables** correctly configured with a route to the internet through the Internet Gateway.
-3. **Security lists** must be correctly configured to allow the desired traffic.
-
-Because each private IP address can have a public IP assigned to it, and a resource can have multiple VNICs (each with multiple private IPs), a resource can have **multiple public IP addresses**.
-
-## 3. Types of Public IP Addresses
-OCI offers two types of public IP addresses:
-
-### Ephemeral Public IP
-- Temporary in nature.
-- Exists only for the lifetime of the instance.
-- Is released when the instance is terminated or deleted.
-- Can only be assigned to a VNIC’s **primary private IP**.
-
-### Reserved Public IP
-- Persistent in nature.
-- Exists beyond the lifetime of the instance.
-- Can be reassigned to another resource even after the original instance is terminated.
-- Can be assigned to either a **primary private IP** or a **secondary private IP**.
-
-### Billing
-There is **no charge** for using public IP addresses in OCI. Even a reserved public IP that is not associated with any resource incurs no cost.
+Key point: A secondary VNIC *also* receives its own primary private IP address — it is not just an add-on without a primary.
 
 ---
 
-# 2. Reserved Public IP
+**3. IP Address Capacity per VNIC**
 
-A **Reserved Public IP Address** is a persistent public IP that exists beyond the lifetime of an instance. 
+- 1 primary private IPv4 address (always exactly one)
+- 32 secondary private IPv4 addresses (maximum)
+- Total: 33 private IPv4 addresses per VNIC
 
-Unlike ephemeral public IPs, which are temporary and tied to the instance's lifecycle, reserved public IPs remain available even after the instance is terminated. 
-
-This persistence provides greater control and flexibility in managing public IP addresses within Oracle Cloud Infrastructure.
-
-Reserved public IPs are created one at a time, and there is a limit of **50 reserved public IP addresses per region**. 
-
-The scope of a reserved public IP is regional, meaning it can be assigned to a private IP in any Availability Domain within the region. 
-
-This regional availability ensures that the IP can be used flexibly across different resources and locations within the same region.
-
-One of the key characteristics of a reserved public IP is that it is **never automatically deleted**. 
-
-It exists until you explicitly delete it, giving you full control over its lifecycle. 
-
-Additionally, reserved public IPs are reassignable — they can be unassigned from one resource and reassigned to another whenever needed. 
-
-When a private IP moves between VNICs, the associated reserved public IP moves along with it, ensuring continuity and consistency.
-
-Overall, reserved public IPs provide flexibility by allowing you to maintain consistent public IP addresses while changing underlying resources. 
-
-This reduces security risks and simplifies IP management, making reserved public IPs an essential tool for managing public connectivity in OCI.
+Each of these private IP addresses can have a public IP assigned to it, at your discretion. So the number of public IPs a resource can have scales with the number of VNICs and private IPs on them.
 
 ---
 
-## Learning Objectives
-By the end of this lesson, you will be able to:
-- Define a reserved public IP address and its key characteristics.
-- Explain the creation and assignment process for reserved public IPs.
-- Identify the limits associated with reserved public IP addresses.
-- Describe the regional scope of reserved public IPs.
-- Understand how reserved public IPs behave when moved between VNICs.
-- Recognize that reserved public IPs are never automatically deleted.
+**4. VNIC and Public IP Types**
+
+This is where the VNIC matters for public IP assignment:
+
+| Public IP Type | Can Be Assigned To |
+|---|---|
+| Ephemeral | Only a VNIC's primary private IP |
+| Reserved | Either a primary or a secondary private IP |
+
+So having secondary private IPs on a VNIC is what unlocks the ability to attach multiple reserved public IPs to a single VNIC.
 
 ---
 
-## 1. What Is a Reserved Public IP Address?
-A **reserved public IP address** is a **persistent** public IP address.
 
-### Key Characteristics
-- **Persistent:** Exists beyond the lifetime of an instance.
-- **Not automatically deleted:** Remains until you explicitly delete it.
-- **Reassignable:** Can be unassigned and reassigned to other resources.
-- **Regional scope:** Can be assigned to a private IP in any Availability Domain within the region.
+## Public IP Address
 
----
+**1. What a Public IP Address Is**
 
-## 2. Creation and Assignment
+A public IP address is an IP address that is reachable from the internet. Critically, in OCI it is always assigned to a private IP object on a resource — it does not exist independently. The private IP lives on the VNIC, and the public IP is attached to it.
 
-### Creation
-- Reserved public IP addresses are created **one at a time**.
-- When creating one, you provide:
-  - A **name**
-  - A **compartment**
-  - The **IP address source** (e.g., Oracle)
-
-### Assignment
-- After creation, the reserved public IP can be **assigned** to a private IP.
-- If **unassigned**, the IP returns to the **tenancy's pool of reserved public IPs**.
-- It is **never automatically deleted** — it exists until you delete it.
-
-### Limit
-- You can have up to **50 reserved public IP addresses per region**.
+Some OCI resources are designed to be directly reachable from the internet — for example the NAT gateway, which comes with a public IP address.
 
 ---
 
-## 3. Regional Scope
-The scope of a reserved public IP address is **regional**.
+**2. Conditions for Internet Reachability**
 
-- It can be assigned to a private IP in **any Availability Domain** within the region.
-- This provides flexibility in how and where the IP is used.
+Having a public IP is not sufficient on its own. For the public IP to actually be reachable over the internet, all of the following must be in place:
 
----
+1. Internet Gateway created in the VCN.
+2. Route table on the public subnet correctly configured — there must be a route out to the internet through the internet gateway.
+3. Security lists correctly configured to permit the traffic.
 
-## 4. Moving Reserved Public IPs Between VNICs
-Consider an instance with multiple VNICs:
-- **VNIC 1** has a primary private IP and up to 32 secondary private IPs.
-- **VNIC 2** also has a primary private IP and up to 32 secondary private IPs.
-
-### Moving a Private IP
-If you move a **secondary private IP** from VNIC 1 to VNIC 2:
-- The **reserved public IP** associated with that private IP **moves along with it**.
-
-> **Important:** The reserved public IP follows the private IP when it is moved between VNICs.
+So reachability = public IP + internet gateway + correct route table + correct security rules.
 
 ---
 
-## 5. No Automatic Deletion
-- There is **no concept of automatic deletion** for reserved public IPs.
-- The IP address exists until you **explicitly delete** it.
-- This ensures you retain control over the IP address for as long as needed.
+**3. How Many Public IPs a Resource Can Have**
+
+A resource can have multiple public IP addresses, because:
+
+- An instance can have multiple VNICs (primary + secondary).
+- Each VNIC has 1 primary private IP + up to 32 secondary private IPs (33 total).
+- Each of those private IPs can have a public IP assigned.
+
+So public IP capacity scales with VNICs and their private IPs.
 
 ---
 
-## 6. Benefits of Reserved Public IPs
-- **Persistence:** Survives instance termination.
-- **Flexibility:** Can be unassigned and reassigned to any resource.
-- **Reduced security risk:** Allows you to maintain consistent public IPs while changing underlying resources.
-- **Regional availability:** Can be used across Availability Domains within a region.
+**4. The Two Types of Public IP Addresses**
 
+- Ephemeral Public IP
+   - Temporary — "ephemeral" means not permanent.
+   - Exists for the lifetime of the instance.
+   - If you terminate the instance, the IP goes away.
+   - Can only be assigned to a VNIC's primary private IP.
 
+- Reserved Public IP
+   - Persistent — exists beyond the lifetime of the instance.
+   - If the instance is terminated, the reserved IP still exists and can be reassigned to another resource.
+   - Can be assigned to either a primary or a secondary private IP.
+   - Never automatically deleted — it exists until you explicitly delete it.
+   - When unassigned, it returns to the tenancy's pool of reserved public IPs.
+   - Regional scope — can be assigned to a private IP in any availability domain in the region.
+   - Creation is one at a time, and there is a limit of 50 reserved public IPs per region.
+   - When moved (e.g., a private IP moving from VNIC 1 to VNIC 2), the reserved IP moves with the private IP.
+   
+## Private IP address
+
+**1. What a Private IP Address Is**
+
+A private IP address is the IP assigned to a VNIC of a resource (e.g., a virtual machine) inside a VCN. Every instance has at least one primary private IP address, and this private IP is the object that can optionally have a public IP assigned to it.
+
+Key point: even in a public subnet, an instance has both a private IP address and a public IP address — the public IP is always attached to a private IP object.
 
 ---
 
-# 3. BYOIP
+**2. Use Cases of Private IP Addresses**
 
+The lesson lists three main scenarios where private IPs are used for communication:
 
-**Bring Your Own IP (BYOIP)** allows customers to migrate their own public IPv4 CIDR blocks or IPv6 prefixes from their on-premises environment to Oracle Cloud Infrastructure. 
+- Use Case 1 — Communication within the same VCN
+An instance can talk to other instances in the same VCN, even if they are in different subnets — the only condition is they must be in the same VCN. This communication happens through private IP addresses.
+
+-  Use Case 2 — Peering
+When two different VCNs are connected via peering, instances talk to each other using private IP addresses. Peered VCNs can be in the same region or in different regions.
+
+- Use Case 3 — On-premises connectivity
+An instance can talk to hosts in an on-premises network using private IP addresses. This typically happens via a site-to-site VPN connection or FastConnect.
+
+---
+
+**3. Primary vs. Secondary Private IPs**
+
+Each VNIC has a defined allocation of private IPv4 addresses:
+
+| Type | Count per VNIC |
+|---|---|
+| Primary private IP | Exactly 1 (always) |
+| Secondary private IP | Up to 32 |
+
+This applies to both the primary VNIC and any secondary VNIC:
+
+- Primary VNIC: 1 primary private IP + up to 32 secondary private IPs
+- Secondary VNIC: 1 primary private IP + up to 32 secondary private IPs
+
+Total per VNIC: 33 private IPv4 addresses (1 primary + 32 secondary).
+
+> Note: A secondary VNIC also receives its own primary private IP address — it is not an exception to the rule.
+
+---
+
+**4. Private IPs and Public IP Assignment**
+
+Every private IP address can have a public IP address assigned to it at your discretion. This is what allows a resource to have multiple public IPs — because it can have many private IPs across its VNICs.
+
+However, the two public IP types differ in what they can attach to:
+
+| Public IP Type | Can Be Assigned To |
+|---|---|
+| Ephemeral | Only a VNIC's primary private IP |
+| Reserved | Either a primary or a secondary private IP |
+
+So secondary private IPs are what enable attaching multiple reserved public IPs to a single VNIC.
+
+---
+
+**5. Private IP Mobility and Reserved IPs**
+
+A private IP (e.g., a secondary private IP) can be moved from one VNIC to another. When this happens, any reserved public IP attached to it moves along with it. This portability is one of the advantages of reserved public IPs.
+
+---
+
+# 2. BYOIP
+
+Bring Your Own IP (BYOIP) allows customers to migrate their own public IPv4 CIDR blocks or IPv6 prefixes from their on-premises environment to Oracle Cloud Infrastructure. 
 
 This is particularly valuable when applications have hard-coded IP addresses or architectural dependencies on specific IPs, enabling smooth migration and solution continuity. 
 
@@ -288,132 +201,72 @@ Once validated, the IP addresses are provisioned to your compartment, where you 
 
 ---
 
-## Lesson Definition
-
-**Bring Your Own IP (BYOIP)** is an OCI service that enables customers to import their own public IPv4 CIDR blocks or IPv6 prefixes into Oracle Cloud Infrastructure. Oracle validates ownership of these addresses through a supported Regional Internet Registry (RIR) before provisioning them to the customer's compartment. This service provides solution continuity for migrations, supports IP reputation, and allows customers to maintain control over their public IP address space.
-
----
-
-## Learning Objectives
-
-By the end of this lesson, you will be able to:
-- Define Bring Your Own IP (BYOIP) and its purpose.
-- Explain why organizations use BYOIP for cloud migration.
-- Describe the BYOIP import process step by step.
-- Identify the role of Regional Internet Registry (RIR) and Route Origin Authorization (ROA).
-- Understand the limits for IPv4 CIDR blocks and IPv6 prefixes.
-- Recognize the benefits of using BYOIP.
-
----
-
-## 1. What Is Bring Your Own IP (BYOIP)?
+**1. What Is Bring Your Own IP (BYOIP)?**
 
 When you use a public IP address in OCI, it is typically owned by Oracle. However, some organizations have their own public IP addresses that they want to use in the cloud.
 
-**BYOIP** allows you to:
-- Bring your own IPv4 CIDR block or IPv6 prefix to OCI.
-- Use those IP addresses with your OCI resources.
-- Maintain IP address continuity during migration.
+- BYOIP allows you to:
+   - Bring your own IPv4 CIDR block or IPv6 prefix to OCI.
+   - Use those IP addresses with your OCI resources.
+   - Maintain IP address continuity during migration.
 
-### Why Use BYOIP?
-- **Hard-coded IP addresses:** Applications may have IP addresses hard-coded in devices or configurations.
-- **Smooth migration:** Enables seamless migration to OCI without changing IP addresses.
-- **Solution continuity:** Ensures that existing architectures and dependencies remain intact.
+- Why Use BYOIP?
+   - Hard-coded IP addresses: Applications may have IP addresses hard-coded in devices or configurations.
+   - Smooth migration: Enables seamless migration to OCI without changing IP addresses.
+   - Solution continuity: Ensures that existing architectures and dependencies remain intact.
 
 ---
 
-## 2. Prerequisites and Limits
+**2. Prerequisites and Limits**
 
-### Ownership Validation
-- You must be the **owner** of the IPv4 CIDR block or IPv6 prefix.
-- Ownership must be registered with a **supported Regional Internet Registry (RIR)** .
-- Oracle validates your ownership before importing the addresses.
+- Ownership Validation
+   - You must be the owner of the IPv4 CIDR block or IPv6 prefix.
+   - Ownership must be registered with a supported Regional Internet Registry (RIR).
+   - Oracle validates your ownership before importing the addresses.
 
-### Limits
+- Limits
 
 | Address Type | Minimum | Maximum |
 |---|---|---|
-| **IPv4 CIDR Block** | /24 | /8 |
-| **IPv6 Prefix** | /48 or larger | — |
+| IPv4 CIDR Block | /24 | /8 |
+| IPv6 Prefix | /48 or larger | — |
 
 ---
 
-## 3. BYOIP Process Overview
+**3. BYOIP Process Overview**
 
 The BYOIP import process involves several steps:
 
-### Step 1: Request to Import
-- You request to import a public IPv4 CIDR block or IPv6 prefix that you own into OCI.
+- Step 1: Request to Import
+   - You request to import a public IPv4 CIDR block or IPv6 prefix that you own into OCI.
 
-### Step 2: Receive Verification Token
-- Oracle issues a **verification token**.
-- You must add this token to the information about your IP addresses kept by your **Regional Internet Registry (RIR)** .
-- This step can take up to **one day**.
+- Step 2: Receive Verification Token
+   - Oracle issues a verification token.
+   - You must add this token to the information about your IP addresses kept by your Regional Internet Registry (RIR).
+   - This step can take up to one day.
 
-### Step 3: Create Route Origin Authorization (ROA)
-- Create a **ROA** with your RIR.
-- Provide Oracle's **BGP ASN** for the commercial cloud.
-- The ROA allows Oracle to advertise the BYOIP CIDR block.
+- Step 3: Create Route Origin Authorization (ROA)
+   - Create a ROA with your RIR.
+   - Provide Oracle's BGP ASN for the commercial cloud.
+   - The ROA allows Oracle to advertise the BYOIP CIDR block.
 
-### Step 4: Request Oracle to Finish Import
-- Request that Oracle complete the import process.
-- This workflow can take up to **10 business days**.
-- Oracle communicates with the RIR to verify ownership.
+- Step 4: Request Oracle to Finish Import
+   - Request that Oracle complete the import process.
+   - This workflow can take up to 10 business days.
+   - Oracle communicates with the RIR to verify ownership.
 
-### Step 5: Provisioning
-- Oracle provisions the BYOIP addresses to your **compartment** within your tenancy.
-- The IPv4 CIDR block or IPv6 prefix is now yours to manage.
+- Step 5: Provisioning
+   - Oracle provisions the BYOIP addresses to your compartment within your tenancy.
+   - The IPv4 CIDR block or IPv6 prefix is now yours to manage.
 
-### Step 6: Advertise to Internet
-- You can advertise the CIDR block or prefix to the internet.
+- Step 6: Advertise to Internet
+   - You can advertise the CIDR block or prefix to the internet.
 
----
+## Public IP Pools
 
-## 4. Key Concepts
+**1. What Is a Public IP Pool?**
 
-### Regional Internet Registry (RIR)
-- An organization that manages the allocation and registration of IP addresses.
-- Your IP addresses must be registered with a supported RIR.
-- Oracle validates ownership through the RIR.
-
-### Route Origin Authorization (ROA)
-- A cryptographic signed statement that authorizes an ASN to advertise a specific IP prefix.
-- You provide Oracle's BGP ASN to the RIR as part of the ROA.
-- The ROA allows Oracle to advertise your BYOIP CIDR block.
-
----
-
-## 5. Managing BYOIP Addresses
-
-After the import process is complete:
-- The BYOIP addresses are provisioned to your **compartment**.
-- You can manage IPv4 addresses through **IP pools**.
-- IP pools allow you to:
-  - Summarize groups of IPv4 addresses.
-  - Create resources for deployment, such as load balancers.
-
-> **Note:** IP pools are specifically for IPv4 addresses.
-
----
-
-## 6. Benefits of BYOIP
-
-| Benefit | Description |
-|---|---|
-| **Smooth Migration** | Enables migration to OCI without changing hard-coded IP addresses. |
-| **Solution Continuity** | Maintains architectural dependencies on specific IP addresses. |
-| **IP Reputation** | Some internet services rely on contiguous IP address space. |
-| **IP Pool Management** | Allows summarization of IPv4 addresses into pools for resource deployment. |
-| **Load Balancer Support** | BYOIP addresses can be used with load balancers and other resources. |
-
----
-
-
-# 4. Public IP Pools
-
-## Paragraph Summary
-
-**Public IP Pools** are sets of IPv4 CIDR blocks allocated to a tenancy, created from Bring Your Own IP (BYOIP) address space. 
+Public IP Pools are sets of IPv4 CIDR blocks allocated to a tenancy, created from Bring Your Own IP (BYOIP) address space. 
 
 These pools are exclusively available for your tenancy and provide a centralized way to manage your public IP addresses. 
 
@@ -421,91 +274,45 @@ Once you import your addresses and create a public IP pool, you have two options
 
 Public IP pools currently support IPv4 CIDR blocks, with a minimum size of /28 and a maximum size of /24.
 
----
-
-## Lesson Definition
-
-A **Public IP Pool** is a collection of IPv4 CIDR blocks allocated to a tenancy, derived from Bring Your Own IP (BYOIP) address space. It is exclusively available for use within that tenancy and allows you to create reserved public IPs or directly allocate public IPs to resources during launch.
 
 ---
 
-## 1. What Is a Public IP Pool?
-
-A **Public IP Pool** is a set of IPv4 CIDR blocks allocated to a tenancy.
-
-### Key Characteristics
-- Created from your **Bring Your Own IP (BYOIP)** CIDR block.
-- Can be the **entire BYOIP CIDR block** or **part of it**.
-- **Exclusively available** for your tenancy — no other tenancy can use it.
-- Currently supports **IPv4 CIDR blocks only**.
-- IPv6 addresses do **not** use the IP pools functionality.
-
-### Prerequisites
-Before creating a Public IP Pool:
-1. You must **import your addresses** using the BYOIP process.
-2. After import, you can create a Public IP Pool from your BYOIP CIDR block.
-
----
-
-## 2. Using Public IP Pools
+**2. Using Public IP Pools**
 
 Once you have a Public IP Pool, you have two options for using the IP addresses:
 
-### Option 1: Create Reserved Public IPs
-- Create a **reserved public IP** from the pool.
-- Attach the reserved IP to resources such as:
-  - **NAT Gateway**
-  - **Load Balancer**
-  - **Compute Instances**
-- This provides flexibility to reassign the IP as needed.
+- Option 1: Create Reserved Public IPs
+    - Create a reserved public IP from the pool.
+    - Attach the reserved IP to resources such as:
+         - NAT Gateway
+         - Load Balancer
+         - Compute Instances
+    - This provides flexibility to reassign the IP as needed.
 
-### Option 2: Direct Launch from Pool
-- **Launch resources directly** with an IP allocated from the pool.
-- No need to create a reserved IP first.
-- The IP is **directly allocated** from the Public IP Pool during resource creation.
+- Option 2: Direct Launch from Pool
+    - Launch resources directly with an IP allocated from the pool.
+    - No need to create a reserved IP first.
+    - The IP is directly allocated from the Public IP Pool during resource creation.
 
-### Comparison
+Comparison
 
 | Method | Description | Use Case |
 |---|---|---|
-| **Create Reserved IP** | Reserve an IP from the pool, then attach to a resource | When you need flexibility to reassign IPs |
-| **Direct Launch from Pool** | Launch a resource with an IP directly from the pool | When you want immediate allocation without reservation |
+| Create Reserved IP | Reserve an IP from the pool, then attach to a resource | When you need flexibility to reassign IPs |
+| Direct Launch from Pool | Launch a resource with an IP directly from the pool | When you want immediate allocation without reservation |
 
 ---
 
-## 3. Limits and Quotas
+**3. Limits and Quotas**
 
 When creating a Public IP Pool:
 
 | Parameter | Value |
 |---|---|
-| **Number of CIDR Ranges** | Zero or more |
-| **Minimum Size Range** | /28 |
-| **Maximum Size Range** | /24 |
+| Number of CIDR Ranges | Zero or more |
+| Minimum Size Range | /28 |
+| Maximum Size Range | /24 |
 
-> **Note:** The pool can have zero CIDR ranges initially, and you can add ranges later.
-
----
-
-## 4. Benefits of Public IP Pools
-
-| Benefit | Description |
-|---|---|
-| **Exclusive Access** | Available only for your tenancy. |
-| **Centralized Management** | Manage all your BYOIP addresses in one place. |
-| **Flexibility** | Choose between reserving IPs or direct allocation. |
-| **Resource Integration** | Works with NAT gateways, load balancers, and compute instances. |
-| **IP Reputation** | Maintain consistent IP addresses for your resources. |
+> Note: The pool can have zero CIDR ranges initially, and you can add ranges later.
 
 ---
-
-## 5. Workflow Summary
-
-1. **Import your IP addresses** using the BYOIP process.
-2. **Create a Public IP Pool** from your BYOIP CIDR block.
-   - Use the entire CIDR block or part of it.
-3. **Choose how to use the pool:**
-   - **Option A:** Create a reserved public IP and attach it to a resource.
-   - **Option B:** Launch a resource directly from the pool.
-4. **Manage your IPs** through the Public IP Pool.
-
