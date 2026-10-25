@@ -1,15 +1,15 @@
 # 1. Network Command Center Overview
 
-## 1.1 What Is Network Command Center?
+## What Is Network Command Center?
 
 # 2. Tools Within Network Command Center
 
-## Network Visualizer
-## Network Path Analyzer
-## Flow Logs
-## Inter-Region Latency Dashboard
-## Virtual Test Access Points (VTAP)
-## Capture Filter
+## 2.1 Network Visualizer
+## 2.2 Network Path Analyzer
+## 2.3 Flow Logs
+## 2.4 Inter-Region Latency Dashboard
+## 2.5 Virtual Test Access Points (VTAP)
+## 2.6 Capture Filter
 
 
 ---
