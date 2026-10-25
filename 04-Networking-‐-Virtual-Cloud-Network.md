@@ -34,9 +34,10 @@
 
 # 6. Security
 
-## Internet Gateway
-## NAT Gateway
-## Service Gateway
+## VCN Security
+## Network Security Group
+## Security Lists
+
 
 ---
 
