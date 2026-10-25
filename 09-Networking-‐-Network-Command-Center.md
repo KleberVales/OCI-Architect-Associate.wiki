@@ -1,4 +1,4 @@
-# 1. Network Command Center Overview
+# 1. Network Command Center 
 
 ## What Is Network Command Center?
 
@@ -22,7 +22,7 @@
 
 ---
 
-# 1. Network Command Center Overview
+# 1. Network Command Center 
 
 **Network Command Center**, an OCI service that delivers a **unified experience for all virtual network monitoring needs** — giving you access to every tool from a single place for **visualizing, monitoring, and troubleshooting** your network. 
 
