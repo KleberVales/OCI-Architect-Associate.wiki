@@ -1,5 +1,39 @@
 # 1. Compute Service
 
+# 2. Shapes
+
+## Compute Shapes
+## Two Options for Shapes
+## GPU Shapes
+
+# 3. Compute Instance
+
+## Bare Metal Instances
+## Virtual Machine Instances
+## Dedicated Hosts
+## Capacity Types Preemptible Instances
+## Capacity Types Capacity Reservations
+## Capacity Types Dedicated VM Host
+
+# 4. Data Persistence
+
+# 5. Images
+
+## Platform and Custom Images
+## Import Export and BYOI
+
+---
+
+.\
+.\
+.\
+.\
+.
+
+---
+
+# 1. Compute Service
+
 The OCI Compute Service is a foundational offering that enables you to provision and manage compute hosts called instances. It provides a range of shapes—templates defining OCPUs, memory, and other resources—to suit different compute and application needs. 
 
 OCI offers both bare metal instances, which give you dedicated physical server access, and virtual machine instances, which run as independent environments on shared physical hardware. 
