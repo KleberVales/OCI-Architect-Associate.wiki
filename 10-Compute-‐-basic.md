@@ -2,9 +2,9 @@
 
 # 2. Shapes
 
-## Compute Shapes
-## Two Options for Shapes
-## GPU Shapes
+## What is Shapes?
+## Types of Shapes
+## GPU 
 
 # 3. Compute Instance
 
@@ -59,7 +59,7 @@ Compute shapes are available with three processor types:
 
 ---
 
-## Compute Shapes
+## What is Shapes?
 
 A shape is a template that defines the number of OCPUs, amount of memory, and other resources allocated to an instance, and shapes are available with AMD, Intel, and ARM-based processors. 
 
@@ -67,7 +67,7 @@ There are two categories of shapes: fixed shapes, where you cannot customize OCP
 
 Flexible shapes allow you to adjust resources at launch or when resizing, with network bandwidth and vNIC count scaling proportionately with OCPUs. 
 
-## Two Options for Shapes
+## Types of Shapes
 
 OCI offers two categories of shapes, each with different capabilities.
 
@@ -97,7 +97,7 @@ Flexible shapes follow a naming pattern, for example:
 - `VM.Standard3.Flex`
 ---
 
-## GPU Shapes
+## GPU 
 
 GPU shapes are designed for hardware-accelerated workloads—where applications offload certain tasks to specialized hardware to accelerate performance. 
 
