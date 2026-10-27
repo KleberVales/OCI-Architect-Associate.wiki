@@ -7,6 +7,7 @@
 ## 1.3 Bucket
 ## 1.4 Object Storage Tiers
 ## 1.5 Endpoint
+## 1.6 Security
 
 # 2. Object
 
