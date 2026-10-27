@@ -5,16 +5,23 @@
 ## 1.1 What is Object Storage?
 ## 1.2 Object
 ## 1.3 Bucket
-## 1.4 Namespace
-## 1.5 Object Storage Tiers
-## 1.6 Object Lifecycle Management
+## 1.4 Object Storage Tiers
+## 1.5 Endpoint
 
-# 2. Multipart Uploads
+# 2. Object
 
-## 2.1 Introdution
-## 2.2 Recommendations and Limits
-## 2.3 Object Lifecycle Policy Rules
-## 2.4 Uploads
+## 2.1 Object Lifecycle Management
+
+# 3. Bucket
+
+# 4. Object Storage Tiers
+
+# 5. Multipart Uploads
+
+## 5.1 Introdution
+## 5.2 Recommendations and Limits
+## 5.3 Object Lifecycle Policy Rules
+## 5.4 Uploads
 
 
 ---
