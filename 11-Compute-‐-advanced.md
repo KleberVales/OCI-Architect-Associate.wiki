@@ -1,4 +1,36 @@
-# Compute ‐ advanced
+# 1. Computer Instances
+
+## 1.1 Burstable Instances
+## 1.2 Oracle OS Management Hub
+## 1.3 Security instance
+
+# 2. Scalling
+
+## 2.1 Compute Vertical Scaling
+## 2.2 Compute AutoScaling
+
+# 3. Oracle Cloud Agent
+
+## What Do Plugins Do?
+## Requirements for Using Plugins
+
+# 4. Remote management and access
+
+## 4.1 Run Command
+## 4.2 Instance Console Connection
+
+# 5. Infrastructure Maintenance
+
+
+---
+
+.\
+.\
+.\
+.\
+.
+
+---
 
 # 1. Computer Instances
 
@@ -198,7 +230,7 @@ From the OS Management Hub console, you as an administrator can easily:
 
 ---
 
-### 1.2.3 Components
+## 1.2.3 Components
 
 The OS Management Hub service relies on several core components: the management station (which mirrors and distributes software and bridges managed instances to the service), profiles (blueprints for consistent system management), software sources (repositories for standardized software), agents (enabling communication between instances and the hub), network configuration (ensuring connectivity and firewall settings), Ksplice (for reboot-free kernel patching), and reports (covering software updates, security vulnerabilities, and system health). 
 
@@ -206,7 +238,7 @@ To set up OSMH, you must configure IAM policies, starting with user groups (defi
 
 Permissions can be scoped at the compartment level, but read access to profiles and software sources must be granted at the tenancy level. Finally, OSMH supports Oracle Linux and specific Windows Server versions in OCI, and Oracle Linux 7, 8, and 9 for on-premises and third-party cloud environments.
 
-### 1.2.4 OS Management Hub for OCI Instances
+## 1.2.4 OS Management Hub for OCI Instances
 
 First, network configuration must be verified—private subnets require a service gateway (with the All region label) or NAT gateway, public subnets require an internet gateway, and Windows instances need security rules allowing access to Windows update servers. Second, software sources must be set up, with at least one vendor software source required before registration. 
 
@@ -216,7 +248,7 @@ Third, profiles are configured as templates defining software sources, lifecycle
 
 Finally, registration involves three steps: creating the instance with proper network gateways, enabling the OS Management Hub agent plugin from Oracle Cloud Agent (selecting a profile during activation), and verifying the Oracle Cloud Agent version to ensure compatibility. Once complete, the instance appears as a managed instance in the OS Management Hub service within minutes.
 
-**Key Steps Before Registration**
+### Key Steps Before Registration
 
 Before you create and register compute instances with the OSMH service, there are a few key steps to follow:
 
@@ -226,7 +258,7 @@ Before you create and register compute instances with the OSMH service, there ar
 
 ---
 
-Step 1: Network Configuration
+**Step 1: Network Configuration**
 
 First, we need to make sure the network is set up correctly to support OS Management Hub resources for OCI instances.
 
@@ -238,7 +270,7 @@ First, we need to make sure the network is set up correctly to support OS Manage
 
 ---
 
-Step 2: Software Sources
+**Step 2: Software Sources**
 
 Software sources are the first level of control over the content available to instances managed by the OS Management Hub service.
 
@@ -257,7 +289,7 @@ Three Main Types of Software Sources
 
 ---
 
-Step 3: Configuring Profiles
+**Step 3: Configuring Profiles**
 
 Profiles help simplify and standardize the process of registering your instances. Instead of manually configuring each instance, you can use a profile to automatically apply the same settings to multiple instances at once.
 
@@ -273,7 +305,7 @@ Think of profiles as templates that define settings such as:
 
 ---
 
-Step 4: Registering Your Instance
+**Step 4: Registering Your Instance**
 
 The registration process has three main steps:
 
