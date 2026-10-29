@@ -1,4 +1,24 @@
-# File Storage ‐ advanced
+# 1. Saved
+
+## 1.1 File System Snapshots
+## 1.2 File System Cloning
+## 1.3 File System Replication
+
+# 2. Security
+
+## 2.1 In-transit Encryption
+## 2.2 File System Security
+
+# 3. File System Usage and Metering
+
+---
+
+.\
+.\
+.\
+.
+
+---
 
 # 1. Saved
 
