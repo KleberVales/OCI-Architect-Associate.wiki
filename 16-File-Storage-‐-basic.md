@@ -1,4 +1,26 @@
-# File Storage ‐ basic
+# 1. File Storage
+
+## Introduction
+
+# 2. File System
+
+# 3. Mount Target
+
+# 4. Exports
+
+## Export
+## Export Set
+## Export Path
+## Export Options
+
+---
+
+.\
+.\
+.\
+.
+
+---
 
 # 1. File Storage
 
