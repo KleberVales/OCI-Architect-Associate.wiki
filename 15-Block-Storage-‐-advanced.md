@@ -1,6 +1,22 @@
 # 1. Block volume
 
 ## 1.1 Resizing a Volume
+## 1.2 Save a copy
+## 1.3 Volume Groups
+
+---
+
+.\
+.\
+.\
+.\
+.
+
+---
+
+# 1. Block volume
+
+## 1.1 Resizing a Volume
 
 Resizing a block volume in OCI allows you to increase storage capacity, but you cannot decrease it. 
 
