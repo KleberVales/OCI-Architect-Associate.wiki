@@ -220,6 +220,51 @@ Users can proactively verify and validate network routing and security policy co
 
 ## 2.3 Flow Logs
 
+Flow Logs support the following primary use cases :
+
+1. **Audit traffic**: Maintain visibility into what traffic is entering and leaving your VCN.
+2. **Troubleshoot security lists and NSGs**: Identify whether traffic is being accepted or rejected by your security rules, reducing time to resolution for connectivity issues.
+3. **Security monitoring**: Detect anomalous traffic patterns and support compliance logging requirements.
+
+### Overview
+
+Every resource in a VCN has one or more Virtual Network Interface Cards (VNICs). The Networking service uses security lists and NSGs to determine what traffic is allowed through a given VNIC. Flow Logs record details about traffic that has been accepted or rejected based on these rules, helping you troubleshoot security lists and NSGs or audit traffic in and out of VNICs .
+
+Flow Logs are enabled and managed from the **Network Command Center**. They leverage the OCI **Logging service** to store flow log data in a **log group**, which is a logical container used to manage and organize logs .
+
+### Enablement Points
+
+You can enable Flow Logs at four levels :
+
+| Enablement Point | Scope |
+| :--- | :--- |
+| **Virtual Cloud Network (VCN)** | Traffic is logged for existing and future VNICs in all subnets in the VCN |
+| **Subnet** | Traffic is logged for existing and future VNICs in that subnet |
+| **VNIC** | Traffic is logged for specific VNICs in a VCN |
+| **Resources** | Traffic is logged for a targeted instance or network load balancer in a VCN |
+
+### Capture Filters and Sampling
+
+Flow Logs use **capture filters** to select what is included in the logged traffic. A capture filter defines the rules for including or excluding packets based on criteria such as traffic direction (ingress or egress), source or destination CIDR, IP protocol (TCP, UDP, ICMP), and port ranges .
+
+Key points about capture filters for Flow Logs :
+- A capture filter must have **at least one rule**, and can have up to **10 rules**.
+- Rules are evaluated **in order**; once a match is found, remaining rules are skipped.
+- You can specify a **sampling rate** (percentage of network flows to capture), which helps reduce volume and performance impact.
+
+### Flow Log Contents
+
+Each flow log record reflects logged traffic in **one direction** of a connection between two endpoints. For a single TCP connection, you may have two records in the capture window: one for ingress traffic and one for egress traffic .
+
+A flow log record includes fields such as :
+- **action**: ACCEPT or REJECT (based on security rules)
+- **sourceAddress / destinationAddress**: IPv4 or IPv6 addresses
+- **sourcePort / destinationPort**: IANA port numbers
+- **protocol / protocolName**: IANA protocol number and name (e.g., TCP)
+- **packets / bytesOut**: volume recorded in the capture window
+- **startTime / endTime**: capture window timestamps
+- **flowid**: hash of key fields
+
 ## 2.4 Inter-Region Latency
 
 **Inter-Region Latency Dashboard** in OCI, a tool that reflects traffic flowing through the **OCI backbone network** — the global private IP network used for communication between regions. 
