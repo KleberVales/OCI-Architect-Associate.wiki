@@ -236,7 +236,7 @@ The primary use cases include **network planning** (evaluating the performance i
 
 and **monitoring integration** (accessing latency data via the Monitoring API and integrating metrics into on-prem monitoring platforms to receive alerts when latency thresholds are exceeded).
 
-## 2.1 The OCI Backbone Network
+### The OCI Backbone Network
 
 In OCI, there is a concept called the **OCI backbone network** — the **global private IP network** that Oracle Cloud workloads use when communicating **between different regions**.
 
