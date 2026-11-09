@@ -36,8 +36,28 @@
 # 1. Introduction to OCI IAM 
 
 ## 1.1 What is  OCI IAM?
+
+OCI IAM (Oracle Cloud Infrastructure Identity and Access Management) is a cloud-native service that handles identity and access management for OCI. It has two main parts: Authentication(AuthN) and Authorization(AuthZ).
+
 ## 1.2 OCI IAM: Authentication(AuthN)
+
+This confirms who is requesting access. It covers the full identity lifecycle and supports inbound, outbound, and SSO scenarios. It can also integrate with existing identity stores, external identity providers, and applications.
+
+Authentication methods
+
+- Username and password (or passwordless)
+- API keys (a public/private key pair for signing SDK and CLI calls)
+- OAuth 2.0 tokens
+- Instance principals (compute instances access resources without stored credentials)
+- Federated identity through external providers that support SAML 2.0
+- Multi-factor authentication as an extra security layer
+
 ## 1.3 OCI IAM: Authorization(AuthZ)
+
+This controls what an authenticated identity can do. It provides fine-grained, role-based access control through policies that define which actions users, groups, or services can perform on OCI resources. When someone tries to act on a resource, OCI IAM checks the associated policies to decide whether to allow it.
+
+In short, it lets you control who has access to which cloud resources.
+
 ## 1.4 OCI IAM Components
 
 # 2. Compartments
