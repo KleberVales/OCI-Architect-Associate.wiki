@@ -177,13 +177,64 @@ This also lines up with my first answer about the Default domain: its type does 
 
 ## 4.3 Objects
 
-Users: These represent individuals or systems that need to access OCI resources.
+**Users:** These represent individuals or systems that need to access OCI resources.
 
-Groups: Collections of users who need the same type of access to a specific set of resources.
+**Groups:** Collections of users who need the same type of access to a specific set of resources.
 
-Dynamic Groups: Group resources (such as compute instances) using matching rules, rather than manually listing members.
+**Dynamic Groups:** Group resources (such as compute instances) using matching rules, rather than manually listing members.
 
-Applications: Applications integrated via SSO (single sign-on) or OAuth.
+**Applications:** Applications integrated via SSO (single sign-on) or OAuth.
+
+### Users
+
+A User is a profile that represents an individual (or system) that needs to access OCI resources and applications. Users are created and managed within an identity domain, and their access is controlled by the permissions and group memberships assigned to them.
+
+**A. User Lifecycle**
+
+four stages in the user lifecycle:
+
+| Stage | Description |
+|---|---|
+| Non-existent | The user profile has not yet been created |
+| Activated | The user is created (e.g., by HR for a new hire) and has active access to OCI resources and applications based on their permissions |
+| Deactivated | The user is restricted from signing in or using OCI resources (e.g., sabbatical leave). Can be reactivated later |
+| Deleted | When a user retires or leaves the company, the account is deleted and all group, application, and admin role privileges are revoked |
+
+**B. Who Can Manage/Create Users?**
+
+The transcript identifies three ways users can be managed:
+
+1. Tenancy Admin  
+- Has permission to manage all resources in the tenancy
+- Can manage users, groups, and all related identity components
+
+2. Domain Admin  
+- Part of the domain admin group
+- Can manage all capabilities of that particular domain, including users and groups
+- Can assign administrator roles to other users (e.g., user manager admin role), who can then manage users and groups within that domain
+
+3. Policy-Based Permissions
+- Any user can be granted permission via policies
+- Example: `allow group <group_name> to manage users in tenancy`
+- This allows any user in that group to manage users across the entire tenancy
+
+**C. How to Onboard Users**
+
+lists several methods for onboarding users to OCI IAM:
+
+- Manual / Console Methods  
+   - OCI Console or API — quick creation of users
+   - CSV import (in console) — for large numbers of users and groups
+   - IAM Self-Registration — for consumer users needing self-service capabilities
+
+- External Source Integration  
+   - App Catalog — bring users from applications like Oracle HCM, Oracle Unified Directory, or Oracle Internet Directory
+   - SCIM APIs (Cross-domain Identity Management) — for user lifecycle automation
+   - Active Directory Bridge and Provisioning Bridge — software components installed locally on-prem to sync and provision users to OCI IAM
+   - Just-In-Time (JIT) Provisioning — to import users as part of federation
+
+**Summary**  
+<p align="justify">Users move through non-existent, activated, deactivated, and deleted stages. Tenancy admins, domain admins, and policy-authorized users can manage them, and you can onboard them manually, in bulk, through self-registration, or through automated integrations with external systems. The next lesson is a demo of some of these onboarding methods.</P>
 
 ## 4.4 Administrations Roles
 
