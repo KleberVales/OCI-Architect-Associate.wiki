@@ -442,9 +442,9 @@ Without a policy, the members can't do anything.
 
 ## 4.4 Administrations Roles
 
-When an identity domain is created, a domain admin is created with it. This admin is a superuser who can manage users, groups, applications, system configuration, and security settings, as well as audit and notification actions. The domain admin often wants to share some of that responsibility, for example giving one person user management duties or making someone the security admin. Administrator roles let the domain admin delegate these duties.
+<p align="justify">When an identity domain is created, a domain admin is created with it. This admin is a superuser who can manage users, groups, applications, system configuration, and security settings, as well as audit and notification actions. The domain admin often wants to share some of that responsibility, for example giving one person user management duties or making someone the security admin. Administrator roles let the domain admin delegate these duties.</p>
 
-The roles are predefined and come with a broad set of permissions for managing the domain and its components, so you don't need to write complex policy statements.
+<p align="justify">The roles are predefined and come with a broad set of permissions for managing the domain and its components, so you don't need to write complex policy statements.</p>
 
 **The predefined roles**
 
@@ -460,7 +460,7 @@ The roles are predefined and come with a broad set of permissions for managing t
 
 **Scope: roles vs. policies**
 
-These roles apply to users within that particular domain and give granular access to the applications and data planes integrated with it. They do not extend to compartments, which is what makes them different from policy-based access management.
+<p align="justify">These roles apply to users within that particular domain and give granular access to the applications and data planes integrated with it. They do not extend to compartments, which is what makes them different from policy-based access management.</p>
 
 **Key benefits**
 
