@@ -145,6 +145,8 @@ The lesson's example uses two statements:
 
 ## 2.3 Policies
 
+### A. What is policies?
+
 <p align="justify">A policy combines a subject (who), an action (verb and resource type), and a placement (where), with optional conditions for finer control. The lesson also showed the documentation pages for the core services, where each service lists its aggregate and individual resource types.</p>
 
 **Ground rules**
@@ -197,7 +199,7 @@ Verbs (access increases as you go down):
 
 <p align="justify">Example from the lesson: allow the network admin subject to manage the virtual network family in compartment sandbox, which scopes their permissions to that compartment only.</p>
 
-### Conditional Policies
+### B. Conditional Policies
 
 how to add conditions to policies using the `where` keyword, for more advanced and fine-grained access control.
 
@@ -250,7 +252,7 @@ Multiple conditions: use `any` or `all` with curly braces.
 - The network sources lesson used a condition (`request.networkSource.name`) to limit access by IP address.
 - The policy optimization lessons used `target.compartment.name` conditions and `any`/`all` to consolidate statements. This lesson explains how those pieces work.
 
-### Advanced Policies
+### C. Advanced Policies
 
 how to enforce least privilege by going beyond verbs and writing policies at the level of individual permissions and API operations.
 
@@ -307,7 +309,7 @@ Conditions can also use time-based variables. For example, a contractor group ca
 
 This builds on the policy syntax and conditional policies lessons (the `where` clause with `request` and `target`), and on the optimization lessons, where listing explicit permissions was used to merge statements while following least privilege.
 
-### IAM Policy Optimization
+### D. IAM Policy Optimization
 
 IAM Policy Optimization is the practice of reducing redundancy, merging statements, and refining permissions in OCI IAM policies so they are easier to manage, more secure, and stay within service limits. The lessons cover several optimization techniques.
 
@@ -383,7 +385,7 @@ allow group X to manage instances in tenancy
 
 ---
 
-### Tag Based Access Control
+### E. Tag Based Access Control
 
 how tags let you write one policy that spans many compartments, groups, and resources, instead of repeating the same policy over and over.
 
