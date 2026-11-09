@@ -415,3 +415,56 @@ You can create a pre-authenticated request that grants:
 | Write | Allows writing to the specified resources. |
 | Read and Write | Allows both reading and writing. |
 
+## C. Object Level IAM
+
+how to use IAM policies to control access at the object level in OCI Object Storage. That matters for workloads like data lakes, big data, and IoT, where you manage secure and flexible access to millions of objects.
+
+Layer conditions on a policy (bucket name, object name pattern, permissions, user ID) to give different users and applications exactly the access they need to specific objects, such as folder-specific access, restrictions on overwriting, and permissions for particular file types.
+
+**Background: Object Storage basics**
+
+OCI Object Storage is scalable, high-performance, and durable (it stores multiple copies of your data and continuously monitors integrity). It is built on two things:
+
+- Buckets: containers that organize and store unstructured data.
+- Objects: the individual items (images, videos, documents) stored in a bucket. This lesson focuses on them.
+
+**Levels of scoping**
+
+You define policies for buckets and for objects, or a single object family policy. Access can be narrowed in layers:
+
+| Level | How |
+|---|---|
+| Tenancy | Policy placement `in tenancy` |
+| Compartment | Policy placement `in compartment` |
+| Bucket | Condition on `target.bucket.name` |
+| Object | Condition on `target.object.name` |
+
+*Bucket-level example:* a policy with `target.bucket.name = 'BucketA'` that allows only object creation and inspection permissions on that bucket.
+
+**The problem object-level policies solve**
+
+Suppose a shared bucket holds three datasets: active project data, archived data, and another active project dataset. Group 1 might need read and write on dataset 1, while group 2 needs read and copy on the same dataset. Individual users may need different access to specific objects. Bucket-level control can't express this, so you use `target.object.name` to assign permissions to individual objects or groups of objects (files or folders).
+
+**Benefits**
+
+- Granular control over specific files or folders.
+- Different access levels for different users or applications.
+- Better security by restricting reading, writing, deleting, or copying specific objects.
+- Works well for very large buckets with millions of objects.
+
+**Examples from the lesson**
+
+1. Full access to a folder: read, write, and delete for all objects in the prod folder of the test bucket, using `target.object.name` with a pattern like `production*`, so access is limited to that folder.
+2. Read-only access to the same folder: add conditions for the `OBJECT_INSPECT` and `OBJECT_READ` permissions, so the group can only view and read.
+3. Write-once or create-and-read access: allow reading and creating objects in a folder like development. Users can add new data or read existing data, but can't modify objects or see a full list of the folder's objects.
+4. Targeted access to a file type for one user: full access (list, read, write, delete, copy) to all PDF files in `test-bucket`, using the pattern `*.pdf` with `target.object.name` combined with the user's OCID (`request.user.id`).
+
+**Connection to earlier lessons**
+
+This combines techniques you've already seen:
+- `where` conditions with `target` variables (the conditional policies lesson).
+- `request.permission` for least privilege (the advanced policies lesson).
+- Wildcard patterns in conditions.
+
+
+
