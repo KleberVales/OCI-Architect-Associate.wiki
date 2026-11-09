@@ -1,8 +1,8 @@
 # 1. OCI IAM 
 
 ## 1.1 What is  OCI IAM?
-## 1.2 OCI IAM: Authentication(AuthN)
-## 1.3 OCI IAM: Authorization(AuthZ)
+## 1.2 Authentication(AuthN)
+## 1.3 Authorization(AuthZ)
 ## 1.4 OCI IAM Components
 
 # 2. Compartments
