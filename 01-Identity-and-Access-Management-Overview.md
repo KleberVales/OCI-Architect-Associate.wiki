@@ -250,6 +250,7 @@ lists several methods for onboarding users to OCI IAM:
 3. Permissions are then set through policies, which define what the users in each group can do. The lesson says policies are covered in an upcoming lesson.
 
 **Default groups in every domain**  
+
 IAM creates two groups in each domain:
 
 - Domain Administrators
@@ -266,6 +267,54 @@ IAM creates two groups in each domain:
 Beyond these two, you can create additional groups as needed. The lesson ends with a demo of creating groups in the console.
 
 One note: the transcript at one point says "all identity domain" for the second group, but from context and the earlier mention it is the All Domain Users group.
+
+### Dynamic Group
+
+<p align="justify">A dynamic group is a group of resources (not people) whose membership is decided automatically by matching rules you write. Instead of adding members one by one, you define rules, and any resource that matches becomes a member.</p>
+
+
+**Recap of terms**
+
+- Principal: the identity of a caller trying to access or operate on a resource.
+- User: any human with access to OCI resources.
+- Instance: a unique virtual machine host in your tenancy.
+- Service: an application developed and operated by OCI (compute, networking, IAM, and so on) that provides functionality to end users.
+- Resource: a unit exposed by a service, such as a database, a load balancer, or anything you create in the cloud.
+
+**Resource principal patterns**
+
+The lesson uses analogies to explain three patterns.
+
+1. Infrastructure principal (birth certificate): provisioning a resource proves it exists. IAM lets instances become authorized actors, so an instance, or an application running on it, can call other services. Example: an instance principal calling Object Storage.
+2. Stack principal (passport): one principal is projected on top of another, giving the resource the permissions and credentials to act within OCI. Example: a database calling Object Storage to keep backups.
+3. Ephemeral principal (temporary one-day badge): short-lived credentials using injected identifiers. Example: functions given limited-time access to Object Storage.
+
+**What a dynamic group is**
+
+<p align="justify">A dynamic group groups these resource principals together as "principal actors," similar to how user groups group people. You then write policies for the dynamic group that permit its members to make API calls to OCI services. Examples: an instance calling Object Storage, a database calling the Vault service, or a function calling another service.</p>
+
+**Why "dynamic"**
+
+<p align="justify">Membership is defined by matching rules. For example, a rule can say that instances in a particular compartment are members. If you launch or delete instances in that compartment, membership updates automatically, with no manual adding or removing.</p>
+
+**Matching rule examples**
+
+- All instances in a compartment, by specifying the compartment ID.
+- A specific instance, by specifying its instance ID.
+- A resource type (for example `dbaas`) combined with a compartment.
+- Resource types such as functions or certificates within a compartment.
+
+**Policies for dynamic groups**
+
+<p align="justify">A policy uses the keyword `dynamic-group`, followed by the domain name and group name. The lesson's example allows the members to manage objects in the tenancy, with additional conditions limiting it to a particular bucket and a specific region. Members could be a group of instances or a certificate authority keeping records in buckets. A similar policy lets a `DatabaseBackUp` dynamic group manage objects, again with extra conditions.</p>
+
+**Workflow**
+
+1. Create the dynamic group.
+2. Define the matching rule that adds principal actors to it.
+3. Write policies granting access.
+
+Without a policy, the members can't do anything.
 
 ## 4.4 Administrations Roles
 
