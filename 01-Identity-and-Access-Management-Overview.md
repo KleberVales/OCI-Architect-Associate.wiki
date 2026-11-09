@@ -73,6 +73,8 @@ Core components
 
 # 3. Default Domains
 
+<p align="justify">The Default domain is the first identity domain that OCI creates automatically when your tenancy is set up. As the lesson explains, an identity domain is a container for storing and managing users and their roles, federating and provisioning users, and securing application integration through SSO using protocols like SAML or OAuth. The Default domain lives in the root compartment of your tenancy, and you can use it for any users, groups, or applications you want to create or integrate there.</p>
+
 # 4. Identity Domains 
 
 ## 4.1 Introduction
