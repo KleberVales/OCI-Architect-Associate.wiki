@@ -37,11 +37,11 @@
 
 ## 1.1 What is  OCI IAM?
 
-OCI IAM (Oracle Cloud Infrastructure Identity and Access Management) is a cloud-native service that handles identity and access management for OCI. It has two main parts: Authentication(AuthN) and Authorization(AuthZ).
+<p align="justify">OCI IAM (Oracle Cloud Infrastructure Identity and Access Management) is a cloud-native service that handles identity and access management for OCI. It has two main parts: Authentication(AuthN) and Authorization(AuthZ).</p>
 
 ## 1.2 OCI IAM: Authentication(AuthN)
 
-This confirms who is requesting access. It covers the full identity lifecycle and supports inbound, outbound, and SSO scenarios. It can also integrate with existing identity stores, external identity providers, and applications.
+<p align="justify">This confirms who is requesting access. It covers the full identity lifecycle and supports inbound, outbound, and SSO scenarios. It can also integrate with existing identity stores, external identity providers, and applications.</p>
 
 Authentication methods
 
@@ -106,6 +106,32 @@ Core components
 # 4. Identity Domains 
 
 ## 4.1 Introduction
+
+<p align="justify">An Identity Domain is a logical container that represents a user population in OCI, along with its associated configurations and security settings. Think of it as a self-contained Identity and Access Management (IAM) service that handles various IAM use cases.</p>
+
+### What you can do with an identity domain
+
+- Manage users, groups, and dynamic groups.
+- Secure applications using OAuth and federation.
+- Enable multifactor authentication and configure adaptive security.
+- Provision users and import them from Active Directory using the AD Bridge, or from any other directory using the Provisioning Bridge.
+- Configure PAM and RADIUS Proxy applications.
+- Configure app gateways for applications that don’t support OAuth or SAML.
+- Add applications from the application catalog (400+ preconfigured templates) or through SAML, OpenID Connect, or proxy gateways and bridges, whether on-premises or in the cloud.
+
+### Example use cases
+
+- Employees: one domain to manage access to cloud and on-premises applications, simplifying authentication and authorization.
+- Business partners: an isolated domain for supply chain and ordering systems, with its own user population, authentication, and access policies.
+- Consumers: a separate domain for public-facing applications, with authentication settings suited to end users.
+
+### Four core capabilities
+
+- Inbound authentication and SSO: how users authenticate into the service, including social logon and federated logon (so you can use Active Directory without moving AD credentials to the cloud), delegated authentication between AD and IAM via the AD Bridge, plus MFA and adaptive security.
+- Identity store and lifecycle management: onboarding users through bridges, the console, CLI, or API, with self-service registration, automated provisioning and de-provisioning, synchronization, and management of roles and group membership.
+- Outbound authentication and SSO: once the user and their permissions are known, single sign-on to target applications such as SaaS apps, enterprise apps, Linux hosts, or VPN clients.
+- OCI authorization using access policies: IAM policies that manage access to OCI resources like compute, storage, and networking.
+
 ## 4.2 OCI IAM Identity Domain Types
 ## 4.3 Objects
 ## 4.4 Administrations Roles
