@@ -383,6 +383,69 @@ allow group X to manage instances in tenancy
 
 ---
 
+### Tag Based Access Control
+
+how tags let you write one policy that spans many compartments, groups, and resources, instead of repeating the same policy over and over.
+
+**Background: OCI tagging**
+
+Tags add metadata to resources as key-value pairs, grouped in a namespace for more structured tagging. For example, you might tag resources by project, cost center, or project phase (production or development).
+
+**What tag-based access control is**
+
+You use tags in a policy's condition to control access. Benefits:
+- Write policies that span compartments, groups, and resources.
+- Scope access to many groups through a single statement.
+- Grant or revoke access by applying or removing tags, without changing the original policy.
+
+**How it works**
+
+You add conditions with tag variables, based on a tag on either:
+
+- the requester (a group, dynamic group, or compartment), or
+- the target of the request (a resource or a compartment).
+
+**Tags on the requester**
+
+The variable for a group is `request.principal.group.tag.<namespace>.<key>`.
+
+- *Example 1:* allow any user to manage instances in the HR compartment where the group's tag (namespace `operation`, key `project`) equals `Prod`. Any user in a group carrying that tag gets access.
+- The same approach works for dynamic groups.
+- *Example 3:* tags on a compartment. Instances in a particular dynamic group that also reside in a compartment tagged `Prod` can manage objects in the tenancy.
+
+**Tags on the target**
+
+The variable is `target.resource.tag.<namespace>.<key>`.
+- *Example:* allow group A to manage all resources in compartment HR only if the target resources are tagged `operation.project = Prod`.
+- You can also tag the target compartment, using `target.resource.compartment.tag...`.
+
+**Real-life example 1: shared admin access to a new compartment**
+
+- Compartments project A, B, and C each have an admin group (A-Admin, B-Admin, C-Admin) with full access to its own compartment. All three groups are tagged with namespace `employee group`, key `role`, value `Admin`.
+- You now add a Test compartment that all three admin groups should manage, without creating and maintaining a separate group (people leave and join, so keeping it in sync would be painful).
+- Policy: `allow any-user to manage all-resources in compartment Test where request.principal.group.tag.<employee group>.role = 'Admin'`.
+- All three groups get access, and any group you tag the same way later gets access automatically, with no policy change.
+
+**Real-life example 2: tagged compartments**
+
+- Projects A, B, and C each contain a test and a prod child compartment. Every test compartment is tagged `ResourceGroup.Role = Test`.
+- Policy: `allow group DomainA/Testers to use all-resources in tenancy where target.resource.compartment.tag.ResourceGroup.Role = 'Test'`.
+- Testers get access to all three test compartments. To revoke it, change the tag value, with no policy edits.
+
+**Service support note**
+
+All OCI services support the policy variables `request.principal.compartment`, `request.principal.group`, and `target.resource.compartment.tag`. But not all services support `target.resource.tag`, so check the official documentation for the current list of supported services.
+
+**Summary**
+
+| Tag location | Variable | Use |
+|---|---|---|
+| Requesting group | `request.principal.group.tag...` | Access based on how the group is tagged |
+| Target resource | `target.resource.tag...` | Access based on how the resource is tagged |
+| Target compartment | `target.resource.compartment.tag...` | Access based on how the compartment is tagged |
+
+Tag the requester or the target, write the policy against the tag, and manage access just by changing tags.
+
 # 3. Default Domains
 
 <p align="justify">The Default domain is the first identity domain that OCI creates automatically when your tenancy is set up. As the lesson explains, an identity domain is a container for storing and managing users and their roles, federating and provisioning users, and securing application integration through SSO using protocols like SAML or OAuth. The Default domain lives in the root compartment of your tenancy, and you can use it for any users, groups, or applications you want to create or integrate there.</p>
