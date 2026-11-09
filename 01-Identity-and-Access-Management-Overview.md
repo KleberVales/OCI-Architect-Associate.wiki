@@ -69,13 +69,13 @@ Core components
 
 ## 2.1 Introduction
 
-Compartments are logical containers that help you organize, isolate, and secure resources in OCI, and they work hand in hand with policies, which scope permissions to a tenancy or a specific compartment. The lesson ends by pointing to a demo.
+<p align="justify">Compartments are logical containers that help you organize, isolate, and secure resources in OCI, and they work hand in hand with policies, which scope permissions to a tenancy or a specific compartment. The lesson ends by pointing to a demo.</p>
 
 **The folder analogy**
 
-When you open an OCI account, you get a tenancy, which is also called the **root compartment**. Think of it as the main folder on your computer. Just as you create sub-folders to organize files, you create more compartments inside the root compartment. For example, a Network compartment might hold a Virtual Cloud Network and a Load Balancer, while a Storage compartment holds Block Storage and File Storage.
+<p align="justify">When you open an OCI account, you get a tenancy, which is also called the **root compartment**. Think of it as the main folder on your computer. Just as you create sub-folders to organize files, you create more compartments inside the root compartment. For example, a Network compartment might hold a Virtual Cloud Network and a Load Balancer, while a Storage compartment holds Block Storage and File Storage.</p>
 
-You're free to organize however suits you: by project, by region, or by team (like the production and development compartments from the earlier demos). You *can* keep everything in the root compartment, but the best practice is to create dedicated compartments to isolate and manage resources.
+<p align="justify">You're free to organize however suits you: by project, by region, or by team (like the production and development compartments from the earlier demos). You *can* keep everything in the root compartment, but the best practice is to create dedicated compartments to isolate and manage resources.</p>
 
 **Key features**
 
@@ -93,19 +93,19 @@ You're free to organize however suits you: by project, by region, or by team (li
 
 **Policy attachment note**
 
-The lesson says that when you attach a policy to a compartment, you are defining who can access, modify, or delete that policy. It defers the details to the upcoming policy attachment lesson.
+<p align="justify">The lesson says that when you attach a policy to a compartment, you are defining who can access, modify, or delete that policy. It defers the details to the upcoming policy attachment lesson.</p>
 
 ## 2.2 Compartment Quotas
 
 how to control resource consumption in compartments using quota policies, and how to control spending using budgets.
 
-Quotas (set, unset, zero) control how much of a resource a compartment can use, and budgets control how much it can spend. Together they keep resource use efficient and costs under control.
+<p align="justify">Quotas (set, unset, zero) control how much of a resource a compartment can use, and budgets control how much it can spend. Together they keep resource use efficient and costs under control.</p>
 
-One small note: the transcript says "set keyword for setting resource quota limit, and set keyword to reset quota," but the second one should be unset, as the rest of the lesson makes clear.
+<p align="justify">One small note: the transcript says "set keyword for setting resource quota limit, and set keyword to reset quota," but the second one should be unset, as the rest of the lesson makes clear.</p>
 
 **The scenario**
 
-Say you want only 10 bare metal instances across three departments, with the production team limited to 4 of them. As an administrator, you set compartment quotas to limit how much of a resource each compartment can consume.
+<p align="justify">Say you want only 10 bare metal instances across three departments, with the production team limited to 4 of them. As an administrator, you set compartment quotas to limit how much of a resource each compartment can consume.</p>
 
 **Quota policy syntax**
 
@@ -140,7 +140,7 @@ The lesson's example uses two statements:
 
 **Budgets**
 
-Beyond quotas, you can limit OCI spending with budgets on a compartment. For example, if you allocate $2,000 per month to the production compartment, you set a budget with a threshold. You can then track actual spending and receive alerts when you reach the threshold percentage.
+<p align="justify">Beyond quotas, you can limit OCI spending with budgets on a compartment. For example, if you allocate $2,000 per month to the production compartment, you set a budget with a threshold. You can then track actual spending and receive alerts when you reach the threshold percentage.</p>
 
 
 ## 2.3 Policies
