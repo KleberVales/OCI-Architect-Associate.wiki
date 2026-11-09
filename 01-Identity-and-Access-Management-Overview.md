@@ -68,8 +68,62 @@ Core components
 # 2. Compartments
 
 ## 2.1 Introduction
+
 ## 2.2 Compartment Quotas
+
 ## 2.3 Policies
+
+<p align="justify">A policy combines a subject (who), an action (verb and resource type), and a placement (where), with optional conditions for finer control. The lesson also showed the documentation pages for the core services, where each service lists its aggregate and individual resource types.</p>
+
+**Ground rules**
+
+- Everything is denied by default. Policies only ever allow something; there is no such thing as a deny policy.
+- Follow least privilege: give only the minimum permission needed for someone to do their task.
+
+**Policy syntax: four key aspects**
+
+1. Subject: who is allowed.
+2. Action: what the subject can do on which resources (verb + resource type).
+3. Placement (location): the scope where access applies.
+4. Condition: optional, for going more granular.
+
+**1. Subject clause**
+
+- Group: use the `group` keyword, then `domain name/group name`. Example: a network admin group in the production domain.
+- Dynamic group: `dynamic-group` followed by `domain name/dynamic group name`, used when one service needs to call another (for example, compute instances calling Object Storage or Vault).
+- OCIDs: you can use the unique identifier instead of the name.
+- Any user: means anybody in the tenancy.
+- Chaining groups: if several groups need the same permissions, list them in one policy (for example, `A-admin, B-admin`) instead of writing multiple policies.
+- Default domain pitfall: if you don't prefix a domain name, the default domain is implied. Always prefix the domain name, even for the default domain (write `Default/group-name`), for readability.
+
+**2. Action clause**
+
+<p align="justify">Behind the scenes, permissions are API operations. To keep things manageable, OCI bundles them into verb and resource type pairs in plain-English syntax.</p>
+
+Verbs (access increases as you go down):
+
+| Verb | Meaning |
+|---|---|
+| inspect | Observe and monitor; nothing beyond that |
+| read | Basic access, but not all capabilities of the resource |
+| use | Modify pre-existing resources |
+| manage | Do anything on the resource |
+
+<p align="justify">Object examples from the lesson: inspect lets you learn about objects in a bucket (like how many, or whether one exists) without accessing the object; read lets you read the content; use covers things like re-encrypting an object with a different key version; manage covers creating and deleting. These four levels are consistent across all OCI resources.</p>
+
+**Resource types:**
+
+- all-resources: every resource in OCI, including future services. This is the highest level.
+- Aggregate (family) types: group related resources, such as the database family, instance family, object family, volume family, or virtual network family.
+- Individual types: granular choices, such as `manage db-nodes`, `use databases`, `manage vcn`, `use subnet`, or `read vcn`. These avoid granting access to every component of a service.
+- Exception: some resources have no aggregate type, such as identity. To let admins create compartments or manage users and groups, you must write policies at the individual resource type level.
+
+**3. Placement (location)**
+- `in tenancy` for the entire tenancy.
+- `in compartment <name>` for a specific compartment by name.
+- `in compartment id <OCID>` for a compartment by OCID.
+
+<p align="justify">Example from the lesson: allow the network admin subject to manage the virtual network family in compartment sandbox, which scopes their permissions to that compartment only.</p>
 
 # 3. Default Domains
 
@@ -133,8 +187,6 @@ Core components
 - OCI authorization using access policies: IAM policies that manage access to OCI resources like compute, storage, and networking.
 
 ## 4.2 OCI IAM Identity Domain Types
-
-
 
 **1. Free**
 - Every OCI account includes the default identity domain, which is of the Free type, and it lets you manage access to all OCI resources.
