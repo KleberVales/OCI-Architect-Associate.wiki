@@ -318,5 +318,36 @@ Without a policy, the members can't do anything.
 
 ## 4.4 Administrations Roles
 
+When an identity domain is created, a domain admin is created with it. This admin is a superuser who can manage users, groups, applications, system configuration, and security settings, as well as audit and notification actions. The domain admin often wants to share some of that responsibility, for example giving one person user management duties or making someone the security admin. Administrator roles let the domain admin delegate these duties.
+
+The roles are predefined and come with a broad set of permissions for managing the domain and its components, so you don't need to write complex policy statements.
+
+**The predefined roles**
+
+| Role | What it can do |
+|---|---|
+| Identity Domain Administrator | Superuser with access to all capabilities of the domain; responsible for delegating roles to other users |
+| Security Administrator | Manages system settings and security configurations, password policies, sign-in policies, multi-factor authentication, and identity providers |
+| Application Administrator | Creates, updates, and manages applications; grants or revokes access to an application for users and groups |
+| User Administrator | Manages users, groups, and their memberships: creating and deleting users and groups and related capabilities |
+| User Manager | Has more limited permissions than User Administrator; can be assigned to manage all users or users in a specific group; handles account updates, activations, deactivations, password resets, and more |
+| Help Desk Administrator (user support) | Manages user accounts, unlocks them, and handles password resets, authentication factors, and bypass codes |
+| Audit Administrator | Generates and runs reports for the identity domain and tracks activities |
+
+**Scope: roles vs. policies**
+
+These roles apply to users within that particular domain and give granular access to the applications and data planes integrated with it. They do not extend to compartments, which is what makes them different from policy-based access management.
+
+**Key benefits**
+
+- Predefined roles with well-defined permissions make the domain easier to manage.
+- Roles are tied to the capabilities of the identity domain, so they stay relevant to your organization's context.
+- Delegation is simpler: you assign a role instead of navigating complex policies, and the user doesn't need to understand policy management in depth.
+- The roles align with cloud security best practices.
+
+**Summary**
+
+Administrator roles are an effective way to delegate responsibilities within a domain, simplify access management, and follow security best practices. The lesson ends by pointing to a demo.
+
 # 5. Network Sources
 
