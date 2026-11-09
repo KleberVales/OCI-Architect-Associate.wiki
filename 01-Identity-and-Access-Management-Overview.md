@@ -236,6 +236,37 @@ lists several methods for onboarding users to OCI IAM:
 **Summary**  
 <p align="justify">Users move through non-existent, activated, deactivated, and deleted stages. Tenancy admins, domain admins, and policy-authorized users can manage them, and you can onboard them manually, in bulk, through self-registration, or through automated integrations with external systems. The next lesson is a demo of some of these onboarding methods.</P>
 
+### Groups
+
+<p align="justify">A group is a collection of users who share common roles, permissions, and access policies. For example, you might have a network admin group for users who manage the network in your tenancy, or groups for people handling instances or certificate management.</P>
+
+**Why groups are needed**  
+- Simpler access management: you grant permissions to a group of users instead of to each individual user.
+- Easier tracking and auditing: you can see which groups have access to specific resources, which matters for security and compliance and makes it easier to spot potential security risks.
+
+**How groups are used in a domain**  
+1. After an identity domain is created, the domain admin creates groups aligned to your organization structure and access requirements (for example engineering, marketing, or finance).
+2. The domain admin adds users to those groups based on their roles, so people with similar responsibilities are together.
+3. Permissions are then set through policies, which define what the users in each group can do. The lesson says policies are covered in an upcoming lesson.
+
+**Default groups in every domain**  
+IAM creates two groups in each domain:
+
+- Domain Administrators
+  - If you create an admin user during domain creation, that user is added to this group.
+  - It cannot be deleted, and it must always have at least one user.
+  - Any user added to it gets full control over the capabilities of that identity domain, so be careful about who you add.
+
+- All Domain Users
+  - Automatically assigned whenever a new user is created, so all new users are part of it by default.
+  - It does not appear in the Groups tab.
+  - If you assign this group to an application, every user in it can access that application, so keep that in mind.
+  - It is created by IAM rather than by the administrator, so it cannot be deleted.
+
+Beyond these two, you can create additional groups as needed. The lesson ends with a demo of creating groups in the console.
+
+One note: the transcript at one point says "all identity domain" for the second group, but from context and the earlier mention it is the All Domain Users group.
+
 ## 4.4 Administrations Roles
 
 # 5. Network Sources
