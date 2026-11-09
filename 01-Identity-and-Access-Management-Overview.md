@@ -197,6 +197,82 @@ Verbs (access increases as you go down):
 
 <p align="justify">Example from the lesson: allow the network admin subject to manage the virtual network family in compartment sandbox, which scopes their permissions to that compartment only.</p>
 
+### IAM Policy Optimization
+
+IAM Policy Optimization is the practice of reducing redundancy, merging statements, and refining permissions in OCI IAM policies so they are easier to manage, more secure, and stay within service limits. The lessons cover several optimization techniques.
+
+**Removing redundancy**
+
+- Exact duplicates
+
+Identical statements attached to the same compartment, often because different teams manage policies without coordination. Remove the duplicates, set clear policy ownership, and add a review process for new policies.
+
+- Duplicates through inheritance
+
+Policies attached to a parent compartment are inherited by all child compartments. If compartment A lets Network Admins manage the virtual network family, the same policy in child compartment B adds nothing, so remove it.
+
+- Duplicates through verbs
+
+| Verb | Permission Level |
+|---|---|
+| inspect | View basic information only (no modifications) |
+| read | View detailed resource info and capabilities |
+| use | Interact with the resource (specific operations) |
+| manage | Full control: create, update, delete |
+
+> Each higher-level verb includes all permissions from lower-level verbs. `manage` = use + read + inspect.
+
+- Restrictions in a child don’t work
+
+A child policy listing only specific permissions (for example, security list update and move) doesn’t restrict the group, because it already inherits broad manage from the parent.
+
+Likewise, adding an MFA condition in the child is ignored. When multiple in-scope policies apply, the policy granting the maximum permission wins, regardless of where it is attached, and later conditions trying to restrict it are ignored.
+
+- Merging policies by group membership
+
+Parent compartment A has children B and C, each with a similar policy for network admin groups B and C.
+
+If both groups have the same members, combine them into one statement attached to the parent, referencing both groups. But that would also grant permissions in the parent, so add a condition: where target.compartment.name = 'B' or 'C'.
+
+If the groups have different members, use a condition with any and all operators: the policy applies if any of the sets is true, and each set requires all of: target compartment equals B and request.groups.id equals network admin B’s OCID, or the same for C. A member of B’s group accessing C is denied.
+
+- Enforcing Least Privilege
+
+Using verbs grants predefined permission sets that may include more than needed. To follow least privilege:
+
+- Explicitly list only required permissions (e.g., `INSTANCE_CREATE`, `SUBNET_ATTACH`, `INSTANCE_DELETE`)
+- Remove unwanted permissions from the verb's default set
+- Keeps policies focused and secure
+
+Example: If Group X only needs to launch an instance, attach it to a subnet, and assign a network security group — don't grant `manage instances`; grant only the specific actions required.
+
+- Multiple Groups Needing the Same Permissions
+
+Instead of separate policies per group, use one statement referencing both groups:
+
+```
+allow group X, group Y to manage instances in compartment A
+```
+
+Then refine with **explicit actions** (create, update, delete, inspect) instead of `manage` to enforce least privilege.
+
+---
+
+- Using Patterns in Policy Conditions
+
+Use naming-convention patterns to dynamically apply permissions across multiple compartments:
+
+```
+allow group X to manage instances in tenancy
+ where target.compartment.name like 'ProjectX*'
+```
+
+- `ProjectX*` matches all compartments whose names start with `ProjectX`
+- Combines separate production/development policies into one
+- Reduces redundancy and simplifies updates
+
+---
+
 # 3. Default Domains
 
 <p align="justify">The Default domain is the first identity domain that OCI creates automatically when your tenancy is set up. As the lesson explains, an identity domain is a container for storing and managing users and their roles, federating and provisioning users, and securing application integration through SSO using protocols like SAML or OAuth. The Default domain lives in the root compartment of your tenancy, and you can use it for any users, groups, or applications you want to create or integrate there.</p>
