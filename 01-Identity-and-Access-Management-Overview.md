@@ -471,7 +471,40 @@ Without a policy, the members can't do anything.
 
 **Summary**
 
-Administrator roles are an effective way to delegate responsibilities within a domain, simplify access management, and follow security best practices. The lesson ends by pointing to a demo.
+<p align="justify">Administrator roles are an effective way to delegate responsibilities within a domain, simplify access management, and follow security best practices. The lesson ends by pointing to a demo.</p>
 
 # 5. Network Sources
+
+how to use network sources to control access in OCI based on the IP address a request comes from.
+
+<p align="justify">Create a network source with the allowed IPs, then reference it in a policy condition. The next lesson is a demo of setting up network sources in the console.</p>
+
+**The idea**
+
+<p align="justify">Think of a network source as a gatekeeper: it allows access to your resources only if the request originates from the IP addresses you've specified.</p>
+
+**How it works: two steps**
+
+**1. Define the IP addresses**
+
+- Create a network source object and add the IP addresses you want to allow.
+- The list can include addresses from your Virtual Cloud Network (VCN), public IP addresses, or both.
+- It can be a long list or just a single IP address, depending on your needs.
+
+**2. Write a policy that uses it**
+
+- Write a normal policy that allows a group to perform actions on resources in a compartment or tenancy.
+- Scope it down with an additional condition using the variable `request.networkSource.name`, with your network source as the parameter.
+- The policy then lets the group manage those resources only if the request comes from an IP address in that network source.
+
+**Why use it**
+
+<p align="justify">It protects critical resources by allowing access only from specific locations, such as your office, a few trusted public IP addresses, or particular VCNs.</p>
+
+**Connection to earlier lessons**
+
+<p align="justify">This builds on the policy syntax lesson, where the fourth element of a policy, the optional condition, lets you go more granular. Network sources are one practical use of that condition clause.</p>
+
+
+
 
