@@ -176,6 +176,15 @@ Your tenancy starts with a default domain of the Free type. If you need more use
 This also lines up with my first answer about the Default domain: its type does start as Free, but the lesson doesn't mention the variation by tenancy age that I raised there, so rely on the lesson and the official documentation for that.
 
 ## 4.3 Objects
+
+Users: These represent individuals or systems that need to access OCI resources.
+
+Groups: Collections of users who need the same type of access to a specific set of resources.
+
+Dynamic Groups: Group resources (such as compute instances) using matching rules, rather than manually listing members.
+
+Applications: Applications integrated via SSO (single sign-on) or OAuth.
+
 ## 4.4 Administrations Roles
 
 # 5. Network Sources
