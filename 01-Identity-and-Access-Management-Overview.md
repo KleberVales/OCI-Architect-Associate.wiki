@@ -69,7 +69,79 @@ Core components
 
 ## 2.1 Introduction
 
+Compartments are logical containers that help you organize, isolate, and secure resources in OCI, and they work hand in hand with policies, which scope permissions to a tenancy or a specific compartment. The lesson ends by pointing to a demo.
+
+**The folder analogy**
+
+When you open an OCI account, you get a tenancy, which is also called the **root compartment**. Think of it as the main folder on your computer. Just as you create sub-folders to organize files, you create more compartments inside the root compartment. For example, a Network compartment might hold a Virtual Cloud Network and a Load Balancer, while a Storage compartment holds Block Storage and File Storage.
+
+You're free to organize however suits you: by project, by region, or by team (like the production and development compartments from the earlier demos). You *can* keep everything in the root compartment, but the best practice is to create dedicated compartments to isolate and manage resources.
+
+**Key features**
+
+1. One compartment per resource: every resource belongs to exactly one compartment. A virtual machine can be in Compartment A or B, but not both at once.
+
+2. Access control: a policy statement specifies the tenancy or a particular compartment, so users get access only to resources within that scope. Example: allow a group to manage block storage, but only in Compartment A.
+
+3. Cross-compartment interaction: resources in different compartments can still interact. A virtual machine can use a VNIC from a Virtual Cloud Network in another compartment, so you can keep all VCNs in one compartment and all VMs in another.
+
+4. Moving resources: you can move a resource from one compartment to another, for example a VM from Compartment A to B.
+
+5. Global scope: compartments span regions. If you create one in your home region (the lesson uses Phoenix), it's available in every region your tenancy is subscribed to. So instances in Phoenix and Lisbon can both sit in Compartment A.
+
+6. Nested compartments: compartments can be nested up to **six levels deep**. For example, a project compartment, then a sub-compartment per team, then sub-compartments for each team's specific needs. This lets you map your logical hierarchy to your project structure and define more granular access control.
+
+**Policy attachment note**
+
+The lesson says that when you attach a policy to a compartment, you are defining who can access, modify, or delete that policy. It defers the details to the upcoming policy attachment lesson.
+
 ## 2.2 Compartment Quotas
+
+how to control resource consumption in compartments using quota policies, and how to control spending using budgets.
+
+Quotas (set, unset, zero) control how much of a resource a compartment can use, and budgets control how much it can spend. Together they keep resource use efficient and costs under control.
+
+One small note: the transcript says "set keyword for setting resource quota limit, and set keyword to reset quota," but the second one should be unset, as the rest of the lesson makes clear.
+
+**The scenario**
+
+Say you want only 10 bare metal instances across three departments, with the production team limited to 4 of them. As an administrator, you set compartment quotas to limit how much of a resource each compartment can consume.
+
+**Quota policy syntax**
+
+Using the lesson's example (limit production to 4 VCNs), a quota policy has these parts:
+
+1. Action keyword: `set`
+2. Service (resource) family: such as compute-core, object-storage, or vcn. The documentation lists the family name for each resource.
+3. `quota` keyword, followed by the quota name, which depends on the family. For VCN, the options include vcn-count and reserved-public-ip-count.
+4. Quota count: a number, such as 4.
+5. Location: `in tenancy` or `in compartment <name>`, here the production compartment.
+
+Result: a policy that limits the number of VCNs to 4 in the production compartment.
+
+**More examples from the lesson**
+
+- Limit an expensive resource like Exadata to one across the entire tenancy.
+- Set a limit of 10 cores for VM Standard 2 and bare metal standard compute series across the tenancy (or scope it down to one compartment).
+
+**The three quota actions**
+
+| Action | Purpose |
+|---|---|
+| set | Sets a quota limit for a resource |
+| unset | Resets the quota back to the default service limit of your tenancy |
+| zero | Sets the quota to zero, effectively removing access to the resource in that compartment |
+
+**Combining zero and unset**
+
+The lesson's example uses two statements:
+1. Zero all Exadata resources for the entire tenancy, using a wildcard in place of the quota name so every Exadata resource is covered.
+2. Unset the Exadata quota for the production compartment, which creates an exception: production gets the default service limit back, so Exadata is available only there.
+
+**Budgets**
+
+Beyond quotas, you can limit OCI spending with budgets on a compartment. For example, if you allocate $2,000 per month to the production compartment, you set a budget with a threshold. You can then track actual spending and receive alerts when you reach the threshold percentage.
+
 
 ## 2.3 Policies
 
