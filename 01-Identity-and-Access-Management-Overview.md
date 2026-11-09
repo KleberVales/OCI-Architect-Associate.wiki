@@ -7,11 +7,10 @@
 
 # 2. Identity Domains 
 
-## 2.1 What are OCI IAM identity domains?
-## 2.2 Identity Domains
-## 2.3 OCI IAM with identity Domains
-
-# 3. OCI IAM Identity Domain Types 
+## 2.1 introduction
+## 2.2 OCI IAM Identity Domain Types
+## 2.3 Objects
+## 2.4 Administrations Roles
 
 ---
 
