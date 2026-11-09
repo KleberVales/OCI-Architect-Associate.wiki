@@ -133,6 +133,48 @@ Core components
 - OCI authorization using access policies: IAM policies that manage access to OCI resources like compute, storage, and networking.
 
 ## 4.2 OCI IAM Identity Domain Types
+
+
+
+**1. Free**
+- Every OCI account includes the default identity domain, which is of the Free type, and it lets you manage access to all OCI resources.
+- It's the right choice if you don't need anything additional or any application integration.
+- It supports various authentication methods, but is limited to **2,000 users**.
+- It is not suitable for enterprise-level workforce access management.
+
+**2. Oracle Apps**
+- This type is tied to certain Oracle services. If you purchase Oracle SaaS, PaaS, or GBU applications, or VBCs, the domain comes bundled with them.
+- You can't select or create it in the console, because it's associated with the service teams.
+
+**3. Oracle Apps Premium**
+- This one **can** be selected in the console.
+- It supports hybrid IAM scenarios, including proxies, gateways, and bridges that extend IAM to on-premises or OCI-hosted Oracle applications such as Oracle E-Business Suite, PeopleSoft, or databases.
+- It's built for Oracle applications, letting you keep an on-premises environment while managing identities in the cloud.
+- You can add non-Oracle applications, but only **six**.
+
+**4. Premium**
+- Fully loaded, with all features and no restrictions.
+- Limits on users, groups, and applications are set high to support enterprise requirements.
+- Compatible with hybrid scenarios, so on-premises workloads are supported.
+- Choose it if you want Oracle as your identity and access management provider.
+
+**5. External User**
+- Meant for non-employees and consumer use cases, such as contractors or a consumer application that must scale to a large number of users.
+- Supports social logon, self-service, password management, and similar features, plus hybrid features.
+
+| Type | Best for | Notable limit or note |
+|---|---|---|
+| Free | Basic OCI access, no integrations | 2,000 users |
+| Oracle Apps | Bundled with Oracle SaaS/PaaS/GBU/VBC | Not selectable in console |
+| Oracle Apps Premium | Hybrid Oracle app scenarios | Only 6 non-Oracle apps |
+| Premium | Enterprise workforce IAM | High limits, no restrictions |
+| External User | Contractors and consumers | Built for large-scale external identities |
+
+**Key takeaway**
+Your tenancy starts with a default domain of the Free type. If you need more users or integration of Oracle and non-Oracle applications, you can switch from Free to Premium or External User depending on your requirements.
+
+This also lines up with my first answer about the Default domain: its type does start as Free, but the lesson doesn't mention the variation by tenancy age that I raised there, so rely on the lesson and the official documentation for that.
+
 ## 4.3 Objects
 ## 4.4 Administrations Roles
 
