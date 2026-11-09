@@ -1,4 +1,4 @@
-# 1. Introduction to OCI IAM 
+# 1. OCI IAM 
 
 ## 1.1 What is  OCI IAM?
 ## 1.2 OCI IAM: Authentication(AuthN)
