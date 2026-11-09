@@ -60,6 +60,11 @@ In short, it lets you control who has access to which cloud resources.
 
 ## 1.4 OCI IAM Components
 
+Core components
+
+- Identity domains: logical containers for users, groups, and applications (for example, separating production and development teams)
+- Compartments: logical containers that isolate and secure resources in a tenancy
+
 # 2. Compartments
 
 ## 2.1 Introduction
