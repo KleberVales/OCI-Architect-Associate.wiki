@@ -197,6 +197,116 @@ Verbs (access increases as you go down):
 
 <p align="justify">Example from the lesson: allow the network admin subject to manage the virtual network family in compartment sandbox, which scopes their permissions to that compartment only.</p>
 
+### Conditional Policies
+
+how to add conditions to policies using the `where` keyword, for more advanced and fine-grained access control.
+
+The `where` clause adds conditions to a policy using `request` and `target` variables, equal and not-equal operators, `any` and `all` for combining conditions, and strings or patterns as values. The lesson ends with a console demo.
+
+**Recap and purpose**
+
+A basic policy lets a subject perform actions in a placement (a compartment or the tenancy). Adding a `where` clause lets you narrow that down. A condition evaluates to True, False, or Not Applicable.
+
+**Variables: `request` and `target`**
+
+Conditions use variables whose names start with `request` or `target`, followed by a period.
+
+- `request`: attributes about the request itself, meaning who or what is making it.
+  - `request.user.id` with a user's OCID allows one specific user to make the request.
+  - `request.permission` narrows a broad verb. For example, if a group has `manage` on objects, a condition can limit them to only `OBJECT_INSPECT` and `OBJECT_CREATE`.
+  - `request.region` restricts the region the request is made in.
+- `target`: attributes about the resource being acted upon.
+  - `target.bucket.name` limits access to a specific bucket.
+  - `target.compartment.id` refers to the compartment being acted upon.
+
+A simple way to remember it: `request` describes who is making the request, and `target` describes what is being acted on.
+
+**Writing conditions**
+
+Single condition: a variable is either equal or not equal to a value, which returns True or False.
+
+Multiple conditions: use `any` or `all` with curly braces.
+
+| Keyword | Logic | Meaning |
+|---|---|---|
+| any | OR | If any sub-condition inside the braces is true, the whole condition is true |
+| all | AND | Every sub-condition must be true |
+
+**Values in conditions**
+
+- Strings: such as an email ID or an OCID. Enclose them in single quotes.
+- Pattern matching: use wildcards, for example a pattern that starts with `HR` followed by any characters.
+
+**Examples from the lesson**
+
+1. Restrict to a region: compartments are global and users can be enrolled in multiple regions, so a policy can let a Phoenix admin group manage resources only `where request.region = 'phoenix'`. If they try to act in another region, the condition evaluates to false and access is not granted.
+
+2. Exclude a compartment: allow a network admin group to manage the virtual network family across the entire tenancy, except for one compartment, using `where target.compartment.id != '<compartment OCID>'`.
+
+3. Restrict by workload type: allow the Autonomous Database admins group to manage autonomous databases where the target workload type is OLTP, Data Warehouse, or Autonomous JSON Database.
+
+**Connection to earlier lessons**
+
+- The network sources lesson used a condition (`request.networkSource.name`) to limit access by IP address.
+- The policy optimization lessons used `target.compartment.name` conditions and `any`/`all` to consolidate statements. This lesson explains how those pieces work.
+
+### Advanced Policies
+
+how to enforce least privilege by going beyond verbs and writing policies at the level of individual permissions and API operations.
+
+Verbs are a shortcut that hides predefined permission sets. For least privilege, combine `manage` or other verbs with conditions on specific permissions, operations, resources, or time so users get only what they need.
+
+**Background: what verbs actually do**
+
+A permission is the atomic unit of authorization controlling a user's ability to perform operations on resources. When you write a verb plus resource type (like `inspect volume`), OCI quietly grants one or more predefined permissions, so you don't have to know exactly which ones you need.
+
+Permissions are always written in **ALL CAPS**, such as `VOLUME_INSPECT`, `VOLUME_UPDATE`, or `VOLUME_WRITE`.
+
+**Volume example, level by level**
+
+- inspect: `VOLUME_INSPECT`, which maps to the `ListVolume` and `GetVolume` API operations.
+- read and use: permissions are added at each level. `use` includes inspect, update, and write permissions.
+- manage: all permissions of the resource, including `CREATE`, `DELETE`, and `MOVE`.
+
+Verbs are convenient, but they bundle permissions you may not need. To go more granular, you select individual permissions with conditions.
+
+**Example 1: audit group and objects**
+
+- Policy A: allow the audit group to `manage` objects in compartment Acme. The `manage` verb grants everything, so this does not enforce least privilege.
+- Rewrite: limit it to a specific bucket with `target.bucket.name`, and limit it to the create permission only, so they can't update or delete anything. Access is now restricted to one bucket and one permission.
+
+**Example 2: block volumes without delete**
+
+Group XYZ should list, create, update, write, or move block volumes, but not delete them. Two ways to write it:
+- Use `manage` with `request.permission` conditions that list each allowed permission, leaving out `VOLUME_DELETE`.
+- Use `manage` with a **not-equal** condition on `VOLUME_DELETE`, so they can do everything except delete.
+
+**Using API operations instead of permissions**
+
+Instead of `request.permission`, you can use `request.operation` and list the API operations to allow.
+
+**Example 3: inspect and upload objects**
+
+To let a group inspect or upload objects in any bucket of a compartment, limit them to `OBJECT_INSPECT` and `OBJECT_CREATE`. To narrow further, add `target.bucket.name` so it applies to one bucket only.
+
+**Going beyond permissions: time-based access**
+
+Conditions can also use time-based variables. For example, a contractor group can be allowed to use instances only during a specific time period.
+
+**Summary of the granularity options**
+
+| Technique | Variable | Effect |
+|---|---|---|
+| Limit to a resource | `target.bucket.name` | Applies to one bucket |
+| Limit to permissions | `request.permission` | Only the listed permissions |
+| Exclude a permission | `request.permission !=` | Everything except that permission |
+| Limit to API calls | `request.operation` | Only the listed operations |
+| Limit by time | time-based variables | Access only within a time frame |
+
+**Connection to earlier lessons**
+
+This builds on the policy syntax and conditional policies lessons (the `where` clause with `request` and `target`), and on the optimization lessons, where listing explicit permissions was used to merge statements while following least privilege.
+
 ### IAM Policy Optimization
 
 IAM Policy Optimization is the practice of reducing redundancy, merging statements, and refining permissions in OCI IAM policies so they are easier to manage, more secure, and stay within service limits. The lessons cover several optimization techniques.
