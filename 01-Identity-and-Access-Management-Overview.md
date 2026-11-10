@@ -102,8 +102,6 @@ how to control resource consumption in compartments using quota policies, and ho
 
 <p align="justify">Quotas (set, unset, zero) control how much of a resource a compartment can use, and budgets control how much it can spend. Together they keep resource use efficient and costs under control.</p>
 
-<p align="justify">One small note: the transcript says "set keyword for setting resource quota limit, and set keyword to reset quota," but the second one should be unset, as the rest of the lesson makes clear.</p>
-
 **The scenario**
 
 <p align="justify">Say you want only 10 bare metal instances across three departments, with the production team limited to 4 of them. As an administrator, you set compartment quotas to limit how much of a resource each compartment can consume.</p>
