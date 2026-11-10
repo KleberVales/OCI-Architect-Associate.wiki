@@ -749,7 +749,7 @@ The lesson compares it to folders on a desktop: instead of one giant pile of ide
 
 Each domain can have its own administrators, so the team that runs Dev doesn't need power over Prod.
 
-<img width="1623" height="544" alt="Screenshot from 2026-11-10 07-23-27" src="https://github.com/user-attachments/assets/07a28bc2-e3aa-4c3b-88bd-f14d61cef583" />
+<img width="800" height="450" alt="Screenshot from 2026-11-10 07-23-27" src="https://github.com/user-attachments/assets/07a28bc2-e3aa-4c3b-88bd-f14d61cef583" />
 
 
 # 5. Network Sources
