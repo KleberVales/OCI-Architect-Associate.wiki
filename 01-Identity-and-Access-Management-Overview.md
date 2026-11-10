@@ -19,6 +19,7 @@
 ## 4.2 OCI IAM Identity Domain Types
 ## 4.3 Objects
 ## 4.4 Administrations Roles
+## 4.5 Multiple identity domains
 
 # 5. Network Sources
 
@@ -723,6 +724,33 @@ Without a policy, the members can't do anything.
 **Summary**
 
 <p align="justify">Administrator roles are an effective way to delegate responsibilities within a domain, simplify access management, and follow security best practices. The lesson ends by pointing to a demo.</p>
+
+## 4.5 Multiple identity domains
+
+**The core question**
+
+If OCI already gives you a Default domain, why create more? Because one domain for everything doesn't work well in a large or complex organization.
+
+**Reasons for multiple domains**
+
+1. Isolation of identities and administrative control  
+
+Each domain is like a separate container with its own users and integrated applications. Example: a Production domain and a Development domain. People in one can't interfere with the other.
+
+2. Different security rules per domain  
+
+Each domain can have its own security policies, access controls, and compliance settings. For instance, production users might need stricter MFA and password rules than developers.
+
+3. Easier organization  
+
+The lesson compares it to folders on a desktop: instead of one giant pile of identities, you group them logically.
+
+4. Granular administration
+
+Each domain can have its own administrators, so the team that runs Dev doesn't need power over Prod.
+
+<img width="1623" height="544" alt="Screenshot from 2026-11-10 07-23-27" src="https://github.com/user-attachments/assets/07a28bc2-e3aa-4c3b-88bd-f14d61cef583" />
+
 
 # 5. Network Sources
 
