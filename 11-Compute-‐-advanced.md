@@ -21,6 +21,12 @@
 
 # 5. Infrastructure Maintenance
 
+## Introduction
+## Live Migration
+## Reboot Migration
+## Manual Migration
+## Infrastructure Failure Recovery
+
 
 ---
 
