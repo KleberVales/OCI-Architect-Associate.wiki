@@ -1,31 +1,27 @@
-## 1. Identity and Access Management Overview
+# 1. OCI IAM 
 
-### 1.1 Introduction to OCI IAM 
-### 1.2 Overview of Identity Domains 
-### 1.3 OCI IAM Identity Domain Types 
+## 1.1 What is  OCI IAM?
+## 1.2 Authentication(AuthN)
+## 1.3 Authorization(AuthZ)
+## 1.4 OCI IAM Components
 
-## 2. Identity and Access Management - basic
+# 2. Compartments
 
-### 2.1 Module Overview
-### 2.2 Default Domain
-### 2.3 Creating Identity Domains
-### 2.4 Managing Groups
-### 2.5 Managing User
-### 2.6 Understanding Administrator Role
-### 2.7 Policies
-### 2.8 Compartments
-### 2.9 Compartment Quotas
+## 2.1 Introduction
+## 2.2 Compartment Quotas
+## 2.3 Policies
 
-## 3. Identity and Access Management - Advanced
+# 3. Default Domains
 
-### 3.1 Policy Inheritance and Attachment for Compartments
-### 3.2 Conditional Policies
-### 3.3 Advanced Polices
-### 3.4 Tag Based Access Control
-### 3.5 Network Sources
-### 3.6 Dynamic Groups
-### 3.7 IAM Policy Optimization 
-### 3.8 Use-Case: Object Level IAM
+# 4. Identity Domains 
+
+## 4.1 Introduction
+## 4.2 OCI IAM Identity Domain Types
+## 4.3 Objects
+## 4.4 Administrations Roles
+## 4.5 Multiple identity domains
+
+# 5. Network Sources
 
 ## 4. Networking - Virtual Cloud Network
 
