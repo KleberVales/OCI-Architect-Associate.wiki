@@ -36,7 +36,7 @@ OCI provides two flavors of block storage:
 
 ---
 
-## Block Volume
+# 2. Block Volume
 
 Block Volume provides persistent, durable (99.99% annual durability), and high-performance storage with automatic replication and encryption.
 
@@ -211,7 +211,7 @@ Interaction with Performance-Based Autotuning
 
 If performance-based dynamic scaling with autotuning is also enabled, it will take effect when the volume is reattached to further dynamically scale performance as needed by workloads using the volume.
 
-## Local NVMe
+# 3. Local NVMe
 
 Local NVMe provides extremely low latency and high performance but is non-persistent and not protected by OCI—customers are responsible for data durability.
 
@@ -245,7 +245,7 @@ Example: For the BM.DenseIO2.52 shape, you will see eight drives: NVMe0 to NVMe7
 
 ---
 
-# 2. Volume Attachment Types
+# 4. Volume Attachment Types
 
 When attaching a block volume to a VM instance, you can choose between iSCSI and paravirtualized attachment types. 
 
@@ -289,7 +289,7 @@ Key Characteristics
 
 ---
 
-# 3. Volume Access Types
+# 5. Volume Access Types
 
 OCI Block Volume service offers three access types: Read/Write, Read/Write Shareable, and Read-Only Shareable. 
 
@@ -344,7 +344,7 @@ When using Read/Write Shareable, you must configure a clustered file system, suc
 
 ---
 
-# 4. Boot Volumes
+# 6. Boot Volumes
 
 Boot volumes in OCI provide remote boot disks for bare metal and virtual machine instances. 
 
