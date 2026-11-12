@@ -80,6 +80,18 @@ Each stored object consists of three main elements:
 
 3. A Unique Identifier (Key): A unique address or name that allows you to find and retrieve that file instantly.
 
+### Object-Level Storage Tier Assignment
+
+If the object is being uploaded to a standard default storage tier bucket, you can explicitly assign any storage tier to the object:
+
+- Standard
+- Infrequent Access
+- Archive
+
+Note: You can also change the storage tier for an object, but this is only possible in the case of a standard storage tier bucket.
+
+---
+
 # 3. Bucket
 
 A bucket is a logical container (a giant virtual folder) where you store all your files, known as objects.
@@ -104,6 +116,20 @@ There is a concept of pre-authenticated requests (PARs) that provide a way to le
 
 - Useful for granting temporary access to specific resources
 
+### Type os bucket
+
+There are two options at bucket creation level with respect to storage tiers:
+
+1. Standard storage tier bucket – Can contain a mix of objects with different storage tier assignments
+2. Archive storage tier bucket – Can only contain objects with an archive storage tier assignment
+
+Important notes:
+
+- When creating a bucket, you cannot change the default storage tier for the bucket
+- You specify the default storage tier during bucket creation (either Standard or Archive)
+
+---
+
 ---
 
 **Retention Rules**
@@ -125,8 +151,6 @@ Using a replication policy for a bucket, you can automatically replicate the obj
 ---
 
 # 4. Object Storage Tiers
-
-## 1.5 Object Storage Tiers
 
 Object Storage Tiers are the different service tiers offered by the cloud (like OCI) that allow you to classify and store your files based on access frequency and cost.
 
@@ -164,32 +188,6 @@ Storage tiers help you:
 
 - Maximize access performance where appropriate
 - Minimize storage costs
-
----
-
-**Bucket Creation and Storage Tiers**
-
-There are two options at bucket creation level with respect to storage tiers:
-
-1. Standard storage tier bucket – Can contain a mix of objects with different storage tier assignments
-2. Archive storage tier bucket – Can only contain objects with an archive storage tier assignment
-
-Important notes:
-
-- When creating a bucket, you cannot change the default storage tier for the bucket
-- You specify the default storage tier during bucket creation (either Standard or Archive)
-
----
-
-**Object-Level Storage Tier Assignment**
-
-If the object is being uploaded to a standard default storage tier bucket, you can explicitly assign any storage tier to the object:
-
-- Standard
-- Infrequent Access
-- Archive
-
-Note: You can also change the storage tier for an object, but this is only possible in the case of a standard storage tier bucket.
 
 ---
 
