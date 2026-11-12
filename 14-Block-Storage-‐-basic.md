@@ -1,17 +1,21 @@
 # 1. Block Storage
 
-# 2. Volume Attachment Types
+# 2. Block Volume
+
+# 3. Local NVMe
+
+# 4. Volume Attachment Types
 
 ## iSCSI
 ## Paravirtualized
 
-# 3. Volume Access Types
+# 5. Volume Access Types
 
 ## Read/Write
 ## Read/Write Shareable
 ## Read-Only Shareable
 
-# 4. Boot Volumes
+# 6. Boot Volumes
 
 ---
 
