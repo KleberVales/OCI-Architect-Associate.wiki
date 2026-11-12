@@ -10,13 +10,14 @@
 
 # 4. Object Storage Tiers
 
-# 5. Multipart Uploads
+# 5. Endpoint
 
-## 5.1 Introdution
-## 5.2 Recommendations and Limits
-## 5.3 Object Lifecycle Policy Rules
-## 5.4 Uploads
+# 6. Multipart Uploads
 
+## 6.1 Introdution
+## 6.2 Recommendations and Limits
+## 6.3 Object Lifecycle Policy Rules
+## 6.4 Uploads
 
 ---
 
