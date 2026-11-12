@@ -1,7 +1,4 @@
-# 1. Block Volume
-
-## Block Volume
-## Local NVMe
+# 1. Block Storage
 
 # 2. Volume Attachment Types
 
@@ -26,7 +23,7 @@
 
 ---
 
-# 1. Block Volume
+# 1. Block Storage
 
 A “virtual disk” that exists separately from the compute instance. You can create it, attach it, connect it, and move it between instances. Once attached and connected, it behaves like a regular hard drive.
 
