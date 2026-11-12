@@ -2,14 +2,6 @@
 
 # 1. Object Storage
 
-## 1.1 What is Object Storage?
-## 1.2 Object
-## 1.3 Bucket
-## 1.4 Object Storage Tiers
-## 1.5 Endpoint
-## 1.6 Logging
-## 1.7 Security
-
 # 2. Object
 
 ## 2.1 Object Lifecycle Management
@@ -77,7 +69,7 @@ Object storage is highly scalable, supporting unlimited data, thousands of bucke
 
 ---
 
-## 1.2 Object
+# 2. Object
 
 Each stored object consists of three main elements:
 
@@ -87,7 +79,7 @@ Each stored object consists of three main elements:
 
 3. A Unique Identifier (Key): A unique address or name that allows you to find and retrieve that file instantly.
 
-## 1.3 Bucket
+# 3. Bucket
 
 A bucket is a logical container (a giant virtual folder) where you store all your files, known as objects.
 
@@ -98,93 +90,6 @@ Here are the main characteristics of a bucket:
 - Flat Organization: Within a bucket, files are in a flat structure. Even if you name files similar to folder paths (like images/profile/photo.jpg), OCI sees everything as a single level of files identified by unique keys.
 - Regional Scope: A bucket belongs to a specific region (for example, São Paulo, Vinhedo, or Ashburn), and its name must be unique only within that region in your tenancy.
 - Tier Definition: When creating the bucket, you choose whether it will be a Standard bucket—which accepts files from any tier—or an Archive bucket for long-term retention.
-
-## 1.4 Endpoint
-
-**Namespace**
-
-The first construct is the namespace.
-
-- Think of it as a top-level container for all buckets and objects
-- At account creation time, each OCI tenant is assigned one unique object storage namespace
-
----
-
-**Objects and Metadata**
-
-The data you store in object storage is stored as an object along with its metadata.
-
-- Objects are the actual data items you upload and retrieve
-- Each object carries metadata that describes it
-
----
-
-**Buckets**
-
-Next, we have the bucket, which is a logical container for storing objects.
-
-Key rules about bucket naming:
-
-- The name for a bucket must be unique in a region within each tenancy
-- Example: You can create a bucket named `demo-bucket` in the India West (Mumbai) region
-  - You cannot create another bucket with the same name `demo-bucket` in the Mumbai region
-  - But you can create a bucket with the same name `demo-bucket` in the India South (Hyderabad) region
-
-Important note: Within an object storage namespace, buckets and objects exist in a flat structure (flat hierarchy).
-
----
-
-**Object Storage Endpoint**
-
-Now, let's see how the object storage endpoint looks.
-
-In the example:
-
-- Object name: `oci.jpg`
-- Bucket name: `training`
-- Namespace name: `ociarchassociate`
-
-The endpoint is constructed as follows:
-
-- The object name comes after `/o`
-- The bucket name comes after `/b`
-- The namespace name comes after `/n`
-- You can also see the service name (object storage) and the region name in the endpoint
-
----
-
-## 1.5 Object Storage Tiers
-
-Object Storage Tiers are the different service tiers offered by the cloud (like OCI) that allow you to classify and store your files based on access frequency and cost.
-
-Since not every file in your company is accessed all the time, paying the same price for a file you use every day and for an old backup you'll only look at in 5 years wouldn't be efficient. That's why tiers exist.
-
----
-
-### Main Tiers in OCI
-
-**1. Standard:**
-
-* Purpose: Data you need to access all the time and with immediate speed (e.g., images from your website, files from production systems)
-
-* Characteristics: Maximum performance, no additional recovery cost, but with the highest storage cost per gigabyte.
-
-**2. Infrequent Access:**
-   
-* Purpose: Data you need to keep but rarely consult (e.g., old monthly reports).
-  
-* Features: The storage cost is lower than Standard, but OCI charges a small fee when you download or retrieve these files.
-
-**3. Archive:**
-   
-* Purpose: Historical data, deep backups, or files you need to retain for legal obligations but will probably never open again.
-
-* Features: The price to store the data is extremely low, but the files are "frozen." To open them, you need to request a restore, which takes a few hours (usually between 1 and 4 hours), and there is also a recovery fee.
-  
-
-# 2. Object
-
-# 3. Bucket
 
 **Naming and Structural Rules**
 
@@ -219,6 +124,38 @@ Using a replication policy for a bucket, you can automatically replicate the obj
 ---
 
 # 4. Object Storage Tiers
+
+## 1.5 Object Storage Tiers
+
+Object Storage Tiers are the different service tiers offered by the cloud (like OCI) that allow you to classify and store your files based on access frequency and cost.
+
+Since not every file in your company is accessed all the time, paying the same price for a file you use every day and for an old backup you'll only look at in 5 years wouldn't be efficient. That's why tiers exist.
+
+---
+
+### Main Tiers in OCI
+
+**1. Standard:**
+
+* Purpose: Data you need to access all the time and with immediate speed (e.g., images from your website, files from production systems)
+
+* Characteristics: Maximum performance, no additional recovery cost, but with the highest storage cost per gigabyte.
+
+**2. Infrequent Access:**
+   
+* Purpose: Data you need to keep but rarely consult (e.g., old monthly reports).
+  
+* Features: The storage cost is lower than Standard, but OCI charges a small fee when you download or retrieve these files.
+
+**3. Archive:**
+   
+* Purpose: Historical data, deep backups, or files you need to retain for legal obligations but will probably never open again.
+
+* Features: The price to store the data is extremely low, but the files are "frozen." To open them, you need to request a restore, which takes a few hours (usually between 1 and 4 hours), and there is also a recovery fee.
+
+
+---
+---
 
 **Purpose of Storage Tiers**
 
@@ -378,7 +315,61 @@ Auto-tiering is particularly useful in the following scenarios:
 
 ---
 
-# 5. Multipart Uploads
+# 5. Endpoint
+
+**Namespace**
+
+The first construct is the namespace.
+
+- Think of it as a top-level container for all buckets and objects
+- At account creation time, each OCI tenant is assigned one unique object storage namespace
+
+---
+
+**Objects and Metadata**
+
+The data you store in object storage is stored as an object along with its metadata.
+
+- Objects are the actual data items you upload and retrieve
+- Each object carries metadata that describes it
+
+---
+
+**Buckets**
+
+Next, we have the bucket, which is a logical container for storing objects.
+
+Key rules about bucket naming:
+
+- The name for a bucket must be unique in a region within each tenancy
+- Example: You can create a bucket named `demo-bucket` in the India West (Mumbai) region
+  - You cannot create another bucket with the same name `demo-bucket` in the Mumbai region
+  - But you can create a bucket with the same name `demo-bucket` in the India South (Hyderabad) region
+
+Important note: Within an object storage namespace, buckets and objects exist in a flat structure (flat hierarchy).
+
+---
+
+**Object Storage Endpoint**
+
+Now, let's see how the object storage endpoint looks.
+
+In the example:
+
+- Object name: `oci.jpg`
+- Bucket name: `training`
+- Namespace name: `ociarchassociate`
+
+The endpoint is constructed as follows:
+
+- The object name comes after `/o`
+- The bucket name comes after `/b`
+- The namespace name comes after `/n`
+- You can also see the service name (object storage) and the region name in the endpoint
+
+---
+
+# 6. Multipart Uploads
 
 ## 5.1 Introdution
 
