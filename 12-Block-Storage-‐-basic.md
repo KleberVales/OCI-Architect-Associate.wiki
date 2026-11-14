@@ -48,7 +48,7 @@ It is ideal for persistent storage, expanding instance storage, and scaling.
 
 Block Volumes range from 50 GB to 32 TB, with up to 32 volumes per instance, and are always encrypted at rest with AES 256-bit encryption. 
 
-- Block Volume Specifications
+### Block Volume Specifications
 
 | Feature | Specification |
 |---|---|
@@ -62,11 +62,11 @@ Block Volumes range from 50 GB to 32 TB, with up to 32 volumes per instance, and
 
 ---
 
-**Block Volume Performance**
+### Block Volume Performance
 
 OCI Block Volume service offers four performance levels: Lower Cost, Balanced, Higher Performance, and Ultra High Performance.
 
-- Lower Cost
+**Lower Cost**
 
 Lower Cost is ideal for throughput-intensive workloads but is not available for boot volumes. 
 
@@ -83,7 +83,7 @@ Lower Cost Performance Level
 
 ---
 
-- Balanced
+**Balanced**
 
 Balanced is the default and provides a good balance between performance and cost. 
 
@@ -113,7 +113,7 @@ Balanced Performance Level
 ---
 
 
-- Higher Performance
+**Higher Performance**
 
 Higher Performance is for high I/O workloads, while Ultra High Performance is for the most demanding workloads and is only available for block volumes. 
 
@@ -130,7 +130,7 @@ Higher Performance Level
 ---
 
 
-- Ultra High Performance
+**Ultra High Performance**
 
 Ultra High Performance Level
 
@@ -145,7 +145,7 @@ Ultra High Performance Level
 ---
 
 
-**Dynamic performance scaling**
+### Dynamic performance scaling
 
 Block Volume dynamic performance scaling with autotuning allows OCI to automatically adjust volume performance. 
 
